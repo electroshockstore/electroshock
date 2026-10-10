@@ -2,10 +2,8 @@
 User-agent: *
 Allow: /
 Allow: /categoria/
-Allow: /blog/
 Allow: /puntos-de-retiro
 Allow: /armatupc/
-Disallow: /404.html
 Disallow: /*.json$
 Disallow: /api/
 
