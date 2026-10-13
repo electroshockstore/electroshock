@@ -37,7 +37,7 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
 
   return (
     <section className="relative">
-      <div className="mx-[72px]">
+      <div className="mx-4 lg:mx-[72px]">
         {/* Ticker lima */}
         <TickerBanner items={TICKER_ITEMS} />
 
@@ -56,7 +56,7 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
             ))}
           </div>
 
-          <div className="relative z-10 flex flex-col gap-8 px-8 py-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="relative z-10 flex flex-col gap-8 px-4 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-8">
             {/* Título + badges */}
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
@@ -96,8 +96,8 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
           </div>
         </div>
 
-        {/* Grilla de productos: fila full width, cards con tope de ancho */}
-        <div className="flex justify-center gap-0 p-8">
+        {/* Grilla de productos: apilada en mobile, fila en desktop */}
+        <div className="flex flex-col items-center gap-6 p-4 lg:flex-row lg:justify-center lg:gap-0 lg:p-8">
           {products.slice(0, 3).map((product, index) => (
             <MotionReveal
               key={product.id}

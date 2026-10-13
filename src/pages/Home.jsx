@@ -3,13 +3,13 @@ import { useState, useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import Header from '../components/Shared/Header';
 import Footer from '../components/Shared/Footer';
-import HeroCarousel from '../components/Home/HeroCarousel';
-import PCBuilderSection from '../components/Home/PCBuilderSection';
-import CategoryProductSection from '../components/Home/CategoryProductSection';
-import PuntosRetiroInfoSection from '../components/Home/PuntosRetiroInfoSection';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
-import DiagonalDivider from '../components/Home/DiagonalDivider';
 import DesktopLanding from '../components/Home/DesktopLanding';
+import CircuitPattern from '../components/Home/DesktopLanding/CircuitPattern';
+// Mismas secciones del landing desktop, reutilizadas en mobile/tablet
+// (cada una es responsive por dentro: se apilan bajo lg).
+import ShowcaseHero from '../components/Home/DesktopLanding/ShowcaseHero';
+import ComboEntregaSection from '../components/Home/DesktopLanding/ComboEntregaSection';
 import { HotSaleSection } from '../components/Home/FlashSale';
 
 import { useFilter } from '../context/FilterContext';
@@ -70,7 +70,12 @@ const Home = () => {
   return (
     <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
       {/* Background Gradients - Solo desktop */}
-      <div className="fixed inset-0 -z-10 bg-[#0a0a0f]">
+      {/* Background: claro brutalista en mobile/tablet (<lg), oscuro en
+          landing desktop (el DesktopLanding pinta su propia superficie) */}
+      <div className="fixed inset-0 -z-10 bg-[#e4e4e4] lg:bg-[#0a0a0f]">
+        {/* Pattern PCB en todo el layout mobile (<lg) */}
+        <CircuitPattern className="pointer-events-none absolute inset-0 lg:hidden" />
+
         {/* Wrapper interno para contener los gradientes */}
         <div className="absolute inset-0">
           <div className="hidden md:block absolute inset-0 overflow-hidden">
@@ -115,59 +120,34 @@ const Home = () => {
           </div>
 
           {/* CategoryFilter - Solo Desktop con fade-in */}
-          <div className={`hidden sm:block lg:hidden px-3 sm:px-4 py-3 sm:py-4 bg-[#0a0a0f] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+          <div className={`hidden sm:block lg:hidden px-3 sm:px-4 py-3 sm:py-4 bg-[#e4e4e4] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
             <CategoryFilter 
               selectedCategory={null}
               onCategoryChange={handleCategoryClick}
             />
           </div>
 
-          {/* Hero — elemento LCP: sin gate de opacidad, pinta de inmediato */}
-          <div className="mb-4 sm:mb-6 lg:hidden">
-            <HeroCarousel />
+          {/* Hero — MISMO ShowcaseHero del desktop (responsive por dentro).
+              En mobile se apila: título + titular + tile + categorías + pasos. */}
+          <div className="lg:hidden">
+            <ShowcaseHero onCategoryClick={handleCategoryClick} />
           </div>
 
-          {/* Hot Sale Section - Debajo del carousel */}
+          {/* Flash Sale — 2ª posición, arquitectura original del mobile con skin claro */}
           {flashSaleConfig.enabled && flashSaleProducts.length > 0 && (
             <div className={`lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
               <HotSaleSection
                 targetMs={new Date(flashSaleConfig.targetDate).getTime()}
                 products={flashSaleProducts}
-                onNavigate={() => navigate('/ofertas')}
               />
             </div>
           )}
 
-          {/* Mobile: PC Builder con fade-in */}
-          <div className={`sm:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <PCBuilderSection />
+          {/* Combo + entrega — MISMA sección del desktop (cards apiladas) */}
+          <div className={`lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            <ComboEntregaSection />
           </div>
 
-          {/* Mobile: Separador diagonal */}
-          <div className="sm:hidden">
-            <DiagonalDivider />
-          </div>
-
-          {/* Mobile: Puntos de Retiro con fade-in */}
-          <div className={`sm:hidden mb-4 transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <PuntosRetiroInfoSection />
-          </div>
-          
-          {/* Desktop: PC Builder y Puntos de Retiro con fade-in */}
-          <div className={`hidden sm:block lg:hidden mb-4 sm:mb-6 sm:px-4 transition-opacity duration-700 delay-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <div className="grid md:grid-cols-2 gap-3 sm:gap-4 h-[600px]">
-              <PCBuilderSection />
-              <PuntosRetiroInfoSection />
-            </div>
-          </div>
-
-          
-          {/* Categories con fade-in */}
-          <div className={`lg:hidden px-3 sm:px-4 mt-12 sm:mt-20 mb-6 sm:mb-10 transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <CategoryProductSection onCategoryClick={handleCategoryClick} />
-          </div>
-
-     
         </div>
       </main>
 

@@ -37,28 +37,19 @@ const AdditionalInfoSection = memo(() => {
       viewport={{ once: true, margin: "-100px" }}
       variants={containerVariants}
     >
-      {/* Resplandor ambiental con Tailwind blur */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-yellow-600/10 via-orange-600/10 to-yellow-600/10 opacity-50 rounded-[2.5rem] blur-2xl lg:hidden" />
-
-      {/* Contenedor Principal */}
+      {/* Card tinta brutalista (mismo lenguaje en mobile y desktop) */}
       <motion.div
-        className="relative bg-gray-900/95 lg:bg-[#0e0e0e] rounded-2xl sm:rounded-[2rem] lg:rounded-none p-5 sm:p-8 md:p-10 border border-white/10 lg:border-[3px] lg:border-[#0e0e0e] overflow-hidden shadow-2xl lg:shadow-[8px_8px_0_0_rgba(14,14,14,0.3)]"
+        className="relative overflow-hidden border-[3px] border-[#0e0e0e] bg-[#0e0e0e] p-5 shadow-[8px_8px_0_0_rgba(14,14,14,0.3)] sm:p-8 md:p-10"
         variants={itemVariants}
       >
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-1 bg-[#c8f519] lg:block" />
-        {/* Decoración de luz interna */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-yellow-500/5 rounded-full pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-orange-600/5 rounded-full pointer-events-none" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#c8f519]" />
 
-        <div className="relative flex flex-col md:flex-row items-center md:items-start gap-5 sm:gap-8">
-          
+        <div className="relative flex flex-col items-center gap-5 md:flex-row md:items-start sm:gap-8">
+
           {/* Icono */}
-          <motion.div
-            className="relative flex-shrink-0"
-            variants={itemVariants}
-          >
-            <div className="relative bg-gradient-to-br from-gray-800 to-gray-900 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-yellow-500/50 shadow-lg">
-              <AlertTriangle className="w-8 h-8 sm:w-12 sm:h-12 text-yellow-400" strokeWidth={2.5} />
+          <motion.div className="relative flex-shrink-0" variants={itemVariants}>
+            <div className="relative border-2 border-[#c8f519] bg-[#161616] p-4 shadow-[4px_4px_0_0_rgba(200,245,25,0.25)] sm:p-6">
+              <AlertTriangle className="h-8 w-8 text-[#c8f519] sm:h-12 sm:w-12" strokeWidth={2.5} />
             </div>
           </motion.div>
 
@@ -68,39 +59,32 @@ const AdditionalInfoSection = memo(() => {
             variants={itemVariants}
           >
             <motion.div
-              className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 mb-3 sm:mb-4"
+              className="mb-3 inline-flex items-center gap-2 bg-[#c8f519] px-2.5 py-1 sm:mb-4"
               variants={itemVariants}
             >
-              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-yellow-500" />
-              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-yellow-500/90">Aviso de Disponibilidad</span>
+              <Clock className="h-3 w-3 text-[#0e0e0e] sm:h-3.5 sm:w-3.5" />
+              <span className="landing-mono text-[9px] font-black uppercase tracking-[0.2em] text-[#0e0e0e] sm:text-[10px]">
+                Aviso de Disponibilidad
+              </span>
             </motion.div>
 
             <motion.h3
-              className="text-xl sm:text-3xl md:text-4xl font-black text-white mb-3 sm:mb-4 tracking-tight leading-tight"
+              className="mb-3 text-xl font-black leading-tight tracking-tight text-white sm:mb-4 sm:text-3xl md:text-4xl"
               variants={itemVariants}
             >
-              Importante sobre <span className="bg-gradient-to-r from-yellow-200 via-yellow-400 to-orange-400 lg:from-[#c8f519] lg:via-[#c8f519] lg:to-[#c8f519] bg-clip-text text-transparent">los horarios</span>
+              Importante sobre <span className="text-[#c8f519]">los horarios</span>
             </motion.h3>
 
-            <motion.div
-              className="space-y-3 sm:space-y-4"
-              variants={itemVariants}
-            >
-              <div className="relative inline-block">
-                <p className="text-base sm:text-xl text-gray-200 leading-relaxed font-medium">
-                  <span className="relative z-10">
-                    <strong className="text-yellow-400 font-black">solo en los puntos de retiro seguros</strong>,
-                    no se viaja a otro lado por falta de tiempo.
-                  </span>
-                </p>
-                {/* Subrayado decorativo */}
-                <div className="h-0.5 sm:h-1 w-full bg-yellow-500/20 absolute bottom-0.5 sm:bottom-1 left-0 -rotate-1 rounded-full" />
-              </div>
+            <motion.div className="space-y-3 sm:space-y-4" variants={itemVariants}>
+              <p className="text-base font-medium leading-relaxed text-gray-200 sm:text-xl">
+                <strong className="font-black text-[#c8f519]">solo en los puntos de retiro seguros</strong>,
+                no se viaja a otro lado por falta de tiempo.
+              </p>
 
-              <div className="flex items-start gap-2.5 sm:gap-3 bg-gray-800/50 p-3 sm:p-4 rounded-lg sm:rounded-xl border border-white/5">
-                <MapPinOff className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500 mt-0.5 sm:mt-1 flex-shrink-0" />
-                <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-                  Por favor, coordinar con <span className="text-white font-bold">anticipación</span>.
+              <div className="flex items-start gap-2.5 border border-white/10 bg-white/[0.04] p-3 sm:gap-3 sm:p-4">
+                <MapPinOff className="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-500 sm:mt-1 sm:h-5 sm:w-5" />
+                <p className="text-sm leading-relaxed text-gray-400 sm:text-base">
+                  Por favor, coordinar con <span className="font-bold text-white">anticipación</span>.
                 </p>
               </div>
             </motion.div>
@@ -108,7 +92,7 @@ const AdditionalInfoSection = memo(() => {
         </div>
 
         {/* Barra decorativa inferior */}
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-yellow-500/40 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#c8f519]" />
       </motion.div>
     </motion.div>
   );

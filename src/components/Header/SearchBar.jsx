@@ -263,18 +263,21 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
         <div
           id={listId}
           role="listbox"
-          className="absolute top-full left-0 right-0 mt-2 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden z-50 search-results-enter"
+          className={brutalist
+            ? 'absolute top-full left-0 right-0 mt-2 bg-[#f6f6f6] border-[2px] border-[#0e0e0e] rounded-none shadow-[6px_6px_0_0_#0e0e0e] overflow-hidden z-50 search-results-enter search-panel-light'
+            : 'absolute top-full left-0 right-0 mt-2 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden z-50 search-results-enter'
+          }
         >
           {showRecents ? (
             <div className="py-1">
               <div className="flex items-center justify-between px-4 pt-2 pb-1">
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500">
+                <span className={`text-[11px] font-bold uppercase tracking-[0.16em] ${brutalist ? 'landing-mono text-[#0e0e0e]/60' : 'text-gray-500'}`}>
                   Búsquedas recientes
                 </span>
                 <button
                   type="button"
                   onClick={clear}
-                  className="text-[11px] font-semibold text-gray-500 hover:text-gray-300 transition-colors"
+                  className={`text-[11px] font-semibold transition-colors ${brutalist ? 'text-[#0e0e0e]/60 hover:text-[#0e0e0e] underline underline-offset-2' : 'text-gray-500 hover:text-gray-300'}`}
                 >
                   Limpiar
                 </button>
@@ -284,16 +287,22 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
                   <button
                     type="button"
                     onClick={() => handleRecentClick(term)}
-                    className="flex-1 flex items-center gap-3 px-4 py-2.5 text-left text-sm text-gray-200 hover:bg-gray-800 transition-colors"
+                    className={brutalist
+                      ? 'flex-1 flex items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold text-[#0e0e0e] hover:bg-[#c8f519]/40 transition-colors'
+                      : 'flex-1 flex items-center gap-3 px-4 py-2.5 text-left text-sm text-gray-200 hover:bg-gray-800 transition-colors'
+                    }
                   >
-                    <Clock className="h-4 w-4 text-gray-500 flex-shrink-0" />
+                    <Clock className={`h-4 w-4 flex-shrink-0 ${brutalist ? 'text-[#0e0e0e]/50' : 'text-gray-500'}`} />
                     <span className="truncate">{term}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => remove(term)}
                     aria-label={`Quitar ${term} de recientes`}
-                    className="p-2 mr-2 rounded-lg text-gray-600 hover:text-gray-300 hover:bg-gray-800 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                    className={brutalist
+                      ? 'p-2 mr-2 text-[#0e0e0e]/40 hover:text-[#0e0e0e] hover:bg-[#0e0e0e]/10 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity'
+                      : 'p-2 mr-2 rounded-lg text-gray-600 hover:text-gray-300 hover:bg-gray-800 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity'
+                    }
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -310,12 +319,13 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
                   aria-selected={index === activeIndex}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => handleSelectProduct(product)}
-                  className={`w-full flex items-center gap-3 p-3 text-left border-b border-gray-800 last:border-b-0 transition-colors active:bg-gray-700 ${
-                    index === activeIndex ? 'bg-gray-800' : 'hover:bg-gray-800'
-                  }`}
+                  className={brutalist
+                    ? `w-full flex items-center gap-3 p-3 text-left border-b border-[#0e0e0e]/10 last:border-b-0 transition-colors ${index === activeIndex ? 'bg-[#c8f519]/40' : 'active:bg-[#c8f519]/40'}`
+                    : `w-full flex items-center gap-3 p-3 text-left border-b border-gray-800 last:border-b-0 transition-colors active:bg-gray-700 ${index === activeIndex ? 'bg-gray-800' : 'hover:bg-gray-800'}`
+                  }
                 >
-                  <div className="relative w-12 h-12 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center">
-                    <Package className="absolute h-5 w-5 text-gray-600" />
+                  <div className={`relative w-12 h-12 overflow-hidden flex-shrink-0 flex items-center justify-center ${brutalist ? 'bg-[#e4e4e4] border border-[#0e0e0e]/20' : 'bg-gray-800 rounded-lg'}`}>
+                    <Package className={`absolute h-5 w-5 ${brutalist ? 'text-[#0e0e0e]/30' : 'text-gray-600'}`} />
                     {product.images?.[0] && (
                       <img
                         src={product.images[0]}
@@ -328,10 +338,10 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">
+                    <p className={`text-sm font-semibold truncate ${brutalist ? 'text-[#0e0e0e]' : 'text-white'}`}>
                       <Highlight text={product.name} query={trimmed} />
                     </p>
-                    <p className="text-xs text-gray-400 truncate">
+                    <p className={`text-xs truncate ${brutalist ? 'text-[#0e0e0e]/60' : 'text-gray-400'}`}>
                       {product.brand} • {product.category}
                     </p>
                   </div>
@@ -347,25 +357,25 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
                 variant="bare"
                 size="sm"
                 flat
-                label="Ver todos los resultados"
-                labelClassName="text-sm font-semibold text-blue-300"
+                label="Ver todos"
+                labelClassName={brutalist ? 'text-sm font-black uppercase tracking-wide text-[#c8f519]' : 'text-sm font-semibold text-blue-300'}
                 suffix={
-                  <span className="text-xs text-gray-400">
+                  <span className={`text-xs shrink-0 whitespace-nowrap ${brutalist ? 'text-[#c8f519]/70' : 'text-gray-400'}`}>
                     {total} {total === 1 ? 'producto' : 'productos'}
                   </span>
                 }
                 onClick={handleViewAll}
-                className="w-full bg-gray-950/60 px-4 hover:bg-gray-800 active:bg-gray-700"
+                className={brutalist ? 'w-full bg-[#0e0e0e] px-4 hover:bg-black active:bg-black' : 'w-full bg-gray-950/60 px-4 hover:bg-gray-800 active:bg-gray-700'}
               />
             </>
           ) : isStale ? (
-            <div className="px-4 py-6 text-center text-sm text-gray-500">Buscando…</div>
+            <div className={`px-4 py-6 text-center text-sm ${brutalist ? 'text-[#0e0e0e]/60' : 'text-gray-500'}`}>Buscando…</div>
           ) : (
             <div className="px-4 py-6 text-center">
-              <p className="text-sm text-gray-300">
-                Sin resultados para <span className="font-semibold text-white">“{trimmed}”</span>
+              <p className={`text-sm ${brutalist ? 'text-[#0e0e0e]/80' : 'text-gray-300'}`}>
+                Sin resultados para <span className={`font-semibold ${brutalist ? 'text-[#0e0e0e]' : 'text-white'}`}>“{trimmed}”</span>
               </p>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className={`mt-1 text-xs ${brutalist ? 'text-[#0e0e0e]/60' : 'text-gray-500'}`}>
                 Probá con otra marca, modelo o categoría.
               </p>
             </div>

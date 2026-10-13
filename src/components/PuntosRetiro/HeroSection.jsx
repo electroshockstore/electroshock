@@ -73,7 +73,7 @@ const HeroSection = () => {
 
             {/* Description - Layout moderno con highlight */}
             <div className="mb-4 lg:mb-6 max-w-md lg:max-w-xl">
-              <p className="text-base lg:text-lg text-gray-300 lg:text-[#0e0e0e] leading-relaxed font-medium">
+              <p className="text-base lg:text-lg text-[#0e0e0e] leading-relaxed font-medium">
                 Elegí el punto más cercano y coordiná el retiro{' '}
                 <span className="font-black text-[#0e0e0e] relative inline-block px-2 py-0.5 ml-1 bg-[#c8f519] shadow-[3px_3px_0_0_#0e0e0e]">
                   seguro
@@ -116,13 +116,13 @@ const HeroSection = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 0.5 }}
       >
-        <span className="text-xs text-cyber-cyan/80 font-medium">Ver más</span>
+        <span className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/70">Ver más</span>
         <motion.div
-          className="w-8 h-8 rounded-full bg-cyber-surface border border-cyber-line flex items-center justify-center transition-colors"
+          className="flex h-9 w-9 items-center justify-center border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[3px_3px_0_0_#0e0e0e]"
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
         >
-          <ChevronDown className="w-5 h-5 text-cyber-cyan" />
+          <ChevronDown className="h-5 w-5 text-[#0e0e0e]" strokeWidth={2.5} />
         </motion.div>
       </motion.button>
     </section>

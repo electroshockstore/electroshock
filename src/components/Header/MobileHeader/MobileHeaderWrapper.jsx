@@ -46,7 +46,7 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick }) => {
 
   return (
     <>
-      {/* Modal de categorías - Directo sin CategoryFilter */}
+      {/* Modal de categorías - Directo sin CategoryFilter (diseño original) */}
       <CategoryModal
         isOpen={showCategoryModal}
         onClose={() => setShowCategoryModal(false)}
@@ -66,7 +66,7 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick }) => {
           />
         ) : (
           <div className="animate-in fade-in slide-in-from-top-2 duration-200">
-            <SearchBar isMobile onClose={handleSearchToggle} />
+            <SearchBar isMobile tone="brutalist" onClose={handleSearchToggle} />
           </div>
         )}
       </div>

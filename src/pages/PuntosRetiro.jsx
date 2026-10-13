@@ -28,7 +28,7 @@ const PuntosRetiro = () => {
   const handleGoHome = () => navigate('/');
 
   return (
-    <div className="pr-light min-h-screen bg-gradient-to-b from-[#0a0a0f] via-[#0f0f1a] to-[#0a0a0f] lg:bg-[#e4e4e4] lg:bg-none">
+    <div className="pr-light min-h-screen bg-[#e4e4e4]">
       <Header 
         searchQuery=""
         onSearchChange={() => {}}
@@ -36,7 +36,6 @@ const PuntosRetiro = () => {
       />
 
       <main className="relative overflow-hidden">
-        <div className="fixed inset-0 -z-10 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5 lg:hidden" />
         {/* Grilla blueprint clara (solo desktop) */}
         <div
           className="pointer-events-none absolute inset-0 z-0 hidden grid-cols-4 lg:grid lg:mx-[72px]"

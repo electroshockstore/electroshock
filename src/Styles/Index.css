@@ -3094,10 +3094,10 @@ body {
    HERO SECTION - Optimizaciones CSS
 ============================================ */
 
-/* Hero Background - Grid Pattern */
+/* Hero Background - Grid Pattern (blueprint claro) */
 .hero-grid-pattern {
-  background-image: linear-gradient(rgba(59,130,246,1) 1px, transparent 1px), 
-                    linear-gradient(90deg, rgba(59,130,246,1) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(158,158,158,1) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(158,158,158,1) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
@@ -6428,11 +6428,10 @@ body {
 }
 
 /* =====================================================================
-   PC BUILDER DESKTOP (lg+) — migración al lenguaje claro del landing
-   Scope `.pcb-light`: solo actúa en desktop, el mobile queda intacto.
+   PC BUILDER — lenguaje claro del landing (mobile + desktop)
+   Scope `.pcb-light`: aplica en TODOS los breakpoints.
    ===================================================================== */
-@media (min-width: 1024px) {
-  /* Hook tipográfico mono (solo desktop) */
+  /* Hook tipográfico mono */
   .pcb-light .pcb-mono {
     font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
@@ -6476,13 +6475,12 @@ body {
   .pcb-light .mesh-blob-blue-subtle {
     background: radial-gradient(circle, rgba(200, 245, 25, 0.14) 0%, transparent 70%);
   }
-}
+
 /* =====================================================================
-   PUNTOS RETIRO DESKTOP (lg+) — migración al lenguaje claro del landing
-   Scope `.pr-light`: solo actúa en desktop, el mobile negro queda intacto.
+   PUNTOS RETIRO — lenguaje claro del landing (mobile + desktop)
+   Scope `.pr-light`: aplica en TODOS los breakpoints.
    Especifidad 0-2-0 para imponerse a las clases dark del sistema.
    ===================================================================== */
-@media (min-width: 1024px) {
   /* Card principal: superficie clara + borde tinta + sombra dura */
   .pr-light .pickup-card-premium {
     background: #f6f6f6;
@@ -6632,5 +6630,64 @@ body {
     border-color: #0e0e0e;
     background: #0e0e0e;
     box-shadow: 4px 4px 0 0 rgba(14, 14, 14, 0.25);
+  }
+
+/* ============================================
+   MOBILE LIGHT (<lg) — el árbol mobile/tablet habla el
+   lenguaje claro del landing: #e4e4e4 + tinta + lima.
+   Los componentes cambian su skin en JSX; acá solo van
+   los apoyos globales que Tailwind no resuelve.
+   ============================================ */
+/* Carrusel horizontal de pasos (mobile): oculta la barra de scroll y
+   ofrece scroll-snap. En desktop se usa una tira de 4 separada. */
+.m-carousel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.m-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mano + rayo del hero mobile: flotación idle suave. El parallax lo
+   aporta framer-motion en un wrapper aparte (composiciones de transform). */
+@keyframes hero-bolt-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.hero-bolt-float {
+  animation: hero-bolt-float 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bolt-float {
+    animation: none;
+  }
+}
+
+/* Highlight del término buscado sobre panel claro */
+.search-panel-light .search-mark {
+  background: #c8f519;
+  color: #0e0e0e;
+  border-radius: 0;
+}
+
+/* Hero del landing en mobile: MISMO título (Orbitron + relieve),
+   apilado ELECTRO/SHOCK porque no hay puño que ocupe el hueco. */
+@media (max-width: 1023.5px) {
+  .hero-title.hero-title-tech {
+    flex-direction: column;
+    gap: 0;
+    --hero-fs: min(15vw, 4.5rem);
+  }
+
+  .hero-title.hero-title-tech .hero-title-accent {
+    padding-right: 0;
   }
 }

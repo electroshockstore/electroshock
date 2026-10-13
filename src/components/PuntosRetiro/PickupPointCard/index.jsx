@@ -57,7 +57,7 @@ const PickupPointCard = memo(({ point }) => {
             href={waLink(point.name)}
             target="_blank"
             rel="noopener noreferrer"
-            className="landing-mono group/wa flex items-center justify-center gap-2 border-2 border-white/15 bg-transparent px-3 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white transition-all duration-150 hover:border-[#0e0e0e] hover:bg-[#0e0e0e] hover:text-[#c8f519] lg:border-[#0e0e0e] lg:text-[#0e0e0e] lg:hover:text-[#c8f519]"
+            className="landing-mono group/wa flex items-center justify-center gap-2 border-2 border-[#0e0e0e] bg-transparent px-3 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-[#0e0e0e] transition-all duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519]"
           >
             <MessageCircle className="h-4 w-4 transition-transform duration-200 group-hover/wa:-rotate-12" strokeWidth={2.5} />
             Coordinar por WhatsApp

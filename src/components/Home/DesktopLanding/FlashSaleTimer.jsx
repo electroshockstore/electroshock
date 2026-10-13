@@ -11,9 +11,9 @@ const DIGIT_FONT = "'Orbitron', 'Chakra Petch', ui-sans-serif, system-ui, sans-s
 
 const Tile = ({ value, label }) => (
   <div className="flex flex-col items-center gap-2">
-    <div className="flash-timer-tile flex h-[76px] w-[64px] items-center justify-center">
+    <div className="flash-timer-tile flex h-[68px] w-[54px] items-center justify-center lg:h-[76px] lg:w-[64px]">
       <span
-        className="relative z-10 font-black leading-none text-white tabular-nums text-[40px]"
+        className="relative z-10 font-black leading-none text-white tabular-nums text-[32px] lg:text-[40px]"
         style={{
           fontFamily: DIGIT_FONT,
           textShadow: '0 0 12px rgba(200,245,25,0.45)',
@@ -74,17 +74,17 @@ const FlashSaleTimer = ({ timeLeft }) => (
         />
       </svg>
 
-      <div className="flex items-end gap-2">
+      <div className="flex items-end gap-1.5 lg:gap-2">
         <Tile value={timeLeft.days} label="Días" />
-        <span className="mb-9 self-end text-3xl font-black leading-none text-[#0e0e0e]">
+        <span className="mb-8 self-end text-2xl font-black leading-none text-[#0e0e0e] lg:mb-9 lg:text-3xl">
           :
         </span>
         <Tile value={timeLeft.hours} label="Hrs" />
-        <span className="mb-9 self-end text-3xl font-black leading-none text-[#0e0e0e]">
+        <span className="mb-8 self-end text-2xl font-black leading-none text-[#0e0e0e] lg:mb-9 lg:text-3xl">
           :
         </span>
         <Tile value={timeLeft.minutes} label="Min" />
-        <span className="mb-9 self-end text-3xl font-black leading-none text-[#0e0e0e]">
+        <span className="mb-8 self-end text-2xl font-black leading-none text-[#0e0e0e] lg:mb-9 lg:text-3xl">
           :
         </span>
         <Tile value={timeLeft.seconds} label="Seg" />

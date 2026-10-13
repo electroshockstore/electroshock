@@ -55,9 +55,9 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
           fontSize: 9, 
           fontWeight: 700,
           letterSpacing: '0.08em', 
-          color: '#94A3B8', 
+          color: 'rgba(14,14,14,0.5)', 
           textTransform: 'uppercase',
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: "'Roboto Mono', monospace",
         }}>
           — Componentes
         </p>
@@ -92,7 +92,7 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
             left: 0,
             right: 0,
             height: 40,
-            background: 'linear-gradient(to top, #F8FAFC 0%, transparent 100%)',
+            background: 'linear-gradient(to top, #e4e4e4 0%, transparent 100%)',
             pointerEvents: 'none',
             display: 'flex',
             alignItems: 'flex-end',
@@ -105,9 +105,9 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
             gap: 2,
             animation: 'bounce 2s infinite'
           }}>
-            <div style={{ width: 4, height: 4, borderRadius: '50%', background: '#94A3B8' }} />
-            <div style={{ width: 4, height: 4, borderRadius: '50%', background: '#94A3B8' }} />
-            <div style={{ width: 4, height: 4, borderRadius: '50%', background: '#94A3B8' }} />
+            <div style={{ width: 4, height: 4, background: 'rgba(14,14,14,0.35)' }} />
+            <div style={{ width: 4, height: 4, background: 'rgba(14,14,14,0.35)' }} />
+            <div style={{ width: 4, height: 4, background: 'rgba(14,14,14,0.35)' }} />
           </div>
         </div>
       )}

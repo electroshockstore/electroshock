@@ -20,10 +20,10 @@ const FeatureBadges = () => {
     <div className="flex items-center justify-between gap-2">
       {badges.map((badge, index) => (
         <div key={index} className="flex items-center gap-2 flex-1">
-          <div className="p-1.5 bg-cyber-surface rounded-lg border border-cyber-line">
-            <badge.icon className="h-3.5 w-3.5 text-cyber-cyan" strokeWidth={2.2} />
+          <div className="p-1.5 bg-[#0e0e0e] border border-[#0e0e0e]">
+            <badge.icon className="h-3.5 w-3.5 text-[#c8f519]" strokeWidth={2.5} />
           </div>
-          <span className="text-[10px] font-semibold text-gray-400 leading-tight whitespace-pre-line">
+          <span className="text-[10px] font-bold text-[#0e0e0e]/70 leading-tight whitespace-pre-line uppercase tracking-wide">
             {badge.text}
           </span>
         </div>
