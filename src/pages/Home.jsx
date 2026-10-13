@@ -74,7 +74,10 @@ const Home = () => {
           landing desktop (el DesktopLanding pinta su propia superficie) */}
       <div className="fixed inset-0 -z-10 bg-[#e4e4e4] lg:bg-[#0a0a0f]">
         {/* Pattern PCB en todo el layout mobile (<lg) */}
-        <CircuitPattern className="pointer-events-none absolute inset-0 lg:hidden" />
+        <CircuitPattern
+          id="es-circuit-mobile"
+          className="pointer-events-none absolute inset-0 lg:hidden"
+        />
 
         {/* Wrapper interno para contener los gradientes */}
         <div className="absolute inset-0">

@@ -11,11 +11,12 @@ const HeroCTA = ({ onSeePoints }) => {
         size="lg"
         onClick={onSeePoints}
         className="text-sm uppercase tracking-wider"
+        frontClassName="w-full"
       />
 
       <div className="flex items-stretch gap-4 border-2 border-[#0e0e0e] bg-[#f6f6f6] px-4 py-2 shadow-[4px_4px_0_0_#0e0e0e]">
         <div className="flex flex-col items-center justify-center">
-          <span className="landing-pixel text-2xl leading-none tracking-tight text-[#0e0e0e]">3</span>
+          <span className="landing-pixel text-2xl leading-none tracking-tight text-[#0e0e0e]">2</span>
           <span className="landing-mono text-[10px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Puntos
           </span>

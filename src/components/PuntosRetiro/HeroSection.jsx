@@ -62,7 +62,7 @@ const HeroSection = () => {
         <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-12">
 
           {/* Text Content */}
-          <motion.div {...reveal(0)} className="w-full flex-1 text-left lg:order-1">
+          <motion.div {...reveal(0)} className="w-full min-w-0 flex-1 text-left lg:order-1">
             {/* Badges */}
             <HeroBadge
               text="Puntos de retiro disponibles"
@@ -78,37 +78,36 @@ const HeroSection = () => {
 
             {/* Titles */}
             <HeroTitleDesktop />
-            <HeroTitleMobile />
+            <HeroTitleMobile
+              rightSlot={
+                /* Icono "?" (mobile): acompaña al título, arriba a la derecha */
+                <motion.div
+                  {...reveal(0.12)}
+                  className="relative h-28 w-24 shrink-0"
+                  aria-hidden="true"
+                >
+                  <div className="absolute inset-[12%] rotate-[3deg] border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[6px_6px_0_0_#0e0e0e]" />
+                  <div className="absolute inset-[12%] -rotate-[2deg] border border-[#0e0e0e]/20" />
+                  <div className="hero-question-bounce absolute inset-0 z-10 flex items-center justify-center p-3">
+                    <QuestionMarkIcon />
+                  </div>
+                </motion.div>
+              }
+            />
 
             {/* Description */}
             <div className="mb-2 max-w-md lg:mb-6 lg:max-w-xl">
               <p className="text-base font-medium leading-relaxed text-[#0e0e0e] lg:text-lg">
-                Elegí el punto más cercano y coordiná el retiro{' '}
-                <span className="relative ml-1 inline-block bg-[#c8f519] px-2 py-0.5 font-black text-[#0e0e0e] shadow-[3px_3px_0_0_#0e0e0e]">
-                  seguro
-                </span>
+                Elegí el punto seguro y coordiná el retiro
               </p>
             </div>
 
-            {/* CTA + Stats (desktop) */}
+            {/* CTA + Stats */}
             <HeroCTA onSeePoints={scrollToContent} />
           </motion.div>
 
           {/* Icono "?" 3D (desktop) */}
           <HeroIcon3D />
-
-          {/* Icono "?" (mobile) — el efecto que faltaba */}
-          <motion.div
-            {...reveal(0.12)}
-            className="relative mt-2 h-40 w-32 shrink-0 lg:hidden"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-[12%] rotate-[3deg] border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[7px_7px_0_0_#0e0e0e]" />
-            <div className="absolute inset-[12%] -rotate-[2deg] border border-[#0e0e0e]/20" />
-            <div className="hero-question-bounce absolute inset-0 z-10 flex items-center justify-center p-4">
-              <QuestionMarkIcon />
-            </div>
-          </motion.div>
         </div>
 
         {/* Feature pills (desktop) */}

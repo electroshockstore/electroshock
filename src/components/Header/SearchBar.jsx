@@ -112,7 +112,9 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
   };
 
   const handleViewAll = () => {
-    if (!hasQuery) return;
+    // Sin coincidencias ya avisamos en el dropdown: no navegar al catálogo
+    // vacío por insistir con Enter/“Ver todos”.
+    if (!hasQuery || total === 0) return;
     add(trimmed);
     // /buscar es búsqueda global: soltar la categoría para no sesgar
     setSelectedCategory(null);
@@ -164,7 +166,7 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
   const showDropdown = isOpen && (showRecents || hasQuery);
 
   const containerClass = isMobile
-    ? 'search-container relative'
+    ? 'search-container relative flex-1 min-w-0'
     : 'search-container flex-1 max-w-2xl relative';
 
   const inputClass = brutalist
@@ -187,7 +189,7 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
        hover:border-white/30 transition-all duration-300 shadow-2xl shadow-black/20
        focus:shadow-blue-500/30 cursor-text`;
 
-  return (
+  const field = (
     <div className={containerClass} ref={searchRef}>
       {/* Icono */}
       <div
@@ -382,6 +384,24 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
           )}
         </div>
       )}
+    </div>
+  );
+
+  if (!isMobile) return field;
+
+  // Mobile: el campo va acompañado de un botón para salir del buscador
+  // y volver al header padre.
+  return (
+    <div className="flex items-center gap-2">
+      {field}
+      <button
+        type="button"
+        onClick={() => onClose?.()}
+        aria-label="Cerrar búsqueda"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border-[2px] border-[#0e0e0e] bg-[#f6f6f6] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e] transition-all duration-200 hover:bg-[#c8f519] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+      >
+        <X className="h-5 w-5" strokeWidth={2.8} />
+      </button>
     </div>
   );
 };

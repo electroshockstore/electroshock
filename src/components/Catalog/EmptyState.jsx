@@ -1,35 +1,55 @@
+import { PackageSearch } from 'lucide-react';
 import OffsetGlowCTA from '../Shared/OffsetGlowCTA';
 
+/**
+ * EmptyState — catálogo sin resultados.
+ * Lenguaje brutalista claro (tinta + lima + sombra dura), alineado con
+ * el header y las pantallas nuevas.
+ */
 const EmptyState = ({ onReset }) => {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[50vh] text-center px-4 empty-state">
-      <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-12 shadow-2xl border border-gray-700/50 max-w-md">
-        <div className="bg-blue-500/20 backdrop-blur-sm p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-          <svg className="w-12 h-12 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-          </svg>
+    <section className="flex min-h-[50vh] items-center justify-center px-4 py-16">
+      <div className="relative w-full max-w-md border-[3px] border-[#0e0e0e] bg-[#f6f6f6] px-6 py-10 text-center shadow-[8px_8px_0_0_#0e0e0e] sm:px-10">
+        {/* Índice superior */}
+        <div className="mb-6 flex items-center justify-center gap-2.5" aria-hidden="true">
+          <span className="hero-square" />
+          <span className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+            Sin resultados
+          </span>
+          <span className="hero-square" />
         </div>
-        <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-gray-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-          Sin resultados
-        </span>
-        <h3
-          className="mb-3 font-black uppercase leading-[0.9] tracking-tight text-white text-[clamp(1.6rem,5vw,2.2rem)]"
-          style={{ fontFamily: "'Bebas Neue','Arial Black',sans-serif" }}
-        >
+
+        {/* Icono: chip negro + tinta lima */}
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center border-[3px] border-[#0e0e0e] bg-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519]">
+          <PackageSearch className="h-9 w-9 text-[#c8f519]" strokeWidth={2.5} />
+        </div>
+
+        <h3 className="font-black uppercase leading-[0.9] tracking-tight text-[#0e0e0e] text-[clamp(1.8rem,6vw,2.4rem)]">
           Nada por aquí{' '}
-          <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+          <span className="inline-block bg-[#c8f519] px-2 shadow-[3px_3px_0_0_#0e0e0e]">
             todavía
           </span>
         </h3>
-        <p className="text-gray-400 mb-6">No encontramos productos que coincidan con los filtros seleccionados.</p>
-        <OffsetGlowCTA
-          label="Ver todas las categorías"
-          onClick={onReset}
-          className="text-sm"
-        />
+
+        <div className="mx-auto my-5 flex w-fit gap-1.5" aria-hidden="true">
+          <span className="block h-[5px] w-16 bg-[#0e0e0e]" />
+          <span className="block h-[5px] w-8 bg-[#c8f519]" />
+        </div>
+
+        <p className="mx-auto max-w-xs text-sm font-medium leading-relaxed text-[#0e0e0e]/70">
+          No encontramos productos que coincidan con tu búsqueda o filtros.
+          Probá con otra marca, modelo o categoría.
+        </p>
+
+        <div className="mt-7 flex justify-center">
+          <OffsetGlowCTA
+            label="Ver todas las categorías"
+            onClick={onReset}
+            className="text-sm uppercase tracking-wider"
+          />
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

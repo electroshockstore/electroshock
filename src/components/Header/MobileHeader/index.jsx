@@ -28,7 +28,10 @@ const CollapseRow = ({ open, children }) => {
             }
       }
       style={{ overflow: 'hidden' }}
-      className={open ? '' : 'pointer-events-none'}
+      // El recorte es necesario para animar la altura, pero con padding
+      // negativo se amplía el área de recorte en horizontal para no cortar
+      // la sombra dura de los botones ni el badge de notificaciones.
+      className={`-mx-2 px-2 ${open ? '' : 'pointer-events-none'}`}
       aria-hidden={!open}
     >
       {children}

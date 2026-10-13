@@ -7,16 +7,7 @@ import { useIsDesktop } from '../../hooks/useMediaQuery';
 import Portal from './Portal';
 import BottomSheet from './BottomSheet';
 
-/**
- * Modal de selección de punto de retiro (lenguaje claro brutalista).
- * Mobile: bottom sheet nativo. Desktop: modal centrado.
- *
- * Jerarquía por bandas con delimitadores tinta:
- *   01 · Encabezado (eyebrow + título + contexto del producto)
- *   02 · Banda tinta "todos los puntos incluyen"
- *   03 · Lista (header de sección + cards)
- *   04 · Footer (aviso WhatsApp)
- */
+
 
 const OVERLAY_FADE = { duration: 0.25, ease: [0.22, 1, 0.36, 1] };
 const MODAL_SPRING = { type: 'spring', stiffness: 380, damping: 32, mass: 0.9 };

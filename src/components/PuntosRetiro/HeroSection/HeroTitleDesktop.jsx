@@ -11,7 +11,7 @@ const HeroTitleDesktop = () => {
     <h1 className="hidden lg:block font-black leading-none lg:leading-[0.95] mb-8 lg:mb-5 uppercase tracking-tight">
       {/* Línea 1: DÓNDE RETIRO */}
       <div className="block mb-2">
-        <span className="inline-block relative whitespace-nowrap text-[8.5rem] xl:text-[10rem]">
+        <span className="inline-block relative whitespace-nowrap text-[clamp(3rem,7vw,6.25rem)]">
           {/* Marker layers lima - efecto brutalista */}
           <span className="absolute inset-0 transform skew-x-[-6deg] rotate-[-1.5deg] translate-x-2 translate-y-2 opacity-100 bg-[#0e0e0e]" />
           <span className="absolute inset-0 transform skew-x-[-6deg] rotate-[-0.5deg] translate-x-1 translate-y-1 opacity-100 bg-[#a8d400]" />
@@ -41,7 +41,7 @@ const HeroTitleDesktop = () => {
 
       {/* Línea 2: LOS PRODUCTOS */}
       <div className="block">
-        <span className="text-[#0e0e0e] text-[8.5rem] xl:text-[10rem]">LOS PRODUCTOS</span>
+        <span className="text-[#0e0e0e] text-[clamp(3rem,7vw,6.25rem)]">LOS PRODUCTOS</span>
         <span
           aria-hidden="true"
           className="mt-3 block h-[6px] w-64 bg-[#0e0e0e]"
