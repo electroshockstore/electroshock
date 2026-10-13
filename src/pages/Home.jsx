@@ -71,14 +71,11 @@ const Home = () => {
     <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
       {/* Background Gradients - Solo desktop */}
       {/* Background: claro brutalista en mobile/tablet (<lg), oscuro en
-          landing desktop (el DesktopLanding pinta su propia superficie) */}
+          landing desktop (el DesktopLanding pinta su propia superficie).
+          El pattern PCB ya NO va acá: dejó de ser una capa `fixed` global
+          (se sentía "pegada" al scrollear) y ahora vive solo en el hero
+          mobile, como capa `absolute` que scrollea con la sección. */}
       <div className="fixed inset-0 -z-10 bg-[#e4e4e4] lg:bg-[#0a0a0f]">
-        {/* Pattern PCB en todo el layout mobile (<lg) */}
-        <CircuitPattern
-          id="es-circuit-mobile"
-          className="pointer-events-none absolute inset-0 lg:hidden"
-        />
-
         {/* Wrapper interno para contener los gradientes */}
         <div className="absolute inset-0">
           <div className="hidden md:block absolute inset-0 overflow-hidden">
@@ -132,13 +129,24 @@ const Home = () => {
 
           {/* Hero — MISMO ShowcaseHero del desktop (responsive por dentro).
               En mobile se apila: título + titular + tile + categorías + pasos. */}
-          <div className="lg:hidden">
-            <ShowcaseHero onCategoryClick={handleCategoryClick} />
+          <div className="relative lg:hidden">
+            {/* Textura PCB del hero mobile: capa `absolute` que scrollea con
+                la sección (antes era un fondo `fixed` global que el contenido
+                atravesaba al scrollear y daba sensación de app rota). */}
+            <CircuitPattern
+              id="es-circuit-mobile"
+              className="pointer-events-none absolute inset-0 z-0"
+            />
+            <div className="relative z-10">
+              <ShowcaseHero onCategoryClick={handleCategoryClick} />
+            </div>
           </div>
 
           {/* Flash Sale — 2ª posición, arquitectura original del mobile con skin claro */}
           {flashSaleConfig.enabled && flashSaleProducts.length > 0 && (
-            <div className={`lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            <div className={`relative lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+              {/* Grilla tenue (mismo patrón que la card de retiro) */}
+              <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
               <HotSaleSection
                 targetMs={new Date(flashSaleConfig.targetDate).getTime()}
                 products={flashSaleProducts}
@@ -147,7 +155,9 @@ const Home = () => {
           )}
 
           {/* Combo + entrega — MISMA sección del desktop (cards apiladas) */}
-          <div className={`lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+          <div className={`relative lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Grilla tenue (mismo patrón que la card de retiro) */}
+            <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
             <ComboEntregaSection />
           </div>
 

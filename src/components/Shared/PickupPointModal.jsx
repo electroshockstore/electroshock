@@ -255,7 +255,6 @@ const PickupPointModal = memo(({ isOpen, onClose, onSelectPoint, selectedPoint, 
       <PickupPointHeader onClose={onClose} subtitle={subtitle} />
       <SecurityBand />
       <PickupPointList onSelectPoint={onSelectPoint} selectedPoint={selectedPoint} />
-      <PickupPointFooter />
     </>
   );
 
@@ -299,6 +298,8 @@ const PickupPointModal = memo(({ isOpen, onClose, onSelectPoint, selectedPoint, 
                     transition={reduceMotion ? { duration: 0 } : MODAL_SPRING}
                   >
                     {content}
+                    {/* Nota de WhatsApp: solo desktop (en mobile se quitó) */}
+                    <PickupPointFooter />
                   </motion.div>
                 </div>
               </div>

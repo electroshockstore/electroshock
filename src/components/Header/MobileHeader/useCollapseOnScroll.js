@@ -2,21 +2,31 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAppScroller } from '../../../context/ScrollContext';
 
 /**
- * Colapsa el header mobile al scrollear hacia abajo y lo restaura al subir
- * (o al volver arriba). Solo afecta al header mobile.
+ * Colapsa el header mobile al scrollear hacia abajo.
  *
- * @param {number} threshold - px a partir de los cuales puede colapsar
+ * IMPORTANTE (performance): el header es `sticky top-0` y colapsar cambia su
+ * alto de flujo (reclama espacio) → el navegador recalcula layout. Por eso
+ * colapsar/expandir es caro (animar `height` es "Tier D" según la guía de
+ * Motion: layout + repaint por frame). Para que esto no laggee en equipos
+ * lentos, el estado cambia lo MENOS posible:
+ *   - Se colapsa al bajar (una sola vez), pasando el `threshold`.
+ *   - Se restaura ÚNICAMENTE al volver al tope (`scrollTop <= topZone`).
+ *     Subir un poco NO lo re-expande (antes lo hacía y generaba un loop
+ *     colapsar/expandir con micro-scroll que tildaba la UI).
+ *
+ * @param {number} threshold - px de scroll a partir de los cuales colapsa
+ * @param {number} topZone - px desde el tope que se consideran "arriba de todo"
  * @returns {boolean} collapsed
  */
-export const useCollapseOnScroll = (threshold = 140) => {
+export const useCollapseOnScroll = (threshold = 140, topZone = 4) => {
   const [collapsed, setCollapsed] = useState(false);
   const lastY = useRef(0);
   const collapsedRef = useRef(false);
   const lockUntil = useRef(0);
 
-  // Cambia el estado ignorando los eventos de scroll auto-inducidos
-  // (al colapsar, el contenido se achica y el navegador recorta scrollTop,
-  // lo que se leería como "subir" y re-expandiría en loop).
+  // Cambia el estado ignorando los eventos de scroll auto-inducidos por el
+  // propio cambio de layout (al colapsar, el header se achica y el navegador
+  // puede recortar scrollTop, lo que se leería como "subir" y re-dispararía).
   const setCollapsedSafe = useCallback((value) => {
     if (collapsedRef.current === value) return;
     collapsedRef.current = value;
@@ -29,11 +39,11 @@ export const useCollapseOnScroll = (threshold = 140) => {
     lastY.current = el ? el.scrollTop : window.scrollY;
 
     let ticking = false;
-    const HYST = 6;
+    const HYST = 8; // px de desplazamiento acumulado para reconocer la dirección
 
     const update = () => {
       ticking = false;
-      // Re-resolver una sola vez por si el scroller montó después que este efecto
+      // Re-resolver una sola vez por si el scroller montó después del efecto
       if (!el) {
         el = getAppScroller();
         if (el) {
@@ -41,19 +51,24 @@ export const useCollapseOnScroll = (threshold = 140) => {
           el.addEventListener('scroll', onScroll, { passive: true });
         }
       }
+
       const y = el ? el.scrollTop : window.scrollY;
       const prev = lastY.current;
-      lastY.current = y;
 
-      // Lockout: ignorar cambios justo después de colapsar/expandir
-      if (performance.now() < lockUntil.current) return;
+      // Lockout: ignorar lecturas justo después de colapsar/expandir
+      if (performance.now() < lockUntil.current) {
+        lastY.current = y;
+        return;
+      }
 
-      if (y < threshold) {
-        setCollapsedSafe(false);
+      if (y <= topZone) {
+        lastY.current = y;
+        setCollapsedSafe(false); // volvió al tope: restaurar completo
       } else if (y > prev + HYST) {
-        setCollapsedSafe(true); // bajando: esconder
+        lastY.current = y;
+        if (y > threshold) setCollapsedSafe(true); // bajando lejos del tope
       } else if (y < prev - HYST) {
-        setCollapsedSafe(false); // subiendo: mostrar
+        lastY.current = y; // subiendo: NO expandir (solo en el tope)
       }
     };
 
@@ -71,7 +86,7 @@ export const useCollapseOnScroll = (threshold = 140) => {
       if (el) el.removeEventListener('scroll', onScroll);
       window.removeEventListener('scroll', onScroll, { capture: true });
     };
-  }, [threshold, setCollapsedSafe]);
+  }, [threshold, topZone, setCollapsedSafe]);
 
   return collapsed;
 };

@@ -13,9 +13,6 @@ const HotSaleSection = ({ targetMs, products = [] }) => {
 
   return (
     <section className="relative w-full overflow-hidden">
-      {/* Trama de puntos tenue (lenguaje claro del landing) */}
-      <div className="hero-dots pointer-events-none absolute inset-0" aria-hidden="true" />
-
       {/* Filete lima superior */}
       <div className="relative z-10 h-[3px] w-full bg-[#c8f519]" />
 
