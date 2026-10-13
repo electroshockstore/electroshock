@@ -48,10 +48,10 @@ export const detectPerformance = () => {
 
   // Factores de detección
   const factors = {
-    // 1. Memoria RAM
-    lowMemory: result.memory <= 4,
+    // 1. Memoria RAM (umbral real de gama baja: 2GB)
+    lowMemory: result.memory <= 2,
     
-    // 2. Núcleos de CPU
+    // 2. Núcleos de CPU (2 o menos = gama baja)
     lowCores: result.cores <= 2,
     
     // 3. Resolución de pantalla (más píxeles = más trabajo)

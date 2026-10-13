@@ -13,7 +13,7 @@ const FEATURES = [
  */
 const HeroFeatures = () => {
   return (
-    <div className="hidden lg:flex flex-wrap justify-start gap-2.5 mt-6">
+    <div className="mt-6 flex flex-wrap justify-start gap-2.5">
       {FEATURES.map(({ Icon, text }, i) => (
         <span
           key={i}

@@ -54,11 +54,16 @@ const Header = ({ onGoHome, className = '' }) => {
           ${className}
         `}
       >
-        {/* Shell mobile: fondo claro con puntas inferiores recortadas en
-            rombo (mismo corte que LandingNav/CatalogNav). Solo <sm.
-            El fondo es opaco (#e4e4e4 = color de página) para que el
-            contenido que scrollea no se vea por las puntas. */}
-        <div className="pointer-events-none absolute inset-0 bg-[#e4e4e4] sm:hidden" aria-hidden="true">
+        {/* Shell mobile: superficie clara recortada en las puntas inferiores
+            (clip-path real: el triángulo de la esquina queda transparente y
+            deja ver el fondo de la página, sin "gris" colgando). Solo <sm. */}
+        <div className="pointer-events-none absolute inset-0 sm:hidden" aria-hidden="true">
+          <div
+            className="absolute inset-0 bg-[#e4e4e4]"
+            style={{
+              clipPath: `polygon(0 0, 100% 0, 100% calc(100% - ${CHAMFER}px), calc(100% - ${CHAMFER}px) 100%, ${CHAMFER}px 100%, 0 calc(100% - ${CHAMFER}px))`,
+            }}
+          />
           <div
             className="absolute bottom-0 h-px"
             style={{ left: CHAMFER, right: CHAMFER, backgroundColor: BORDER_COLOR }}

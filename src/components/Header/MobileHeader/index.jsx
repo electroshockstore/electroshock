@@ -1,10 +1,40 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import BrandLockup from '../shared/BrandLockup';
 import ActionButtons from './ActionButtons';
 import CategoryButton from './CategoryButton';
 import FeatureBadges from './FeatureBadges';
 import useCollapseOnScroll from './useCollapseOnScroll';
 
-const COLLAPSE_EASE = 'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
+/**
+ * Fila colapsable del header mobile.
+ *
+ * Usa framer-motion animando `height: auto ↔ 0` + opacidad: framer mide el
+ * alto real y lo interpola en cada frame, así el encogido/expansión queda
+ * fluido (animar max-height o grid-rows producía saltos/layout brusco).
+ */
+const CollapseRow = ({ open, children }) => {
+  const reduce = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={false}
+      animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+      transition={
+        reduce
+          ? { duration: 0 }
+          : {
+              height: { duration: 0.42, ease: [0.32, 0.72, 0, 1] },
+              opacity: { duration: open ? 0.3 : 0.16, ease: 'easeOut' },
+            }
+      }
+      style={{ overflow: 'hidden' }}
+      className={open ? '' : 'pointer-events-none'}
+      aria-hidden={!open}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 /**
  * Header mobile inteligente: al bajar esconde logo/acciones y badges para
@@ -17,14 +47,7 @@ const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchCl
   return (
     <div className="flex flex-col">
       {/* Primera fila: Logo + Botones (colapsable) */}
-      <div
-        className={`min-h-0 overflow-hidden ${COLLAPSE_EASE} ${
-          collapsed
-            ? 'max-h-0 -translate-y-2 opacity-0 invisible'
-            : 'max-h-24 translate-y-0 opacity-100 visible'
-        }`}
-        aria-hidden={collapsed}
-      >
+      <CollapseRow open={!collapsed}>
         <div className="flex items-center justify-between pb-3">
           <BrandLockup onClick={onGoHome} size="sm" />
           <ActionButtons
@@ -32,24 +55,17 @@ const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchCl
             onNotificationsClick={onConditionsClick}
           />
         </div>
-      </div>
+      </CollapseRow>
 
       {/* Botón de Explorar Categorías (siempre visible, compacto al colapsar) */}
       <CategoryButton onClick={onCategoryClick} compact={collapsed} />
 
       {/* Badges de características (colapsables) */}
-      <div
-        className={`min-h-0 overflow-hidden ${COLLAPSE_EASE} ${
-          collapsed
-            ? 'max-h-0 translate-y-2 opacity-0 invisible'
-            : 'max-h-16 translate-y-0 opacity-100 visible'
-        }`}
-        aria-hidden={collapsed}
-      >
+      <CollapseRow open={!collapsed}>
         <div className="pt-3">
           <FeatureBadges />
         </div>
-      </div>
+      </CollapseRow>
     </div>
   );
 };
