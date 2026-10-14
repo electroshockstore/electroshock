@@ -80,11 +80,11 @@ const StepCard = ({ title, desc, index }) => {
 /**
  * ShowcaseHero — hero del landing.
  *
- * Desktop (lg+): layout de la referencia (grilla 4 col, titular, tile +
- * categorías, tira de 4 pasos).
- * Mobile (<lg): mismo lenguaje visual con layout adaptado: pattern de
- * circuito + rayo con parallax, sin barras laterales, y los pasos como
- * carousel de cards alternadas (blanco / negro).
+ * Desktop (lg+): layout original (grilla 4 col, título tech + puño
+ * persistente detrás, titular, tile + categorías, tira de 4 pasos),
+ * con las cintas brutalistas de colores en las etiquetas.
+ * Mobile (<lg): título brutalista full-bleed apilado; el icono es el
+ * BoltParallax original (animado), sin carousel de pasos.
  */
 const ShowcaseHero = ({ onCategoryClick }) => {
   return (
@@ -105,14 +105,15 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         ))}
       </div>
 
-      {/* Área principal */}
-      <div className="relative z-10 mx-4 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
+      {/* Área principal (sin z propio: el título lleva z negativa para
+          quedar DETRÁS del puño persistente en desktop) */}
+      <div className="relative mx-4 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
 
-        {/* Fila 1: título BRUTALISTA full-bleed (como la referencia) */}
-        <div className="relative flex min-h-[540px] flex-col items-center justify-center gap-3 overflow-hidden border-y-4 border-[#0e0e0e] px-0 pb-14 pt-20 lg:min-h-[420px] lg:flex-1 lg:gap-0 lg:pb-14 lg:pt-16">
+        {/* Fila 1: título */}
+        <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-3 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
 
           <div
-            className="hero-dots pointer-events-none absolute inset-0 opacity-40"
+            className="hero-dots pointer-events-none absolute inset-0"
             aria-hidden="true"
           />
 
@@ -121,25 +122,27 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             aria-hidden="true"
           />
 
-          {/* Cintas superiores: stickers rotados que pisan el borde */}
-          <div className="absolute left-3 right-3 top-4 flex items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-5">
+          {/* Cintas superiores: en mobile solo la negra; el lima es desktop */}
+          <div className="absolute left-3 right-3 top-3 flex items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:gap-3">
             <span className="brutal-tape -rotate-2 text-[11px] lg:text-[15px]">
               ⚡ Hardware · Periféricos · Gaming
             </span>
 
-            <span className="brutal-tape brutal-tape-lime hidden rotate-2 text-[11px] sm:inline-flex lg:text-[15px]">
+            <span className="brutal-tape brutal-tape-lime hidden rotate-2 text-[15px] lg:inline-flex">
               ★ Catálogo virtual
             </span>
           </div>
 
-          {/* Título gigante + puño AL FRENTE tapando el centro */}
+          {/* Composición — el ICONO (puño persistente en desktop, puño
+              montado en mobile) es el eje central y va por DELANTE;
+              el título ELECTRO SHOCK completo va DETRÁS. */}
           <div className="relative flex w-full items-center justify-center">
             <h1
-              className="hero-title hero-title-tech relative z-[1] select-none whitespace-nowrap text-center"
+              className="hero-title hero-title-tech relative z-0 select-none whitespace-nowrap text-center lg:z-[-1]"
               aria-label="Electro Shock"
             >
               <span
-                className="hero-word"
+                className="hero-word hero-word-electro"
                 data-text="ELECTRO"
                 aria-hidden="true"
               >
@@ -147,7 +150,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               </span>
 
               <span
-                className="hero-title-accent hero-word"
+                className="hero-title-accent hero-word hero-word-shock"
                 data-text="SHOCK"
                 aria-hidden="true"
               >
@@ -155,33 +158,29 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               </span>
             </h1>
 
-            <img
-              src="/herologo.png"
-              alt=""
+            {/* Puño mobile (mismo asset/estilo), centrado y por delante */}
+            <div
+              className="pointer-events-none absolute left-1/2 top-1/2 z-[5] -translate-x-1/2 -translate-y-1/2 lg:hidden"
               aria-hidden="true"
-              draggable={false}
-              className="hero-fist-front"
-            />
+            >
+              <div className="hero-bolt-float">
+                <img
+                  src="/herologo.png"
+                  alt=""
+                  draggable={false}
+                  className="hero-fist-img hero-fist-mobile"
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Cinta inferior + marquee */}
-          <div className="absolute bottom-4 left-3 right-3 flex items-center justify-between gap-2 lg:bottom-5 lg:left-[22px] lg:right-[22px]">
-            <span className="brutal-tape brutal-tape-lime -rotate-1 text-[11px] lg:text-[15px]">
+          {/* Cinta inferior */}
+          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:gap-3">
+            <span className="brutal-tape brutal-tape-lime -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
             </span>
 
-            <span className="hero-square hidden rotate-12 sm:block" aria-hidden="true" />
-          </div>
-        </div>
-
-        {/* Marquee brutalista: tira negra con texto lima */}
-        <div className="brutal-marquee relative z-10" aria-hidden="true">
-          <div className="brutal-marquee-track">
-            {[0, 1].map((n) => (
-              <span key={n}>
-                ⚡ Catálogo virtual <b>///</b> Zona Sur, Buenos Aires <b>///</b> Componentes PC <b>///</b> Gaming <b>///</b> Periféricos <b>///</b> Revisá y pagá al retirar <b>///</b>
-              </span>
-            ))}
+            <span className="hero-square ml-auto hidden shrink-0 lg:block" aria-hidden="true" />
           </div>
         </div>
 
@@ -296,10 +295,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             className={`
               group relative flex h-full min-w-0
               flex-col items-center justify-center gap-1.5 overflow-hidden
-              border-2 border-[#0e0e0e] bg-[#f6f6f6] px-5
+              border border-[#9e9e9e] bg-[#f6f6f6] px-5
               transition-colors duration-200
               hover:bg-[#0e0e0e]
-              ${i > 0 ? '-ml-0.5' : ''}
+              ${i > 0 ? '-ml-px' : ''}
             `}
           >
             <span

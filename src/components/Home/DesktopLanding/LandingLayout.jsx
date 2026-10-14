@@ -23,7 +23,7 @@ const LandingLayout = ({
     {/* Fondo: pattern de circuito (detrás de todo el landing) */}
     <CircuitPattern
       id="es-circuit-desktop"
-      className="pointer-events-none absolute inset-0 z-0"
+      className="pointer-events-none absolute inset-0 -z-10"
       scale={CIRCUIT_SCALE}
       baseOpacity={CIRCUIT_BASE_OPACITY}
       energyOpacity={CIRCUIT_ENERGY_OPACITY}
