@@ -6160,28 +6160,30 @@ body {
    Fuente Orbitron cargada desde index.html.
    ===================================================================== */
 
-/* ---------- Título tech ----------
-   Doble clase (.hero-title.hero-title-tech) para ganarle a .hero-title
-   sin tocar su definición original.
-   El hueco (--hero-gap) se calcula para medir EXACTAMENTE lo que mide el
-   rayo a esa altura (el rayo escala con el alto del hero), y el tamaño de
-   fuente se limita para que "ELECTRO + hueco + SHOCK" nunca desborde. */
+/* ---------- Título brutalista ----------
+   Full-bleed estilo la referencia: Anton condensado ultra-pesado,
+   negro sólido sobre el circuito, con sombra dura lima detrás.
+   El puño va AL FRENTE (img absoluta en el JSX) tapando el centro,
+   por eso el título deja un hueco (--hero-gap) que el puño cubre.
+   Tamaño: gigante, recortado a sangre en los bordes (bleed). */
 .hero-title.hero-title-tech {
-  --hero-gap: min(calc(38.2vh - 40px), 19vw);
-  --hero-fs: min(6.8vw, 14vh, calc((100vw - 160px - var(--hero-gap)) / 10.6));
+  --hero-gap: min(calc(42vh - 40px), 21vw);
+  --hero-fs: min(19vw, 34vh, calc((100vw - 150px - var(--hero-gap)) / 6.4));
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: var(--hero-gap);
-  font-family: 'Orbitron', 'Chakra Petch', ui-sans-serif, system-ui, sans-serif;
-  font-weight: 900;
+  font-family: 'Anton', 'Archivo Black', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
   font-size: var(--hero-fs);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+  line-height: 0.82;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  color: #0e0e0e;
-  text-shadow: none;
+  color: #0a0a0a;
+  /* Sombra dura brutalista: lima sólida desplazada (sin blur) */
+  text-shadow: 0.045em 0.045em 0 #c8f519, 0.09em 0.09em 0 #0e0e0e;
+  transform: scaleY(1.06);
 }
 
 .hero-word {
@@ -6191,39 +6193,92 @@ body {
   isolation: isolate;
 }
 
-/* Copia fantasma en contorno, desplazada: da profundidad a ELECTRO */
-.hero-word:not(.hero-title-accent)::before {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  color: transparent;
-  -webkit-text-stroke: 2px #0e0e0e;
-  transform: translate(0.09em, 0.09em);
-  pointer-events: none;
-}
-
-/* Eco apilado en contorno lima, más atrás todavía: relieve / maximalismo */
+/* Sin fantasmas en contorno: el brutalismo es tinta plana + sombra dura */
+.hero-word:not(.hero-title-accent)::before,
 .hero-word:not(.hero-title-accent)::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  color: transparent;
-  -webkit-text-stroke: 2px #c8f519;
-  transform: translate(0.16em, 0.16em);
-  pointer-events: none;
+  content: none;
 }
 
-/* SHOCK: lima con trazo negro y sombra dura.
-   El padding-right iguala el ancho de ELECTRO (más ancho) para que el
-   hueco entre las dos palabras quede centrado y el rayo pase justo ahí. */
+/* SHOCK: MISMA tinta negra que ELECTRO (como la referencia).
+   Sin padding extra: el hueco lo mide --hero-gap y lo tapa el puño. */
 .hero-title.hero-title-tech .hero-title-accent {
+  color: #0a0a0a;
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  text-shadow: 0.045em 0.045em 0 #c8f519, 0.09em 0.09em 0 #0e0e0e;
+  padding-right: 0;
+}
+
+/* ---------- Puño al frente (tapa el hueco del título) ---------- */
+.hero-fist-front {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -54%) rotate(-4deg);
+  height: min(46vh, 30vw, 420px);
+  aspect-ratio: 581 / 387;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(7px 7px 0 #0e0e0e) drop-shadow(0 0 26px rgba(200, 245, 25, 0.45));
+}
+
+/* ---------- Cinta / sticker brutalista ---------- */
+.brutal-tape {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0e0e0e;
+  color: #f6f6f6;
+  border: 3px solid #0e0e0e;
+  box-shadow: 5px 5px 0 0 #c8f519;
+  padding: 0.45rem 0.9rem;
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.brutal-tape-lime {
+  background: #c8f519;
+  color: #0e0e0e;
+  box-shadow: 5px 5px 0 0 #0e0e0e;
+}
+
+/* ---------- Marquee brutalista (tira negra con texto lima) ---------- */
+.brutal-marquee {
+  overflow: hidden;
+  background: #0e0e0e;
+  border-top: 4px solid #0e0e0e;
+  border-bottom: 4px solid #0e0e0e;
+}
+
+.brutal-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brutal-marquee 18s linear infinite;
+}
+
+.brutal-marquee-track > span {
+  padding: 0.55rem 0;
+  font-family: 'Anton', 'Archivo Black', sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: #c8f519;
-  -webkit-text-stroke: 3.5px #0e0e0e;
-  paint-order: stroke fill;
-  text-shadow: 0.06em 0.06em 0 #0e0e0e, 0.12em 0.12em 0 rgba(14, 14, 14, 0.28);
-  padding-right: 1.6em;
+}
+
+.brutal-marquee-track > span > b {
+  color: #f6f6f6;
+  font-weight: 400;
+  margin: 0 1.1rem;
+}
+
+@keyframes brutal-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* ---------- Texturas de la fila del título ---------- */
@@ -6700,16 +6755,41 @@ body {
   border-radius: 0;
 }
 
-/* Hero del landing en mobile: MISMO título (Orbitron + relieve),
-   apilado ELECTRO/SHOCK porque no hay puño que ocupe el hueco. */
+/* Hero del landing en mobile: MISMO título brutalista (Anton + sombra
+   dura), apilado ELECTRO/SHOCK con el puño al frente tapando el medio. */
 @media (max-width: 1023.5px) {
   .hero-title.hero-title-tech {
     flex-direction: column;
     gap: 0;
-    --hero-fs: min(15vw, 4.5rem);
+    --hero-fs: min(24vw, 6.5rem);
+    transform: scaleY(1.04);
+    text-shadow: 0.05em 0.05em 0 #c8f519, 0.1em 0.1em 0 #0e0e0e;
   }
 
   .hero-title.hero-title-tech .hero-title-accent {
     padding-right: 0;
+  }
+
+  .hero-fist-front {
+    height: min(30vh, 52vw, 260px);
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+
+  .brutal-marquee-track {
+    animation-duration: 12s;
+  }
+
+  .brutal-marquee-track > span {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutal-marquee-track {
+    animation: none;
+  }
+
+  .hero-title.hero-title-tech {
+    transform: none;
   }
 }

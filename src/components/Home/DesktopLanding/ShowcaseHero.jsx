@@ -1,6 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Zap } from 'lucide-react';
-import { useParallaxY } from './useLandingMotion';
 
 const STEPS = [
   { title: 'Hacé tu pedido', desc: 'Sin anticipos de pago' },
@@ -10,30 +8,6 @@ const STEPS = [
 ];
 
 const STEP_FLEX = [1.05, 1.45, 0.85, 1.15];
-
-/** Mano + rayo con parallax de scroll + flotación idle (mobile). */
-const BoltParallax = () => {
-  const reduce = useReducedMotion();
-  const { ref, y } = useParallaxY(70, -70);
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ y: reduce ? 0 : y }}
-      className="pointer-events-none relative z-[1]"
-      aria-hidden="true"
-    >
-      <div className="hero-bolt-float">
-        <img
-          src="/herologo.png"
-          alt=""
-          draggable={false}
-          className="h-48 w-auto object-contain drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
-        />
-      </div>
-    </motion.div>
-  );
-};
 
 /** Card de paso (mobile) — brutalista, alternando blanco / negro. */
 const StepCard = ({ title, desc, index }) => {
@@ -134,11 +108,11 @@ const ShowcaseHero = ({ onCategoryClick }) => {
       {/* Área principal */}
       <div className="relative z-10 mx-4 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
 
-        {/* Fila 1: título */}
-        <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-3 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
+        {/* Fila 1: título BRUTALISTA full-bleed (como la referencia) */}
+        <div className="relative flex min-h-[540px] flex-col items-center justify-center gap-3 overflow-hidden border-y-4 border-[#0e0e0e] px-0 pb-14 pt-20 lg:min-h-[420px] lg:flex-1 lg:gap-0 lg:pb-14 lg:pt-16">
 
           <div
-            className="hero-dots pointer-events-none absolute inset-0"
+            className="hero-dots pointer-events-none absolute inset-0 opacity-40"
             aria-hidden="true"
           />
 
@@ -147,59 +121,67 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             aria-hidden="true"
           />
 
-          {/* Etiquetas superiores */}
-          <div className="absolute left-3 right-3 top-3 flex items-center gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:gap-3">
-            <span className="hero-square" aria-hidden="true" />
-
-            <span className="landing-mono bg-[#f6f6f6]/95 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] backdrop-blur-[2px] lg:px-4 lg:py-1.5 lg:text-[15px]">
-              Hardware · Periféricos · Gaming
+          {/* Cintas superiores: stickers rotados que pisan el borde */}
+          <div className="absolute left-3 right-3 top-4 flex items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-5">
+            <span className="brutal-tape -rotate-2 text-[11px] lg:text-[15px]">
+              ⚡ Hardware · Periféricos · Gaming
             </span>
 
-            <span
-              className="hero-square ml-auto"
+            <span className="brutal-tape brutal-tape-lime hidden rotate-2 text-[11px] sm:inline-flex lg:text-[15px]">
+              ★ Catálogo virtual
+            </span>
+          </div>
+
+          {/* Título gigante + puño AL FRENTE tapando el centro */}
+          <div className="relative flex w-full items-center justify-center">
+            <h1
+              className="hero-title hero-title-tech relative z-[1] select-none whitespace-nowrap text-center"
+              aria-label="Electro Shock"
+            >
+              <span
+                className="hero-word"
+                data-text="ELECTRO"
+                aria-hidden="true"
+              >
+                ELECTRO
+              </span>
+
+              <span
+                className="hero-title-accent hero-word"
+                data-text="SHOCK"
+                aria-hidden="true"
+              >
+                SHOCK
+              </span>
+            </h1>
+
+            <img
+              src="/herologo.png"
+              alt=""
               aria-hidden="true"
+              draggable={false}
+              className="hero-fist-front"
             />
           </div>
 
-          {/* Logotipo central de rayo — solo mobile (con parallax) */}
-          <div className="lg:hidden">
-            <BoltParallax />
-          </div>
-
-          {/* Título Electro Shock */}
-          <h1
-            className="hero-title hero-title-tech relative z-[1] select-none whitespace-nowrap text-center"
-            aria-label="Electro Shock"
-          >
-            <span
-              className="hero-word"
-              data-text="ELECTRO"
-              aria-hidden="true"
-            >
-              ELECTRO
-            </span>
-
-            <span
-              className="hero-title-accent hero-word"
-              data-text="SHOCK"
-              aria-hidden="true"
-            >
-              SHOCK
-            </span>
-          </h1>
-
-          {/* Etiquetas inferiores */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:gap-3">
-            <span className="hero-square" aria-hidden="true" />
-
-            <span className="landing-mono bg-[#f6f6f6]/95 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] backdrop-blur-[2px] lg:px-4 lg:py-1.5 lg:text-[15px]">
+          {/* Cinta inferior + marquee */}
+          <div className="absolute bottom-4 left-3 right-3 flex items-center justify-between gap-2 lg:bottom-5 lg:left-[22px] lg:right-[22px]">
+            <span className="brutal-tape brutal-tape-lime -rotate-1 text-[11px] lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
             </span>
 
-            <span
-              className="hero-square ml-auto"
-              aria-hidden="true"
-            />
+            <span className="hero-square hidden rotate-12 sm:block" aria-hidden="true" />
+          </div>
+        </div>
+
+        {/* Marquee brutalista: tira negra con texto lima */}
+        <div className="brutal-marquee relative z-10" aria-hidden="true">
+          <div className="brutal-marquee-track">
+            {[0, 1].map((n) => (
+              <span key={n}>
+                ⚡ Catálogo virtual <b>///</b> Zona Sur, Buenos Aires <b>///</b> Componentes PC <b>///</b> Gaming <b>///</b> Periféricos <b>///</b> Revisá y pagá al retirar <b>///</b>
+              </span>
+            ))}
           </div>
         </div>
 
@@ -314,10 +296,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             className={`
               group relative flex h-full min-w-0
               flex-col items-center justify-center gap-1.5 overflow-hidden
-              border border-[#9e9e9e] bg-[#f6f6f6] px-5
+              border-2 border-[#0e0e0e] bg-[#f6f6f6] px-5
               transition-colors duration-200
               hover:bg-[#0e0e0e]
-              ${i > 0 ? '-ml-px' : ''}
+              ${i > 0 ? '-ml-0.5' : ''}
             `}
           >
             <span

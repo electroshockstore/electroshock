@@ -16,7 +16,8 @@ const FIST_ASPECT = 581 / 387;
  */
 const LandingCenterpiece = () => {
   const topMV = useMotionValue(0);
-  const scaleMV = useMotionValue(1);
+  const scaleMV = useMotionValue(0);
+  const opacityMV = useMotionValue(0);
 
   const smoothTop = useSpring(topMV, {
     stiffness: 80,
@@ -26,6 +27,10 @@ const LandingCenterpiece = () => {
   const smoothScale = useSpring(scaleMV, {
     stiffness: 110,
     damping: 22,
+  });
+  const smoothOpacity = useSpring(opacityMV, {
+    stiffness: 120,
+    damping: 24,
   });
 
   const raf = useRef(0);
@@ -61,7 +66,11 @@ const LandingCenterpiece = () => {
       if (!best) return;
 
       topMV.set(best.center);
-      scaleMV.set(best.index === 0 ? 1 : 0.5);
+      // En el hero (index 0) el puño vive DENTRO del hero, al frente del
+      // título brutalista: la pieza persistente se oculta para no duplicar.
+      const inHero = best.index === 0;
+      scaleMV.set(inHero ? 0 : 0.5);
+      opacityMV.set(inHero ? 0 : 1);
     };
 
     const onScroll = () => {
@@ -77,7 +86,7 @@ const LandingCenterpiece = () => {
       window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(raf.current);
     };
-  }, [topMV, scaleMV]);
+  }, [topMV, scaleMV, opacityMV]);
 
   return (
     <div
@@ -86,7 +95,7 @@ const LandingCenterpiece = () => {
     >
       <motion.div
         className="absolute left-1/2"
-        style={{ top: smoothTop, x: '-50%', y: '-50%', scale: smoothScale }}
+        style={{ top: smoothTop, x: '-50%', y: '-50%', scale: smoothScale, opacity: smoothOpacity }}
       >
         <div
           className="relative"
