@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Zap, Globe } from 'lucide-react';
 
 const STEPS = [
   { title: 'Hacé tu pedido', desc: 'Sin anticipos de pago' },
@@ -107,10 +107,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
       {/* Área principal (sin z propio: el título lleva z negativa para
           quedar DETRÁS del puño persistente en desktop) */}
-      <div className="relative mx-4 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
+      <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
 
         {/* Fila 1: título */}
-        <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-3 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
+        <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
 
           <div
             className="hero-dots pointer-events-none absolute inset-0"
@@ -122,8 +122,8 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             aria-hidden="true"
           />
 
-          {/* Cintas superiores: en mobile solo la negra; el lima es desktop */}
-          <div className="absolute left-3 right-3 top-3 flex items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:gap-3">
+          {/* Cintas superiores: SOLO desktop (mobile tiene su propia barra) */}
+          <div className="absolute left-3 right-3 top-3 hidden items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:flex lg:gap-3">
             <span className="brutal-tape -rotate-2 text-[11px] lg:text-[15px]">
               ⚡ Hardware · Periféricos · Gaming
             </span>
@@ -133,10 +133,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             </span>
           </div>
 
-          {/* Composición — el ICONO (puño persistente en desktop, puño
-              montado en mobile) es el eje central y va por DELANTE;
-              el título ELECTRO SHOCK completo va DETRÁS. */}
-          <div className="relative flex w-full items-center justify-center">
+          {/* Composición desktop — el ICONO (puño persistente) es el eje
+              central y va por DELANTE; el título va DETRÁS.
+              (En mobile se usa el bloque de abajo.) */}
+          <div className="relative hidden w-full items-center justify-center lg:flex">
             <h1
               className="hero-title hero-title-tech relative z-0 select-none whitespace-nowrap text-center lg:z-[-1]"
               aria-label="Electro Shock"
@@ -157,25 +157,94 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 SHOCK
               </span>
             </h1>
+          </div>
 
-            {/* Puño mobile (mismo asset/estilo), centrado y por delante */}
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 z-[5] -translate-x-1/2 -translate-y-1/2 lg:hidden"
-              aria-hidden="true"
-            >
-              <div className="hero-bolt-float">
-                <img
-                  src="/herologo.png"
-                  alt=""
-                  draggable={false}
-                  className="hero-fist-img hero-fist-mobile"
-                />
+          {/* HERO MOBILE — composición de la referencia (solo <lg):
+              título a la izq, rayo gigante al frente, panel lima lateral,
+              tagline y tira de info. Desktop intacto (bloques de arriba). */}
+          <div className="relative flex w-full flex-col lg:hidden">
+            {/* Barra superior: negra a sangre izq + tab lima cortado der */}
+            <div className="flex items-start justify-between gap-2 pt-3">
+              <span className="brutal-tape -ml-4 -rotate-1 text-[10px]">
+                ⚡ Hardware · Periféricos · Gaming
+              </span>
+              <span className="brutal-tape brutal-tape-lime -mr-5 rotate-1 text-[10px]">
+                ★ Catálogo virtual
+              </span>
+            </div>
+
+            {/* Título + rayo + panel — el título es el foco (recto,
+                dominante); el rayo es el eje que lo cruza. */}
+            <div className="relative mt-2 flex items-stretch gap-2 pl-2">
+              <h1
+                className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 flex-1 select-none whitespace-nowrap"
+                aria-label="Electro Shock"
+              >
+                <span
+                  className="hero-word hero-word-electro"
+                  data-text="ELECTRO"
+                  aria-hidden="true"
+                >
+                  ELECTRO
+                </span>
+                <span
+                  className="hero-title-accent hero-word hero-word-shock"
+                  data-text="SHOCK"
+                  aria-hidden="true"
+                >
+                  SHOCK
+                </span>
+              </h1>
+
+              {/* Panel lima lateral: fino, solo datos cortos (embellecedor) */}
+              <aside className="m-sidepanel" aria-hidden="true">
+                {/* Esquinas (micro-detalle) */}
+                <span className="m-sidepanel-corner left-1 top-1 border-l-2 border-t-2" />
+                <span className="m-sidepanel-corner right-1 top-1 border-r-2 border-t-2" />
+                <span className="m-sidepanel-corner bottom-1 left-1 border-b-2 border-l-2" />
+                <span className="m-sidepanel-corner bottom-1 right-1 border-b-2 border-r-2" />
+
+                <span className="m-barcode" />
+                <p className="m-sidepanel-list">
+                  Buenos<br />Aires<br />Zona Sur
+                </p>
+                <Globe className="m-sidepanel-globe" strokeWidth={2.25} />
+                <p className="m-sidepanel-est">Est.<br />2019</p>
+              </aside>
+
+              {/* Rayo gigante al frente (mismo puño, rotado) */}
+              <div className="m-hero-bolt-wrap" aria-hidden="true">
+                <div className="hero-bolt-float">
+                  <img
+                    src="/herologo.png"
+                    alt=""
+                    draggable={false}
+                    className="m-hero-bolt"
+                  />
+                </div>
               </div>
+
+              {/* Mini sticker inclinado sobre el rayo (como la referencia) */}
+              <span className="m-ministicker">
+                Tecnología que te da ventaja
+                <Zap className="h-3 w-3" strokeWidth={2.75} fill="currentColor" />
+              </span>
+            </div>
+
+            {/* Tagline */}
+            <div className="px-4 pt-3">
+              <p className="text-[15px] font-light leading-tight text-[#0e0e0e]">
+                Catálogo virtual de
+              </p>
+              <p className="landing-pixel text-[27px] leading-[1.05] text-[#0e0e0e]">
+                TECNOLOGÍA
+              </p>
+              <span className="m-tagline-bar" aria-hidden="true" />
             </div>
           </div>
 
-          {/* Cinta inferior */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:gap-3">
+          {/* Cinta inferior: SOLO desktop */}
+          <div className="absolute bottom-3 left-3 right-3 hidden items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:flex lg:gap-3">
             <span className="brutal-tape brutal-tape-lime -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
             </span>

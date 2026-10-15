@@ -7,7 +7,7 @@ import CategoryModal from '../../Catalog/CategoryFilter/CategoryModal';
 import SearchBar from '../SearchBar';
 import MobileHeader from './index';
 
-const MobileHeaderWrapper = ({ onGoHome, onConditionsClick }) => {
+const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
   const { selectedCategory, setSelectedCategory, setSearchQuery } = useFilter();
@@ -63,6 +63,7 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick }) => {
             onConditionsClick={onConditionsClick}
             onCategoryClick={handleCategoryModalToggle}
             onSearchClick={handleSearchToggle}
+            forceCollapsed={forceCollapsed}
           />
         ) : (
           <div className="animate-in fade-in slide-in-from-top-2 duration-200">

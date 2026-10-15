@@ -87,10 +87,12 @@ const Header = ({ onGoHome, className = '' }) => {
         </div>
 
         <div className={useLandingShell ? 'relative w-full px-4 py-3 sm:px-0 sm:py-0' : 'relative w-full px-4 sm:px-6 py-3 sm:py-4'}>
-          {/* Mobile Header */}
+          {/* Mobile Header (en PC Builder arranca contraído: la pantalla
+              necesita el espacio, como cuando se scrollea) */}
           <MobileHeaderWrapper 
             onGoHome={onGoHome}
             onConditionsClick={() => setShowConditionsModal(true)}
+            forceCollapsed={isPCBuilderPage}
           />
 
           {/* Desktop Header */}

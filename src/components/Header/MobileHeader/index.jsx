@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { Home } from 'lucide-react';
 import BrandLockup from '../shared/BrandLockup';
 import ActionButtons from './ActionButtons';
 import CategoryButton from './CategoryButton';
@@ -44,8 +45,8 @@ const CollapseRow = ({ open, children }) => {
  * ganar espacio, dejando siempre visible el botón de categorías (compacto).
  * Al subir o volver arriba, se restaura.
  */
-const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchClick }) => {
-  const collapsed = useCollapseOnScroll(140);
+const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchClick, forceCollapsed = false }) => {
+  const collapsed = useCollapseOnScroll(140, 4, forceCollapsed);
 
   return (
     <div className="flex flex-col">
@@ -60,8 +61,26 @@ const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchCl
         </div>
       </CollapseRow>
 
-      {/* Botón de Explorar Categorías (siempre visible, compacto al colapsar) */}
-      <CategoryButton onClick={onCategoryClick} compact={collapsed} />
+      {/* Botón de Explorar Categorías (siempre visible, compacto al colapsar).
+          Con contraído forzado (PC Builder) suma botón de inicio: sin él
+          no hay forma de salir de la pantalla en mobile. */}
+      {forceCollapsed ? (
+        <div className="flex items-stretch gap-2">
+          <button
+            type="button"
+            onClick={onGoHome}
+            aria-label="Volver al inicio"
+            className="flex w-12 shrink-0 items-center justify-center self-stretch border-2 border-[#0e0e0e] bg-[#c8f519] text-[#0e0e0e] shadow-[3px_3px_0_0_#0e0e0e] transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+          >
+            <Home className="h-5 w-5" strokeWidth={2.75} />
+          </button>
+          <div className="min-w-0 flex-1">
+            <CategoryButton onClick={onCategoryClick} compact />
+          </div>
+        </div>
+      ) : (
+        <CategoryButton onClick={onCategoryClick} compact={collapsed} />
+      )}
 
       {/* Badges de características (colapsables) */}
       <CollapseRow open={!collapsed}>

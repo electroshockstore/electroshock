@@ -6215,12 +6215,142 @@ body {
   padding-right: 0;
 }
 
-/* Puño que va montado en el título SOLO en mobile (en desktop el eje
-   central es el LandingCenterpiece persistente). Reutiliza el glow del
-   puño original (.hero-fist-img), sin cambiar su look. */
-.hero-fist-mobile {
-  height: min(30vh, 48vw, 260px);
+/* =====================================================================
+   HERO MOBILE referencia — título izq + rayo gigante + panel lima.
+   Solo se usa dentro del bloque `lg:hidden`, así que estas reglas no
+   tocan desktop aunque vayan en base. Reutiliza puño, cintas y Anton.
+   ===================================================================== */
+.hero-title.hero-title-tech.m-hero-title {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-title.hero-title-tech.m-hero-title .hero-word-electro {
+  font-size: 24vw;
+}
+
+.hero-title.hero-title-tech.m-hero-title .hero-word-shock {
+  font-size: 29vw;
+  margin-top: -0.06em;
+}
+
+/* Rayo gigante al frente: mismo puño (glow original), rotado, a sangre.
+   El float va en el wrapper interno para no pelear el rotate. */
+.m-hero-bolt-wrap {
+  position: absolute;
+  z-index: 10;
+  right: -16vw;
+  top: -22%;
+  height: 146%;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.m-hero-bolt {
+  height: 100%;
   width: auto;
+  user-select: none;
+  filter: drop-shadow(0 0 14px rgba(255, 214, 0, 0.55))
+    drop-shadow(0 0 46px rgba(200, 245, 25, 0.3));
+}
+
+/* Panel lima lateral: fino (embellecedor), solo datos cortos */
+.m-sidepanel {
+  position: relative;
+  z-index: 1;
+  width: 20%;
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  background: #c8f519;
+  border: 3px solid #0e0e0e;
+  box-shadow: 5px 5px 0 0 #0e0e0e;
+  padding: 10px 3px 8px;
+  text-align: center;
+}
+
+.m-sidepanel-corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: #0e0e0e;
+}
+
+.m-barcode {
+  display: block;
+  width: 82%;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    #0e0e0e 0 2px, transparent 2px 4px,
+    #0e0e0e 4px 8px, transparent 8px 10px,
+    #0e0e0e 10px 11px, transparent 11px 14px
+  );
+}
+
+.m-sidepanel-list {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0e0e0e;
+}
+
+.m-sidepanel-globe {
+  width: 18px;
+  height: 18px;
+  color: #0e0e0e;
+}
+
+.m-sidepanel-est {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0e0e0e;
+  border-top: 2px solid #0e0e0e;
+  padding-top: 5px;
+  width: 80%;
+}
+
+/* Mini sticker inclinado sobre el rayo (como la referencia) */
+.m-ministicker {
+  position: absolute;
+  z-index: 20;
+  left: 22%;
+  top: 68%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: rotate(-9deg);
+  background: #c8f519;
+  color: #0e0e0e;
+  border: 2px solid #0e0e0e;
+  box-shadow: 4px 4px 0 0 #0e0e0e;
+  padding: 4px 7px;
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Barra negra bajo TECNOLOGÍA (jerarquía, como la referencia) */
+.m-tagline-bar {
+  display: block;
+  margin-top: 6px;
+  width: 58%;
+  height: 7px;
+  background: #0e0e0e;
 }
 
 @media (min-width: 1024px) {

@@ -327,32 +327,52 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           </div>
         )}
         
-        {/* Compatibility Info - Always Clear and Visible */}
+        {/* Compatibility Info - brutalista, imposible de ignorar */}
         {compatibilityResult && compatibilityResult.reasons.length > 0 && (
           <div>
-            <h3 className="pcb-mono text-xs font-black text-[#0e0e0e]/55 mb-4 uppercase tracking-[0.16em]">
-              {compatibilityResult.status === 'green' ? 'Por qué es compatible' : 'Por qué no es compatible'}
+            <h3 className="pcb-mono text-xs font-black text-[#0e0e0e]/55 mb-3 uppercase tracking-[0.16em]">
+              Compatibilidad
             </h3>
-            <div className={`p-5 border-2 ${
-              compatibilityResult.status === 'green' 
-                ? 'border-[#0e0e0e] border-l-8 border-l-[#c8f519] bg-white' 
-                : 'border-[#e11d48] bg-red-50'
+            <div className={`border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] overflow-hidden ${
+              compatibilityResult.status === 'green'
+                ? 'bg-white'
+                : compatibilityResult.status === 'yellow'
+                  ? 'bg-[#c8f519]'
+                  : 'bg-[#0e0e0e]'
             }`}>
-              <ul className="space-y-3">
+              <div className={`flex items-center gap-2 px-4 py-2.5 border-b-[3px] border-[#0e0e0e] ${
+                compatibilityResult.status === 'green'
+                  ? 'bg-[#c8f519] text-[#0e0e0e]'
+                  : compatibilityResult.status === 'yellow'
+                    ? 'bg-[#0e0e0e] text-[#c8f519]'
+                    : 'bg-[#e11d48] text-white'
+              }`}>
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center bg-[#0e0e0e] text-sm font-black leading-none text-[#c8f519]">
+                  {compatibilityResult.status === 'green' ? '✓' : '!'}
+                </span>
+                <span className="text-sm font-black uppercase tracking-[0.08em]">
+                  {compatibilityResult.status === 'green'
+                    ? 'Compatible con tu build'
+                    : compatibilityResult.status === 'yellow'
+                      ? 'Revisá antes de agregar'
+                      : 'No compatible con tu build'}
+                </span>
+              </div>
+              <ul className="space-y-2.5 p-4">
                 {compatibilityResult.reasons.map((reason, idx) => (
-                  <li key={idx} className="flex items-start gap-3">
-                    <div className={`flex h-6 w-6 flex-shrink-0 items-center justify-center ${
-                      compatibilityResult.status === 'green' ? 'bg-[#0e0e0e]' : 'bg-[#e11d48]'
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className={`flex h-5 w-5 flex-shrink-0 items-center justify-center text-xs font-black leading-none ${
+                      compatibilityResult.status === 'green'
+                        ? 'bg-[#0e0e0e] text-[#c8f519]'
+                        : compatibilityResult.status === 'yellow'
+                          ? 'bg-[#0e0e0e] text-[#c8f519]'
+                          : 'bg-[#e11d48] text-white'
                     }`}>
-                      <svg className={`w-4 h-4 ${compatibilityResult.status === 'green' ? 'text-[#c8f519]' : 'text-white'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        {compatibilityResult.status === 'green' ? (
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        ) : (
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                        )}
-                      </svg>
-                    </div>
-                    <span className="flex-1 text-sm font-semibold leading-relaxed text-[#0e0e0e]">
+                      {compatibilityResult.status === 'green' ? '✓' : '✗'}
+                    </span>
+                    <span className={`flex-1 text-sm font-bold leading-snug ${
+                      compatibilityResult.status === 'red' ? 'text-white' : 'text-[#0e0e0e]'
+                    }`}>
                       {reason}
                     </span>
                   </li>

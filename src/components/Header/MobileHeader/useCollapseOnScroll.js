@@ -16,12 +16,14 @@ import { getAppScroller } from '../../../context/ScrollContext';
  *
  * @param {number} threshold - px de scroll a partir de los cuales colapsa
  * @param {number} topZone - px desde el tope que se consideran "arriba de todo"
+ * @param {boolean} forceCollapsed - si es true, queda siempre contraído
+ *   (para pantallas que necesitan el espacio, ej. PC Builder)
  * @returns {boolean} collapsed
  */
-export const useCollapseOnScroll = (threshold = 140, topZone = 4) => {
-  const [collapsed, setCollapsed] = useState(false);
+export const useCollapseOnScroll = (threshold = 140, topZone = 4, forceCollapsed = false) => {
+  const [collapsed, setCollapsed] = useState(forceCollapsed);
   const lastY = useRef(0);
-  const collapsedRef = useRef(false);
+  const collapsedRef = useRef(forceCollapsed);
   const lockUntil = useRef(0);
 
   // Cambia el estado ignorando los eventos de scroll auto-inducidos por el
@@ -35,6 +37,9 @@ export const useCollapseOnScroll = (threshold = 140, topZone = 4) => {
   }, []);
 
   useEffect(() => {
+    // Contraído forzado: no escucha scroll, siempre compacto.
+    if (forceCollapsed) return;
+
     let el = getAppScroller();
     lastY.current = el ? el.scrollTop : window.scrollY;
 
@@ -86,7 +91,7 @@ export const useCollapseOnScroll = (threshold = 140, topZone = 4) => {
       if (el) el.removeEventListener('scroll', onScroll);
       window.removeEventListener('scroll', onScroll, { capture: true });
     };
-  }, [threshold, topZone, setCollapsedSafe]);
+  }, [threshold, topZone, setCollapsedSafe, forceCollapsed]);
 
   return collapsed;
 };
