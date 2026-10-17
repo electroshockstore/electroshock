@@ -41,7 +41,7 @@ const TimerDigit = ({ value, label }) => {
         </span>
       </div>
 
-      <span className="landing-mono text-[9px] font-black uppercase tracking-[0.22em] text-[#0e0e0e]">
+      <span className="font-landing text-[9px] font-black uppercase tracking-[0.22em] text-[#0e0e0e]">
         {label}
       </span>
     </div>

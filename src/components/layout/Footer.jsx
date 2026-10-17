@@ -1,5 +1,5 @@
 import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle } from 'lucide-react';
-import BrandLockup from '../Header/shared/BrandLockup';
+import BrandLockup from './Header/shared/BrandLockup';
 
 const LOCATIONS = [
   {
@@ -58,10 +58,10 @@ const Footer = () => (
       {/* Encabezado */}
       <div className="flex flex-wrap items-center gap-3 border-b border-white/15 pb-6">
         <span className="hero-square" aria-hidden="true" />
-        <span className="landing-mono bg-[#f6f6f6] px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
+        <span className="font-landing bg-[#f6f6f6] px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
           Catálogo virtual · Zona Sur, Buenos Aires
         </span>
-        <span className="landing-mono ml-auto hidden text-[12px] font-black uppercase tracking-[0.18em] text-white/60 sm:block">
+        <span className="font-landing ml-auto hidden text-[12px] font-black uppercase tracking-[0.18em] text-white/60 sm:block">
           03 / Cierre
         </span>
       </div>
@@ -89,7 +89,7 @@ const Footer = () => (
           </a>
           <div className="flex items-center gap-2">
             <span className="hero-square" aria-hidden="true" />
-            <span className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-white/60">
+            <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-white/60">
               Sin local · Solo retiro
             </span>
           </div>
@@ -99,7 +99,7 @@ const Footer = () => (
         <div className="flex flex-col gap-5 lg:col-span-3 lg:px-10">
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
-            <h4 className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+            <h4 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
               Contacto
             </h4>
           </div>
@@ -113,7 +113,7 @@ const Footer = () => (
                   <Icon className="h-5 w-5" strokeWidth={2.5} />
                 </span>
                 <span className="min-w-0">
-                  <span className="landing-mono block text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
+                  <span className="font-landing block text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
                     {label}
                   </span>
                   <span className="block truncate text-base font-extrabold tracking-tight text-white">
@@ -129,10 +129,10 @@ const Footer = () => (
         <div className="flex flex-col gap-5 lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-10">
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
-            <h4 className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+            <h4 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
               Puntos de retiro
             </h4>
-            <span className="landing-mono ml-auto border border-[#c8f519]/70 bg-[#c8f519]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#c8f519]">
+            <span className="font-landing ml-auto border border-[#c8f519]/70 bg-[#c8f519]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#c8f519]">
               02 sucursales
             </span>
           </div>
@@ -185,7 +185,7 @@ const Footer = () => (
                 className="absolute inset-0 h-full w-full object-cover grayscale-[0.4] transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
               />
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/55 via-transparent to-transparent" aria-hidden="true" />
-              <span className="landing-mono absolute left-3 top-3 flex items-center gap-1.5 border border-[#0e0e0e] bg-[#c8f519] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] shadow-[3px_3px_0_0_#0e0e0e]">
+              <span className="font-landing absolute left-3 top-3 flex items-center gap-1.5 border border-[#0e0e0e] bg-[#c8f519] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] shadow-[3px_3px_0_0_#0e0e0e]">
                 <MapPin className="h-3 w-3" strokeWidth={3} />
                 Ver en Maps
               </span>
@@ -196,7 +196,7 @@ const Footer = () => (
 
       {/* Barra inferior */}
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row">
-        <p className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
+        <p className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
           © 2025 ElectroShock · Buenos Aires, Argentina
         </p>
         {/* Marca registrada Electroshock — diseño original intacto */}

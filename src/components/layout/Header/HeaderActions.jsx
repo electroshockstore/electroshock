@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Search, FileText, MapPin, Home, Bot, ArrowRight } from 'lucide-react';
-import CTAPill from '../Shared/CTAPill';
+import CTAPill from '../../ui/CTAPill';
 
 const HeaderActions = ({ 
   isMobile = false, 
@@ -53,7 +53,7 @@ const HeaderActions = ({
   return (
     <div className="flex items-center gap-2 flex-shrink-0">
       {/* Bot Helper */}
-      <div className="flex items-center gap-2 mr-3 header-bot-enter">
+<div className="flex items-center gap-2 mr-3 animate-bot-enter motion-reduce:animate-none">
         <div className="bg-cyber-surface rounded-full p-2 border border-cyber-line">
           <Bot className="w-4 h-4 text-cyber-cyan" strokeWidth={2.5} />
         </div>

@@ -15,7 +15,7 @@ const SecurityFeatures = memo(({ security }) => {
           <div className="flex h-9 w-9 items-center justify-center border border-[#0e0e0e] bg-[#0e0e0e] shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]">
             <Shield className="h-4 w-4 text-[#c8f519]" strokeWidth={2.5} />
           </div>
-          <h4 className="landing-mono text-sm font-extrabold uppercase tracking-tight text-[#0e0e0e]">Seguridad verificada</h4>
+          <h4 className="font-landing text-sm font-extrabold uppercase tracking-tight text-[#0e0e0e]">Seguridad verificada</h4>
         </div>
 
         <ChevronDown

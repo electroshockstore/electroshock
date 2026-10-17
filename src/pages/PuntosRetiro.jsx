@@ -1,9 +1,7 @@
-import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useFilter } from '../context/FilterContext';
-import Header from '../components/Shared/Header';
-import Footer from '../components/Shared/Footer';
+// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import {
   HeroSection,
   ImportantRulesBentoGrid,
@@ -14,7 +12,6 @@ import {
 import { PICKUP_POINTS, IMPORTANT_RULES } from '../components/PuntosRetiro/constants';
 
 const PuntosRetiro = () => {
-  const navigate = useNavigate();
   const { setSelectedCategory } = useFilter();
 
   // Scroll al inicio al montar la página
@@ -25,16 +22,8 @@ const PuntosRetiro = () => {
     setSelectedCategory(null);
   }, [setSelectedCategory]);
 
-  const handleGoHome = () => navigate('/');
-
   return (
-    <div className="pr-light min-h-screen bg-[#e4e4e4]">
-      <Header 
-        searchQuery=""
-        onSearchChange={() => {}}
-        onGoHome={handleGoHome}
-      />
-
+    <div className="pr-light w-full bg-[#e4e4e4]">
       <main className="relative overflow-hidden">
         {/* Grilla blueprint clara (solo desktop) */}
         <div
@@ -56,8 +45,6 @@ const PuntosRetiro = () => {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 };

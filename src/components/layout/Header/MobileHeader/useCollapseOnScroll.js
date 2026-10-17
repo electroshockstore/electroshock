@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getAppScroller } from '../../../context/ScrollContext';
+import { getAppScroller } from '../../../../context/ScrollContext';
 
 /**
  * Colapsa el header mobile al scrollear hacia abajo.

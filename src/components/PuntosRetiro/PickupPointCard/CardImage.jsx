@@ -10,7 +10,7 @@ const CardImage = memo(({ image, name, index }) => (
       decoding="async"
     />
     {/* Scrim cinematográfico */}
-    <div className="absolute inset-0 card-image-overlay" />
+<div className="absolute inset-0 bg-[linear-gradient(to_top,#111827_0%,rgba(17,24,39,0.65)_45%,rgba(0,0,0,0.15)_100%)] pr-light:bg-[linear-gradient(to_top,rgba(5,5,8,0.92)_0%,rgba(5,5,8,0.55)_42%,rgba(5,5,8,0.12)_68%,transparent_85%)]" />
     {/* Brillo lima superior al hover (solo desktop) */}
     <span
       aria-hidden="true"

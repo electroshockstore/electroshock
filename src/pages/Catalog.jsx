@@ -6,8 +6,8 @@ import { useCatalogSync } from '../hooks/useCatalogSync';
 import { useCategorySEO } from '../hooks/useSEO';
 import { useProductListView, useCategoryTracking } from '../hooks/useAnalytics';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-import CatalogLayout from '../components/Catalog/CatalogLayout';
-import SectionTitle from '../components/Shared/SectionTitle';
+// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
+import SectionTitle from '../components/ui/SectionTitle';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import CatalogContent from '../components/Catalog/CatalogContent';
 
@@ -32,11 +32,10 @@ const Catalog = () => {
   // Custom Hooks
   const { viewMode, sortOrder, sortedProducts, setSortOrder, toggleViewMode } = useCatalogState(filteredProducts);
   
-  const { 
-    handleCategoryChange, 
-    handleProductClick, 
-    handleGoHome, 
-    handleReset 
+  const {
+    handleCategoryChange,
+    handleProductClick,
+    handleReset
   } = useCatalogNavigation(setSelectedCategory, setSearchQuery, clearSubFilters);
 
   // Sync URL with state (sin transición)
@@ -55,11 +54,8 @@ const Catalog = () => {
   });
 
   return (
-    <CatalogLayout
-      searchQuery={searchQuery}
-      onSearchChange={setSearchQuery}
-      onGoHome={handleGoHome}
-    >
+    //BG component (el shell Header/Footer lo monta AppShell)
+    <div className="w-full catalog-bg overflow-clip relative">
       {/* Category Filter - Solo Desktop */}
       <div className="hidden sm:block px-4 sm:px-6 py-4 sm:py-6 relative z-30">
         <CategoryFilter 
@@ -120,7 +116,7 @@ const Catalog = () => {
         onProductClick={handleProductClick}
         onReset={handleReset}
       />
-    </CatalogLayout>
+    </div>
   );
 };
 

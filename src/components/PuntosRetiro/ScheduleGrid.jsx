@@ -13,7 +13,7 @@ const ScheduleGrid = memo(({ days, schedule, weekendSchedule }) => {
               <Calendar className="h-4 w-4 text-[#c8f519]" strokeWidth={2.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="landing-mono mb-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/50">Días</p>
+              <p className="font-landing mb-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/50">Días</p>
               <p className="truncate text-sm font-extrabold leading-tight text-[#0e0e0e]">{days}</p>
             </div>
           </div>
@@ -26,7 +26,7 @@ const ScheduleGrid = memo(({ days, schedule, weekendSchedule }) => {
               <Clock className="h-4 w-4 text-[#c8f519]" strokeWidth={2.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="landing-mono mb-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/50">Horario</p>
+              <p className="font-landing mb-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/50">Horario</p>
               <p className="truncate text-sm font-extrabold leading-tight text-[#0e0e0e]">{schedule}</p>
             </div>
           </div>
@@ -41,7 +41,7 @@ const ScheduleGrid = memo(({ days, schedule, weekendSchedule }) => {
               <Calendar className="h-4 w-4 text-[#c8f519]" strokeWidth={2.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="landing-mono mb-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/50">Fines de Semana</p>
+              <p className="font-landing mb-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/50">Fines de Semana</p>
               <p className={`text-sm font-extrabold ${weekendSchedule === 'NO' ? 'text-[#e11d48]' : 'text-[#0e0e0e]'}`}>
                 {weekendSchedule}
               </p>

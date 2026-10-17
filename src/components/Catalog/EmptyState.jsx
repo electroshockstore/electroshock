@@ -1,5 +1,5 @@
 import { PackageSearch } from 'lucide-react';
-import OffsetGlowCTA from '../Shared/OffsetGlowCTA';
+import OffsetGlowCTA from '../ui/OffsetGlowCTA';
 
 /**
  * EmptyState — catálogo sin resultados.
@@ -13,7 +13,7 @@ const EmptyState = ({ onReset }) => {
         {/* Índice superior */}
         <div className="mb-6 flex items-center justify-center gap-2.5" aria-hidden="true">
           <span className="hero-square" />
-          <span className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Sin resultados
           </span>
           <span className="hero-square" />

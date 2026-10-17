@@ -13,21 +13,21 @@ import FlashSaleWhatsAppButton from './FlashSaleWhatsAppButton';
 const PriceBlock = ({ originalPrice, discountedPrice, savings, compact = false }) => (
   <div className={`flex flex-col gap-1 ${compact ? '' : 'mt-auto'}`}>
     <div className="flex items-center justify-between gap-1.5">
-      <span className="landing-mono text-[10px] font-bold text-[#dc2626] line-through decoration-[#dc2626] decoration-2">
+      <span className="font-landing text-[10px] font-bold text-[#dc2626] line-through decoration-[#dc2626] decoration-2">
         {formatPrice(originalPrice)}
       </span>
-      <span className="border border-[#0e0e0e] bg-[#16a34a] landing-mono text-[9px] font-black px-1.5 py-0.5 text-white tracking-tight">
+      <span className="border border-[#0e0e0e] bg-[#16a34a] font-landing text-[9px] font-black px-1.5 py-0.5 text-white tracking-tight">
         − {formatPrice(savings)}
       </span>
     </div>
 
-    <span className={`landing-mono font-black text-[#0e0e0e] tracking-tight leading-none ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
+    <span className={`font-landing font-black text-[#0e0e0e] tracking-tight leading-none ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
       {formatPrice(discountedPrice)}
     </span>
 
     <div className="flex items-center gap-1">
       <Check className="h-3 w-3 shrink-0 text-[#16a34a]" strokeWidth={3} />
-      <span className="landing-mono text-[9px] font-bold tracking-wide text-[#16a34a]">
+      <span className="font-landing text-[9px] font-bold tracking-wide text-[#16a34a]">
         Ahorrás {formatPrice(savings)}
       </span>
     </div>
@@ -44,13 +44,13 @@ PriceBlock.propTypes = {
 const MediaBadges = ({ discountPercentage, product, isLowStock }) => (
   <>
     <span className="absolute right-2 top-2 z-10 border border-[#0e0e0e] bg-[#0e0e0e] px-2 py-0.5">
-      <span className="flash-shine block landing-mono text-xs font-black tracking-tight text-[#c8f519]">
+      <span className="flash-shine block font-landing text-xs font-black tracking-tight text-[#c8f519]">
         -{discountPercentage}%
       </span>
     </span>
 
     {isLowStock && (
-      <span className="absolute left-2 top-2 z-10 flex items-center gap-1 border border-[#0e0e0e] bg-[#c8f519] landing-mono text-[9px] font-black px-2 py-0.5 uppercase tracking-wide text-[#0e0e0e]">
+      <span className="absolute left-2 top-2 z-10 flex items-center gap-1 border border-[#0e0e0e] bg-[#c8f519] font-landing text-[9px] font-black px-2 py-0.5 uppercase tracking-wide text-[#0e0e0e]">
         <span className="h-1.5 w-1.5 rounded-full bg-[#0e0e0e] motion-reduce:animate-none animate-pulse" />
         ¡{product.stock}!
       </span>
@@ -109,7 +109,7 @@ const FlashSaleProduct = ({
 
         {/* Info al costado */}
         <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3.5">
-          <h3 className="landing-mono text-[11px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
+          <h3 className="font-landing text-[11px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
             {product.name}
           </h3>
 
@@ -149,7 +149,7 @@ const FlashSaleProduct = ({
 
       {/* Body */}
       <div className="flex flex-1 flex-col gap-2 p-2.5">
-        <h3 className="landing-mono text-[10px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
+        <h3 className="font-landing text-[10px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
           {product.name}
         </h3>
 

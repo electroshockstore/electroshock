@@ -1,9 +1,9 @@
 import { memo, useCallback, useState } from 'react';
 import PropTypes from 'prop-types';
 import { trackWhatsAppClick } from '../../../utils/analytics';
-import PickupPointModal from '../../Shared/PickupPointModal';
-import CTAPill from '../../Shared/CTAPill';
-import WhatsAppIcon from '../../Shared/WhatsAppIcon';
+import PickupPointModal from '../../ui/PickupPointModal';
+import CTAPill from '../../ui/CTAPill';
+import WhatsAppIcon from '../../ui/WhatsAppIcon';
 import { formatPrice } from '../../../utils/formatPrice';
 
 /**

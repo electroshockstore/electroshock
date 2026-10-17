@@ -22,7 +22,7 @@ const Tile = ({ value, label }) => (
         {String(value).padStart(2, '0')}
       </span>
     </div>
-    <span className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]">
+    <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]">
       {label}
     </span>
   </div>
@@ -52,7 +52,7 @@ const FlashSaleTimer = ({ timeLeft }) => (
         />
       </svg>
 
-      <span className="landing-mono text-[12px] font-black uppercase tracking-[0.28em] text-[#0e0e0e]">
+      <span className="font-landing text-[12px] font-black uppercase tracking-[0.28em] text-[#0e0e0e]">
         Termina en
       </span>
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ConditionsModal from '../../Header/ConditionsModal';
+import ConditionsModal from '../../layout/Header/ConditionsModal';
 import LandingLayout from './LandingLayout';
 import ShowcaseHero from './ShowcaseHero';
 import ComboEntregaSection from './ComboEntregaSection';

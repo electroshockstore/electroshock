@@ -5,7 +5,7 @@ import { useCategoryFilters } from '../../hooks/useCategoryFilters';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
 import { getFilterLabel } from '../../utils/filterConfig';
 import { matchesSubFilters } from '../../utils/productFilter';
-import BottomSheet from '../Shared/BottomSheet';
+import BottomSheet from '../ui/BottomSheet';
 
 // Imágenes por categoría (usadas en el sidebar desktop y como miniatura en mobile)
 const CATEGORY_IMAGES = {
@@ -210,7 +210,7 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
                 <h2 className="landing-pixel text-base leading-none text-[#0e0e0e]">
                   Filtros
                 </h2>
-                <p className="landing-mono mt-1.5 truncate text-[11px] font-bold uppercase tracking-[0.08em] text-[#0e0e0e]/55">
+                <p className="font-landing mt-1.5 truncate text-[11px] font-bold uppercase tracking-[0.08em] text-[#0e0e0e]/55">
                   <span className="font-black text-[#0e0e0e]">{totalProducts}</span> productos · {selectedCategory}
                 </p>
               </div>
@@ -219,7 +219,7 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
                 {hasActiveFilters && (
                   <button
                     onClick={onClearFilters}
-                    className="landing-mono border-2 border-[#0e0e0e] bg-white px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                    className="font-landing border-2 border-[#0e0e0e] bg-white px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                   >
                     Limpiar
                   </button>
@@ -244,11 +244,11 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
                     <section key={filterType}>
                       <div className="mb-3 flex items-center gap-2">
                         <span className="h-2.5 w-2.5 border border-[#0e0e0e] bg-[#c8f519]" aria-hidden="true" />
-                        <h3 className="landing-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]">
+                        <h3 className="font-landing text-[11px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]">
                           {getFilterLabel(filterType)}
                         </h3>
                         {activeCount > 0 && (
-                          <span className="landing-mono flex h-5 min-w-[20px] items-center justify-center bg-[#0e0e0e] px-1.5 text-[10px] font-black text-[#c8f519]">
+                          <span className="font-landing flex h-5 min-w-[20px] items-center justify-center bg-[#0e0e0e] px-1.5 text-[10px] font-black text-[#c8f519]">
                             {activeCount}
                           </span>
                         )}
@@ -267,7 +267,7 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
                               disabled={isDisabled}
                               aria-pressed={isSelected}
                               title={isDisabled ? 'Sin stock con los filtros actuales' : undefined}
-                              className={`landing-mono inline-flex items-center gap-1.5 border-2 px-3 py-2 text-[12px] font-bold transition-transform ${
+                              className={`font-landing inline-flex items-center gap-1.5 border-2 px-3 py-2 text-[12px] font-bold transition-transform ${
                                 isDisabled
                                   ? 'cursor-not-allowed border-[#bdbdbd] bg-[#ececec] text-[#9e9e9e] line-through'
                                   : `border-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
@@ -291,14 +291,14 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
 
             {/* Footer fijo: resumen + cerrar */}
             <div className="flex flex-shrink-0 items-center gap-3 border-t-2 border-[#0e0e0e] bg-[#f6f6f6] px-5 py-4">
-              <span className="landing-mono text-[10px] font-black uppercase tracking-[0.1em] text-[#0e0e0e]/55">
+              <span className="font-landing text-[10px] font-black uppercase tracking-[0.1em] text-[#0e0e0e]/55">
                 {activeFiltersCount > 0
                   ? `${activeFiltersCount} ${activeFiltersCount === 1 ? 'filtro' : 'filtros'}`
                   : 'Sin filtros'}
               </span>
               <button
                 onClick={() => setIsSheetOpen(false)}
-                className="landing-mono ml-auto flex-1 border-2 border-[#0e0e0e] bg-[#0e0e0e] px-4 py-3 text-[12px] font-black uppercase tracking-[0.1em] text-[#c8f519] shadow-[4px_4px_0_0_#9e9e9e] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                className="font-landing ml-auto flex-1 border-2 border-[#0e0e0e] bg-[#0e0e0e] px-4 py-3 text-[12px] font-black uppercase tracking-[0.1em] text-[#c8f519] shadow-[4px_4px_0_0_#9e9e9e] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
                 Listo
               </button>
@@ -312,7 +312,7 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
         <div className="mt-6 h-full overflow-y-auto rounded-2xl border border-gray-200/50 bg-gradient-to-br from-white to-gray-50 p-5 shadow-2xl shadow-gray-300/50 backdrop-blur-sm">
           {/* Imagen de categoría - SIN framer-motion, solo CSS */}
           {categoryImage && (
-            <div className="category-image-reveal" key={selectedCategory}>
+<div className="animate-category-fade-in will-change-[opacity,transform] motion-reduce:animate-none" key={selectedCategory}>
               <div className="relative flex flex-col items-center">
                 {/* Sombra flotante debajo de la imagen */}
                 <div className="absolute bottom-12 left-1/2 h-10 w-48 -translate-x-1/2 rounded-full bg-gray-400/20 blur-2xl" />

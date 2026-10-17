@@ -57,7 +57,7 @@ const PuntosRetiroCard = () => {
       <GhostNumber value="02" />
 
       <div className="relative">
-        <span className="landing-mono inline-block bg-[#0e0e0e] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+        <span className="font-landing inline-block bg-[#0e0e0e] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
           Puntos de retiro
         </span>
       </div>
@@ -75,7 +75,7 @@ const PuntosRetiroCard = () => {
       </h3>
 
       <InfoBand>
-        <p className="landing-mono text-[12px] font-bold uppercase leading-relaxed tracking-[0.02em] text-white">
+        <p className="font-landing text-[12px] font-bold uppercase leading-relaxed tracking-[0.02em] text-white">
           <span className="text-[#c8f519]">Revisás y pagás</span> en el momento.
         </p>
 

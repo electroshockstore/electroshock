@@ -1,4 +1,4 @@
-import MotionReveal from '../../../Shared/MotionReveal';
+import MotionReveal from '../../../ui/MotionReveal';
 import ConfiguradorCard from './ConfiguradorCard';
 import PuntosRetiroCard from './PuntosRetiroCard';
 
@@ -41,7 +41,7 @@ const ComboEntregaSection = () => (
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <span className="hero-square" aria-hidden="true" />
-              <span className="landing-mono bg-[#f6f6f6]/95 px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
+              <span className="font-landing bg-[#f6f6f6]/95 px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
                 Cómo funciona · Sin letra chica
               </span>
             </div>
@@ -54,7 +54,7 @@ const ComboEntregaSection = () => (
             </h2>
           </div>
 
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">
             02 / El circuito
           </span>
         </div>

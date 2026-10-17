@@ -1,7 +1,7 @@
 /**
  * ComboWhatsAppButton - Botón específico para consultar combo de PC Builder
  * Single Responsibility: Enviar combo completo por WhatsApp
- * Diferente de Shared/WhatsAppButton que es para productos individuales
+ * Diferente de ui/WhatsAppButton que es para productos individuales
  */
 const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
   const handleClick = () => {
@@ -29,7 +29,7 @@ const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
     >
       {selectedCount >= 2 && (
         <div 
-          className="absolute top-0 left-0 bottom-0 transition-all duration-500 whatsapp-progress-gradient"
+className="absolute top-0 left-0 bottom-0 transition-all duration-500 bg-[linear-gradient(90deg,rgba(255,255,255,0.15),transparent)]"
           style={{ width: `${(selectedCount / 8) * 100}%` }}
         />
       )}

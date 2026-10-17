@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-import Header from '../components/Shared/Header';
-import Footer from '../components/Shared/Footer';
+// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import DesktopLanding from '../components/Home/DesktopLanding';
 import CircuitPattern from '../components/Home/DesktopLanding/CircuitPattern';
@@ -19,7 +18,7 @@ import { useFlashSaleProducts } from '../hooks/useFlashSaleProducts';
 
 const Home = () => {
   const navigate = useNavigate();
-  const { searchQuery, setSearchQuery, setSelectedCategory, clearSubFilters } = useFilter();
+  const { setSearchQuery, setSelectedCategory } = useFilter();
   const [isLoaded, setIsLoaded] = useState(false);
   
   // Cargar productos de Flash Sale
@@ -56,19 +55,12 @@ const Home = () => {
     navigate(`/categoria/${slug}`);
   };
 
-  const handleGoHome = () => {
-    setSelectedCategory(null);
-    setSearchQuery('');
-    clearSubFilters();
-    navigate('/');
-  };
-
   const handleGoBuilder = () => {
     navigate('/armatupc');
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
+    <>
       {/* Background Gradients - Solo desktop */}
       {/* Background: claro brutalista en mobile/tablet (<lg), oscuro en
           landing desktop (el DesktopLanding pinta su propia superficie).
@@ -95,13 +87,8 @@ const Home = () => {
         </div>
       </div>
       
-      {/* El landing desktop trae su propio header claro (como la referencia) */}
-      <Header 
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onGoHome={handleGoHome}
-        className="lg:hidden"
-      />
+      {/* El landing desktop trae su propio header claro (como la referencia).
+          El Header global lo monta AppShell (oculto en lg solo en `/`). */}
 
       <main className="flex-1 w-full flex flex-col relative overflow-x-clip">
         <div className="w-full flex-1 flex flex-col">
@@ -163,9 +150,7 @@ const Home = () => {
 
         </div>
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

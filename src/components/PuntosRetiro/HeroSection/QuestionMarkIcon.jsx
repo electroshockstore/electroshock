@@ -19,14 +19,14 @@ const QuestionMarkIcon = () => {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => { setIsHovered(false); setMousePos({ x: 0, y: 0 }); }}
-      className="hero-icon-3d"
+      className="relative w-full h-full"
       style={{
         transform: `perspective(800px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(${isHovered ? 1.08 : 1})`,
       }}
     >
       {/* Orbit rings */}
-      <div className="hero-icon-orbit hero-icon-orbit-1" />
-      <div className="hero-icon-orbit hero-icon-orbit-2" />
+      <div className="absolute left-1/2 top-1/2 rounded-full pointer-events-none border border-[#c8f519]/40 -translate-x-1/2 -translate-y-1/2 w-[82%] h-[82%] animate-icon-spin motion-reduce:animate-none perf-low:animate-none" />
+      <div className="absolute left-1/2 top-1/2 rounded-full pointer-events-none border border-[#c8f519]/40 -translate-x-1/2 -translate-y-1/2 w-[104%] h-[104%] border-dashed opacity-50 animate-icon-spin-rev motion-reduce:animate-none perf-low:animate-none" />
 
       <svg
         viewBox="0 0 200 240"
@@ -83,10 +83,10 @@ const QuestionMarkIcon = () => {
       </svg>
 
       {/* Floating particles */}
-      <div className="hero-icon-particle hero-icon-particle-1" />
-      <div className="hero-icon-particle hero-icon-particle-2" />
-      <div className="hero-icon-particle hero-icon-particle-3" />
-      <div className="hero-icon-particle hero-icon-particle-4" />
+      <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none top-[5%] left-[6%] animate-icon-float-1 motion-reduce:animate-none perf-low:animate-none" />
+      <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none top-[12%] right-[6%] animate-icon-float-2 motion-reduce:animate-none perf-low:animate-none" />
+      <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none bottom-[14%] left-[9%] animate-icon-float-3 motion-reduce:animate-none perf-low:animate-none" />
+      <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none bottom-[7%] right-[11%] animate-icon-float-4 motion-reduce:animate-none perf-low:animate-none" />
     </div>
   );
 };

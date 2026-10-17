@@ -1,18 +1,18 @@
 import { useState, useRef, useEffect, useId } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X, Package, Clock } from 'lucide-react';
-import CTAPill from '../Shared/CTAPill';
-import { useFilter } from '../../context/FilterContext';
-import { useProductSearch } from '../../hooks/useProductSearch';
-import { useDebouncedValue } from '../../hooks/useDebouncedValue';
-import { useRecentSearches } from '../../hooks/useRecentSearches';
-import { generateSKU, getSlugFromCategory } from '../../utils/slugify';
-import { formatPrice } from '../../utils/formatPrice';
+import CTAPill from '../../ui/CTAPill';
+import { useFilter } from '../../../context/FilterContext';
+import { useProductSearch } from '../../../hooks/useProductSearch';
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
+import { useRecentSearches } from '../../../hooks/useRecentSearches';
+import { generateSKU, getSlugFromCategory } from '../../../utils/slugify';
+import { formatPrice } from '../../../utils/formatPrice';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Resalta el término buscado dentro del texto (case-insensitive). */
-const Highlight = ({ text = '', query = '' }) => {
+const Highlight = ({ text = '', query = '', brutalist = false }) => {
   const q = query.trim();
   if (q.length < 2) return <>{text}</>;
 
@@ -21,7 +21,10 @@ const Highlight = ({ text = '', query = '' }) => {
     <>
       {parts.map((part, i) =>
         part.toLowerCase() === q.toLowerCase() ? (
-          <mark key={i} className="search-mark">
+          <mark key={i} className={brutalist
+            ? 'bg-[#c8f519] text-[#0e0e0e] rounded-none px-[1px] font-bold'
+            : 'bg-[rgba(96,165,250,0.22)] text-[#bfdbfe] rounded-[3px] px-[1px] font-bold'
+          }>
             {part}
           </mark>
         ) : (
@@ -99,7 +102,7 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
 
   const handleSelectProduct = (product) => {
     add(trimmed);
-    import('../../pages/ProductDetailPage');
+    import('../../../pages/ProductDetailPage');
     const categorySlug = getSlugFromCategory(product.category);
     const productSku = generateSKU(product.name, product.brand);
     navigate(`/categoria/${categorySlug}/${productSku}`, {
@@ -266,14 +269,14 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
           id={listId}
           role="listbox"
           className={brutalist
-            ? 'absolute top-full left-0 right-0 mt-2 bg-[#f6f6f6] border-[2px] border-[#0e0e0e] rounded-none shadow-[6px_6px_0_0_#0e0e0e] overflow-hidden z-50 search-results-enter search-panel-light'
-            : 'absolute top-full left-0 right-0 mt-2 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden z-50 search-results-enter'
+            ? 'absolute top-full left-0 right-0 mt-2 bg-[#f6f6f6] border-[2px] border-[#0e0e0e] rounded-none shadow-[6px_6px_0_0_#0e0e0e] overflow-hidden z-50 animate-search-enter motion-reduce:animate-none search-panel-light'
+            : 'absolute top-full left-0 right-0 mt-2 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden z-50 animate-search-enter motion-reduce:animate-none'
           }
         >
           {showRecents ? (
             <div className="py-1">
               <div className="flex items-center justify-between px-4 pt-2 pb-1">
-                <span className={`text-[11px] font-bold uppercase tracking-[0.16em] ${brutalist ? 'landing-mono text-[#0e0e0e]/60' : 'text-gray-500'}`}>
+                <span className={`text-[11px] font-bold uppercase tracking-[0.16em] ${brutalist ? 'font-landing text-[#0e0e0e]/60' : 'text-gray-500'}`}>
                   Búsquedas recientes
                 </span>
                 <button
@@ -341,7 +344,7 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className={`text-sm font-semibold truncate ${brutalist ? 'text-[#0e0e0e]' : 'text-white'}`}>
-                      <Highlight text={product.name} query={trimmed} />
+                      <Highlight text={product.name} query={trimmed} brutalist={brutalist} />
                     </p>
                     <p className={`text-xs truncate ${brutalist ? 'text-[#0e0e0e]/60' : 'text-gray-400'}`}>
                       {product.brand} • {product.category}

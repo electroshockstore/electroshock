@@ -1,9 +1,8 @@
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, useCallback, useMemo } from 'react';
 import { useProducts } from '../hooks/useProducts';
-import Header from '../components/Shared/Header';
+// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import ProductDetail from '../components/Catalog/ProductDetail/index';
-import Footer from '../components/Shared/Footer';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import { useFilter } from '../context/FilterContext';
 import { generateSKU, getSlugFromCategory } from '../utils/slugify';
@@ -17,7 +16,7 @@ const ProductDetailPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { getProductById, products } = useProducts();
-  const { searchQuery, setSearchQuery, selectedCategory, setSelectedCategory } = useFilter();
+  const { selectedCategory, setSelectedCategory } = useFilter();
   
   // Scroll al inicio al cambiar de producto (instantáneo, en el container)
   useEffect(() => {
@@ -98,27 +97,22 @@ const ProductDetailPage = () => {
 
   if (!product) {
     return (
-      <div className="min-h-screen w-full flex flex-col">
-        <Header searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Producto no encontrado</h2>
-            <button
-              onClick={handleClose}
-              className="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors active:scale-95"
-            >
-              Volver al catálogo
-            </button>
-          </div>
+      <div className="flex-1 flex items-center justify-center py-16">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Producto no encontrado</h2>
+          <button
+            onClick={handleClose}
+            className="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors active:scale-95"
+          >
+            Volver al catálogo
+          </button>
         </div>
-        <Footer />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col">
-      <Header searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+    <>
       <main className="flex-1 w-full px-0 sm:px-6 py-4 sm:py-8">
         <div className="hidden sm:block mb-4 sm:mb-6 px-4 sm:px-0">
           <CategoryFilter 
@@ -128,8 +122,7 @@ const ProductDetailPage = () => {
         </div>
         <ProductDetail product={product} onClose={handleClose} isPage={true} />
       </main>
-      <Footer />
-    </div>
+    </>
   );
 };
 

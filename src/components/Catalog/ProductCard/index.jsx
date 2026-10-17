@@ -176,9 +176,9 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
         {/* Featured image overlays */}
         {isFeatured && (
           <>
-            <div className="featured-img-bottom absolute bottom-0 left-0 right-0 h-24 pointer-events-none z-20" />
-            <div className="featured-img-left absolute left-0 top-0 bottom-0 w-16 pointer-events-none z-20" />
-            <div className="featured-img-right absolute right-0 top-0 bottom-0 w-16 pointer-events-none z-20" />
+<div className="bg-[linear-gradient(to_top,rgba(59,130,246,0.5),rgba(139,92,246,0.2),transparent)] absolute bottom-0 left-0 right-0 h-24 pointer-events-none z-20" />
+<div className="bg-[linear-gradient(to_right,rgba(6,182,212,0.3),transparent)] absolute left-0 top-0 bottom-0 w-16 pointer-events-none z-20" />
+<div className="bg-[linear-gradient(to_left,rgba(249,115,22,0.25),transparent)] absolute right-0 top-0 bottom-0 w-16 pointer-events-none z-20" />
           </>
         )}
         
@@ -191,7 +191,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
       {/* ── Info area ── */}
       <div className="relative p-2.5 sm:p-4 flex flex-col flex-1 justify-between gap-2 sm:gap-3.5">
         {/* Separator line */}
-        <div className="product-separator absolute top-0 left-4 right-4 h-px" />
+<div className="bg-[linear-gradient(to_right,transparent,#e2e8f0,transparent)] absolute top-0 left-4 right-4 h-px" />
         <div>
            <ProductInfo 
              name={name} 

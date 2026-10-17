@@ -1,22 +1,11 @@
-import { useNavigate } from 'react-router-dom';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import ManualMode from '../components/PCBuilder/ManualMode';
 
+// AppShell (layouts/AppShell.jsx) provee Header + navegación global.
 const PCBuilder = () => {
-  const navigate = useNavigate();
-  
-
   useScrollToTop();
-  
-  const handleGoHome = () => {
-    navigate('/');
-  };
-  
-  return (
-    <ManualMode 
-      onGoHome={handleGoHome}
-    />
-  );
+
+  return <ManualMode />;
 };
 
 export default PCBuilder;

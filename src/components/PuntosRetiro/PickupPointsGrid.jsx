@@ -1,5 +1,5 @@
 import { memo, useState, useRef, useEffect } from 'react';
-import MotionReveal from '../Shared/MotionReveal';
+import MotionReveal from '../ui/MotionReveal';
 import PickupPointCard from './PickupPointCard';
 
 const PickupPointsGrid = memo(({ pickupPoints }) => {
@@ -40,7 +40,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
           <div className="hidden md:block">
             <div className="flex items-center justify-center gap-3 mb-5">
               <span className="hero-square" aria-hidden="true" />
-              <span className="landing-mono bg-[#0e0e0e] px-4 py-1.5 text-sm font-black uppercase tracking-[0.14em] text-[#c8f519] shadow-[4px_4px_0_0_rgba(14,14,14,0.25)]">
+              <span className="font-landing bg-[#0e0e0e] px-4 py-1.5 text-sm font-black uppercase tracking-[0.14em] text-[#c8f519] shadow-[4px_4px_0_0_rgba(14,14,14,0.25)]">
                 Puntos de retiro
               </span>
               <span className="hero-square" aria-hidden="true" />
@@ -52,7 +52,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
                 quede más cómodo
               </span>
             </p>
-            <p className="landing-mono mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
+            <p className="font-landing mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
               03 · {pickupPoints.length} ubicaciones · Sin local físico
             </p>
           </div>

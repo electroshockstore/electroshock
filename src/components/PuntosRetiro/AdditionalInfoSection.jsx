@@ -63,7 +63,7 @@ const AdditionalInfoSection = memo(() => {
               variants={itemVariants}
             >
               <Clock className="h-3 w-3 text-[#0e0e0e] sm:h-3.5 sm:w-3.5" />
-              <span className="landing-mono text-[9px] font-black uppercase tracking-[0.2em] text-[#0e0e0e] sm:text-[10px]">
+              <span className="font-landing text-[9px] font-black uppercase tracking-[0.2em] text-[#0e0e0e] sm:text-[10px]">
                 Aviso de Disponibilidad
               </span>
             </motion.div>

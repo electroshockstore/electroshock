@@ -49,11 +49,11 @@ const HeroSection = () => {
         {/* Fila de índice (solo desktop) */}
         <div className="mb-5 hidden items-center gap-3 lg:flex" aria-hidden="true">
           <span className="hero-square" />
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             01 / Retiros personales
           </span>
           <span className="h-px flex-1 bg-[#0e0e0e]/15" />
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Zona Sur · FV
           </span>
         </div>
@@ -88,7 +88,7 @@ const HeroSection = () => {
                 >
                   <div className="absolute inset-[12%] rotate-[3deg] border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[6px_6px_0_0_#0e0e0e]" />
                   <div className="absolute inset-[12%] -rotate-[2deg] border border-[#0e0e0e]/20" />
-                  <div className="hero-question-bounce absolute inset-0 z-10 flex items-center justify-center p-3">
+<div className="animate-question-bounce motion-reduce:animate-none perf-low:animate-none absolute inset-0 z-10 flex items-center justify-center p-3">
                     <QuestionMarkIcon />
                   </div>
                 </motion.div>
@@ -119,7 +119,7 @@ const HeroSection = () => {
           onClick={scrollToContent}
           className="group flex w-full flex-col items-center gap-2 pt-6 lg:hidden"
         >
-          <span className="landing-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/70">
+          <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/70">
             Ver más
           </span>
           <motion.span
@@ -138,7 +138,7 @@ const HeroSection = () => {
           {HERO_STRIP.map((item, i) => (
             <div
               key={item}
-              className={`landing-mono flex flex-1 items-center justify-center gap-2.5 py-3.5 text-[12px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] ${i > 0 ? 'border-l border-[#9e9e9e]' : ''}`}
+              className={`font-landing flex flex-1 items-center justify-center gap-2.5 py-3.5 text-[12px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] ${i > 0 ? 'border-l border-[#9e9e9e]' : ''}`}
             >
               <span className="hero-square" />
               {item}

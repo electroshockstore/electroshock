@@ -1,6 +1,6 @@
 import { X, FileText } from 'lucide-react';
-import Portal from '../Shared/Portal';
-import OffsetGlowCTA from '../Shared/OffsetGlowCTA';
+import Portal from '../../ui/Portal';
+import OffsetGlowCTA from '../../ui/OffsetGlowCTA';
 import { useEffect } from 'react';
 
 const ConditionsModal = ({ isOpen, onClose }) => {
@@ -25,7 +25,7 @@ const ConditionsModal = ({ isOpen, onClose }) => {
         onClick={onClose}
       >
       <div
-        className="relative bg-cyber-surface rounded-3xl shadow-2xl max-w-2xl w-full border border-cyber-line overflow-hidden modal-scale-enter"
+className="relative bg-cyber-surface rounded-3xl shadow-2xl max-w-2xl w-full border border-cyber-line overflow-hidden animate-modal-enter motion-reduce:animate-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}

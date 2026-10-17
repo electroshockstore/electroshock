@@ -5,7 +5,7 @@ const HeroBackground = () => {
       <div className="absolute inset-0 bg-[#e4e4e4]" />
 
       {/* Grid pattern */}
-      <div className="hero-grid-pattern absolute inset-0 opacity-[0.12] pointer-events-none" />
+<div className="absolute inset-0 opacity-[0.12] pointer-events-none bg-[linear-gradient(rgba(158,158,158,1)_1px,transparent_1px),linear-gradient(90deg,rgba(158,158,158,1)_1px,transparent_1px)] bg-[length:60px_60px]" />
 
       {/* Resplandor lima */}
       <div

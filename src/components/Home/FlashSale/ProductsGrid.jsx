@@ -23,10 +23,10 @@ const ProductsGrid = ({ products = [] }) => {
   return (
     <div className="relative px-3 py-4 pb-8 sm:px-6 sm:py-8">
       {/* Side labels - Solo desktop */}
-      <span className="hidden lg:block absolute left-2.5 top-1/2 -translate-y-1/2 landing-mono text-[8px] font-medium tracking-[0.22em] uppercase text-[#0e0e0e]/40 [writing-mode:vertical-rl] rotate-180 pointer-events-none">
+      <span className="hidden lg:block absolute left-2.5 top-1/2 -translate-y-1/2 font-landing text-[8px] font-medium tracking-[0.22em] uppercase text-[#0e0e0e]/40 [writing-mode:vertical-rl] rotate-180 pointer-events-none">
         Ofertas que vuelan
       </span>
-      <span className="hidden lg:block absolute right-2.5 top-1/2 -translate-y-1/2 landing-mono text-[8px] font-medium tracking-[0.22em] uppercase text-[#0e0e0e]/40 [writing-mode:vertical-rl] pointer-events-none">
+      <span className="hidden lg:block absolute right-2.5 top-1/2 -translate-y-1/2 font-landing text-[8px] font-medium tracking-[0.22em] uppercase text-[#0e0e0e]/40 [writing-mode:vertical-rl] pointer-events-none">
         No te las pierdas
       </span>
 
@@ -34,11 +34,11 @@ const ProductsGrid = ({ products = [] }) => {
       <div className="mb-4 flex flex-row items-center justify-between gap-3 border-b border-[#9e9e9e] pb-3 sm:mb-5 sm:gap-4 sm:pb-4">
         <div className="flex items-center gap-2">
           <Zap className="h-4 w-4 shrink-0 text-[#0e0e0e]" strokeWidth={2.5} fill="currentColor" />
-          <span className="landing-mono text-[10px] font-black uppercase tracking-[0.1em] text-[#0e0e0e] sm:text-xs">
+          <span className="font-landing text-[10px] font-black uppercase tracking-[0.1em] text-[#0e0e0e] sm:text-xs">
             {Math.min(products.length, 3)} Producto{products.length !== 1 ? 's' : ''} con descuento
           </span>
         </div>
-        <span className="shrink-0 border border-[#0e0e0e] bg-[#c8f519] landing-mono text-[9px] font-black uppercase tracking-[0.1em] text-[#0e0e0e] px-2.5 py-1 whitespace-nowrap">
+        <span className="shrink-0 border border-[#0e0e0e] bg-[#c8f519] font-landing text-[9px] font-black uppercase tracking-[0.1em] text-[#0e0e0e] px-2.5 py-1 whitespace-nowrap">
           Hasta {avgDiscount}% Off
         </span>
       </div>

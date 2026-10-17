@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useFilter } from '../../../context/FilterContext';
+import { useFilter } from '../../../../context/FilterContext';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { getSlugFromCategory } from '../../../utils/slugify';
-import { categories } from '../../../data';
-import CategoryModal from '../../Catalog/CategoryFilter/CategoryModal';
+import { getSlugFromCategory } from '../../../../utils/slugify';
+import { categories } from '../../../../data';
+import CategoryModal from '../../../Catalog/CategoryFilter/CategoryModal';
 import SearchBar from '../SearchBar';
 import MobileHeader from './index';
 

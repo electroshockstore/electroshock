@@ -59,7 +59,7 @@ const FlashSaleCard = ({ product, index }) => {
       <div className="flex flex-1 flex-col gap-3 p-6">
         {/* Índice + ícono */}
         <div className="flex items-center justify-between">
-          <span className="landing-mono text-[12px] font-black tracking-[0.14em] text-[#6f6f6f]">
+          <span className="font-landing text-[12px] font-black tracking-[0.14em] text-[#6f6f6f]">
             0{index + 1}
           </span>
           <Zap
@@ -76,7 +76,7 @@ const FlashSaleCard = ({ product, index }) => {
         </h3>
 
         {product.subtitle && (
-          <p className="landing-mono -mt-1 text-[13px] font-bold leading-snug text-[#3a3a3a]">
+          <p className="font-landing -mt-1 text-[13px] font-bold leading-snug text-[#3a3a3a]">
             {product.subtitle}
           </p>
         )}
@@ -85,7 +85,7 @@ const FlashSaleCard = ({ product, index }) => {
         <div className="mt-auto flex flex-col gap-2 border-t border-[#9e9e9e] pt-4">
           {/* Precio anterior (rojo) + ahorro (verde) */}
           <div className="flex items-center justify-between gap-2">
-            <span className="landing-mono text-[14px] font-bold text-red-600 line-through decoration-red-600 decoration-2">
+            <span className="font-landing text-[14px] font-bold text-red-600 line-through decoration-red-600 decoration-2">
               {formatPrice(originalPrice)}
             </span>
 
@@ -101,7 +101,7 @@ const FlashSaleCard = ({ product, index }) => {
           </span>
 
           {/* Ahorro (verde con indicador) */}
-          <span className="landing-mono flex items-center gap-1.5 text-[12px] font-black uppercase tracking-[0.05em] text-green-700">
+          <span className="font-landing flex items-center gap-1.5 text-[12px] font-black uppercase tracking-[0.05em] text-green-700">
             <span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-600 text-white">
               <Check className="h-2.5 w-2.5" strokeWidth={3.5} aria-hidden="true" />
             </span>

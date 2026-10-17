@@ -14,8 +14,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Share2 } from 'lucide-react';
-import CTAPill from '../../Shared/CTAPill';
-import WhatsAppIcon from '../../Shared/WhatsAppIcon';
+import CTAPill from '../../ui/CTAPill';
+import WhatsAppIcon from '../../ui/WhatsAppIcon';
 import { formatPriceNumber } from '../../../utils/priceFormatter';
 import { trackWhatsAppClick, trackShareProduct } from '../../../utils/analytics';
 

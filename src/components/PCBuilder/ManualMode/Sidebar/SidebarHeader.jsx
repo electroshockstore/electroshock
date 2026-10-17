@@ -21,7 +21,7 @@ const SidebarHeader = ({
   return (
     <div className="flex-shrink-0 bg-[#0e0e0e] p-5 pb-[18px] relative overflow-hidden border-b-[3px] border-[#0e0e0e]">
       {/* Decorative grid */}
-      <div className="absolute inset-0 bg-grid-pattern-white-subtle" />
+<div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:24px_24px]" />
 
       {/* Decorative circle */}
       <div className="absolute -top-10 -right-10 w-[140px] h-[140px] rounded-full mesh-blob-blue-subtle" />
@@ -34,7 +34,7 @@ const SidebarHeader = ({
         <div>
           <div className="flex items-center gap-[7px] mb-1">
             <div 
-              className={`w-2 h-2 ${selectedCount > 0 ? 'bg-[#c8f519] pulse-dot-active' : 'bg-white/25'}`}
+className={`w-2 h-2 ${selectedCount > 0 ? 'bg-[#c8f519] animate-pulse-dot' : 'bg-white/25'}`}
             />
             <span className="pcb-mono text-[9px] font-black tracking-[0.18em] text-[#c8f519]/80 uppercase">
               PC Builder

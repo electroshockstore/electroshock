@@ -8,14 +8,15 @@ const ViewToggleButton = memo(({ viewMode, toggleViewMode }) => {
       <button
         onClick={() => viewMode === 'list' && toggleViewMode()}
         className={`
-          mi-press flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full
-          transition-all duration-200
+          flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full
+          transition-[transform,box-shadow,border-color,background-color,color] duration-[140ms] ease-[ease]
+          active:scale-95 motion-reduce:transition-none motion-reduce:active:transform-none perf-low:transition-none
           ${viewMode === 'grid' 
             ? 'bg-blue-600 text-white shadow-[0_4px_12px_rgba(37,99,235,0.3)] scale-105' 
             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
           }
         `}
-        aria-label="Vista en cuadrícula"
+        aria-label="Vista en cuadr��cula"
       >
         <Grid className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
       </button>
@@ -23,8 +24,9 @@ const ViewToggleButton = memo(({ viewMode, toggleViewMode }) => {
       <button
         onClick={() => viewMode === 'grid' && toggleViewMode()}
         className={`
-          mi-press flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full
-          transition-all duration-200
+          flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full
+          transition-[transform,box-shadow,border-color,background-color,color] duration-[140ms] ease-[ease]
+          active:scale-95 motion-reduce:transition-none motion-reduce:active:transform-none perf-low:transition-none
           ${viewMode === 'list' 
             ? 'bg-blue-600 text-white shadow-[0_4px_12px_rgba(37,99,235,0.3)] scale-105' 
             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'

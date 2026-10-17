@@ -10,7 +10,7 @@ const FloatingBadge = ({ prefix, label, Icon, className }) => (
     </span>
 
     <span className="leading-tight">
-      <span className="landing-mono block text-[8px] font-black uppercase tracking-[0.14em] opacity-90">
+      <span className="font-landing block text-[8px] font-black uppercase tracking-[0.14em] opacity-90">
         {prefix}
       </span>
       <span className="block text-[13px] font-black uppercase tracking-[-0.01em]">

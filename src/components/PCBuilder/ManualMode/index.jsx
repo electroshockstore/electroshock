@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import Header from '../../Shared/Header';
-import { X } from 'lucide-react';
+// AppShell (layouts/AppShell.jsx) provee el Header global.
 
 import CategorySidebar from './CategorySidebar';
 import ProductGrid from './ProductGrid';
@@ -9,11 +8,10 @@ import { usePCBuilder } from '../../../context/PCBuilderContext';
 import { products } from '../../../data';
 import { getCompatibleProducts } from '../../../utils/compatibilityEngine';
 
-const ManualMode = ({ onGoHome }) => {
+const ManualMode = () => {
   const { pcBuild, selectComponent, recommendedWattage, totalWattage, evaluatePSU, removeComponent } = usePCBuilder();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
   
   // Ref para el contenedor con scroll en mobile
   const mobileScrollContainerRef = useRef(null);
@@ -72,14 +70,6 @@ const ManualMode = ({ onGoHome }) => {
 
   return (
     <div className="pcb-light h-screen w-full flex flex-col overflow-clip bg-[#e4e4e4]">
-      <Header 
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onGoHome={onGoHome}
-        hideSearchOnMobile={true}
-      />
-      
-    
       <main className="hidden lg:flex flex-1 w-full overflow-hidden">
         <CategorySidebar 
           selectedCategory={selectedCategory}
@@ -144,7 +134,7 @@ const ManualMode = ({ onGoHome }) => {
                   </svg>
                 </button>
                 <div>
-                  <p className="landing-mono text-[10px] font-black text-[#0e0e0e]/55 uppercase tracking-[0.14em]">
+                  <p className="font-landing text-[10px] font-black text-[#0e0e0e]/55 uppercase tracking-[0.14em]">
                     Paso {['Procesadores', 'Motherboards', 'Memorias RAM', 'Placas de Video', 'Refrigeración', 'Almacenamiento', 'Fuentes', 'Monitores'].indexOf(selectedCategory) + 1} de 8
                   </p>
                   <h2 className="text-lg font-black uppercase tracking-tight text-[#0e0e0e]">{selectedCategory}</h2>
@@ -159,7 +149,7 @@ const ManualMode = ({ onGoHome }) => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <p className="landing-mono text-xs font-bold text-[#0e0e0e] leading-relaxed">
+                    <p className="font-landing text-xs font-bold text-[#0e0e0e] leading-relaxed">
                       <span className="bg-[#c8f519] px-1">Tocá la imagen</span> para ver detalles o el botón <span className="bg-[#c8f519] px-1">"Agregar"</span> para seleccionar
                     </p>
                   </div>

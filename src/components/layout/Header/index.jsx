@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useScrollEffect } from '../../hooks/useScrollEffect';
+import { useScrollEffect } from '../../../hooks/useScrollEffect';
 import ConditionsModal from './ConditionsModal';
 
 import MobileHeaderWrapper from './MobileHeader/MobileHeaderWrapper';

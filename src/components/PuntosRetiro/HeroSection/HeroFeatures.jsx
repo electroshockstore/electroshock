@@ -23,7 +23,7 @@ const HeroFeatures = () => {
           <span className="flex h-6 w-6 items-center justify-center bg-[#0e0e0e] transition-colors group-hover:bg-[#c8f519]">
             <Icon className="h-3.5 w-3.5 text-[#c8f519] transition-colors group-hover:text-[#0e0e0e]" strokeWidth={2.5} />
           </span>
-          <span className="landing-mono text-[11px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] transition-colors group-hover:text-[#c8f519]">
+          <span className="font-landing text-[11px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] transition-colors group-hover:text-[#c8f519]">
             {text}
           </span>
         </span>

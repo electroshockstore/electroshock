@@ -91,7 +91,7 @@ const DesktopCarousel = ({
               <span className="liquid-circle" aria-hidden="true"></span>
 
               {/* Contenido del botón */}
-              <span className="liquid-content">
+<span className="relative flex items-center gap-2 z-[1]">
                 <span className="liquid-icon">
                   <Icon
                     className={`h-4 w-4 md:h-5 md:w-5 ${isSelected ? 'text-white' : iconColor}`}
@@ -100,7 +100,7 @@ const DesktopCarousel = ({
                 </span>
 
                 {/* Texto original que se desliza hacia arriba */}
-                <span className="liquid-text-wrapper">
+<span className="relative block h-[1.25em] leading-[1.25] overflow-hidden">
                   <span className="liquid-text liquid-text-original">
                     {category}
                   </span>

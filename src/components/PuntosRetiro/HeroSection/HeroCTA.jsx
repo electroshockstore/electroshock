@@ -1,4 +1,4 @@
-import OffsetGlowCTA from '../../Shared/OffsetGlowCTA';
+import OffsetGlowCTA from '../../ui/OffsetGlowCTA';
 
 /**
  * CTA + stats del hero. Visible en mobile y desktop (lenguaje claro).
@@ -17,16 +17,16 @@ const HeroCTA = ({ onSeePoints }) => {
       <div className="flex items-stretch gap-4 border-2 border-[#0e0e0e] bg-[#f6f6f6] px-4 py-2 shadow-[4px_4px_0_0_#0e0e0e]">
         <div className="flex flex-col items-center justify-center">
           <span className="landing-pixel text-2xl leading-none tracking-tight text-[#0e0e0e]">2</span>
-          <span className="landing-mono text-[10px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[10px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Puntos
           </span>
         </div>
         <span className="w-px self-stretch bg-[#0e0e0e]/15" aria-hidden="true" />
         <div className="flex flex-col items-center justify-center">
-          <span className="landing-mono text-lg font-black leading-none tracking-tight text-[#0e0e0e]">
+          <span className="font-landing text-lg font-black leading-none tracking-tight text-[#0e0e0e]">
             Coordinar
           </span>
-          <span className="landing-mono text-[10px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[10px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Horarios
           </span>
         </div>

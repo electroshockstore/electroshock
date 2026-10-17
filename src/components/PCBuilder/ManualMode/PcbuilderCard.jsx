@@ -41,7 +41,7 @@ const PCBuilderCard = ({
             {/* ═══════ HEADER BAR ═══════ */}
             <div className="flex items-stretch justify-between bg-black h-9 sm:h-10 shrink-0">
                 <div className="
-                    landing-mono font-mono
+                    font-landing font-mono
                     inline-flex items-center gap-2 px-3 sm:px-4
                     bg-[#c8f500] text-black
                     text-[0.62rem] sm:text-[0.7rem] font-bold tracking-[0.14em] uppercase
@@ -51,7 +51,7 @@ const PCBuilderCard = ({
                 </div>
 
                 <span className="
-                    landing-mono font-mono
+                    font-landing font-mono
                     flex items-center px-3 sm:px-4
                     text-[0.62rem] sm:text-[0.7rem] font-bold tracking-[0.2em] uppercase
                     text-[#c8f500]
@@ -87,7 +87,7 @@ const PCBuilderCard = ({
                     {/* Tag */}
                     <div className="relative z-10">
                         <span className="
-                            landing-mono font-mono inline-block
+                            font-landing font-mono inline-block
                             bg-black text-[#c8f500]
                             px-2.5 py-1
                             text-[0.62rem] sm:text-[0.68rem] font-bold tracking-[0.18em] uppercase
@@ -120,7 +120,7 @@ const PCBuilderCard = ({
 
                         {description && (
                             <p className="
-                                landing-mono font-mono
+                                font-landing font-mono
                                 mt-6 sm:mt-7 max-w-[300px]
                                 border-l-4 border-black pl-3
                                 text-[0.68rem] sm:text-[0.74rem] font-medium
@@ -135,7 +135,7 @@ const PCBuilderCard = ({
                     {/* CTA */}
                     <div className="relative z-10 flex items-center justify-between gap-3">
                         <div className="
-                            landing-mono font-mono
+                            font-landing font-mono
                             inline-flex items-center gap-2.5
                             px-4 py-3
                             bg-[#c8f500] text-black
@@ -196,7 +196,7 @@ const PCBuilderCard = ({
                         aria-hidden="true"
                         className="
                             absolute bottom-2 right-4
-                            landing-mono font-mono font-black leading-none
+                            font-landing font-mono font-black leading-none
                             text-5xl sm:text-6xl text-[#c8f500]
                             pointer-events-none
                         "

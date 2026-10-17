@@ -17,7 +17,7 @@ const ACTION_BTN =
   'group flex items-center gap-2 border border-[#0e0e0e] bg-[#f6f6f6] px-3 py-2 shadow-[3px_3px_0_0_#0e0e0e] transition-all duration-150 hover:-translate-y-px hover:bg-[#0e0e0e] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none';
 
 const ACTION_LABEL =
-  'landing-mono text-[11px] font-black uppercase tracking-[0.1em] text-[#0e0e0e] transition-colors group-hover:text-[#c8f519]';
+  'font-landing text-[11px] font-black uppercase tracking-[0.1em] text-[#0e0e0e] transition-colors group-hover:text-[#c8f519]';
 
 const CatalogNav = ({ onConditionsClick }) => {
   const navigate = useNavigate();
@@ -89,7 +89,7 @@ const CatalogNav = ({ onConditionsClick }) => {
             aria-label="Volver al inicio"
           >
             <Home className="h-4 w-4 text-[#0e0e0e]" strokeWidth={2.75} />
-            <span className="landing-mono text-[11px] font-black uppercase tracking-[0.1em] text-[#0e0e0e]">
+            <span className="font-landing text-[11px] font-black uppercase tracking-[0.1em] text-[#0e0e0e]">
               Inicio
             </span>
           </button>

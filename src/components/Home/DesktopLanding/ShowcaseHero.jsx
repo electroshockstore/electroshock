@@ -62,7 +62,7 @@ const StepCard = ({ title, desc, index }) => {
           {title}
         </span>
         <span
-          className={`landing-mono text-[11px] font-bold leading-snug ${dark ? 'text-[#c8f519]' : 'text-[#404040]'}`}
+          className={`font-landing text-[11px] font-bold leading-snug ${dark ? 'text-[#c8f519]' : 'text-[#404040]'}`}
         >
           {desc}
         </span>
@@ -124,11 +124,11 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
           {/* Cintas superiores: SOLO desktop (mobile tiene su propia barra) */}
           <div className="absolute left-3 right-3 top-3 hidden items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:flex lg:gap-3">
-            <span className="brutal-tape -rotate-2 text-[11px] lg:text-[15px]">
+            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -rotate-2 text-[11px] lg:text-[15px]">
               ⚡ Hardware · Periféricos · Gaming
             </span>
 
-            <span className="brutal-tape brutal-tape-lime hidden rotate-2 text-[15px] lg:inline-flex">
+            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] hidden rotate-2 text-[15px] lg:inline-flex">
               ★ Catálogo virtual
             </span>
           </div>
@@ -165,10 +165,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
           <div className="relative flex w-full flex-col lg:hidden">
             {/* Barra superior: negra a sangre izq + tab lima cortado der */}
             <div className="flex items-start justify-between gap-2 pt-3">
-              <span className="brutal-tape -ml-4 -rotate-1 text-[10px]">
+              <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">
                 ⚡ Hardware · Periféricos · Gaming
               </span>
-              <span className="brutal-tape brutal-tape-lime -mr-5 rotate-1 text-[10px]">
+              <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -mr-5 rotate-1 text-[10px]">
                 ★ Catálogo virtual
               </span>
             </div>
@@ -245,7 +245,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
           {/* Cinta inferior: SOLO desktop */}
           <div className="absolute bottom-3 left-3 right-3 hidden items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:flex lg:gap-3">
-            <span className="brutal-tape brutal-tape-lime -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
+            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
             </span>
 
@@ -315,7 +315,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
             {/* Barra de categorías */}
             <div className="flex h-[52px] items-stretch border-t border-[#9e9e9e] bg-[#f6f6f6]">
-              <span className="landing-mono flex flex-1 items-center justify-center text-[16px] font-black uppercase tracking-[0.04em]">
+              <span className="font-landing flex flex-1 items-center justify-center text-[16px] font-black uppercase tracking-[0.04em]">
                 Categorías:
               </span>
 
@@ -372,7 +372,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
           >
             <span
               className="
-                landing-mono absolute left-4 top-3
+                font-landing absolute left-4 top-3
                 text-[12px] font-black tracking-[0.12em]
                 text-[#858585] transition-colors
                 group-hover:text-[#c8f519]
@@ -404,7 +404,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
             <span
               className="
-                landing-mono relative z-10 max-w-full text-center
+                font-landing relative z-10 max-w-full text-center
                 text-[13px] font-bold leading-snug
                 text-[#404040]
                 transition-colors duration-200

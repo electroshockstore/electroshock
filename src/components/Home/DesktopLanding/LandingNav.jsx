@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import BrandLockup from '../../Header/shared/BrandLockup';
+import BrandLockup from '../../layout/Header/shared/BrandLockup';
 import CategoryFilter from '../../Catalog/CategoryFilter';
 
 const CHAMFER = 28; // tamaño del corte en diagonal (px)

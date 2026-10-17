@@ -16,7 +16,7 @@ const HeroSection = ({ timeLeft }) => {
         <div className="min-w-0 flex-1">
           {/* Badge */}
           <div
-            className="mb-4 inline-flex items-center gap-2 bg-[#c8f519] px-3 py-1.5 landing-mono text-[9px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]"
+            className="mb-4 inline-flex items-center gap-2 bg-[#c8f519] px-3 py-1.5 font-landing text-[9px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]"
             style={{ clipPath: 'polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%)' }}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#0e0e0e] motion-reduce:animate-none animate-pulse" />
@@ -34,7 +34,7 @@ const HeroSection = ({ timeLeft }) => {
         <div className="flex w-full shrink-0 flex-col items-end gap-3 md:w-auto">
           <div className="flex items-center gap-2 self-end">
             <span className="h-1.5 w-1.5 rounded-full bg-[#c8f519] ring-1 ring-[#0e0e0e]/30 motion-reduce:animate-none animate-pulse" />
-            <span className="landing-mono text-[11px] font-black uppercase tracking-[0.28em] text-[#0e0e0e]">
+            <span className="font-landing text-[11px] font-black uppercase tracking-[0.28em] text-[#0e0e0e]">
               Termina en
             </span>
           </div>

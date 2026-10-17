@@ -28,13 +28,13 @@ const HeroTitleDesktop = () => {
           />
 
           {/* Text */}
-          <span className="hero-title-text relative text-[#0e0e0e] px-8 md:px-8 inline-block font-black uppercase tracking-tight">
+<span className="[text-shadow:2px_2px_0_rgba(0,0,0,0.2)] relative text-[#0e0e0e] px-8 md:px-8 inline-block font-black uppercase tracking-tight">
             DÓNDE RETIRO
           </span>
 
           {/* Glow lima (only non-iOS) */}
           {!isIOS && (
-            <span className="hero-marker-glow absolute inset-0 opacity-50 blur-[30px] bg-[#c8f519]" />
+<span className="animate-marker-glow motion-reduce:animate-none absolute inset-0 opacity-50 blur-[30px] bg-[#c8f519]" />
           )}
         </span>
       </div>

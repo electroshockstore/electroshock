@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
-import OffsetGlowCTA from '../../Shared/OffsetGlowCTA';
+import OffsetGlowCTA from '../../ui/OffsetGlowCTA';
 import { ImportantRulesBentoGrid } from '../../PuntosRetiro';
 import { IMPORTANT_RULES } from '../../PuntosRetiro/constants';
 
