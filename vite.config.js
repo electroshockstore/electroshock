@@ -1,8 +1,68 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
+import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // PWA: service worker con autoUpdate (catálogo con precios/stock
+    // cambiantes: siempre contenido fresco, sin prompts al usuario).
+    // Genera manifest.webmanifest + sw.js en dist.
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['robots.txt', 'logotipo_tiny.webp'],
+      manifest: {
+        name: 'ElectroShock - Tecnología y Componentes PC',
+        short_name: 'ElectroShock',
+        description: 'Tu tienda de tecnología en Zona sur Buenos Aires. Componentes PC, gaming, periféricos y hardware.',
+        theme_color: '#0a0a0f',
+        background_color: '#0a0a0f',
+        display: 'standalone',
+        start_url: '/',
+        scope: '/',
+        icons: [
+          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // SPA en GitHub Pages (dominio custom): las navegaciones sirven index.
+        navigateFallback: '/index.html',
+        // Precache = SOLO app-shell (JS/CSS/HTML + iconos PWA). Las 987
+        // imágenes del catálogo (~52MB) NO se precachean: van a caché
+        // runtime (es-images) bajo demanda.
+        globPatterns: [
+          'assets/**/*.{js,css}',
+          'index.html',
+          '*.webmanifest',
+          'pwa-*.png',
+          'maskable-*.png',
+          'robots.txt',
+          'logotipo_tiny.webp',
+        ],
+        // JSON de datos: red primero (precios/stock frescos), caché de respaldo.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/data/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'es-data',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 },
+            },
+          },
+          {
+            urlPattern: ({ request }) => request.destination === 'image',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'es-images',
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   base: '/',
   build: {
     outDir: 'dist',
@@ -43,7 +103,7 @@ export default defineConfig({
           // que no terminen fusionados con pc-builder y se carguen en el
           // critical path de Home/Catálogo.
           if (
-            id.includes('src/components/Header/') ||
+            id.includes('src/components/layout/Header/') ||
             id.includes('src/hooks/useProductSearch') ||
             id.includes('src/hooks/useRecentSearches')
           ) {

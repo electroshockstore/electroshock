@@ -526,8 +526,8 @@
       "model": "ValueRAM",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/valueram",
-      "price": 100000,
-      "stock": 10,
+      "price": 110000,
+      "stock": 8,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
         "/images/ram/KINGSTON_VALUE_DDR8GB.webp"
