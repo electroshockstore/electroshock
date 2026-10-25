@@ -7,7 +7,7 @@
       "model": "Fury Beast",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/gaming",
-      "price": 370000,
+      "price": 500000,
       "stock": 1,
       "realPowerConsumption": "2.5W - 3.2W",
       "images": [
@@ -42,7 +42,7 @@
       "model": "XPG Lancer Blade",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 400000,
+      "price": 490000,
       "stock": 2,
       "realPowerConsumption": "2.5W - 3.2W",
       "images": [
@@ -64,7 +64,7 @@
       "brand": "NETAC",
       "model": "Shadow 2",
       "category": "Memorias RAM",
-      "price": 290000,
+      "price": 350000,
       "stock": 8,
       "realPowerConsumption": "2.2W - 2.8W",
       "images": [
@@ -87,7 +87,7 @@
   "brand": "Neo Forza",
   "model": "Nox RGB 8GB",
   "category": "Memorias RAM",
-  "price": 130000,
+  "price": 120000,
   "stock": 19,
   "sku": "519881",
   "realPowerConsumption": "3W - 5W",
@@ -125,8 +125,8 @@
       "brand": "Neo Forza",
       "model": "NMUD532F82-5200JA10",
       "category": "Memorias RAM",
-      "price": 450000,
-      "stock": 2,
+      "price": 600000,
+      "stock": 1,
       "realPowerConsumption": "2.8W - 3.5W",
       "images": [
         "/images/ram/neo_forza_ddr5.webp"
@@ -146,7 +146,7 @@
       "model": "Premier",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 180000,
+      "price": 200000,
       "stock": 2,
       "realPowerConsumption": "≈ 3W",
       "images": [
@@ -175,7 +175,7 @@
       "brand": "Netac",
       "model": "Basic",
       "category": "Memorias RAM",
-      "price": 140000,
+      "price": 200000,
       "stock": 11,
       "realPowerConsumption": "≈ 3W",
       "images": [
@@ -205,7 +205,7 @@
       "model": "XPG Gammix D35",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 200000,
+      "price": 250000,
       "stock": 5,
       "realPowerConsumption": "3.5W - 4.2W",
       "images": [
@@ -227,7 +227,7 @@
       "model": "Spectrix D35G",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.xpg.com/en/category/memory",
-      "price": 230000,
+      "price": 250000,
       "stock": 1,
       "realPowerConsumption": "4.0W - 5.0W",
       "images": [
@@ -250,7 +250,7 @@
       "model": "Spectrix D35",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.xpg.com/en/category/memory",
-      "price": 230000,
+      "price": 250000,
       "stock": 2,
       "realPowerConsumption": "4.0W - 5.0W",
       "images": [
@@ -273,7 +273,7 @@
       "model": "XPG Gammix D35",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 115000,
+      "price": 130000,
       "stock": 8,
       "realPowerConsumption": "3.5W - 4.2W",
       "images": [
@@ -315,7 +315,7 @@
       "model": "Fury Beast",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/gaming",
-      "price": 130000,
+      "price": 180000,
       "stock": 7,
       "realPowerConsumption": "3.5W - 4.2W",
       "images": [
@@ -358,7 +358,7 @@
       "model": "Fury Beast RGB",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/gaming",
-      "price": 150000,
+      "price": 200000,
       "stock": 1,
       "realPowerConsumption": "4.0W - 5.0W",
       "images": [
@@ -401,7 +401,7 @@
       "brand": "NETAC",
       "model": "Shadow",
       "category": "Memorias RAM",
-      "price": 180000,
+      "price": 170000,
       "stock": 11,
       "realPowerConsumption": "3.4W - 4.0W",
       "images": [
@@ -422,7 +422,7 @@
       "model": "Fury",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.hyperxgaming.com/latam/products/",
-      "price": 160000,
+      "price": 150000,
       "stock": 3,
       "realPowerConsumption": "2.8W - 3.2W",
       "images": [
@@ -443,8 +443,8 @@
       "brand": "Lexar",
       "model": "LD4AU016G",
       "category": "Memorias RAM",
-      "price": 170000,
-      "stock": 12,
+      "price": 200000,
+      "stock": 10,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
         "/images/ram/adata16g_ddr4.webp"
@@ -463,7 +463,7 @@
       "brand": "Patriot",
       "model": "Signature",
       "category": "Memorias RAM",
-      "price": 190000,
+      "price": 220000,
       "stock": 5,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
@@ -484,7 +484,7 @@
       "model": "Premier",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 170000,
+      "price": 240000,
       "stock": 5,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
@@ -505,7 +505,7 @@
       "model": "Premier",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 50000,
+      "price": 60000,
       "stock": 3,
       "realPowerConsumption": "1.2W - 1.8W",
       "images": [
@@ -526,7 +526,7 @@
       "model": "ValueRAM",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/valueram",
-      "price": 110000,
+      "price": 130000,
       "stock": 8,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
@@ -565,7 +565,7 @@
       "model": "Basic DDR4 SODIMM",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.netac.com/",
-      "price": 190000,
+      "price": 210000,
       "stock": 11,
       "realPowerConsumption": "2.5W - 3.0W",
       "images": [
@@ -610,7 +610,7 @@
       "model": "Premier",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/",
-      "price": 230000,
+      "price": 250000,
       "stock": 4,
       "realPowerConsumption": "2.5W - 3.0W",
       "images": [
@@ -653,7 +653,7 @@
       "model": "Premier",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 40000,
+      "price": 50000,
       "stock": 2,
       "realPowerConsumption": "3.0W - 4.5W",
       "images": [
@@ -674,7 +674,7 @@
       "model": "Basic",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.netac.com/",
-      "price": 250000,
+      "price": 400000,
       "stock": 5,
       "realPowerConsumption": "2.5W - 3.0W",
       "images": [
@@ -711,7 +711,7 @@
       "model": "XPG Hunter",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.xpg.com/en/category/memory",
-      "price": 95000,
+      "price": 105000,
       "stock": 4,
       "realPowerConsumption": "3.2W - 3.8W",
       "images": [
@@ -747,7 +747,7 @@
       "brand": "Aimerican",
       "model": "DDR4 16GB",
       "category": "Memorias RAM",
-      "price": 140000,
+      "price": 160000,
       "stock": 4,
       "sku": "AiMERICAN-DDR4-16GB",
       "realPowerConsumption": "2.8W - 3.4W",
@@ -779,7 +779,7 @@
       "brand": "ADATA XPG",
       "model": "Lancer Blade",
       "category": "Memorias RAM",
-      "price": 400000,
+      "price": 500000,
       "stock": 2,
       "powerConsumption": 5,
       "realPowerConsumption": "3W-5W por módulo",
@@ -820,7 +820,7 @@
   "brand": "ADATA",
   "model": "AD5S560016G-S",
   "category": "Memorias RAM",
-  "price": 350000,
+  "price": 400000,
   "stock": 2,
   "powerConsumption": 3,
   "realPowerConsumption": "1.1W-3W por módulo",
@@ -863,7 +863,7 @@
       "model": "Fury",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.hyperxgaming.com/latam/products/",
-      "price": 90000,
+      "price": 100000,
       "stock": 2,
       "realPowerConsumption": "2.8W - 3.2W",
       "images": [
@@ -885,7 +885,7 @@
       "brand": "Aimerican",
       "model": "DDR4 8GB",
       "category": "Memorias RAM",
-      "price": 90000,
+      "price": 100000,
       "stock": 3,
       "sku": "AiMERICAN-DDR4-16GB",
       "realPowerConsumption": "2.8W - 3.4W",
@@ -917,7 +917,7 @@
   "brand": "Mushkin",
   "model": "MRA5S560LKKD16G",
   "category": "Memorias RAM",
-  "price": 250000,
+  "price": 300000,
   "stock": 3,
   "realPowerConsumption": "1.1V Operating Voltage",
   "manufacturerUrl": "https://mushkin.com",
