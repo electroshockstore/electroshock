@@ -1,6 +1,113 @@
 {
   "products": [
-    {
+    
+    
+    
+{
+  "id": 1299,
+  "name": "Notebook HP ProBook 450 G8 Usada i5-1135G7 8GB RAM 500GB SSD NVMe + Cargador Original",
+  "brand": "HP",
+  "model": "ProBook 450 G8",
+  "category": "Portátiles",
+  "manufacturerUrl": "https://www.hp.com/ar-es/",
+  "price": 600000,
+  "stock": 1,
+  "isUsed": true,
+ "images": [
+  "/images/portatiles/hp_probook_450g8/hp_probook.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_top.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_side2.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_side.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_detail.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_charger.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_board.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_back3.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_back2.jpeg",
+  "/images/portatiles/hp_probook_450g8/hp_probook_back.jpeg"
+],
+  "description": "Notebook HP ProBook 450 G8 usada, equipada con procesador Intel Core i5 de 11va generación, 8GB de memoria RAM DDR4 y almacenamiento SSD NVMe de 500GB. Pantalla de 15.6 pulgadas. Incluye cargador original HP. Equipo usado. Consultar estado estético, funcionamiento de batería y detalles de conservación.",
+  "specifications": {
+    "producto": "Notebook HP ProBook 450 G8",
+    "modelo": "450 G8",
+    "estado": "Usada",
+    "sistemaOperativo": null,
+    "procesador": {
+      "marca": "Intel",
+      "serie": "Core i5",
+      "modelo": "1135G7",
+      "generacion": "11va generación",
+      "nucleos": 4,
+      "hilos": 8,
+      "frecuenciaBase": "2.40 GHz",
+      "frecuenciaMaxima": "4.20 GHz",
+      "cache": "8 MB Intel Smart Cache",
+      "consumo": "15 W"
+    },
+    "memoriaRam": {
+      "capacidadTotal": "8 GB",
+      "tipo": "DDR4",
+      "frecuencia": "3200 MHz",
+      "configuracion": null,
+      "ranuras": 2
+    },
+    "almacenamiento": {
+      "tipo": "SSD PCIe NVMe M.2",
+      "capacidad": "500 GB",
+      "interfaz": "PCIe NVMe"
+    },
+    "pantalla": {
+      "tamaño": "15.6 pulgadas",
+      "resolucion": "1920 x 1080 Full HD",
+      "tipoPantalla": null,
+      "acabado": "Antirreflejo"
+    },
+    "graficos": {
+      "tipo": "Integrados",
+      "modelo": "Intel Iris Xe Graphics",
+      "observacion": "La denominación y rendimiento gráfico pueden variar según la configuración de memoria RAM."
+    },
+    "conectividad": {
+      "wifi": "Wi-Fi 6 (según configuración)",
+      "bluetooth": null,
+      "ethernet": true
+    },
+    "puertos": {
+      "hdmi": true,
+      "usbTypeC": true,
+      "usbTypeA": "3 puertos USB-A",
+      "jackAudio": true,
+      "ethernet": true,
+      "lectorSD": null
+    },
+    "multimedia": {
+      "camaraWeb": "Cámara HD integrada",
+      "microfono": true,
+      "parlantes": "Altavoces estéreo integrados"
+    },
+    "teclado": {
+      "tipo": "Teclado completo con teclado numérico",
+      "retroiluminado": null
+    },
+    "bateria": {
+      "capacidad": null,
+      "tipo": "Ion-litio",
+      "autonomiaEstimada": null,
+      "estado": "A verificar"
+    },
+    "dimensionesYPeso": {
+      "anchoMm": 359.4,
+      "profundidadMm": 233.9,
+      "altoMm": 19.9,
+      "pesoKg": 1.74
+    },
+    "colorApariencia": null,
+    "accesorios": [
+      "Cargador original HP"
+    ]
+  }
+}
+,
+    {  
       "id": 1300,
       "name": "Notebook HP Pavilion 15 Ryzen 7 3700U, 16GB 500gb nvme- SIN BATERIA",
       "brand": "HP",
