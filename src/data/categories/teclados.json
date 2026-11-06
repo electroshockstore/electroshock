@@ -339,7 +339,8 @@
       "sku": "RED-KUMARA",
       "description": "Teclado mecánico TKL (87 teclas) RGB con switches Outemu Red y placa metálica",
       "images": [
-        "/images/teclados/RG_kumara.webp",
+          "/images/teclados/RG_kumara.webp",
+        "/images/teclados/RG_kumara2.webp",
         "/images/teclados/RG_kumara_side.webp",
         "/images/teclados/RG_kumara_side2.webp",
         "/images/teclados/RG_kumara_specs.webp"

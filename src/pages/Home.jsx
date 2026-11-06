@@ -9,6 +9,7 @@ import CircuitPattern from '../components/Home/DesktopLanding/CircuitPattern';
 // (cada una es responsive por dentro: se apilan bajo lg).
 import ShowcaseHero from '../components/Home/DesktopLanding/ShowcaseHero';
 import ComboEntregaSection from '../components/Home/DesktopLanding/ComboEntregaSection';
+import MayoristaSection from '../components/Home/DesktopLanding/MayoristaSection';
 import { HotSaleSection } from '../components/Home/FlashSale';
 
 import { useFilter } from '../context/FilterContext';
@@ -146,6 +147,13 @@ const Home = () => {
             {/* Grilla tenue (mismo patrón que la card de retiro) */}
             <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
             <ComboEntregaSection />
+          </div>
+
+          {/* Mayorista — MISMA sección del desktop (packs de 3) */}
+          <div className={`relative lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Grilla tenue (mismo patrón que la card de retiro) */}
+            <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+            <MayoristaSection />
           </div>
 
         </div>

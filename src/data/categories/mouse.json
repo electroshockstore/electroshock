@@ -40,7 +40,7 @@
       "category": "Mouse",
       "manufacturerUrl": "https://www.logitech.com/es-roam/products/",
       "price": 25000,
-      "stock": 33,
+      "stock": 25,
       "images": [
         "/images/mouse/logitech_g203_mouse.webp",
         "/images/mouse/logitech_g203_mouse_specs1.webp",
@@ -375,50 +375,7 @@
         "funciones": "Config DPI, Botones, RGB, Perfiles"
       }
     },
-    {
-      "id": 509,
-      "name": "Redragon Griffin M607 RGB Blanco Alambrico Usb",
-      "brand": "Redragon",
-      "model": "Griffin M607",
-      "category": "Mouse",
-      "manufacturerUrl": "https://www.redragonzone.com/collections/",
-      "price": 15000,
-      "stock": 1,
-      "images": [
-        "/images/mouse/rg_griffin.webp",
-        "/images/mouse/rg_griffin_side.webp",
-        "/images/mouse/rg_griffin_side2.webp",
-        "/images/mouse/rg_griffin_side3.webp"
-      ],
-      "description": "Mouse gamer cableado Redragon Griffin M607 RGB con sensor óptico Pixart P3212 hasta 7200 DPI",
-      "specifications": {
-        "Marca": "Redragon",
-        "Modelo": "Griffin",
-        "Modelo alfanumérico": "M607",
-        "tipoMemoriaRAM": "Mouse gamer cableado",
-        "tipoConectividad": "Alámbrico",
-        "Sensor": "Óptico",
-        "modeloSensor": "Pixart P3212",
-        "dpiMinimo": "600",
-        "DPI máximo": "7200",
-        "rangoDPI": "600-7200 DPI configurables",
-        "cantidadBotones": "8",
-        "botonesProgramables": "7",
-        "pollingRate": "125 Hz / 1000 Hz",
-        "switches": "Omron / Huano",
-        "durabilidadClics": "10-20 millones",
-        "rgb": "Sí",
-        "tipoRGB": "RGB Chroma configurable por software",
-        "agarreRecomendado": "Palm / Claw",
-        "orientacion": "Diestro",
-        "peso": "107-151 g",
-        "dimensiones": "127 x 81 x 41 mm",
-        "softwareConfiguracion": "Windows (software para macros, DPI y RGB)",
-        "Compatibilidad": "Windows 10, 8, 7, Vista, XP (limitado en macOS/Linux)",
-        "materialPatines": "TEFLON para deslizamiento suave",
-        "TDP": "≈ 1-2 W"
-      }
-    },
+    
     {
       "id": 510,
       "name": "Logitech M170 Rojo Inalámbrico",
@@ -664,7 +621,7 @@
       "category": "Mouse",
       "manufacturerUrl": "https://www.logitech.com/es-roam/products/",
       "price": 10000,
-      "stock": 15,
+      "stock": 2,
       "sku": "LOGI-M170",
       "description": "Mouse inalámbrico Logitech M170 con receptor USB 2.4 GHz, sensor óptico 1000 DPI y hasta 12 meses de autonomía",
       "images": [
@@ -699,7 +656,7 @@
       "category": "Mouse",
       "manufacturerUrl": "https://www.logitech.com/es-roam/products/",
       "price": 10000,
-      "stock": 7,
+      "stock": 3,
       "sku": "LOGI-M190",
       "description": "Mouse inalámbrico Logitech M190 tamaño completo con diseño ergonómico, sensor óptico 1000 DPI y hasta 18 meses de autonomía",
       "images": [

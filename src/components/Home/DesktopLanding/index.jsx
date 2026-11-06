@@ -4,6 +4,7 @@ import LandingLayout from './LandingLayout';
 import ShowcaseHero from './ShowcaseHero';
 import ComboEntregaSection from './ComboEntregaSection';
 import FlashSaleSection from './FlashSaleSection';
+import MayoristaSection from './MayoristaSection';
 import { useLandingEnabled } from './useLandingMotion';
 
 const DesktopLanding = ({ onCategoryClick, onBuilder, flashSale }) => {
@@ -31,6 +32,8 @@ const DesktopLanding = ({ onCategoryClick, onBuilder, flashSale }) => {
             onNavigate={flashSale.onNavigate}
           />
         )}
+
+        <MayoristaSection />
       </LandingLayout>
 
       <ConditionsModal
