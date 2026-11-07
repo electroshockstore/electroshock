@@ -4,7 +4,9 @@ import { TickerBanner } from '../FlashSale';
 import MotionReveal from '../../ui/MotionReveal';
 import { formatPrice } from '../../../utils/formatPrice';
 import { useMayoristaProducts } from '../../../hooks/useMayoristaProducts';
+import { getPackPricing } from '../../../utils/packPricing';
 import FlashSaleCard from './FlashSaleCard';
+import FlashSaleProduct from '../FlashSale/FlashSaleProduct';
 
 const DIGIT_FONT = "'Orbitron', 'Chakra Petch', ui-sans-serif, system-ui, sans-serif";
 
@@ -20,25 +22,25 @@ const TRUST = [
 ];
 
 const PackSummary = ({ packSize, discountAmount }) => (
-  <div className="flex flex-col items-start gap-4 lg:items-end">
+  <div className="flex items-stretch justify-between gap-3 border border-[#0e0e0e] bg-[#f6f6f6] px-3 py-2.5 lg:flex-col lg:items-end lg:justify-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0">
     {/* Etiqueta + ícono */}
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-2">
       <Package
-        className="h-6 w-6 shrink-0 text-[#0e0e0e]"
+        className="h-5 w-5 shrink-0 text-[#0e0e0e] lg:h-6 lg:w-6"
         strokeWidth={2.25}
         aria-hidden="true"
       />
 
-      <span className="font-landing text-[12px] font-black uppercase tracking-[0.28em] text-[#0e0e0e]">
+      <span className="font-landing text-[9px] font-black uppercase leading-tight tracking-[0.08em] text-[#0e0e0e] lg:text-[12px] lg:tracking-[0.28em]">
         Compra por cantidad
       </span>
     </div>
 
     {/* Pack + descuento por unidad */}
-    <div className="flex items-end gap-3">
-      <div className="flash-timer-tile flex h-[76px] w-[76px] items-center justify-center">
+    <div className="flex items-center gap-2.5 lg:items-end lg:gap-3">
+      <div className="flash-timer-tile flex h-[54px] w-[54px] shrink-0 items-center justify-center lg:h-[76px] lg:w-[76px]">
         <span
-          className="relative z-10 font-black leading-none text-white text-[34px]"
+          className="relative z-10 font-black leading-none text-white text-[24px] lg:text-[34px]"
           style={{
             fontFamily: DIGIT_FONT,
             textShadow: '0 0 12px rgba(200,245,25,0.45)',
@@ -48,12 +50,12 @@ const PackSummary = ({ packSize, discountAmount }) => (
         </span>
       </div>
 
-      <div className="flex flex-col items-start gap-1 pb-1 lg:items-end">
-        <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]">
+      <div className="flex flex-col items-start gap-1 lg:items-end lg:pb-1">
+        <span className="whitespace-nowrap font-landing text-[9px] font-black uppercase tracking-[0.16em] text-[#0e0e0e] lg:text-[11px] lg:tracking-[0.18em]">
           Unidades iguales
         </span>
 
-        <span className="border border-[#0e0e0e] bg-[#c8f519] px-2 py-0.5 font-mono text-[11px] font-black uppercase tracking-[0.06em] text-[#0e0e0e]">
+        <span className="whitespace-nowrap border border-[#0e0e0e] bg-[#c8f519] px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] lg:text-[11px]">
           -{formatPrice(discountAmount)} c/u
         </span>
       </div>
@@ -64,6 +66,59 @@ const PackSummary = ({ packSize, discountAmount }) => (
 PackSummary.propTypes = {
   packSize: PropTypes.number.isRequired,
   discountAmount: PropTypes.number.isRequired,
+};
+
+/**
+ * PackProduct — card de pack con el mismo componente visual que Ofertas
+ * Relámpago (FlashSaleProduct), alimentado con los totales del pack y el
+ * descuento fijo por unidad.
+ */
+const PackProduct = ({ product, index, packSize, horizontal = false }) => {
+  const { unitDiscounted, originalPrice, discountedPrice, savings } =
+    getPackPricing({
+      price: product.price,
+      fixedDiscount: product.fixedDiscount,
+      packSize,
+    });
+
+  const compactPrice = (value) => formatPrice(value).replace(/\s+/g, '');
+
+  return (
+    <FlashSaleProduct
+      product={product}
+      index={index}
+      discountPercentage={0}
+      originalPrice={originalPrice}
+      discountedPrice={discountedPrice}
+      savings={savings}
+      isLowStock={false}
+      horizontal={horizontal}
+      packSize={packSize}
+      fixedDiscount={product.fixedDiscount}
+      unitPriceLabel={`${compactPrice(unitDiscounted)} c/u`}
+    />
+  );
+};
+
+PackProduct.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+    images: PropTypes.arrayOf(PropTypes.string),
+    fixedDiscount: PropTypes.number.isRequired,
+  }).isRequired,
+  index: PropTypes.number.isRequired,
+  packSize: PropTypes.number.isRequired,
+  horizontal: PropTypes.bool,
+};
+
+const chunk = (items, size) => {
+  const groups = [];
+  for (let i = 0; i < items.length; i += size) {
+    groups.push(items.slice(i, i + size));
+  }
+  return groups;
 };
 
 /**
@@ -101,36 +156,36 @@ const MayoristaSection = () => {
             ))}
           </div>
 
-          <div className="relative z-10 flex flex-col gap-8 px-4 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div className="relative z-10 flex flex-col gap-5 px-4 py-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8 lg:py-10">
             {/* Título + badges */}
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4 lg:gap-5">
               <div className="flex items-center gap-3">
                 <span className="hero-square" aria-hidden="true" />
-                <span className="font-landing bg-[#f6f6f6]/95 px-4 py-1.5 text-[13px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] backdrop-blur-[2px]">
+                <span className="font-landing bg-[#f6f6f6]/95 px-3 py-1 text-[11px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] backdrop-blur-[2px] lg:px-4 lg:py-1.5 lg:text-[13px]">
                   Mayorista · Pack de {config.packSize} unidades
                 </span>
               </div>
 
-              <h2 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.4rem,5vw,4.75rem)]">
+              <h2 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2rem,8.5vw,2.9rem)] lg:text-[clamp(2.4rem,5vw,4.75rem)]">
                 Venta <span className="flash-title-glow">mayorista</span>
               </h2>
 
-              <div className="flex flex-wrap items-center gap-6 border-t border-[#9e9e9e] pt-5">
+              <div className="grid grid-cols-2 gap-2 border-t border-[#9e9e9e] pt-4 lg:flex lg:flex-wrap lg:items-center lg:gap-6 lg:pt-5">
                 {TRUST.map(({ icon: Icon, text }) => (
                   <div
                     key={text}
-                    className="group/trust flex items-center gap-2.5"
+                    className="group/trust flex items-center gap-2 lg:gap-2.5"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#9e9e9e] bg-[#f6f6f6] text-[#0e0e0e] transition-colors duration-200 group-hover/trust:bg-[#0e0e0e] group-hover/trust:text-[#c8f519]">
-                      <Icon className="h-4 w-4" strokeWidth={2.25} />
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#9e9e9e] bg-[#f6f6f6] text-[#0e0e0e] transition-colors duration-200 group-hover/trust:bg-[#0e0e0e] group-hover/trust:text-[#c8f519] lg:h-9 lg:w-9">
+                      <Icon className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={2.25} />
                     </span>
-                    <span className="font-landing text-[12px] font-black uppercase leading-[1.4] tracking-[0.08em] text-[#0e0e0e]">
+                    <span className="font-landing text-[10px] font-black uppercase leading-[1.25] tracking-[0.06em] text-[#0e0e0e] lg:text-[12px] lg:leading-[1.4] lg:tracking-[0.08em]">
                       {text}
                     </span>
                   </div>
                 ))}
 
-                <span className="ml-auto flex items-center gap-2 border border-[#0e0e0e] bg-[#c8f519] px-3 py-1.5 font-mono text-[12px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] transition-transform duration-200 hover:scale-105">
+                <span className="ml-auto hidden items-center gap-2 border border-[#0e0e0e] bg-[#c8f519] px-3 py-1.5 font-mono text-[12px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] transition-transform duration-200 hover:scale-105 lg:flex">
                   Pack x{config.packSize} · -{formatPrice(discountAmount)} c/u
                 </span>
               </div>
@@ -144,22 +199,57 @@ const MayoristaSection = () => {
           </div>
         </div>
 
-        {/* Grilla de packs: apilada en mobile, fila en desktop */}
-        <div className="flex flex-col items-center gap-6 p-4 lg:flex-row lg:justify-center lg:gap-0 lg:p-8">
-          {products.slice(0, 3).map((product, index) => (
-            <MotionReveal
-              key={product.id}
-              animation="slide-up"
-              delay={index * 0.1}
-              className="w-full max-w-[420px] flex-1"
+        {/* Mobile/tablet — misma distribución que Ofertas Relámpago:
+            2 cards verticales + 1 horizontal por grupo de 3 */}
+        <div className="-mx-4 px-3 py-4 pb-8 sm:mx-0 sm:p-6 lg:hidden">
+          {chunk(products, 3).map((group, groupIndex) => (
+            <div key={group[0].id} className={groupIndex > 0 ? 'mt-2.5' : ''}>
+              <div className="mb-2.5 grid grid-cols-2 gap-2.5">
+                {group.slice(0, 2).map((product, index) => (
+                  <PackProduct
+                    key={product.id}
+                    product={product}
+                    index={groupIndex * 3 + index}
+                    packSize={config.packSize}
+                  />
+                ))}
+              </div>
+
+              {group[2] && (
+                <PackProduct
+                  product={group[2]}
+                  index={groupIndex * 3 + 2}
+                  packSize={config.packSize}
+                  horizontal
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop: filas de packs */}
+        <div className="hidden p-8 lg:block">
+          {chunk(products, 3).map((group, groupIndex) => (
+            <div
+              key={group[0].id}
+              className={`flex items-stretch justify-center ${groupIndex > 0 ? 'mt-6' : ''}`}
             >
-              <FlashSaleCard
-                product={product}
-                index={index}
-                packSize={config.packSize}
-                fixedDiscount={product.fixedDiscount}
-              />
-            </MotionReveal>
+              {group.map((product, index) => (
+                <MotionReveal
+                  key={product.id}
+                  animation="slide-up"
+                  delay={index * 0.1}
+                  className="w-full max-w-[420px] flex-1"
+                >
+                  <FlashSaleCard
+                    product={product}
+                    index={groupIndex * 3 + index}
+                    packSize={config.packSize}
+                    fixedDiscount={product.fixedDiscount}
+                  />
+                </MotionReveal>
+              ))}
+            </div>
           ))}
         </div>
       </div>

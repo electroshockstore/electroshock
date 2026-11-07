@@ -10,7 +10,7 @@ import FlashSaleWhatsAppButton from './FlashSaleWhatsAppButton';
  *   · descuento + ahorro      → VERDE
  *   · precio final            → tinta (protagonista)
  */
-const PriceBlock = ({ originalPrice, discountedPrice, savings, compact = false }) => (
+const PriceBlock = ({ originalPrice, discountedPrice, savings, compact = false, unitLabel = null }) => (
   <div className={`flex flex-col gap-1 ${compact ? '' : 'mt-auto'}`}>
     <div className="flex items-center justify-between gap-1.5">
       <span className="font-landing text-[10px] font-bold text-[#dc2626] line-through decoration-[#dc2626] decoration-2">
@@ -24,6 +24,12 @@ const PriceBlock = ({ originalPrice, discountedPrice, savings, compact = false }
     <span className={`font-landing font-black text-[#0e0e0e] tracking-tight leading-none ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
       {formatPrice(discountedPrice)}
     </span>
+
+    {unitLabel && (
+      <span className="font-mono text-[9px] font-bold uppercase tracking-[0.02em] text-[#6f6f6f]">
+        {unitLabel}
+      </span>
+    )}
 
     <div className="flex items-center gap-1">
       <Check className="h-3 w-3 shrink-0 text-[#16a34a]" strokeWidth={3} />
@@ -39,27 +45,44 @@ PriceBlock.propTypes = {
   discountedPrice: PropTypes.number.isRequired,
   savings: PropTypes.number.isRequired,
   compact: PropTypes.bool,
+  unitLabel: PropTypes.string,
 };
 
-const MediaBadges = ({ discountPercentage, product, isLowStock }) => (
+const MediaBadges = ({
+  discountPercentage,
+  fixedDiscount = null,
+  packSize = 1,
+  product,
+  isLowStock,
+}) => (
   <>
     <span className="absolute right-2 top-2 z-10 border border-[#0e0e0e] bg-[#0e0e0e] px-2 py-0.5">
       <span className="flash-shine block font-landing text-xs font-black tracking-tight text-[#c8f519]">
-        -{discountPercentage}%
+        {fixedDiscount != null
+          ? `-${formatPrice(fixedDiscount)}`
+          : `-${discountPercentage}%`}
       </span>
     </span>
 
-    {isLowStock && (
+    {packSize > 1 ? (
       <span className="absolute left-2 top-2 z-10 flex items-center gap-1 border border-[#0e0e0e] bg-[#c8f519] font-landing text-[9px] font-black px-2 py-0.5 uppercase tracking-wide text-[#0e0e0e]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#0e0e0e] motion-reduce:animate-none animate-pulse" />
-        ¡{product.stock}!
+        Pack x{packSize}
       </span>
+    ) : (
+      isLowStock && (
+        <span className="absolute left-2 top-2 z-10 flex items-center gap-1 border border-[#0e0e0e] bg-[#c8f519] font-landing text-[9px] font-black px-2 py-0.5 uppercase tracking-wide text-[#0e0e0e]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0e0e0e] motion-reduce:animate-none animate-pulse" />
+          ¡{product.stock}!
+        </span>
+      )
     )}
   </>
 );
 
 MediaBadges.propTypes = {
-  discountPercentage: PropTypes.number.isRequired,
+  discountPercentage: PropTypes.number,
+  fixedDiscount: PropTypes.number,
+  packSize: PropTypes.number,
   product: PropTypes.shape({ stock: PropTypes.number }),
   isLowStock: PropTypes.bool.isRequired,
 };
@@ -78,6 +101,9 @@ const FlashSaleProduct = ({
   savings,
   isLowStock,
   horizontal = false,
+  packSize = 1,
+  fixedDiscount = null,
+  unitPriceLabel = null,
 }) => {
   const [hovered, setHovered] = useState(false);
 
@@ -104,7 +130,13 @@ const FlashSaleProduct = ({
             loading="lazy"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
-          <MediaBadges discountPercentage={discountPercentage} product={product} isLowStock={isLowStock} />
+          <MediaBadges
+            discountPercentage={discountPercentage}
+            fixedDiscount={fixedDiscount}
+            packSize={packSize}
+            product={product}
+            isLowStock={isLowStock}
+          />
         </div>
 
         {/* Info al costado */}
@@ -117,10 +149,16 @@ const FlashSaleProduct = ({
             originalPrice={originalPrice}
             discountedPrice={discountedPrice}
             savings={savings}
+            unitLabel={unitPriceLabel}
           />
 
           <div className="mt-auto pt-1">
-            <FlashSaleWhatsAppButton product={product} discountPercentage={discountPercentage} />
+            <FlashSaleWhatsAppButton
+              product={product}
+              discountPercentage={discountPercentage}
+              packSize={packSize}
+              fixedDiscount={fixedDiscount}
+            />
           </div>
         </div>
       </div>
@@ -144,7 +182,13 @@ const FlashSaleProduct = ({
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
         </div>
-        <MediaBadges discountPercentage={discountPercentage} product={product} isLowStock={isLowStock} />
+        <MediaBadges
+          discountPercentage={discountPercentage}
+          fixedDiscount={fixedDiscount}
+          packSize={packSize}
+          product={product}
+          isLowStock={isLowStock}
+        />
       </div>
 
       {/* Body */}
@@ -157,11 +201,17 @@ const FlashSaleProduct = ({
           originalPrice={originalPrice}
           discountedPrice={discountedPrice}
           savings={savings}
+          unitLabel={unitPriceLabel}
         />
 
         <div className="mt-1 h-px w-full bg-[#0e0e0e]/10" />
 
-        <FlashSaleWhatsAppButton product={product} discountPercentage={discountPercentage} />
+        <FlashSaleWhatsAppButton
+          product={product}
+          discountPercentage={discountPercentage}
+          packSize={packSize}
+          fixedDiscount={fixedDiscount}
+        />
       </div>
     </div>
   );
@@ -182,6 +232,9 @@ FlashSaleProduct.propTypes = {
   savings: PropTypes.number.isRequired,
   isLowStock: PropTypes.bool.isRequired,
   horizontal: PropTypes.bool,
+  packSize: PropTypes.number,
+  fixedDiscount: PropTypes.number,
+  unitPriceLabel: PropTypes.string,
 };
 
 export default FlashSaleProduct;
