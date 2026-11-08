@@ -37,7 +37,7 @@ export const flashSaleConfig = {
   
   // Productos en oferta con sus descuentos individuales y stock
   products: [
-    { id: 228, discountPercentage: 5, stock: 5 },  // ssd netac  960- 5 unidades
+    { id: 228, discountPercentage: 5, stock: 1 },  // ssd netac  960- 5 unidades
     { id: 704, discountPercentage: 10, stock: 10 },  // Producto 704 - 10% OFF - 5 unidades
     { id: 806, discountPercentage: 16.50, stock: 2 }   // Producto 414 - 10% OFF - 2 unidades
   ],
