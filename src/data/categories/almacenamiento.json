@@ -171,29 +171,7 @@
         "capacidadTotal": "960 GB"
       }
     },
-    {
-      "id": 208,
-      "name": "SanDisk SSD Plus M.2 NVMe 1TB PCIe Gen3x4",
-      "brand": "SanDisk",
-      "model": "SSD Plus M.2 NVMe",
-      "category": "Almacenamiento",
-      "price": 230000,
-      "stock": 1,
-      "sku": "SANDISK-1TB-PLUS",
-      "description": "SSD M.2 NVMe PCIe Gen3 x4 de 1TB, alta resistencia mecánica",
-      "manufacturerUrl": "https://www.westerndigital.com/es-la/products/internal-drives/sandisk-ssd-plus-sata-iii-ssd",
-      "images": [
-        "/images/almacenamiento/sandisk_ssdplus1tb.webp",
-        "/images/almacenamiento/sandisk_ssdplus1tb_side.webp"
-      ],
-      "specifications": {
-        "capacidadTotal": "1 TB",
-        "Interfaz": "PCIe Gen3 x4 NVMe",
-        "formato": "M.2 2280",
-        "Chip": "Sandisk",
-        "Memoria": "3D NAND"
-      }
-    },
+    
     {
       "id": 209,
       "name": "Kingston NV2 250GB, M.2 NVMe PCIe Generacion 4.0",
