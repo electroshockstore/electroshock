@@ -464,7 +464,7 @@
       "model": "Signature",
       "category": "Memorias RAM",
       "price": 220000,
-      "stock": 5,
+      "stock": 4,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
         "/images/ram/patriot_signature_ddr416.webp"
