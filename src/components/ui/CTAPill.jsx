@@ -1,59 +1,79 @@
 import { ArrowRight } from 'lucide-react';
 
-/**
- * CTAPill — CTA estilo pill Apple: etiqueta + círculo de acción con flecha.
- *
- * Patrón único para todo CTA con icono/flecha de la app. El hover desplaza
- * la flecha y el press escala la pill (ver `.cta-pill` en Index.css).
- * La tipografía se hereda/pasa por `className`; los colores por `variant`.
- *
- * @param {React.ReactNode} label - Texto principal (o bloque).
- * @param {React.ReactNode} [caption] - Línea pequeña sobre el label.
- * @param {React.ReactNode} [prefix] - Icono a la izquierda del texto.
- * @param {React.ReactNode} [suffix] - Contenido extra antes del círculo.
- * @param {string} [labelClassName] - Clases extra para el bloque de texto.
- * @param {React.ReactNode} [circleIcon] - Icono del círculo (default flecha).
- * @param {string} [circleClassName] - Clases extra para el círculo.
- * @param {'light'|'lime'|'dark'|'carbon'|'blue'|'green'|'brand'|'bare'} [variant]
- * @param {'sm'|'md'|'lg'} [size]
- * @param {boolean} [flat] - Sin press-scale (filas/botones anchos).
- */
+const HARD =
+  'border-2 border-slate-900 shadow-[4px_4px_0_0_#0f172a] ' +
+  'hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#0f172a] ' +
+  'active:translate-x-[4px] active:translate-y-[4px] active:shadow-none';
+
+const HARD_FLAT = 'border-2 border-slate-900';
+
+const LINE = 'border-2 border-cyber-line hover:border-cyber-lime';
+
 const VARIANTS = {
-  light: { pill: 'bg-white text-[#0a0a0f]', circle: 'bg-[#0a0a0f] text-white' },
-  lime: { pill: 'bg-cyber-lime text-cyber-bg', circle: 'bg-cyber-bg text-cyber-lime' },
+  light: {
+    pill: 'bg-white text-[#0a0a0f]',
+    circle: 'bg-[#0a0a0f] text-white border-2 border-[#0a0a0f]',
+    edge: 'hard',
+  },
+  lime: {
+    pill: 'bg-cyber-lime text-cyber-bg',
+    circle: 'bg-cyber-bg text-cyber-lime',
+    edge: 'hard',
+  },
   dark: {
-    pill: 'bg-cyber-surface text-white border border-cyber-line',
+    pill: 'bg-cyber-surface text-white',
     circle: 'bg-cyber-cyan text-cyber-bg',
+    edge: 'line',
   },
   carbon: {
-    pill: 'bg-cyber-surface text-white border border-cyber-line',
+    pill: 'bg-cyber-surface text-white',
     circle: 'bg-cyber-lime text-cyber-bg',
+    edge: 'line',
   },
-  blue: { pill: 'bg-blue-600 text-white', circle: 'bg-white text-blue-600' },
+  blue: {
+    pill: 'bg-blue-600 text-white',
+    circle: 'bg-white text-slate-900 border-2 border-slate-900',
+    edge: 'hard',
+  },
   brand: {
-    pill: 'bg-gradient-to-r from-blue-600 to-purple-600 text-white',
-    circle: 'bg-white text-purple-600',
+    pill: 'bg-blue-600 text-white',
+    circle: 'bg-white text-slate-900 border-2 border-slate-900',
+    edge: 'hard',
   },
-  green: { pill: 'bg-green-600 text-white', circle: 'bg-white text-green-600' },
-  bare: { pill: '', circle: 'bg-cyber-cyan text-cyber-bg' },
+  green: {
+    pill: 'bg-green-500 text-slate-900',
+    circle: 'bg-white text-slate-900 border-2 border-slate-900',
+    edge: 'hard',
+  },
+  bare: {
+    pill: '',
+    circle: 'bg-cyber-cyan text-cyber-bg',
+    edge: 'none',
+  },
 };
 
 const SIZES = {
   sm: {
-    pill: 'gap-2.5 pl-4 pr-2 py-2 text-xs',
+    pill: 'gap-2.5 pl-3.5 pr-2 py-2 text-xs',
     circle: 'h-7 w-7',
     icon: 'h-3.5 w-3.5',
   },
   md: {
-    pill: 'gap-3 pl-6 pr-2.5 py-2.5 text-sm',
+    pill: 'gap-3 pl-5 pr-2.5 py-2.5 text-sm',
     circle: 'h-9 w-9',
     icon: 'h-4 w-4',
   },
   lg: {
-    pill: 'gap-3 pl-7 pr-3 py-3 text-base',
+    pill: 'gap-3 pl-6 pr-3 py-3 text-base',
     circle: 'h-10 w-10',
     icon: 'h-5 w-5',
   },
+};
+
+const getEdge = (edge, flat) => {
+  if (edge === 'none') return '';
+  if (edge === 'line') return LINE;
+  return flat ? HARD_FLAT : HARD;
 };
 
 const CTAPill = ({
@@ -86,22 +106,28 @@ const CTAPill = ({
       disabled={disabled}
       style={style}
       {...rest}
-      className={`cta-pill group inline-flex items-center justify-between rounded-full font-bold ${v.pill} ${s.pill} ${flat ? 'cta-pill-flat' : ''} ${className}`}
+      className={
+        `group inline-flex items-center justify-between font-black uppercase tracking-wide ` +
+        `transition-all duration-150 ` +
+        `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ` +
+        `disabled:pointer-events-none disabled:opacity-50 ` +
+        `${v.pill} ${s.pill} ${getEdge(v.edge, flat)} ${className}`
+      }
     >
       <span className="flex min-w-0 items-center gap-2.5">
         {prefix}
-        <span className={`flex min-w-0 flex-col items-start leading-tight ${labelClassName}`}>
+        <span className={`flex min-w-0 flex-col items-start gap-1 leading-none ${labelClassName}`}>
           {caption && (
-            <span className="text-[11px] font-semibold leading-tight opacity-80">
+            <span className="font-mono text-[10px] font-bold leading-none tracking-[0.14em] opacity-75">
               {caption}
             </span>
           )}
-          <span className="truncate">{label}</span>
+          <span className="truncate leading-none">{label}</span>
         </span>
       </span>
       {suffix}
       <span
-        className={`cta-pill-circle flex shrink-0 items-center justify-center rounded-full ${v.circle} ${s.circle} ${circleClassName}`}
+        className={`flex shrink-0 items-center justify-center transition-transform duration-150 group-hover:translate-x-0.5 ${v.circle} ${s.circle} ${circleClassName}`}
       >
         {circleIcon || <ArrowRight className={s.icon} strokeWidth={2.5} />}
       </span>
