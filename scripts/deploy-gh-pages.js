@@ -16,6 +16,18 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const WORKTREE = path.join(ROOT, '.gh-pages-deploy');
 
+// Rutas que el build DEBE contener. El deploy borra el contenido previo de
+// gh-pages y hace `git add -A`, asi que cualquier archivo ausente en dist/
+// se publica como deletion. Estas rutas evitan perder paginas sueltas.
+const REQUIRED_BUILT_PATHS = [
+  'index.html',
+  'fitapp360/legal/index.html',
+  'fitapp360/legal/eliminar-cuenta.html',
+  'fitapp360/legal/politica-de-privacidad.html',
+];
+
+const EXPECTED_BRANCH = 'main';
+
 function exec(cmd, opts = {}) {
   console.log(`  > ${cmd}`);
   return execSync(cmd, { cwd: ROOT, stdio: 'pipe', ...opts }).toString().trim();
@@ -61,6 +73,58 @@ function gitAddInBatches(files, batchSize = 50) {
   }
 }
 
+// Verifica que el build salga del arbol correcto antes de tocar gh-pages.
+// Un deploy desde un checkout viejo borra todo lo que solo vive en main.
+function assertDeployGuards() {
+  const errors = [];
+
+  // 1. Rama esperada
+  const allowAnyBranch = process.env.DEPLOY_ALLOW_BRANCH === '1';
+  const branch = exec('git rev-parse --abbrev-ref HEAD');
+  if (!allowAnyBranch && branch !== EXPECTED_BRANCH) {
+    errors.push(
+      `Estas en la rama "${branch}", no en "${EXPECTED_BRANCH}".\n` +
+      `   El deploy debe correr desde ${EXPECTED_BRANCH} actualizado.\n` +
+      `   Usa DEPLOY_ALLOW_BRANCH=1 solo si sabes exactamente lo que haces.`
+    );
+  }
+
+  // 2. HEAD no puede estar atras de origin/<branch>
+  try {
+    exec(`git fetch origin ${EXPECTED_BRANCH} --quiet`);
+    const behind = Number(exec(`git rev-list --count HEAD..origin/${EXPECTED_BRANCH}`));
+    if (behind > 0) {
+      errors.push(
+        `HEAD esta ${behind} commit(s) atras de origin/${EXPECTED_BRANCH}.\n` +
+        `   Corre: git pull origin ${EXPECTED_BRANCH}`
+      );
+    }
+  } catch (err) {
+    errors.push(`No se pudo verificar origin/${EXPECTED_BRANCH}: ${err.message}`);
+  }
+
+  // 3. Rutas obligatorias presentes en dist/
+  const missing = REQUIRED_BUILT_PATHS.filter(
+    (rel) => !fs.existsSync(path.join(DIST, rel))
+  );
+  if (missing.length > 0) {
+    errors.push(
+      `Faltan archivos en dist/ que el deploy BORRARIA de gh-pages:\n` +
+      missing.map((rel) => `   - ${rel}`).join('\n') +
+      `\n   Revisa que public/ los tenga y volve a construir.`
+    );
+  }
+
+  if (errors.length > 0) {
+    console.error('\n⛔ Deploy abortado: guardas de seguridad\n');
+    for (const error of errors) console.error(` - ${error}\n`);
+    console.error('No se modifico nada en gh-pages.\n');
+    process.exit(1);
+  }
+
+  console.log('🛡️  Guardas OK (rama, sincronizacion y rutas obligatorias)');
+}
+
 async function main() {
   console.log('\n🚀 Deploy a gh-pages\n');
 
@@ -69,6 +133,8 @@ async function main() {
     console.error('❌ El directorio dist/ no existe. Corre npm run build primero.');
     process.exit(1);
   }
+
+  assertDeployGuards();
 
   // Limpiar worktree anterior si quedó colgado
   if (fs.existsSync(WORKTREE)) {
@@ -120,6 +186,18 @@ async function main() {
   const cnameSrc = path.join(ROOT, 'public', 'CNAME');
   if (fs.existsSync(cnameSrc)) {
     fs.copyFileSync(cnameSrc, path.join(WORKTREE, 'CNAME'));
+  }
+
+  // Red de seguridad final: si algo no llego al worktree, no se commitea
+  const missingInWorktree = REQUIRED_BUILT_PATHS.filter(
+    (rel) => !fs.existsSync(path.join(WORKTREE, rel))
+  );
+  if (missingInWorktree.length > 0) {
+    console.error('\n⛔ Deploy abortado: el worktree quedo incompleto\n');
+    for (const rel of missingInWorktree) console.error(` - falta ${rel}`);
+    console.error('\nNo se commiteo nada. Revisa dist/ y public/.\n');
+    try { exec(`git worktree remove "${WORKTREE}" --force`); } catch {}
+    process.exit(1);
   }
 
   // Añadir archivos en lotes
