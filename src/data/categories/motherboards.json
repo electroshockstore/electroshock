@@ -105,35 +105,7 @@
   },
   "ddrType": "DDR4"
 },
-    {
-      "id": 604,
-      "name": "Gigabyte B650M Gaming WiFi DDR5 AM5",
-      "brand": "Gigabyte",
-      "model": "B650M Gaming WiFi",
-      "category": "Motherboards",
-      "manufacturerUrl": "https://www.gigabyte.com/Motherboard/B650M-GAMING-WIFI-rev-10",
-      "price": 200000,
-      "stock": 1,
-      "ownConsumption": "40W - 55W",
-      "maxPowerSupport": "Hasta 170W TDP",
-      "images": [
-        "/images/motherboard/b650m_wifi.webp",
-        "/images/motherboard/b650m_wifi_moth.webp"
-      ],
-      "description": "Mother Gigabyte B650M Gaming WiFi DDR5 B650 AMD con WiFi integrado",
-      "specifications": {
-        "Marca": "Gigabyte",
-        "Socket": "AM5",
-        "Chipset": "AMD B650",
-        "formato": "Micro-ATX",
-        "tipoMemoriaRAM": "DDR5",
-        "vrm": "5+2+2 Digital VRM Solution",
-        "lan": "2.5GbE",
-        "wifi": "Wi-Fi 6E incorporado"
-      },
-      "ddrType": "DDR5"
-    },
-    
+   
     
     {
       "id": 608,

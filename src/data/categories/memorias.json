@@ -1,39 +1,6 @@
 {
   "products": [
-    {
-      "id": 400,
-      "name": "Kingston Fury Beast DDR5 16GB 5600MHz CL40 EXPO/XMP",
-      "brand": "Kingston",
-      "model": "Fury Beast",
-      "category": "Memorias RAM",
-      "manufacturerUrl": "https://www.kingston.com/es/memory/gaming",
-      "price": 370000,
-      "stock": 1,
-      "realPowerConsumption": "2.5W - 3.2W",
-      "images": [
-        "/images/ram/furybeast_16.webp",
-        "/images/ram/furybeast_16_side.webp",
-        "/images/ram/furybeast_16_side2.webp"
-      ],
-      "description": "Memoria RAM Kingston Fury Beast gamer color negro 16GB DDR5 5600MHz CL40 con disipador",
-      "specifications": {
-        "Marca": "Kingston",
-        "Línea": "Fury Beast",
-        "Modelo": "KF556C40BB-16",
-        "Modelo detallado": "KF556C40BB-16",
-        "capacidadTotal": "16 GB",
-        "modulos": "1",
-        "tipoMemoriaRAM": "DDR5 SDRAM",
-        "formato": "UDIMM",
-        "Velocidad": "5600 MHz",
-        "Latencia": "CL40",
-        "Voltaje": "1.25 V",
-        "ecc": "No",
-        "Disipador": "Sí",
-        "Color": "Negro"
-      },
-      "ddrType": "DDR5"
-    },
+    
     
      {
       "id": 402,
