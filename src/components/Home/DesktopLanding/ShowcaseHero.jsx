@@ -184,9 +184,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               <div className="m-hero-bolt-wrap" aria-hidden="true">
                 <div className="hero-bolt-float">
                   <img
-                    src="/herologo.png"
+                    src="/herologo.webp"
                     alt=""
                     draggable={false}
+                    fetchPriority="high"
                     className="m-hero-bolt"
                   />
                 </div>

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { getAppScroller } from '../../../context/ScrollContext';
 
-const FIST_SRC = '/herologo.png';
+const FIST_SRC = '/herologo.webp';
 
 const FIST_ASPECT = 581 / 387;
 
