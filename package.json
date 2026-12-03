@@ -18,6 +18,7 @@
     "clean": "rm -rf dist node_modules/.vite",
     "analyze": "vite build --mode analyze",
     "optimize": "node scripts/optimize-all.js",
+    "optimize:cards": "node scripts/generate-card-thumbnails.js",
     "optimize:thumbnails": "node scripts/generate-category-thumbnails.js",
     "save-prices": "node scripts/save-price-history.js"
   },
