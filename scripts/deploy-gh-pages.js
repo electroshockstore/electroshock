@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -10,7 +10,12 @@ const WORKTREE = path.join(ROOT, '.gh-pages-deploy');
 
 const REQUIRED_BUILT_PATHS = [
   'index.html',
+  '404.html',
+  'sitemap.xml',
+  'robots.txt',
   'sw.js',
+  'data/featured-products.json',
+  'data/search-index.json',
   'fitapp360/legal/index.html',
   'fitapp360/legal/eliminar-cuenta.html',
   'fitapp360/legal/politica-de-privacidad.html',
@@ -20,14 +25,14 @@ const KILL_SWITCH_MARKER = 'electroshock-kill-switch';
 
 const EXPECTED_BRANCH = 'main';
 
-function exec(cmd, opts = {}) {
-  console.log(`  > ${cmd}`);
-  return execSync(cmd, { cwd: ROOT, stdio: 'pipe', ...opts }).toString().trim();
+function git(args, opts = {}) {
+  console.log(`  > git ${args.join(' ')}`);
+  return execFileSync('git', args, { cwd: ROOT, stdio: 'pipe', ...opts }).toString().trim();
 }
 
-function execInWorktree(cmd) {
-  console.log(`  > ${cmd}`);
-  return execSync(cmd, { cwd: WORKTREE, stdio: 'pipe' }).toString().trim();
+function gitInWorktree(args) {
+  console.log(`  > git ${args.join(' ')}`);
+  return execFileSync('git', args, { cwd: WORKTREE, stdio: 'pipe' }).toString().trim();
 }
 
 function copyDirRecursive(src, dest) {
@@ -56,11 +61,12 @@ function getAllFiles(dir, base = dir) {
   return result;
 }
 
+// execFileSync sin shell: los nombres de archivo nunca pasan por el parser
+// de comandos, asi que caracteres especiales y espacios son inertes.
 function gitAddInBatches(files, batchSize = 50) {
   for (let i = 0; i < files.length; i += batchSize) {
     const batch = files.slice(i, i + batchSize);
-    const quoted = batch.map(f => `"${f}"`).join(' ');
-    execSync(`git add ${quoted}`, { cwd: WORKTREE, stdio: 'pipe' });
+    execFileSync('git', ['add', '--', ...batch], { cwd: WORKTREE, stdio: 'pipe' });
   }
 }
 
@@ -68,7 +74,7 @@ function assertDeployGuards() {
   const errors = [];
 
   const allowAnyBranch = process.env.DEPLOY_ALLOW_BRANCH === '1';
-  const branch = exec('git rev-parse --abbrev-ref HEAD');
+  const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
   if (!allowAnyBranch && branch !== EXPECTED_BRANCH) {
     errors.push(
       `Estas en la rama "${branch}", no en "${EXPECTED_BRANCH}".\n` +
@@ -78,8 +84,8 @@ function assertDeployGuards() {
   }
 
   try {
-    exec(`git fetch origin ${EXPECTED_BRANCH} --quiet`);
-    const behind = Number(exec(`git rev-list --count HEAD..origin/${EXPECTED_BRANCH}`));
+    git(['fetch', 'origin', EXPECTED_BRANCH, '--quiet']);
+    const behind = Number(git(['rev-list', '--count', `HEAD..origin/${EXPECTED_BRANCH}`]));
     if (behind > 0) {
       errors.push(
         `HEAD esta ${behind} commit(s) atras de origin/${EXPECTED_BRANCH}.\n` +
@@ -146,16 +152,16 @@ async function main() {
   if (fs.existsSync(WORKTREE)) {
     console.log('🧹 Limpiando worktree anterior...');
     try {
-      exec(`git worktree remove "${WORKTREE}" --force`);
+      git(['worktree', 'remove', WORKTREE, '--force']);
     } catch {
       fs.rmSync(WORKTREE, { recursive: true, force: true });
-      try { exec('git worktree prune'); } catch { }
+      try { git(['worktree', 'prune']); } catch { }
     }
   }
 
   let branchExists = false;
   try {
-    exec('git fetch origin gh-pages --quiet');
+    git(['fetch', 'origin', 'gh-pages', '--quiet']);
     branchExists = true;
   } catch {
     branchExists = false;
@@ -163,10 +169,10 @@ async function main() {
 
   console.log('📁 Preparando worktree de gh-pages...');
   if (branchExists) {
-    exec(`git worktree add "${WORKTREE}" gh-pages`);
-    execInWorktree('git pull origin gh-pages --rebase --quiet');
+    git(['worktree', 'add', WORKTREE, 'gh-pages']);
+    gitInWorktree(['pull', 'origin', 'gh-pages', '--rebase', '--quiet']);
   } else {
-    exec(`git worktree add --orphan -b gh-pages "${WORKTREE}"`);
+    git(['worktree', 'add', '--orphan', '-b', 'gh-pages', WORKTREE]);
   }
 
   console.log('🗑️  Limpiando contenido anterior...');
@@ -193,22 +199,22 @@ async function main() {
     console.error('\n⛔ Deploy abortado: el worktree quedo incompleto\n');
     for (const rel of missingInWorktree) console.error(` - falta ${rel}`);
     console.error('\nNo se commiteo nada. Revisa dist/ y public/.\n');
-    try { exec(`git worktree remove "${WORKTREE}" --force`); } catch { }
+    try { git(['worktree', 'remove', WORKTREE, '--force']); } catch { }
     process.exit(1);
   }
 
   console.log('📦 Staging archivos (en lotes)...');
   const files = getAllFiles(WORKTREE).filter(f => f !== '.git');
   gitAddInBatches(files);
-  
+
   try {
-    execSync('git add -A', { cwd: WORKTREE, stdio: 'pipe' });
+    execFileSync('git', ['add', '-A'], { cwd: WORKTREE, stdio: 'pipe' });
   } catch {
   }
 
   let hasChanges = false;
   try {
-    const status = execSync('git status --porcelain', { cwd: WORKTREE }).toString().trim();
+    const status = execFileSync('git', ['status', '--porcelain'], { cwd: WORKTREE }).toString().trim();
     hasChanges = status.length > 0;
   } catch {
     hasChanges = true;
@@ -218,21 +224,21 @@ async function main() {
     console.log('\n✅ No hay cambios para deployar. gh-pages ya está actualizado.\n');
   } else {
     const date = new Date().toISOString().slice(0, 10);
-    execSync(`git commit -m "deploy: ${date}"`, { cwd: WORKTREE, stdio: 'pipe' });
+    execFileSync('git', ['commit', '-m', `deploy: ${date}`], { cwd: WORKTREE, stdio: 'pipe' });
     console.log('✅ Commit creado');
 
     console.log('📤 Haciendo push a origin/gh-pages...');
-    execSync('git push origin gh-pages', { cwd: WORKTREE, stdio: 'inherit' });
+    execFileSync('git', ['push', 'origin', 'gh-pages'], { cwd: WORKTREE, stdio: 'inherit' });
     console.log('\n✅ Deploy completado exitosamente!\n');
   }
 
-  exec(`git worktree remove "${WORKTREE}" --force`);
+  git(['worktree', 'remove', WORKTREE, '--force']);
 }
 
 main().catch(err => {
   console.error('\n❌ Error durante el deploy:', err.message);
   try {
-    execSync(`git worktree remove "${WORKTREE}" --force`, { cwd: ROOT, stdio: 'pipe' });
+    execFileSync('git', ['worktree', 'remove', WORKTREE, '--force'], { cwd: ROOT, stdio: 'pipe' });
   } catch { }
   process.exit(1);
 });
