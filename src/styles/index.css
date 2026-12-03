@@ -2038,6 +2038,10 @@ body {
   z-index: 1;
 }
 
+.pis-fallback.visible {
+  display: flex;
+}
+
 .pis-hover-overlay {
   position: absolute;
   inset: 0;

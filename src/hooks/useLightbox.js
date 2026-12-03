@@ -1,15 +1,18 @@
 import { useState, useEffect } from 'react';
 import { useIsIOS } from './useDevice';
 import { useLockAppScroll } from '../context/ScrollContext';
+import { nextIndex, previousIndex, clampIndex } from '../utils/galleryIndex';
 
 export const useLightbox = (images = []) => {
   const isIOS = useIsIOS();
   const [isOpen, setIsOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [rawIndex, setRawIndex] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(window.innerHeight);
 
+  const currentIndex = clampIndex(rawIndex, images.length);
+
   const open = (index = 0) => {
-    setCurrentIndex(index);
+    setRawIndex(clampIndex(index, images.length));
     setIsOpen(true);
   };
 
@@ -18,15 +21,18 @@ export const useLightbox = (images = []) => {
   };
 
   const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % images.length);
+    if (images.length === 0) return;
+    setRawIndex(nextIndex(currentIndex, images.length));
   };
 
   const prev = () => {
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+    if (images.length === 0) return;
+    setRawIndex(previousIndex(currentIndex, images.length));
   };
 
   const goTo = (index) => {
-    setCurrentIndex(index);
+    if (images.length === 0) return;
+    setRawIndex(clampIndex(index, images.length));
   };
 
   useLockAppScroll(isOpen);
@@ -60,13 +66,14 @@ export const useLightbox = (images = []) => {
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setIsOpen(false);
-      if (e.key === 'ArrowRight') setCurrentIndex((prev) => (prev + 1) % images.length);
-      if (e.key === 'ArrowLeft') setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+      if (images.length === 0) return;
+      if (e.key === 'ArrowRight') setRawIndex(nextIndex(clampIndex(rawIndex, images.length), images.length));
+      if (e.key === 'ArrowLeft') setRawIndex(previousIndex(clampIndex(rawIndex, images.length), images.length));
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, images.length]);
+  }, [isOpen, images.length, rawIndex]);
 
   return {
     isOpen,

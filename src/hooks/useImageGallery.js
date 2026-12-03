@@ -1,25 +1,30 @@
 import { useState } from 'react';
+import { nextIndex, previousIndex, clampIndex } from '../utils/galleryIndex';
 
 export const useImageGallery = (images = []) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const hasMultiple = images.length > 1;
-  const currentImage = images[currentIndex] || images[0];
+  const safeIndex = clampIndex(currentIndex, images.length);
+  const currentImage = images[safeIndex];
 
   const next = () => {
+    if (images.length === 0) return;
     setImageLoaded(false);
-    setCurrentIndex((prev) => (prev + 1) % images.length);
+    setCurrentIndex(nextIndex(safeIndex, images.length));
   };
 
   const prev = () => {
+    if (images.length === 0) return;
     setImageLoaded(false);
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+    setCurrentIndex(previousIndex(safeIndex, images.length));
   };
 
   const goTo = (index) => {
+    if (images.length === 0) return;
     setImageLoaded(false);
-    setCurrentIndex(index);
+    setCurrentIndex(clampIndex(index, images.length));
   };
 
   const onLoad = () => {
@@ -27,7 +32,7 @@ export const useImageGallery = (images = []) => {
   };
 
   return {
-    currentIndex,
+    currentIndex: safeIndex,
     currentImage,
     imageLoaded,
     hasMultiple,

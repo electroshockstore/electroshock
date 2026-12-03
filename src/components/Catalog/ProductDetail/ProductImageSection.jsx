@@ -1,13 +1,27 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Package, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import Portal from '../../ui/Portal';
 import { useImageGallery } from '../../../hooks/useImageGallery';
 import { useLightbox } from '../../../hooks/useLightbox';
+import { resolveGalleryImage } from '../../../utils/galleryIndex';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';
 
 const ProductImageSection = ({ images = [], name, stock, stockStatus, productId }) => {
   const gallery = useImageGallery(images);
   const lightbox = useLightbox(images);
+
+  const [failedUrls, setFailedUrls] = useState(() => new Set());
+  const image = resolveGalleryImage(images, gallery.currentIndex, failedUrls);
+
+  const markImageFailed = (url) => {
+    if (!url) return;
+    setFailedUrls((prev) => {
+      if (prev.has(url)) return prev;
+      const updated = new Set(prev);
+      updated.add(url);
+      return updated;
+    });
+  };
 
   const touchStart = useRef(null);
   const swiped = useRef(false);
@@ -58,23 +72,23 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <img
-            src={gallery.currentImage}
-            alt={`${name} — ${gallery.currentIndex + 1}`}
-            className={`pis-img ${gallery.imageLoaded ? 'loaded' : 'loading'}`}
-            style={sharedImageName ? { viewTransitionName: sharedImageName } : undefined}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            width="800"
-            height="800"
-            onLoad={gallery.onLoad}
-            onError={(e) => {
-              e.target.style.display = 'none';
-              e.target.nextElementSibling.style.display = 'flex';
-            }}
-          />
-          <div className="pis-fallback">
+          {!image.showFallback && (
+            <img
+              key={image.src}
+              src={image.src}
+              alt={`${name} — ${gallery.currentIndex + 1}`}
+              className={`pis-img ${gallery.imageLoaded ? 'loaded' : 'loading'}`}
+              style={sharedImageName ? { viewTransitionName: sharedImageName } : undefined}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width="800"
+              height="800"
+              onLoad={gallery.onLoad}
+              onError={() => markImageFailed(image.src)}
+            />
+          )}
+          <div className={`pis-fallback${image.showFallback ? ' visible' : ''}`}>
             <Package className="w-16 h-16 text-slate-300" />
           </div>
 
