@@ -1,17 +1,9 @@
 import { openExternalUrl } from '../../../../utils/openExternalUrl';
+import { buildComboWhatsAppUrl } from '../../../../utils/whatsappCombo';
 import { WHATSAPP_PHONE } from '../../../../constants/contact';
 const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
   const handleClick = () => {
-    const components = Object.entries(pcBuild)
-      .filter(([, value]) => value && (Array.isArray(value) ? value.length > 0 : true))
-      .map(([, value]) => {
-        const item = Array.isArray(value) ? value[0] : value;
-        return `• ${item.name}`;
-      })
-      .join('%0A');
-    
-    const message = `¡Hola! Quiero este combo de PC:%0A%0A${components}%0A%0ATotal: ${totalPrice.toLocaleString('es-AR')}%0A%0A¿Está disponible?`;
-    openExternalUrl(`https://wa.me/${WHATSAPP_PHONE}?text=${message}`);
+    openExternalUrl(buildComboWhatsAppUrl(pcBuild, totalPrice, WHATSAPP_PHONE));
   };
 
   return (
