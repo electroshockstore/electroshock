@@ -21,10 +21,15 @@ const WORKTREE = path.join(ROOT, '.gh-pages-deploy');
 // se publica como deletion. Estas rutas evitan perder paginas sueltas.
 const REQUIRED_BUILT_PATHS = [
   'index.html',
+  'sw.js',
   'fitapp360/legal/index.html',
   'fitapp360/legal/eliminar-cuenta.html',
   'fitapp360/legal/politica-de-privacidad.html',
 ];
+
+// Marcador obligatorio en el service worker publicado. Sin el, los clientes
+// que todavia tienen el precache viejo nunca se desregistran.
+const KILL_SWITCH_MARKER = 'electroshock-kill-switch';
 
 const EXPECTED_BRANCH = 'main';
 
@@ -113,6 +118,33 @@ function assertDeployGuards() {
       missing.map((rel) => `   - ${rel}`).join('\n') +
       `\n   Revisa que public/ los tenga y volve a construir.`
     );
+  }
+
+  // 4. sw.js tiene que ser el kill-switch y nunca un service worker de precache.
+  //    Un SW que precachea index.html y los assets congela a cada cliente en el
+  //    deploy que instalo: eso es lo que dejo varias versiones vivas a la vez.
+  const swPath = path.join(DIST, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    const swSource = fs.readFileSync(swPath, 'utf8');
+    if (!swSource.includes(KILL_SWITCH_MARKER)) {
+      errors.push(
+        `dist/sw.js no es el kill-switch esperado.\n` +
+        `   Debe contener el marcador "${KILL_SWITCH_MARKER}" y no cachear nada.\n` +
+        `   Revisa public/sw.js antes de publicar.`
+      );
+    }
+    // Se ignoran los comentarios: el archivo explica el bug historico y nombra
+    // las APIs viejas a proposito. Solo importa el codigo ejecutable.
+    const swCode = swSource
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(^|[^:])\/\/.*$/gm, '$1');
+    if (/precacheAndRoute\s*\(|createHandlerBoundToURL\s*\(|importScripts\s*\(|addEventListener\s*\(\s*['"]fetch['"]|caches\.open\s*\(/.test(swCode)) {
+      errors.push(
+        `dist/sw.js contiene logica de cache o precache.\n` +
+        `   Un SW que precachea index.html deja a cada cliente congelado en su deploy.\n` +
+        `   No publiques un service worker de precache en este sitio.`
+      );
+    }
   }
 
   if (errors.length > 0) {
