@@ -5,8 +5,8 @@ export const slugify = (text) => {
     .toLowerCase()
     .trim()
     .replace(/\s+/g, '-')           // Reemplazar espacios con -
-    .replace(/[^\w\-]+/g, '')       // Remover caracteres no alfanuméricos
-    .replace(/\-\-+/g, '-')         // Reemplazar múltiples - con uno solo
+    .replace(/[^\w-]+/g, '')        // Remover caracteres no alfanuméricos
+    .replace(/--+/g, '-')           // Reemplazar múltiples - con uno solo
     .replace(/^-+/, '')             // Remover - del inicio
     .replace(/-+$/, '');            // Remover - del final
 };

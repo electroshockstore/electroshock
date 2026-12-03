@@ -1,4 +1,4 @@
-import { memo, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
+import { memo, useMemo, useRef, lazy, Suspense } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import DetailHeader from './DetailHeader';
 import ProductImageSection from './ProductImageSection';
@@ -83,17 +83,6 @@ const ProductDetail = memo(({ product, onClose, isPage = false }) => {
       </div>
     );
   }
-
-  // Bloquear scroll cuando modal está abierto
-  useEffect(() => {
-    if (isPage) return;
-    
-    // ⚡ Scroll nativo - No necesita pausarse
-
-    return () => {
-      // Cleanup si es necesario
-    };
-  }, [isPage]);
 
   return (
     <Portal>

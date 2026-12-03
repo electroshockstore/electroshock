@@ -76,28 +76,6 @@ const CATEGORIES = [
 ];
 
 /**
- * Normaliza los campos de specifications de un producto
- */
-function normalizeProductSpecifications(product) {
-  if (!product.specifications) {
-    return product;
-  }
-
-  const normalizedSpecs = {};
-  
-  Object.entries(product.specifications).forEach(([key, value]) => {
-    // Si el campo tiene un mapeo, usar el nombre normalizado
-    const normalizedKey = FIELD_NORMALIZATIONS[key] || key;
-    normalizedSpecs[normalizedKey] = value;
-  });
-
-  return {
-    ...product,
-    specifications: normalizedSpecs
-  };
-}
-
-/**
  * Procesa un archivo de categoría
  */
 function processCategoryFile(categoryName) {

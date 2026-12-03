@@ -32,13 +32,11 @@ const PromoCarousel = () => {
       }
     );
 
-    observer.observe(carouselRef.current);
+    const carousel = carouselRef.current;
+    if (!carousel) return;
 
-    return () => {
-      if (carouselRef.current) {
-        observer.unobserve(carouselRef.current);
-      }
-    };
+    observer.observe(carousel);
+    return () => observer.unobserve(carousel);
   }, []);
 
   // ⚡ Auto-rotate solo si está visible

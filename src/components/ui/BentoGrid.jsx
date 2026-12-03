@@ -17,7 +17,6 @@ const BentoGrid = ({
   items = [],
   renderItem,
   mobileLayout = { cols: 'repeat(2, 1fr)', gap: 'gap-3' },
-  desktopLayout,
   animate = true,
   className = ''
 }) => {

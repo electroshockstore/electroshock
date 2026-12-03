@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import armaTuPcImage from '/images/arma_tu_pc.webp';
 
 // Extract key features from product specifications dynamically
@@ -170,32 +169,6 @@ const FeaturePill = ({ label, value, type, icon }) => {
         <p className="pcb-mono text-xs font-bold uppercase tracking-[0.08em] opacity-75">{label}</p>
         <p className="text-sm font-bold truncate">{value}</p>
       </div>
-    </div>
-  );
-};
-
-const CompatibilityBadge = ({ status }) => {
-  // Only show badge for compatible or incompatible, not neutral
-  if (status === 'neutral') return null;
-  
-  if (status === 'green') {
-    return (
-      <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#0e0e0e] text-white shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]">
-        <svg className="w-4 h-4 text-[#c8f519]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-        </svg>
-        <span className="text-sm font-black uppercase tracking-[0.06em]">Compatible</span>
-      </div>
-    );
-  }
-  
-  // Red badge for incompatible
-  return (
-    <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#e11d48] text-white shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]">
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-      </svg>
-      <span className="text-sm font-black uppercase tracking-[0.06em]">Incompatible</span>
     </div>
   );
 };

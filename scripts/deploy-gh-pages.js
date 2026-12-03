@@ -175,7 +175,7 @@ async function main() {
       exec(`git worktree remove "${WORKTREE}" --force`);
     } catch {
       fs.rmSync(WORKTREE, { recursive: true, force: true });
-      try { exec('git worktree prune'); } catch {}
+      try { exec('git worktree prune'); } catch { /* nada que podar */ }
     }
   }
 
@@ -228,7 +228,7 @@ async function main() {
     console.error('\n⛔ Deploy abortado: el worktree quedo incompleto\n');
     for (const rel of missingInWorktree) console.error(` - falta ${rel}`);
     console.error('\nNo se commiteo nada. Revisa dist/ y public/.\n');
-    try { exec(`git worktree remove "${WORKTREE}" --force`); } catch {}
+    try { exec(`git worktree remove "${WORKTREE}" --force`); } catch { /* no habia worktree */ }
     process.exit(1);
   }
 
@@ -276,6 +276,6 @@ main().catch(err => {
   // Intentar limpiar worktree
   try {
     execSync(`git worktree remove "${WORKTREE}" --force`, { cwd: ROOT, stdio: 'pipe' });
-  } catch {}
+  } catch { /* el worktree ya estaba limpio */ }
   process.exit(1);
 });

@@ -9,7 +9,6 @@ import {
   Wrench,
 } from 'lucide-react';
 
-import { getAppScroller } from '../../../context/ScrollContext';
 
 const RAIL = [
   { label: 'Catálogo', icon: Grid3X3, category: 'Procesadores' },
@@ -28,7 +27,6 @@ const cellBase =
  * CTA de navegación a la derecha, sin el botón de volver arriba.
  */
 const SideRails = ({
-  motionOK = true,
   onCategoryClick,
   onBuilder,
   onConditionsClick,

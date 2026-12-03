@@ -10,7 +10,7 @@ const ProductImage = forwardRef(({ src, alt, className = "", loading = "lazy", f
         alt={alt}
         className="w-full h-full object-contain transition-transform duration-500 sm:group-hover:scale-110"
         loading={loading}
-        fetchpriority={fetchpriority}
+        fetchPriority={fetchpriority}
         decoding="async"
         onError={(e) => {
           e.target.style.display = 'none';

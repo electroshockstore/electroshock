@@ -317,6 +317,9 @@ export default {
         // Reset y base coherente
         '*': {
           'box-sizing': 'border-box',
+          // ⚡ OPTIMIZACIÓN: Smooth scroll para Firefox
+          'scrollbar-width': 'thin',
+          'scrollbar-color': '#D1D5DB transparent',
         },
         'html': {
           'scroll-behavior': 'smooth',
@@ -348,12 +351,6 @@ export default {
         },
         '::-webkit-scrollbar-thumb:hover': {
           backgroundColor: '#9CA3AF',
-        },
-        
-        // ⚡ OPTIMIZACIÓN: Smooth scroll para Firefox
-        '*': {
-          'scrollbar-width': 'thin',
-          'scrollbar-color': '#D1D5DB transparent',
         },
       });
       

@@ -60,7 +60,7 @@ export function getPerformanceTier(component, category) {
   
   const componentName = component.name || component.model || '';
   
-  for (const [tierName, tierData] of Object.entries(tiers)) {
+  for (const [, tierData] of Object.entries(tiers)) {
     for (const keyword of tierData.keywords) {
       if (componentName.includes(keyword)) {
         return tierData;

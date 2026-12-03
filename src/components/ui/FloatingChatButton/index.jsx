@@ -19,7 +19,7 @@ import { useVisualViewport } from '../../../hooks/useVisualViewport';
 const FloatingChatButton = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [showConditionsModal, setShowConditionsModal] = useState(false);
-  const [showButton, setShowButton] = useState(true); // Visible inmediatamente
+  const [showButton] = useState(true); // Visible inmediatamente
   const [showHint, setShowHint] = useState(false);
   const location = useLocation();
   const containerRef = useRef(null);

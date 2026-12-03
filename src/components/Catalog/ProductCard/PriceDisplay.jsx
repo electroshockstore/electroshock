@@ -1,5 +1,4 @@
 // PriceDisplay.jsx
-import { Tag } from 'lucide-react'; 
 
 const formatPrice = (price) => {
   return new Intl.NumberFormat('es-AR', {

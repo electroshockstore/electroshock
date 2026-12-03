@@ -90,7 +90,7 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
                   <span className="block text-xl bg-gradient-to-r from-pink-600 to-rose-400 bg-clip-text text-transparent">Previos</span>
                 </h3>
                 <p className="text-[9px] font-black text-gray-900 uppercase tracking-wide">
-                  "Sin anticipos ni señas"
+                  &quot;Sin anticipos ni señas&quot;
                 </p>
                 <div className="h-0.5 w-8 bg-pink-600 rounded-full my-1.5" />
                 <p className="text-[10px] text-gray-600 font-medium leading-tight">
@@ -307,7 +307,7 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
                 <span className="block text-6xl bg-gradient-to-r from-pink-600 to-rose-400 bg-clip-text text-transparent">Previos</span>
               </h3>
               <p className="text-base font-black text-gray-900 uppercase tracking-wide">
-                "{rulesData[0]?.subtitle}"
+                &quot;{rulesData[0]?.subtitle}&quot;
               </p>
               <div className="h-1 w-12 bg-pink-600 rounded-full my-3" />
               <p className="text-sm text-gray-700 font-medium">

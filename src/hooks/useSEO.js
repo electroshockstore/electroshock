@@ -90,15 +90,15 @@ export const useSEO = ({
 export const useProductSEO = (product, { robots } = {}) => {
   const title = product
     ? `${product.name} - ${product.brand} | 🔥 ElectroShock`
-    : 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur,  Buenos Aires.';
+    : 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur,  Buenos Aires.';
   
   const description = product 
     ? `🚀 ${product.name} de ${product.brand} en ElectroShock. 💰 $${product.price?.toLocaleString()} ✅ Stock disponible. ${generateProductDescription(product)}`
     : '🚀 Catálogo completo ElectroShock. ✅ Componentes PC 🎮 Gaming 💻 Hardware 🖱️ Periféricos. Mejores precios y calidad garantizada.';
   
   const keywords = product 
-    ? `${generateProductKeywords(product)}, ElectroShock, Zona Sur,  Buenos Aires., ${product.brand.toLowerCase()}, ${product.category.toLowerCase()}`
-    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
+    ? `${generateProductKeywords(product)}, ElectroShock, Zona Sur,  Buenos Aires., ${product.brand.toLowerCase()}, ${product.category.toLowerCase()}`
+    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
   
   const image = product?.images?.[0] || '/logotipo_tiny.webp';
 
@@ -117,15 +117,15 @@ export const useProductSEO = (product, { robots } = {}) => {
 export const useCategorySEO = (category, productCount, { robots } = {}) => {
   const title = category 
     ? `${category} | 🔥 ElectroShock - ${productCount} Productos Disponibles`
-    : 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur,  Buenos Aires.';
+    : 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur,  Buenos Aires.';
   
   const description = category
-    ? `🚀 Explorá ${productCount} productos de ${category.toLowerCase()} en ElectroShock Zona Sur,  Buenos Aires.. ✅ Stock actualizado 💰 Mejores precios ⚡ Envío rápido 🎮 Gaming y tecnología.`
-    : '🚀 Catálogo completo ElectroShock. ✅ Componentes PC 🎮 Gaming 💻 Hardware 🖱️ Periféricos. Tu tienda de tecnología en Zona Sur,  Buenos Aires..';
+    ? `🚀 Explorá ${productCount} productos de ${category.toLowerCase()} en ElectroShock Zona Sur,  Buenos Aires.. ✅ Stock actualizado 💰 Mejores precios ⚡ Envío rápido 🎮 Gaming y tecnología.`
+    : '🚀 Catálogo completo ElectroShock. ✅ Componentes PC 🎮 Gaming 💻 Hardware 🖱️ Periféricos. Tu tienda de tecnología en Zona Sur,  Buenos Aires..';
   
   const keywords = category
-    ? `${category.toLowerCase()}, ElectroShock, componentes pc, hardware, tecnología, Zona Sur,  Buenos Aires., gaming, ${category.toLowerCase()} gaming`
-    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
+    ? `${category.toLowerCase()}, ElectroShock, componentes pc, hardware, tecnología, Zona Sur,  Buenos Aires., gaming, ${category.toLowerCase()} gaming`
+    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
 
   useSEO({
     title,

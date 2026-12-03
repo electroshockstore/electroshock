@@ -1,10 +1,6 @@
 import sharp from 'sharp';
 import fs from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Imágenes WebP pesadas que necesitan re-compresión
 const heavyWebpImages = [
@@ -68,7 +64,7 @@ async function convertToWebP(imagePath) {
     try {
       await fs.access(webpPath);
       return false;
-    } catch {}
+    } catch { /* el WebP no existe: hay que generarlo */ }
     
     const originalSize = (await fs.stat(imagePath)).size;
     stats.pngJpgOriginalSize += originalSize;

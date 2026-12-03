@@ -27,7 +27,7 @@ export const useCatalogNavigation = (setSelectedCategory, setSearchQuery, clearS
       setSelectedCategory(category);
       navigate(targetPath);
     });
-  }, [setSelectedCategory, navigate, location.pathname, startTransition]);
+  }, [setSelectedCategory, setSearchQuery, navigate, location.pathname, startTransition]);
 
   const handleProductClick = useCallback((product) => {
     // Precargar el chunk del detalle: sin esto el lazy todavía no montó la

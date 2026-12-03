@@ -26,7 +26,7 @@ export function PriceChart({ productId }) {
     return null;
   }
 
-  const { data, priceChange, priceChangePercent } = history;
+  const { data, priceChange } = history;
 
   // Preparar datos con formato mejorado
   const chartData = data.map((d, index) => ({

@@ -26,7 +26,7 @@ const TRUST = [
  * Full width como el resto de secciones del landing: el contenido vive
  * dentro del área de contenido (mx-[72px]) para no pisar los sidebars.
  */
-const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
+const FlashSaleSection = ({ targetMs, products = [] }) => {
   const timeLeft = useCountdown(targetMs);
 
   if (timeLeft.expired || products.length === 0) return null;

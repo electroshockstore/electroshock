@@ -32,7 +32,10 @@ export const useProductView = (product) => {
     return () => {
       hasTracked.current = false;
     };
-  }, [product?.id]); // Solo re-trackear si cambia el ID del producto
+  // Solo re-trackear si cambia el ID: usar el objeto entero re-dispararia el
+  // efecto en cada render y el guard hasTracked ya evita duplicados.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id]);
 };
 
 /**

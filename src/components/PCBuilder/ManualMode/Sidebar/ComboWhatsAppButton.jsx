@@ -6,7 +6,7 @@
 const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
   const handleClick = () => {
     const components = Object.entries(pcBuild)
-      .filter(([_, value]) => value && (Array.isArray(value) ? value.length > 0 : true))
+      .filter(([, value]) => value && (Array.isArray(value) ? value.length > 0 : true))
       .map(([, value]) => {
         const item = Array.isArray(value) ? value[0] : value;
         return `• ${item.name}`;

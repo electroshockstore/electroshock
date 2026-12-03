@@ -180,7 +180,6 @@ export const FILTER_LABELS = {
   'Interfaz': 'Interfaz',
   // Refrigeración
   'TDP': 'TDP',
-  'Socket': 'Socket',
   'Tamaño del ventilador': 'Tamaño',
   'Memoria': 'Memoria VRAM',
   'Memoria RAM': 'Memoria RAM',
@@ -188,7 +187,6 @@ export const FILTER_LABELS = {
   'Tipo de panel': 'Panel',
   'Resolución': 'Resolución',
   'Frecuencia refresco': 'Frecuencia',
-  'Interfaz': 'Interfaz',
   'Almacenamiento': 'Almacenamiento'
 };
 

@@ -94,7 +94,6 @@ MediaBadges.propTypes = {
  */
 const FlashSaleProduct = ({
   product,
-  index,
   discountPercentage,
   originalPrice,
   discountedPrice,

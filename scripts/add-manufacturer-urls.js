@@ -75,7 +75,7 @@ const brandUrls = {
 };
 
 // Función para generar URL basada en marca y modelo
-function generateManufacturerUrl(brand, model, category) {
+function generateManufacturerUrl(brand) {
   const baseUrl = brandUrls[brand];
   if (!baseUrl) {
     console.warn(`⚠️  No hay URL base para la marca: ${brand}`);

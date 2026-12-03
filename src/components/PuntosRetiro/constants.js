@@ -1,4 +1,4 @@
-import { DollarSign, AlertTriangle, CheckCircle, Shield, Camera, MapPinned, Truck, X, Percent } from 'lucide-react';
+import { DollarSign, AlertTriangle, CheckCircle, Shield, Camera, MapPinned, Truck, Percent } from 'lucide-react';
 
 export const PICKUP_POINTS = [
   {

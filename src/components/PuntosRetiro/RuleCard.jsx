@@ -1,4 +1,4 @@
-const RuleCard = ({ rule, index }) => {
+const RuleCard = ({ rule }) => {
   return (
     <div className="relative group">
       {/* Glow effect on hover - Solo desktop con filter inline */}

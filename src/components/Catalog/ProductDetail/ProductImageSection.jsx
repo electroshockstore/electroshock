@@ -71,7 +71,7 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
             className={`pis-img ${gallery.imageLoaded ? 'loaded' : 'loading'}`}
             style={sharedImageName ? { viewTransitionName: sharedImageName } : undefined}
             loading="eager"
-            fetchpriority="high"
+            fetchPriority="high"
             decoding="async"
             width="800"
             height="800"

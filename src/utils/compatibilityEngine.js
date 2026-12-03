@@ -79,12 +79,6 @@ function extractInt(val) {
   return m ? parseInt(m[1], 10) : null;
 }
 
-/** Normaliza el tipo DDR: "DDR5", "ddr5", "DDR 5" → "DDR5" */
-function normDDR(val) {
-  if (!val) return null;
-  return norm(val).replace(/[\s\-_]/g, '');
-}
-
 /**
  * Normaliza sockets entre vendors:
  * "FCLGA1200" → "LGA1200", "LGA 1700" → "LGA1700", "AM4" → "AM4".

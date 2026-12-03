@@ -187,7 +187,7 @@ export const withErrorHandling = (fn, context = {}) => {
     try {
       return await fn(...args);
     } catch (error) {
-      const errorInfo = handleError(error, { ...context, args });
+      handleError(error, { ...context, args });
       throw error; // Re-throw para que el componente pueda manejarlo
     }
   };

@@ -1,4 +1,4 @@
-import { Banknote, CreditCard, AlertTriangle, CheckCircle2, Wifi, Shield, Sparkles } from 'lucide-react';
+import { Banknote, CreditCard, Sparkles } from 'lucide-react';
 
 const MetodosDePago = () => {
 
@@ -22,31 +22,6 @@ const MetodosDePago = () => {
       iconBg: 'bg-blue-500',
       accentLine: 'bg-blue-500',
       available: true
-    }
-  ];
-
-  // Consejos de seguridad ultra-sintetizados
-  const securityTips = [
-    {
-      icon: CheckCircle2,
-      title: 'Verificación Bancaria',
-      description: 'Confirme su saldo y el estado de la cuenta inmediatamente antes de la transferencia.',
-      gradient: 'from-emerald-500 to-green-500',
-      bgColor: 'bg-emerald-50'
-    },
-    {
-      icon: Wifi,
-      title: 'Conexión a Internet',
-      description: 'Disponga de una conexión a Internet estable y segura durante la entrega/retiro.',
-      gradient: 'from-yellow-500 to-yellow-300',
-      bgColor: 'bg-blue-50'
-    },
-    {
-      icon: AlertTriangle,
-      title: 'Validación de Pago',
-      description: 'La entrega se efectúa solo cuando la transferencia esté acreditada en nuestra cuenta.', // Usando la versión más concisa
-      gradient: 'from-red-500 to-orange-500',
-      bgColor: 'bg-orange-50'
     }
   ];
 

@@ -70,5 +70,8 @@ export function useVisualViewport(
         window.visualViewport.removeEventListener('scroll', updatePosition);
       }
     };
+  // `dependencies` es una lista dinamica por diseno: ESLint no puede verificarla
+  // estaticamente y agregarla al array no es posible sin romper el contrato.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementRef, bottomOffset, elementHeight, side, sideOffset, ...dependencies]);
 }

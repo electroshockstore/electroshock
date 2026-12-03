@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 // AppShell (layouts/AppShell.jsx) provee el Header global.
 
 import CategorySidebar from './CategorySidebar';
@@ -9,7 +9,7 @@ import { products } from '../../../data';
 import { getCompatibleProducts } from '../../../utils/compatibilityEngine';
 
 const ManualMode = () => {
-  const { pcBuild, selectComponent, recommendedWattage, totalWattage, evaluatePSU, removeComponent } = usePCBuilder();
+  const { pcBuild, selectComponent } = usePCBuilder();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   
@@ -150,7 +150,7 @@ const ManualMode = () => {
                   </div>
                   <div className="flex-1">
                     <p className="font-landing text-xs font-bold text-[#0e0e0e] leading-relaxed">
-                      <span className="bg-[#c8f519] px-1">Tocá la imagen</span> para ver detalles o el botón <span className="bg-[#c8f519] px-1">"Agregar"</span> para seleccionar
+                      <span className="bg-[#c8f519] px-1">Tocá la imagen</span> para ver detalles o el botón <span className="bg-[#c8f519] px-1">&quot;Agregar&quot;</span> para seleccionar
                     </p>
                   </div>
                 </div>

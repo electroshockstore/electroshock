@@ -19,7 +19,6 @@ const ProductInfo = ({ name, brand, isUsed = false, isDDR5, isDDR4, certType }) 
   };
   
   const certImage = getCertImage();
-  const showBadge = isDDR5 || isDDR4 || certImage;
   
   return (
     <div className="space-y-1 text-left">

@@ -38,11 +38,8 @@ async function generateThumbnails() {
       const outputFile = file.replace(/\.(jpg|png)$/, '.webp'); // Convertir todo a webp
       const outputPath = join(OUTPUT_DIR, outputFile);
 
-      // Obtener tamaño original
-      const originalStats = await sharp(inputPath).metadata();
-      const originalSize = (await import('fs')).statSync(inputPath).size;
-
       // Generar thumbnail optimizado
+      const originalSize = (await import('fs')).statSync(inputPath).size;
       await sharp(inputPath)
         .resize(THUMB_SIZE, THUMB_SIZE, {
           fit: 'cover',

@@ -142,7 +142,7 @@ const ProductGrid = ({
                 </div>
                 <div className="flex-1">
                   <p className="pcb-mono text-xs font-bold text-white leading-relaxed">
-                    <span className="text-[#c8f519]">Hacé clic en la imagen</span> para ver detalles o en <span className="text-[#c8f519]">"Agregar"</span> para seleccionar
+                    <span className="text-[#c8f519]">Hacé clic en la imagen</span> para ver detalles o en <span className="text-[#c8f519]">&quot;Agregar&quot;</span> para seleccionar
                   </p>
                 </div>
               </div>

@@ -80,7 +80,7 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
               ${isSelected ? 'scale-110 saturate-150' : 'saturate-50 group-hover:saturate-100 group-hover:scale-105'}
             `}
             loading={isTopImage ? 'eager' : 'lazy'}
-            fetchpriority={isTopImage ? 'high' : 'low'}
+            fetchPriority={isTopImage ? 'high' : 'low'}
             decoding="async"
           />
 

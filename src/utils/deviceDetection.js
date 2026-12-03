@@ -130,7 +130,7 @@ export const initDeviceDetection = () => {
   addDeviceClasses();
   
   // Log para debugging (solo en desarrollo, compatible Vite + CRA)
-  if (import.meta.env?.DEV ?? process.env.NODE_ENV === 'development') {
+  if (import.meta.env?.DEV) {
     console.log('🔍 Device Detection:', {
       isMobile: isMobile(),
       isIOS: isIOS(),

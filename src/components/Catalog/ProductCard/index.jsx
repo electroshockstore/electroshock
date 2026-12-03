@@ -1,5 +1,4 @@
 import { memo, useCallback, useRef } from 'react';
-import { Flame } from 'lucide-react';
 import { trackSelectItem } from '../../../utils/analytics';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';
 import StockBadge from './StockBadge';
@@ -66,7 +65,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
             alt={name} 
             className="w-full h-full object-contain" 
             loading={imageLoading}
-            fetchpriority={imageFetchPriority}
+            fetchPriority={imageFetchPriority}
             decoding="async"
           />
         </div>

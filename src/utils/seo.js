@@ -144,14 +144,14 @@ export const generateOrganizationSchema = () => {
     "@context": "https://schema.org",
     "@type": "Store",
     "name": "ElectroShock",
-    "description": "Tienda de componentes de PC, periféricos gaming, hardware y tecnología en Zona Sur,  Buenos Aires. y Florencio Varela",
+    "description": "Tienda de componentes de PC, periféricos gaming, hardware y tecnología en Zona Sur,  Buenos Aires. y Florencio Varela",
     "url": SITE_URL,
     "logo": `${SITE_URL}/logotipo_tiny.webp`,
     "image": `${SITE_URL}/logotipo_tiny.webp`,
     "telephone": "+54-11-2571-8382",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Zona Sur,  Buenos Aires.",
+      "addressLocality": "Zona Sur,  Buenos Aires.",
       "addressRegion": "Buenos Aires",
       "addressCountry": "AR"
     },
@@ -213,7 +213,7 @@ export const generateProductKeywords = (product) => {
     'componentes pc',
     'hardware',
     'tecnología',
-    'Zona Sur,  Buenos Aires.',
+    'Zona Sur,  Buenos Aires.',
     'florencio varela'
   ];
 
@@ -232,5 +232,5 @@ export const generateProductDescription = (product) => {
   const price = `$${product.price.toLocaleString('es-AR')}`;
   const stock = product.stock > 0 ? 'Disponible' : 'Sin stock';
   
-  return `${baseDesc}. Precio: ${price}. ${stock} en ElectroShock. Envíos a todo el país. Zona Sur,  Buenos Aires. y Florencio Varela.`;
+  return `${baseDesc}. Precio: ${price}. ${stock} en ElectroShock. Envíos a todo el país. Zona Sur,  Buenos Aires. y Florencio Varela.`;
 };
