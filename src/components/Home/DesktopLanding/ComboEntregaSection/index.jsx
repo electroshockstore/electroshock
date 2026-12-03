@@ -1,4 +1,4 @@
-import MotionReveal from '../../../Shared/MotionReveal';
+import MotionReveal from '../../../ui/MotionReveal';
 import ConfiguradorCard from './ConfiguradorCard';
 import PuntosRetiroCard from './PuntosRetiroCard';
 
@@ -21,7 +21,7 @@ const ComboEntregaSection = () => (
     data-centerpiece="0.58"
     className="relative flex min-h-[calc(100vh-104px)] flex-col"
   >
-    <div className="mx-[72px] flex flex-1 flex-col py-10">
+    <div className="mx-4 flex flex-1 flex-col py-10 lg:mx-[72px]">
       {/* Encabezado de sección */}
       <div className="relative border-b border-[#9e9e9e] pb-6">
         {/* Grilla vertical */}
@@ -41,23 +41,20 @@ const ComboEntregaSection = () => (
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <span className="hero-square" aria-hidden="true" />
-              <span className="landing-mono bg-[#f6f6f6]/95 px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
+              <span className="font-landing bg-[#f6f6f6]/95 px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
                 Cómo funciona · Sin letra chica
               </span>
             </div>
 
-            <h2 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2rem,4.2vw,3.8rem)]">
-              Armá{' '}
-              <span
-                className="text-[#c8f519]"
-                style={{ WebkitTextStroke: '2px #0e0e0e' }}
-              >
+            <h2 className="flex flex-wrap items-baseline gap-x-3 font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.8rem)]">
+              <span>Armá</span>
+              <span className="inline-block bg-[#c8f519] px-2.5 py-0.5 shadow-[5px_5px_0_0_#0e0e0e]">
                 y retirá
               </span>
             </h2>
           </div>
 
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">
             02 / El circuito
           </span>
         </div>

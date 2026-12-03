@@ -24,7 +24,7 @@ export function matchesSearch(product, query) {
   return tokens.every((t) => haystack.includes(t));
 }
 
-function matchesSubFilters(product, subFilters) {
+export function matchesSubFilters(product, subFilters) {
   const activeFilters = Object.entries(subFilters ?? {}).filter(
     ([, values]) => values?.length > 0
   );

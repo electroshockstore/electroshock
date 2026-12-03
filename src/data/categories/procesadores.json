@@ -6,7 +6,7 @@
       "brand": "AMD",
       "model": "Ryzen 7 5700G",
       "category": "Procesadores",
-      "price": 300000,
+      "price": 315000,
       "stock": 5,
       "powerConsumption": 88,
       "realPowerConsumption": "65W (TDP) / 88W (PPT) - Puede alcanzar 125W con iGPU activa en carga",
@@ -199,34 +199,7 @@
       },
       "ddrType": "DDR5"
     },
-    {
-      "id": 306,
-      "name": "AMD Ryzen 3 3200G AM4",
-      "brand": "AMD",
-      "model": "Ryzen 3 3200G",
-      "category": "Procesadores",
-      "price": 90000,
-      "stock": 1,
-      "realPowerConsumption": "65W (TDP) / 85W (PPT con iGPU en carga)",
-      "manufacturerUrl": "https://www.amd.com/es/products/apu/amd-ryzen-3-3200g",
-      "images": [
-        "/images/procesadores/ryzen3_3200g.webp",
-        "/images/procesadores/ryzen3_3200g_top.webp",
-        "/images/procesadores/ryzen3_3200g_side.webp",
-        "/images/procesadores/cooler_stock.webp"
-      ],
-      "description": "AMD Ryzen 3 3200G de 4 núcleos y 4GHz con gráfica Radeon Vega 8",
-      "specifications": {
-        "Marca": "AMD",
-        "Modelo": "3200G",
-        "Socket": "AM4",
-        "Núcleos": "4",
-        "hilos": "4",
-        "TDP": "65 W",
-        "graficosIntegrados": "AMD Radeon Vega 8"
-      },
-      "ddrType": "DDR4"
-    },
+    
     {
       "id": 307,
       "name": "AMD Ryzen 5 4500 AM4",
@@ -234,7 +207,7 @@
       "model": "Ryzen 5 4500",
       "category": "Procesadores",
       "price": 115000,
-      "stock": 4,
+      "stock": 3,
       "realPowerConsumption": "65W (TDP) / 72W (PPT Max Load)",
       "manufacturerUrl": "https://www.amd.com/es/products/processors/desktops/ryzen/4000-series/amd-ryzen-5-4500.html",
       "images": [

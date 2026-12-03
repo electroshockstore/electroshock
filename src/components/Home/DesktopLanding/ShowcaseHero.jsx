@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Zap, Globe } from 'lucide-react';
 
 const STEPS = [
   { title: 'Hacé tu pedido', desc: 'Sin anticipos de pago' },
@@ -9,16 +9,92 @@ const STEPS = [
 
 const STEP_FLEX = [1.05, 1.45, 0.85, 1.15];
 
+/** Card de paso (mobile) — brutalista, alternando blanco / negro. */
+const StepCard = ({ title, desc, index }) => {
+  const dark = index % 2 === 1;
+
+  return (
+    <div
+      className={`
+        relative flex h-full min-h-[200px] w-[78%] shrink-0 snap-center flex-col justify-between
+        overflow-hidden border-[3px] p-4
+        ${dark
+          ? 'border-[#0e0e0e] bg-[#0e0e0e] shadow-[7px_7px_0_0_#c8f519]'
+          : 'border-[#0e0e0e] bg-[#f6f6f6] shadow-[7px_7px_0_0_#0e0e0e]'
+        }
+      `}
+    >
+      {/* Trama diagonal (micro-detalle) */}
+      <div
+        className={`pointer-events-none absolute inset-0 opacity-[0.06] ${dark ? 'invert' : ''}`}
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(-45deg, #0e0e0e 0, #0e0e0e 1px, transparent 0, transparent 9px)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Esquinas (micro-detalle) */}
+      <span className={`absolute left-2 top-2 h-2 w-2 border-l-2 border-t-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
+      <span className={`absolute right-2 top-2 h-2 w-2 border-r-2 border-t-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
+      <span className={`absolute bottom-2 left-2 h-2 w-2 border-b-2 border-l-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
+      <span className={`absolute bottom-2 right-2 h-2 w-2 border-b-2 border-r-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
+
+      {/* Índice + rayo */}
+      <div className="relative flex items-start justify-between">
+        <span
+          className={`landing-pixel text-4xl leading-none ${dark ? 'text-[#c8f519]' : 'text-[#0e0e0e]'}`}
+        >
+          0{index + 1}
+        </span>
+        <span
+          className={`flex h-8 w-8 items-center justify-center border-2 ${dark ? 'border-[#c8f519] text-[#c8f519]' : 'border-[#0e0e0e] text-[#0e0e0e]'}`}
+        >
+          <Zap className="h-4 w-4" strokeWidth={2.75} fill="currentColor" />
+        </span>
+      </div>
+
+      {/* Texto */}
+      <div className="relative flex flex-col gap-2">
+        <span
+          className={`font-black uppercase leading-[0.92] tracking-[-0.03em] text-2xl ${dark ? 'text-[#f6f6f6]' : 'text-[#0e0e0e]'}`}
+        >
+          {title}
+        </span>
+        <span
+          className={`font-landing text-[11px] font-bold leading-snug ${dark ? 'text-[#c8f519]' : 'text-[#404040]'}`}
+        >
+          {desc}
+        </span>
+      </div>
+
+      {/* Acento inferior */}
+      <span
+        className={`relative h-[5px] w-12 ${dark ? 'bg-[#c8f519]' : 'bg-[#0e0e0e]'}`}
+        aria-hidden="true"
+      />
+    </div>
+  );
+};
+
+/**
+ * ShowcaseHero — hero del landing.
+ *
+ * Desktop (lg+): layout original (grilla 4 col, título tech + puño
+ * persistente detrás, titular, tile + categorías, tira de 4 pasos),
+ * con las cintas brutalistas de colores en las etiquetas.
+ * Mobile (<lg): título brutalista full-bleed apilado; el icono es el
+ * BoltParallax original (animado), sin carousel de pasos.
+ */
 const ShowcaseHero = ({ onCategoryClick }) => {
   return (
     <section
       data-centerpiece="0.46"
-      className="relative flex h-[calc(100vh-104px)] flex-col overflow-x-clip"
+      className="relative flex flex-col overflow-x-clip lg:h-[calc(100vh-104px)]"
     >
-
-      {/* Grilla vertical */}
+      {/* Grilla vertical — solo desktop (en mobile recorta espacio) */}
       <div
-        className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] z-0 grid grid-cols-4"
+        className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] z-0 hidden grid-cols-4 lg:grid"
         aria-hidden="true"
       >
         {[0, 1, 2, 3].map((i) => (
@@ -29,11 +105,12 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         ))}
       </div>
 
-      {/* Área principal */}
-      <div className="relative z-10 mx-[72px] flex min-h-0 flex-1 flex-col">
+      {/* Área principal (sin z propio: el título lleva z negativa para
+          quedar DETRÁS del puño persistente en desktop) */}
+      <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
 
         {/* Fila 1: título */}
-        <div className="relative flex min-h-[220px] flex-1 items-center justify-center overflow-hidden border-b border-[#9e9e9e] pb-8">
+        <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
 
           <div
             className="hero-dots pointer-events-none absolute inset-0"
@@ -45,59 +122,139 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             aria-hidden="true"
           />
 
-          {/* Etiquetas superiores */}
-          <div className="absolute left-[22px] right-[22px] top-[22px] flex items-center gap-3">
-            <span className="hero-square" aria-hidden="true" />
-
-            <span className="landing-mono bg-[#f6f6f6]/95 px-4 py-1.5 text-[15px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] backdrop-blur-[2px]">
-              Hardware · Periféricos · Gaming
+          {/* Cintas superiores: SOLO desktop (mobile tiene su propia barra) */}
+          <div className="absolute left-3 right-3 top-3 hidden items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:flex lg:gap-3">
+            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -rotate-2 text-[11px] lg:text-[15px]">
+              ⚡ Hardware · Periféricos · Gaming
             </span>
 
-            <span
-              className="hero-square ml-auto"
-              aria-hidden="true"
-            />
+            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] hidden rotate-2 text-[15px] lg:inline-flex">
+              ★ Catálogo virtual
+            </span>
           </div>
 
-          {/* Título Electro Shock */}
-          <h1
-            className="hero-title hero-title-tech relative z-[1] select-none whitespace-nowrap text-center"
-            aria-label="Electro Shock"
-          >
-            <span
-              className="hero-word"
-              data-text="ELECTRO"
-              aria-hidden="true"
+          {/* Composición desktop — el ICONO (puño persistente) es el eje
+              central y va por DELANTE; el título va DETRÁS.
+              (En mobile se usa el bloque de abajo.) */}
+          <div className="relative hidden w-full items-center justify-center lg:flex">
+            <h1
+              className="hero-title hero-title-tech relative z-0 select-none whitespace-nowrap text-center lg:z-[-1]"
+              aria-label="Electro Shock"
             >
-              ELECTRO
-            </span>
+              <span
+                className="hero-word hero-word-electro"
+                data-text="ELECTRO"
+                aria-hidden="true"
+              >
+                ELECTRO
+              </span>
 
-            <span
-              className="hero-title-accent hero-word"
-              data-text="SHOCK"
-              aria-hidden="true"
-            >
-              SHOCK
-            </span>
-          </h1>
+              <span
+                className="hero-title-accent hero-word hero-word-shock"
+                data-text="SHOCK"
+                aria-hidden="true"
+              >
+                SHOCK
+              </span>
+            </h1>
+          </div>
 
-          {/* Etiquetas inferiores */}
-          <div className="absolute bottom-[22px] left-[22px] right-[22px] flex items-center gap-3">
-            <span className="hero-square" aria-hidden="true" />
+          {/* HERO MOBILE — composición de la referencia (solo <lg):
+              título a la izq, rayo gigante al frente, panel lima lateral,
+              tagline y tira de info. Desktop intacto (bloques de arriba). */}
+          <div className="relative flex w-full flex-col lg:hidden">
+            {/* Barra superior: negra a sangre izq + tab lima cortado der */}
+            <div className="flex items-start justify-between gap-2 pt-3">
+              <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">
+                ⚡ Hardware · Periféricos · Gaming
+              </span>
+              <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -mr-5 rotate-1 text-[10px]">
+                ★ Catálogo virtual
+              </span>
+            </div>
 
-            <span className="landing-mono bg-[#f6f6f6]/95 px-4 py-1.5 text-[15px] font-black uppercase tracking-[0.06em] text-[#0e0e0e] backdrop-blur-[2px]">
+            {/* Título + rayo + panel — el título es el foco (recto,
+                dominante); el rayo es el eje que lo cruza. */}
+            <div className="relative mt-2 flex items-stretch gap-2 pl-2">
+              <h1
+                className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 flex-1 select-none whitespace-nowrap"
+                aria-label="Electro Shock"
+              >
+                <span
+                  className="hero-word hero-word-electro"
+                  data-text="ELECTRO"
+                  aria-hidden="true"
+                >
+                  ELECTRO
+                </span>
+                <span
+                  className="hero-title-accent hero-word hero-word-shock"
+                  data-text="SHOCK"
+                  aria-hidden="true"
+                >
+                  SHOCK
+                </span>
+              </h1>
+
+              {/* Panel lima lateral: fino, solo datos cortos (embellecedor) */}
+              <aside className="m-sidepanel" aria-hidden="true">
+                {/* Esquinas (micro-detalle) */}
+                <span className="m-sidepanel-corner left-1 top-1 border-l-2 border-t-2" />
+                <span className="m-sidepanel-corner right-1 top-1 border-r-2 border-t-2" />
+                <span className="m-sidepanel-corner bottom-1 left-1 border-b-2 border-l-2" />
+                <span className="m-sidepanel-corner bottom-1 right-1 border-b-2 border-r-2" />
+
+                <span className="m-barcode" />
+                <p className="m-sidepanel-list">
+                  Buenos<br />Aires<br />Zona Sur
+                </p>
+                <Globe className="m-sidepanel-globe" strokeWidth={2.25} />
+                <p className="m-sidepanel-est">Est.<br />2019</p>
+              </aside>
+
+              {/* Rayo gigante al frente (mismo puño, rotado) */}
+              <div className="m-hero-bolt-wrap" aria-hidden="true">
+                <div className="hero-bolt-float">
+                  <img
+                    src="/herologo.png"
+                    alt=""
+                    draggable={false}
+                    className="m-hero-bolt"
+                  />
+                </div>
+              </div>
+
+              {/* Mini sticker inclinado sobre el rayo (como la referencia) */}
+              <span className="m-ministicker">
+                Tecnología que te da ventaja
+                <Zap className="h-3 w-3" strokeWidth={2.75} fill="currentColor" />
+              </span>
+            </div>
+
+            {/* Tagline */}
+            <div className="px-4 pt-3">
+              <p className="text-[15px] font-light leading-tight text-[#0e0e0e]">
+                Catálogo virtual de
+              </p>
+              <p className="landing-pixel text-[27px] leading-[1.05] text-[#0e0e0e]">
+                TECNOLOGÍA
+              </p>
+              <span className="m-tagline-bar" aria-hidden="true" />
+            </div>
+          </div>
+
+          {/* Cinta inferior: SOLO desktop */}
+          <div className="absolute bottom-3 left-3 right-3 hidden items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:flex lg:gap-3">
+            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
             </span>
 
-            <span
-              className="hero-square ml-auto"
-              aria-hidden="true"
-            />
+            <span className="hero-square ml-auto hidden shrink-0 lg:block" aria-hidden="true" />
           </div>
         </div>
 
-        {/* Fila 2: descripción, espacio visual y categorías */}
-        <div className="relative grid h-[clamp(260px,32vh,330px)] shrink-0 grid-cols-[1.35fr_1.65fr_1fr]">
+        {/* Fila 2: descripción, espacio visual y categorías — SOLO desktop */}
+        <div className="relative hidden lg:grid lg:h-[clamp(260px,32vh,330px)] lg:grid-cols-[1.35fr_1.65fr_1fr]">
 
         
 {/* Columna 1: titular brutalista */}
@@ -158,7 +315,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
             {/* Barra de categorías */}
             <div className="flex h-[52px] items-stretch border-t border-[#9e9e9e] bg-[#f6f6f6]">
-              <span className="landing-mono flex flex-1 items-center justify-center text-[16px] font-black uppercase tracking-[0.04em]">
+              <span className="font-landing flex flex-1 items-center justify-center text-[16px] font-black uppercase tracking-[0.04em]">
                 Categorías:
               </span>
 
@@ -190,8 +347,16 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         </div>
       </div>
 
-      {/* Fila de tarjetas */}
-      <div className="relative z-30 mx-[72px] flex h-[clamp(120px,16vh,150px)] shrink-0">
+      {/* Pasos — MOBILE: carousel brutalista alternado */}
+      <div className="m-carousel relative z-30 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pt-6 lg:hidden">
+        {STEPS.map((step, i) => (
+          <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
+        ))}
+        <span className="w-1 shrink-0" aria-hidden="true" />
+      </div>
+
+      {/* Pasos — DESKTOP: tira de 4 */}
+      <div className="relative z-30 mx-[72px] hidden h-[clamp(120px,16vh,150px)] shrink-0 lg:flex">
         {STEPS.map(({ title, desc }, i) => (
           <div
             key={title}
@@ -205,10 +370,9 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               ${i > 0 ? '-ml-px' : ''}
             `}
           >
-            {/* Paso */}
             <span
               className="
-                landing-mono absolute left-4 top-3
+                font-landing absolute left-4 top-3
                 text-[12px] font-black tracking-[0.12em]
                 text-[#858585] transition-colors
                 group-hover:text-[#c8f519]
@@ -217,7 +381,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               0{i + 1}
             </span>
 
-            {/* Rayo decorativo de la tarjeta */}
             <Zap
               className="absolute right-4 top-3 h-4 w-4 text-[#9e9e9e] transition-colors duration-200 group-hover:text-[#c8f519]"
               strokeWidth={1.75}
@@ -225,7 +388,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               aria-hidden="true"
             />
 
-            {/* Título del paso */}
             <span
               className="
                 relative z-10 max-w-full text-center
@@ -240,10 +402,9 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               {title}
             </span>
 
-            {/* Detalle del paso */}
             <span
               className="
-                landing-mono relative z-10 max-w-full text-center
+                font-landing relative z-10 max-w-full text-center
                 text-[13px] font-bold leading-snug
                 text-[#404040]
                 transition-colors duration-200
@@ -253,7 +414,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               {desc}
             </span>
 
-            {/* Acento inferior al pasar el cursor */}
             <span
               aria-hidden="true"
               className="
@@ -267,8 +427,8 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         ))}
       </div>
 
-      {/* Continuación de la grilla */}
-      <div className="h-[28px] shrink-0" aria-hidden="true" />
+      {/* Continuación de la grilla (desktop) */}
+      <div className="hidden h-[28px] shrink-0 lg:block" aria-hidden="true" />
     </section>
   );
 };

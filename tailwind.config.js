@@ -6,37 +6,13 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}"
   ],
-  // OPTIMIZACIÓN: Purge agresivo en producción
+  // OPTIMIZACIÓN: Purge agresivo en producción.
+  // Solo utilities REALES de Tailwind que deben sobrevivir al purge aunque
+  // el escaneo las pase por alto. Las clases `*-enter` / `animate-*` custom
+  // viven como CSS plano en styles/index.css (el safelist no las afecta).
   safelist: [
-    // Clases dinámicas que necesitamos mantener
-    'animate-spin',
+    // Skeletons/loaders: animación crítica de carga
     'animate-pulse',
-    'animate-bounce',
-    // Animaciones custom
-    'animate-shine',
-    'animate-pulse-ring',
-    'animate-wiggle',
-    'animate-arrow-bounce',
-    'animate-accent-line',
-    'animate-float-particle-1',
-    'animate-float-particle-2',
-    'animate-bot-pulse',
-    'animate-bot-glow',
-    'animate-arrow-wiggle',
-    'animate-button-float',
-    'animate-button-glow',
-    // Clases de transición
-    'page-transition',
-    'product-card-enter',
-    'pc-builder-card-enter',
-    'floating-chat-enter',
-    'chat-options-enter',
-    'header-bot-enter',
-    'search-results-enter',
-    'modal-scale-enter',
-    'carousel-image-transition',
-    'carousel-content-transition',
-    'carousel-point-transition'
   ],
   theme: {
     extend: {
@@ -45,6 +21,9 @@ export default {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         // Fase A cyberpunk: mono para datos fríos (precios, SKU, specs, timers)
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        // Migración Tailwind de `.landing-mono` (styles legacy): Roboto Mono
+        // para eyebrows/labels del landing (fuente cargada en index.html).
+        landing: ["'Roboto Mono'", 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
 
       fontSize: {
@@ -189,11 +168,41 @@ export default {
         'slideIn': 'slideIn 0.4s var(--ease-out-expo)',
         'slide-up': 'slideUp 0.3s var(--ease-out-expo)',
         'scale-in': 'scaleIn 0.2s var(--ease-out-expo)',
+        // Migración Tailwind de `.category-image-reveal` (styles legacy).
+        // (No usar arbitrary `animate-[...]`: el parser v3 no acepta `ms`
+        // ni decimales en la duración de animaciones arbitrary.)
+        'category-fade-in': 'category-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        // Migración Tailwind de transiciones de entrada (styles legacy).
+        // Patrón: `animate-x` + `motion-reduce:animate-none`.
+        'bot-enter': 'headerBotEnter 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.8s backwards',
+        'search-enter': 'searchResultsEnter 0.2s ease-out',
+        'modal-enter': 'modalScaleEnter 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        'page-enter': 'pageTransition 0.25s ease-out',
+        'card-enter': 'productCardReveal 0.4s ease-out backwards',
+        'pulse-dot': 'pulse-dot 2s infinite',
+        'badge-pulse': 'hero-badge-pulse 1.5s ease-in-out infinite',
+        'marker-glow': 'marker-glow 2s ease-in-out infinite',
+        'drift': 'drift 18s ease-in-out infinite',
+        'drift-reverse': 'drift 22s ease-in-out infinite reverse',
+        // Migración Tailwind del icono 3D de Puntos de Retiro (styles legacy).
+        'icon-spin': 'hero-icon-spin 14s linear infinite',
+        'icon-spin-rev': 'hero-icon-spin 22s linear infinite reverse',
+        'icon-float-1': 'hero-icon-float 4s ease-in-out infinite',
+        'icon-float-2': 'hero-icon-float 5s ease-in-out infinite 0.6s',
+        'icon-float-3': 'hero-icon-float 4.6s ease-in-out infinite 0.3s',
+        'icon-float-4': 'hero-icon-float 5.4s ease-in-out infinite 0.9s',
+        'question-bounce': 'hero-question-bounce 1.5s ease-in-out infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },
+        },
+        // Migración Tailwind de `.category-image-reveal` (styles legacy).
+        // Se usa vía `animate-category-fade-in`.
+        'category-fade-in': {
+          from: { opacity: '0', transform: 'scale(0.95)' },
+          to: { opacity: '1', transform: 'scale(1)' },
         },
         fadeIn: {
           '0%': { opacity: '0' },
@@ -211,6 +220,62 @@ export default {
           '0%': { opacity: '0', transform: 'scale(0.96)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
+        // Migración Tailwind de transiciones de entrada (styles legacy).
+        headerBotEnter: {
+          from: { opacity: '0', transform: 'translateY(-10px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        searchResultsEnter: {
+          from: { opacity: '0', transform: 'translateY(-10px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        modalScaleEnter: {
+          from: { opacity: '0', transform: 'scale(0.95)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+        pageTransition: {
+          from: { opacity: '0', transform: 'translateY(20px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        productCardReveal: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        'pulse-dot': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.7', transform: 'scale(1.1)' },
+        },
+        'hero-badge-pulse': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.2', transform: 'scale(0.8)' },
+        },
+        // Contenido del keyframe `pulse` default de Tailwind, con nombre
+        // propio para no depender de que `animate-pulse` siga en uso.
+        'marker-glow': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.5' },
+        },
+        // Versión efectiva (última en cascada) de los 3 `@keyframes drift`
+        // duplicados del legacy.
+        drift: {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+          '33%': { transform: 'translate(30px, -20px) scale(1.05)' },
+          '66%': { transform: 'translate(-20px, 15px) scale(0.97)' },
+        },
+        // Migración Tailwind del icono 3D de Puntos de Retiro (styles legacy).
+        'hero-icon-spin': {
+          to: { transform: 'translate(-50%, -50%) rotate(360deg)' },
+        },
+        'hero-icon-float': {
+          '0%, 100%': { transform: 'translateY(0)', opacity: '0.45' },
+          '50%': { transform: 'translateY(-8px)', opacity: '1' },
+        },
+        'hero-question-bounce': {
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '25%': { transform: 'translateY(-8px) rotate(-3deg)' },
+          '50%': { transform: 'translateY(0) rotate(0deg)' },
+          '75%': { transform: 'translateY(-4px) rotate(3deg)' },
+        },
       },
       
       // Transiciones coherentes - Sistema de Diseño
@@ -222,6 +287,10 @@ export default {
       transitionTimingFunction: {
         'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
         'bounce': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        // Migración Tailwind de `.cubic-bezier-smooth` (styles legacy).
+        // (No usar `ease-[cubic-bezier(...)]`: el parser v3 no acepta
+        // paréntesis en arbitrary de `ease-*`.)
+        'emphasized': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       
       // Backdrop blur coherente
@@ -234,7 +303,16 @@ export default {
   },
   darkMode: "class",
   plugins: [
-    function({ addBase, addUtilities }) {
+    function({ addBase, addUtilities, addVariant }) {
+      // Gate de performance: `.perf-low &` / `.is-low-end &` (clases que
+      // pone usePerformanceOptimization en <html>). Migración Tailwind del
+      // sistema mi-press/mi-lift (antes CSS plano en styles/index.css).
+      // Uso: `perf-low:transition-none`, `perf-low:transform-none`.
+      addVariant('perf-low', ['.perf-low &', '.is-low-end &']);
+      // Tema claro brutalista de Puntos de Retiro (`.pr-light` en el wrapper
+      // de la página). Migración Tailwind de los overrides `.pr-light x`.
+      // Uso: `bg-[...] pr-light:bg-[...]` (default oscuro + variante clara).
+      addVariant('pr-light', ['.pr-light &']);
       addBase({
         // Reset y base coherente
         '*': {

@@ -13,9 +13,11 @@ const SortSelector = ({ sortOrder, onSortChange }) => {
       <button
         onClick={handleToggle}
         className={`
-          mi-press flex items-center justify-center gap-2 px-4
+          flex items-center justify-center gap-2 px-4
           h-10 sm:h-12 rounded-full
-          transition-all duration-200 min-w-[120px] sm:min-w-[140px]
+          transition-[transform,box-shadow,border-color,background-color,color] duration-[140ms] ease-[ease]
+          active:scale-95 motion-reduce:transition-none motion-reduce:active:transform-none perf-low:transition-none
+          min-w-[120px] sm:min-w-[140px]
           ${sortOrder 
             ? 'bg-blue-600 text-white shadow-[0_4px_12px_rgba(37,99,235,0.3)] scale-[1.02]' 
             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'

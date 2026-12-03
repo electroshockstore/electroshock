@@ -1,5 +1,5 @@
 import { memo, useState, useRef, useEffect } from 'react';
-import MotionReveal from '../Shared/MotionReveal';
+import MotionReveal from '../ui/MotionReveal';
 import PickupPointCard from './PickupPointCard';
 
 const PickupPointsGrid = memo(({ pickupPoints }) => {
@@ -29,9 +29,9 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
       <MotionReveal animation="fade-in" duration={0.6}>
         <div className="text-left md:text-center mb-8 md:mb-12 px-4 md:px-0">
           {/* Mobile Title */}
-          <h2 className="text-[28px] leading-[1.1] md:hidden font-normal text-white mb-6 tracking-[-0.5px]">
+          <h2 className="mb-6 md:hidden font-black uppercase leading-[0.95] tracking-[-0.03em] text-[#0e0e0e] text-[2rem]">
             Elegí el que te<br />
-            <span className="bg-gradient-to-r from-[#22F5C7] to-[#00D9FF] bg-clip-text text-transparent font-extrabold tracking-[-1px]">
+            <span className="inline-block bg-[#c8f519] px-2 py-0.5 shadow-[4px_4px_0_0_#0e0e0e]">
               quede más cómodo
             </span>
           </h2>
@@ -40,19 +40,19 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
           <div className="hidden md:block">
             <div className="flex items-center justify-center gap-3 mb-5">
               <span className="hero-square" aria-hidden="true" />
-              <span className="landing-mono bg-[#0e0e0e] px-4 py-1.5 text-sm font-black uppercase tracking-[0.14em] text-[#c8f519] shadow-[4px_4px_0_0_rgba(14,14,14,0.25)]">
+              <span className="font-landing bg-[#0e0e0e] px-4 py-1.5 text-sm font-black uppercase tracking-[0.14em] text-[#c8f519] shadow-[4px_4px_0_0_rgba(14,14,14,0.25)]">
                 Puntos de retiro
               </span>
               <span className="hero-square" aria-hidden="true" />
             </div>
 
-            <p className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2rem,4.2vw,3.6rem)] px-4">
+            <p className="font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.6rem)] px-4">
               Elegí el que te{' '}
-              <span className="text-[#c8f519]" style={{ WebkitTextStroke: '2px #0e0e0e' }}>
+              <span className="inline-block bg-[#c8f519] px-2.5 py-0.5 shadow-[5px_5px_0_0_#0e0e0e]">
                 quede más cómodo
               </span>
             </p>
-            <p className="landing-mono mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
+            <p className="font-landing mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
               03 · {pickupPoints.length} ubicaciones · Sin local físico
             </p>
           </div>
@@ -97,10 +97,10 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
                     });
                   }
                 }}
-                className={`h-2 rounded-full transition-all duration-[350ms] cubic-bezier-smooth ${
+                className={`h-2 transition-all duration-[350ms] ${
                   index === activeIndex 
-                    ? 'w-8 bg-gradient-to-r from-[#22F5C7] to-[#00D9FF] shadow-[0_0_12px_rgba(34,245,199,0.6)]' 
-                    : 'w-2 bg-[#64748B] hover:bg-[#94A3B8]'
+                    ? 'w-8 bg-[#0e0e0e]' 
+                    : 'w-2 bg-[#0e0e0e]/25 hover:bg-[#0e0e0e]/40'
                 }`}
                 aria-label={`Ir al punto ${index + 1}`}
               />

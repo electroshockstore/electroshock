@@ -1,9 +1,7 @@
-import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useFilter } from '../context/FilterContext';
-import Header from '../components/Shared/Header';
-import Footer from '../components/Shared/Footer';
+// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import {
   HeroSection,
   ImportantRulesBentoGrid,
@@ -14,7 +12,6 @@ import {
 import { PICKUP_POINTS, IMPORTANT_RULES } from '../components/PuntosRetiro/constants';
 
 const PuntosRetiro = () => {
-  const navigate = useNavigate();
   const { setSelectedCategory } = useFilter();
 
   // Scroll al inicio al montar la página
@@ -25,18 +22,9 @@ const PuntosRetiro = () => {
     setSelectedCategory(null);
   }, [setSelectedCategory]);
 
-  const handleGoHome = () => navigate('/');
-
   return (
-    <div className="pr-light min-h-screen bg-gradient-to-b from-[#0a0a0f] via-[#0f0f1a] to-[#0a0a0f] lg:bg-[#e4e4e4] lg:bg-none">
-      <Header 
-        searchQuery=""
-        onSearchChange={() => {}}
-        onGoHome={handleGoHome}
-      />
-
+    <div className="pr-light w-full bg-[#e4e4e4]">
       <main className="relative overflow-hidden">
-        <div className="fixed inset-0 -z-10 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5 lg:hidden" />
         {/* Grilla blueprint clara (solo desktop) */}
         <div
           className="pointer-events-none absolute inset-0 z-0 hidden grid-cols-4 lg:grid lg:mx-[72px]"
@@ -57,8 +45,6 @@ const PuntosRetiro = () => {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 };

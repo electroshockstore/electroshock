@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, MapPin, Ban } from 'lucide-react';
 import { getAppScroller } from '../../context/ScrollContext';
 import HeroBackground from './HeroSection/HeroBackground';
@@ -6,6 +6,7 @@ import HeroBadge from './HeroSection/HeroBadge';
 import HeroTitleDesktop from './HeroSection/HeroTitleDesktop';
 import HeroTitleMobile from './HeroSection/HeroTitleMobile';
 import HeroIcon3D from './HeroSection/HeroIcon3D';
+import QuestionMarkIcon from './HeroSection/QuestionMarkIcon';
 import HeroCTA from './HeroSection/HeroCTA';
 import HeroFeatures from './HeroSection/HeroFeatures';
 
@@ -15,7 +16,16 @@ const HERO_STRIP = [
   'Revisás y pagás en el momento',
 ];
 
+const EASE = [0.22, 1, 0.36, 1];
+
 const HeroSection = () => {
+  const reduce = useReducedMotion();
+  const reveal = (delay = 0) => ({
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay, ease: EASE },
+  });
+
   const scrollToContent = () => {
     const el = getAppScroller();
     const top = window.innerHeight * 0.75;
@@ -27,7 +37,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative px-4 sm:px-6 lg:px-0 pt-2 pb-20 sm:pb-24 lg:pb-0 overflow-hidden min-h-[75vh] lg:min-h-[85vh] flex flex-col items-start sm:items-center lg:items-stretch lg:justify-center">
+    <section className="relative flex min-h-[calc(100svh-13.5rem)] flex-col items-start overflow-hidden px-4 pt-2 pb-4 sm:px-6 sm:items-center lg:min-h-[85vh] lg:items-stretch lg:justify-center lg:px-0 lg:pb-0">
       <HeroBackground />
 
       {/* Texturas del landing (solo desktop) */}
@@ -35,25 +45,24 @@ const HeroSection = () => {
       <div className="hero-scan pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
 
       {/* Container */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl lg:px-6">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col lg:px-6">
         {/* Fila de índice (solo desktop) */}
         <div className="mb-5 hidden items-center gap-3 lg:flex" aria-hidden="true">
           <span className="hero-square" />
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             01 / Retiros personales
           </span>
           <span className="h-px flex-1 bg-[#0e0e0e]/15" />
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Zona Sur · FV
           </span>
         </div>
 
         {/* Content */}
-        <div className="flex flex-col lg:flex-row items-center lg:items-center gap-6 lg:gap-12">
+        <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-12">
 
           {/* Text Content */}
-          <div className="flex-1 text-left lg:text-left lg:order-1 w-full">
-
+          <motion.div {...reveal(0)} className="w-full min-w-0 flex-1 text-left lg:order-1">
             {/* Badges */}
             <HeroBadge
               text="Puntos de retiro disponibles"
@@ -69,37 +78,67 @@ const HeroSection = () => {
 
             {/* Titles */}
             <HeroTitleDesktop />
-            <HeroTitleMobile />
+            <HeroTitleMobile
+              rightSlot={
+                /* Icono "?" (mobile): acompaña al título, arriba a la derecha */
+                <motion.div
+                  {...reveal(0.12)}
+                  className="relative h-28 w-24 shrink-0"
+                  aria-hidden="true"
+                >
+                  <div className="absolute inset-[12%] rotate-[3deg] border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[6px_6px_0_0_#0e0e0e]" />
+                  <div className="absolute inset-[12%] -rotate-[2deg] border border-[#0e0e0e]/20" />
+<div className="animate-question-bounce motion-reduce:animate-none perf-low:animate-none absolute inset-0 z-10 flex items-center justify-center p-3">
+                    <QuestionMarkIcon />
+                  </div>
+                </motion.div>
+              }
+            />
 
-            {/* Description - Layout moderno con highlight */}
-            <div className="mb-4 lg:mb-6 max-w-md lg:max-w-xl">
-              <p className="text-base lg:text-lg text-gray-300 lg:text-[#0e0e0e] leading-relaxed font-medium">
-                Elegí el punto más cercano y coordiná el retiro{' '}
-                <span className="font-black text-[#0e0e0e] relative inline-block px-2 py-0.5 ml-1 bg-[#c8f519] shadow-[3px_3px_0_0_#0e0e0e]">
-                  seguro
-                </span>
+            {/* Description */}
+            <div className="mb-2 max-w-md lg:mb-6 lg:max-w-xl">
+              <p className="text-base font-medium leading-relaxed text-[#0e0e0e] lg:text-lg">
+                Elegí el punto seguro y coordiná el retiro
               </p>
             </div>
 
             {/* CTA + Stats */}
             <HeroCTA onSeePoints={scrollToContent} />
-          </div>
+          </motion.div>
 
-          {/* 3D Icon */}
+          {/* Icono "?" 3D (desktop) */}
           <HeroIcon3D />
         </div>
 
-        {/* Feature pills */}
+        {/* Feature pills (desktop) */}
         <HeroFeatures />
+
+        {/* Indicador "Ver más" (mobile) — en flujo, siempre dentro del viewport */}
+        <motion.button
+          {...reveal(0.24)}
+          onClick={scrollToContent}
+          className="group flex w-full flex-col items-center gap-2 pt-6 lg:hidden"
+        >
+          <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/70">
+            Ver más
+          </span>
+          <motion.span
+            className="flex h-9 w-9 items-center justify-center border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[3px_3px_0_0_#0e0e0e]"
+            animate={reduce ? undefined : { y: [0, 7, 0] }}
+            transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+          >
+            <ChevronDown className="h-5 w-5 text-[#0e0e0e]" strokeWidth={2.5} />
+          </motion.span>
+        </motion.button>
       </div>
 
-      {/* Tira inferior de wayfinding (solo desktop, reemplaza el "Ver más") */}
+      {/* Tira inferior de wayfinding (solo desktop) */}
       <div className="relative z-10 mt-10 hidden border-t border-[#9e9e9e] bg-[#f6f6f6] lg:block" aria-hidden="true">
         <div className="mx-auto flex max-w-7xl items-stretch px-6">
           {HERO_STRIP.map((item, i) => (
             <div
               key={item}
-              className={`landing-mono flex flex-1 items-center justify-center gap-2.5 py-3.5 text-[12px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] ${i > 0 ? 'border-l border-[#9e9e9e]' : ''}`}
+              className={`font-landing flex flex-1 items-center justify-center gap-2.5 py-3.5 text-[12px] font-black uppercase tracking-[0.12em] text-[#0e0e0e] ${i > 0 ? 'border-l border-[#9e9e9e]' : ''}`}
             >
               <span className="hero-square" />
               {item}
@@ -107,24 +146,6 @@ const HeroSection = () => {
           ))}
         </div>
       </div>
-
-      {/* Indicador de scroll (solo mobile) */}
-      <motion.button
-        onClick={scrollToContent}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex-col items-center gap-2 cursor-pointer group flex lg:hidden"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
-      >
-        <span className="text-xs text-cyber-cyan/80 font-medium">Ver más</span>
-        <motion.div
-          className="w-8 h-8 rounded-full bg-cyber-surface border border-cyber-line flex items-center justify-center transition-colors"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        >
-          <ChevronDown className="w-5 h-5 text-cyber-cyan" />
-        </motion.div>
-      </motion.button>
     </section>
   );
 };

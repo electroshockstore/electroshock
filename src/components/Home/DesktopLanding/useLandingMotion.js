@@ -6,7 +6,7 @@ import { useIsDesktop } from '../../../hooks/useMediaQuery';
  * Gates de motion para el landing desktop.
  * El parallax / stacking solo se habilita en desktop real (lg),
  * sin prefers-reduced-motion, sin tier bajo (perf-low / is-low-end)
- * y fuera de iOS (mismo criterio que HeroCarousel).
+ * y fuera de iOS (el motion pesado se desactiva en iOS).
  */
 export const useLandingEnabled = () => {
   const isDesktop = useIsDesktop();

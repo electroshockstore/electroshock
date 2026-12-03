@@ -43,7 +43,7 @@ const HeroIcon3D = () => {
 
       {/* Label */}
       <div
-        className="landing-mono absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#c8f519] px-3 py-1.5 z-20 border-[2px] border-[#0e0e0e] bg-[#0e0e0e] shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]"
+        className="font-landing absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#c8f519] px-3 py-1.5 z-20 border-[2px] border-[#0e0e0e] bg-[#0e0e0e] shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]"
       >
         Retiros personales
       </div>

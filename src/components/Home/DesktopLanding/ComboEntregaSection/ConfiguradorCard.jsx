@@ -37,7 +37,7 @@ const ConfiguradorCard = () => {
       <GhostNumber value="01" />
 
       <div className="relative">
-        <span className="landing-mono inline-block bg-[#0e0e0e] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+        <span className="font-landing inline-block bg-[#0e0e0e] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
           Configurador
         </span>
       </div>
@@ -51,7 +51,7 @@ const ConfiguradorCard = () => {
       </h3>
 
       <InfoBand>
-        <p className="landing-mono text-[12px] font-bold uppercase leading-relaxed tracking-[0.02em] text-white">
+        <p className="font-landing text-[12px] font-bold uppercase leading-relaxed tracking-[0.02em] text-white">
           Seleccioná cada pieza por tu cuenta.{' '}
           <span className="text-[#c8f519]">
             Te avisamos si algún componente no es compatible.

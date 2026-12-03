@@ -69,38 +69,7 @@
         "Uso recomendado": "Gaming / Escritura"
       }
     },
-    {
-      "id": 700,
-      "name": "Redragon Eisa K686WGB-RGB-MAX Inalambrico dongle ",
-      "brand": "Redragon",
-      "model": "K686WGB (Eisa)",
-      "category": "Teclados",
-      "manufacturerUrl": "https://www.redragonzone.com/collections/",
-      "price": 70000,
-      "stock": 2,
-      "sku": "RED-EISA-K686",
-      "description": "Teclado mecánico 98% RGB con triple conectividad: 2.4Ghz, Bluetooth 5.0, USB-C. Switches lineales hot-swappable",
-      "images": [
-        "/images/teclados/eisamax_teclado.webp",
-        "/images/teclados/eisamax_teclado_key.webp",
-        "/images/teclados/eisamax_teclado_side2.webp",
-        "/images/teclados/eisamax_teclado_side.webp",
-        "/images/teclados/eisamax_teclado_specs.webp",
-        "/images/teclados/eisamax_teclado_back.webp"
-      ],
-      "specifications": {
-        "Marca": "Redragon",
-        "Modelo": "K686WGB (Eisa)",
-        "Arquitectura": "Mecánico",
-        "Distribución": "Inglés US",
-        "Tamaño": "98% (100 teclas)",
-        "tipoConectividad": "Inalámbrico",
-        "Switches": "Redragon Linear (Hot-swappable)",
-        "rgb": "RGB Chroma",
-        "Batería": "3000 mAh",
-        "Color": "Blanco/Verde"
-      }
-    },
+    
     {
       "id": 701,
       "name": "Logitech G413 - Mecánico Full Size RGB Alámbrico",
@@ -298,7 +267,7 @@
       "model": "Ziggs K669",
       "category": "Teclados",
       "manufacturerUrl": "https://www.redragonzone.com/collections/",
-      "price": 40000,
+      "price": 45000,
       "stock": 4,
       "sku": "RED-ZIGGS",
       "description": "Teclado mecánico RGB full size con switches Outemu Blue y distribución español LATAM",
@@ -339,7 +308,8 @@
       "sku": "RED-KUMARA",
       "description": "Teclado mecánico TKL (87 teclas) RGB con switches Outemu Red y placa metálica",
       "images": [
-        "/images/teclados/RG_kumara.webp",
+          "/images/teclados/RG_kumara.webp",
+        "/images/teclados/RG_kumara2.webp",
         "/images/teclados/RG_kumara_side.webp",
         "/images/teclados/RG_kumara_side2.webp",
         "/images/teclados/RG_kumara_specs.webp"
@@ -518,13 +488,13 @@
     
     {
       "id": 714,
-      "name": "Logitech MK220 - Kit Teclado + Mouse Membrana Inalámbrico",
+      "name": "Logitech MK220 , mk235, mk270 - Kit Teclado + Mouse Membrana Inalámbrico",
       "brand": "Logitech",
       "model": "MK220",
       "category": "Teclados",
       "manufacturerUrl": "https://www.logitech.com/es-roam/products/",
-      "price": 25000,
-      "stock": 8,
+      "price": 30000,
+      "stock": 1,
       "sku": "LOGI-MK220",
       "description": "Combo inalámbrico: Teclado compacto + Mouse óptico para oficina",
       "images": [

@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client';
 import { lazy, Suspense } from 'react';
 import App from "./App";
-import './Styles/Index.css';
+import './styles/index.css';
 import 'react-toastify/dist/ReactToastify.css';
 import PreloadResources from './components/SEO/PreloadResources';
 import { initDeviceDetection } from './utils/deviceDetection';

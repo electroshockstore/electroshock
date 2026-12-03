@@ -1,7 +1,7 @@
 // Card unificada de información del producto - Editorial Premium
 import { Cpu, Tag, ExternalLink, MapPin, Banknote, MessageCircle } from 'lucide-react';
-import WhatsAppButton from '../../Shared/WhatsAppButton';
-import ShareButton from '../../Shared/ShareButton';
+import WhatsAppButton from '../../ui/WhatsAppButton';
+import ShareButton from '../../ui/ShareButton';
 import { formatPriceNumber } from '../../../utils/priceFormatter';
 
 const ProductInfoCard = ({

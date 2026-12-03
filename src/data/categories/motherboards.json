@@ -69,44 +69,68 @@
       },
       "ddrType": "DDR5"
     },
-    
-{
-  "id": 602,
-  "name": "ASUS Prime A520M-K AM4",
-  "brand": "ASUS",
-  "model": "Prime A520M-K",
-  "category": "Motherboards",
-  "manufacturerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/",
-  "price": 80000,
-  "stock": 4,
-  "ownConsumption": "30W - 40W",
-  "maxPowerSupport": "Hasta 105W",
-  "images": [
-    "/images/motherboard/A520m_K_Csm.webp",
-    "/images/motherboard/A520m_K_Csm_moth.webp"
-  
-  ],
-  "description": "Motherboard ASUS Prime A520M-K AM4 para gaming y uso general con soporte para procesadores AMD Ryzen 3000, 4000 G y 5000",
-  "specifications": {
-    "Marca": "ASUS",
-    "Línea": "Prime",
-    "Modelo": "Prime A520M-K",
-    "Socket": "AM4",
-    "Chipset": "AMD A520",
-    "formato": "Micro-ATX",
-    "tipoMemoriaRAM": "DDR4",
-    "slotsMemoria": "2",
-    "capacidadMaximaRAM": "64 GB",
-    "velocidadRAMSoportada": "Hasta 4600 MHz (OC)",
-    "puertosM2": "1",
-    "puertosSATA": "4",
-    "red": "LAN Gigabit",
-    "usoRecomendado": "Gaming"
-  },
-  "ddrType": "DDR4"
-},
-   
-    
+    {
+      "id": 602,
+      "name": "ASUS Prime A520M-K AM4",
+      "brand": "ASUS",
+      "model": "Prime A520M-K",
+      "category": "Motherboards",
+      "manufacturerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/",
+      "price": 80000,
+      "stock": 1,
+      "ownConsumption": "30W - 40W",
+      "maxPowerSupport": "Hasta 105W",
+      "images": [
+        "/images/motherboard/A520m_K_Csm.webp",
+        "/images/motherboard/A520m_K_Csm_moth.webp"
+      ],
+      "description": "Motherboard ASUS Prime A520M-K AM4 para gaming y uso general con soporte para procesadores AMD Ryzen 3000, 4000 G y 5000",
+      "specifications": {
+        "Marca": "ASUS",
+        "Línea": "Prime",
+        "Modelo": "Prime A520M-K",
+        "Socket": "AM4",
+        "Chipset": "AMD A520",
+        "formato": "Micro-ATX",
+        "tipoMemoriaRAM": "DDR4",
+        "slotsMemoria": "2",
+        "capacidadMaximaRAM": "64 GB",
+        "velocidadRAMSoportada": "Hasta 4600 MHz (OC)",
+        "puertosM2": "1",
+        "puertosSATA": "4",
+        "red": "LAN Gigabit",
+        "usoRecomendado": "Gaming"
+      },
+      "ddrType": "DDR4"
+    },
+    {
+      "id": 604,
+      "name": "Gigabyte B650M Gaming WiFi DDR5 AM5",
+      "brand": "Gigabyte",
+      "model": "B650M Gaming WiFi",
+      "category": "Motherboards",
+      "manufacturerUrl": "https://www.gigabyte.com/Motherboard/B650M-GAMING-WIFI-rev-10",
+      "price": 200000,
+      "stock": 1,
+      "ownConsumption": "40W - 55W",
+      "maxPowerSupport": "Hasta 170W TDP",
+      "images": [
+        "/images/motherboard/b650m_wifi.webp",
+        "/images/motherboard/b650m_wifi_moth.webp"
+      ],
+      "description": "Mother Gigabyte B650M Gaming WiFi DDR5 B650 AMD con WiFi integrado",
+      "specifications": {
+        "Marca": "Gigabyte",
+        "Socket": "AM5",
+        "Chipset": "AMD B650",
+        "formato": "Micro-ATX",
+        "tipoMemoriaRAM": "DDR5",
+        "vrm": "5+2+2 Digital VRM Solution",
+        "lan": "2.5GbE",
+        "wifi": "Wi-Fi 6E incorporado"
+      },
+      "ddrType": "DDR5"
+    },
     {
       "id": 608,
       "name": "Gigabyte B650M-H UD AMD AM5 DDR5",
@@ -258,116 +282,109 @@
       },
       "ddrType": "DDR4/DDR5"
     },
-    
-   
-
-
-{
-  "id": 615,
-  "name": "ASUS PRIME A620M-A-CSM DDR5 AM5",
-  "brand": "ASUS",
-  "model": "PRIME A620M-A-CSM",
-  "category": "Motherboards",
-  "price": 165000,
-  "stock": 2,
-  "sku": "ASUS-PRIME-A620M-A-CSM",
-  "ownConsumption": "30W - 40W",
-  "maxPowerSupport": "Hasta 120W (PPT recomendado)",
-  "manufacturerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-a-csm/",
-  "images": [
-    "/images/motherboard/a620m_a.webp"
-  ],
-  "description": "Motherboard ASUS PRIME A620M-A-CSM para procesadores AMD Ryzen serie 7000/8000 socket AM5 con soporte DDR5, PCIe 4.0 y formato Micro-ATX",
-  "specifications": {
-    "Marca": "ASUS",
-    "Línea": "PRIME",
-    "Modelo": "A620M-A-CSM",
-    "Modelo alfanumérico": "PRIME A620M-A-CSM",
-    "Chipset": "AMD A620",
-    "Socket": "AM5",
-    "Compatibilidad CPU": "AMD Ryzen 7000 / 8000 Series",
-    "Formato": "Micro-ATX",
-    "tipoMemoriaRAM": "DDR5",
-    "slotsMemoria": "4",
-    "capacidadMaximaRAM": "192 GB",
-    "velocidadRAMSoportada": "7600+ MT/s (OC)",
-    "Canales memoria": "2",
-    "Slot principal GPU": "1 x PCIe 4.0 x16",
-    "Slots adicionales": "2 x PCIe x1",
-    "puertosM2": "2",
-    "puertosSATA": "4",
-    "Red": "Realtek 2.5Gb Ethernet",
-    "WiFi": "No",
-    "Bluetooth": "No",
-    "USB traseros": "USB 3.2 Gen1 + USB 2.0",
-    "Salidas de video": "HDMI, DisplayPort",
-    "Audio": "Realtek 7.1 HD Audio",
-    "Iluminación RGB": "ARGB Gen 2",
-    "BIOS Flashback": "No",
-    "TPM": "Sí",
-    "Año de lanzamiento": "2023"
-  },
-  "ddrType": "DDR5"
-},
-
-
-{
-  "id": 616,
-  "name": "ASUS TUF Gaming B650M-PLUS WIFI AM5",
-  "brand": "ASUS",
-  "model": "TUF Gaming B650M-PLUS WIFI",
-  "category": "Motherboards",
-  "price": 340000,
-  "stock": 1,
-  "realPowerConsumption": "Dependent on installed CPU and components",
-  "manufacturerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650m-plus-wifi/",
-  "images": [
-    "/images/motherboard/asus_b650mplus.webp",
-    "/images/motherboard/asus_b650mplus_side.webp",
-    "/images/motherboard/asus_b650mplus_side2.webp",
-    "/images/motherboard/asus_b650mplus_side3.webp"
-  ],
-  "description": "Motherboard ASUS TUF Gaming B650M-PLUS WIFI para procesadores AMD Ryzen AM5 con soporte DDR5, PCIe 5.0, Wi-Fi 6 y diseño robusto orientado a gaming y alto rendimiento.",
-  "specifications": {
-    "Marca": "ASUS",
-    "Línea": "TUF Gaming",
-    "Modelo": "B650M-PLUS WIFI",
-    "Chipset": "AMD B650",
-    "Socket": "AM5",
-    "Formato": "Micro-ATX",
-    "MemoriaSoportada": "DDR5",
-    "CapacidadMaximaRAM": "128 GB",
-    "SlotsRAM": "4",
-    "FormatoRAM": "DIMM",
-    "FrecuenciaRAM": "Hasta 7600+ MHz (OC)",
-    "CanalesMemoria": "Dual Channel",
-    "PCIePrincipal": "PCIe 4.0 x16",
-    "M2Slots": "2",
-    "SoporteM2": "PCIe 5.0 / PCIe 4.0 NVMe",
-    "PuertosSATA": "4",
-    "Red": "2.5 Gigabit Ethernet",
-    "WiFi": "Wi-Fi 6",
-    "Bluetooth": "Bluetooth 5.2",
-    "Audio": "Realtek 7.1 HD Audio",
-    "USBTraseros": [
-      "USB 3.2 Gen 2 Type-C",
-      "USB 3.2 Gen 2",
-      "USB 2.0"
-    ],
-    "SalidaVideo": [
-      "HDMI",
-      "DisplayPort"
-    ],
-    "VRM": "12+2 DrMOS",
-    "BIOSFlashback": "Sí",
-    "CompatibilidadCPU": "AMD Ryzen 7000 / 8000 / 9000 Series",
-    "Color": "Negro"
-  },
-  "socket": "AM5",
-  "ddrType": "DDR5",
-  "formFactor": "Micro-ATX",
-  "wifi": true
-}
-
+    {
+      "id": 615,
+      "name": "ASUS PRIME A620M-A-CSM DDR5 AM5",
+      "brand": "ASUS",
+      "model": "PRIME A620M-A-CSM",
+      "category": "Motherboards",
+      "price": 165000,
+      "stock": 2,
+      "sku": "ASUS-PRIME-A620M-A-CSM",
+      "ownConsumption": "30W - 40W",
+      "maxPowerSupport": "Hasta 120W (PPT recomendado)",
+      "manufacturerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-a-csm/",
+      "images": [
+        "/images/motherboard/a620m_a.webp"
+      ],
+      "description": "Motherboard ASUS PRIME A620M-A-CSM para procesadores AMD Ryzen serie 7000/8000 socket AM5 con soporte DDR5, PCIe 4.0 y formato Micro-ATX",
+      "specifications": {
+        "Marca": "ASUS",
+        "Línea": "PRIME",
+        "Modelo": "A620M-A-CSM",
+        "Modelo alfanumérico": "PRIME A620M-A-CSM",
+        "Chipset": "AMD A620",
+        "Socket": "AM5",
+        "Compatibilidad CPU": "AMD Ryzen 7000 / 8000 Series",
+        "Formato": "Micro-ATX",
+        "tipoMemoriaRAM": "DDR5",
+        "slotsMemoria": "4",
+        "capacidadMaximaRAM": "192 GB",
+        "velocidadRAMSoportada": "7600+ MT/s (OC)",
+        "Canales memoria": "2",
+        "Slot principal GPU": "1 x PCIe 4.0 x16",
+        "Slots adicionales": "2 x PCIe x1",
+        "puertosM2": "2",
+        "puertosSATA": "4",
+        "Red": "Realtek 2.5Gb Ethernet",
+        "WiFi": "No",
+        "Bluetooth": "No",
+        "USB traseros": "USB 3.2 Gen1 + USB 2.0",
+        "Salidas de video": "HDMI, DisplayPort",
+        "Audio": "Realtek 7.1 HD Audio",
+        "Iluminación RGB": "ARGB Gen 2",
+        "BIOS Flashback": "No",
+        "TPM": "Sí",
+        "Año de lanzamiento": "2023"
+      },
+      "ddrType": "DDR5"
+    },
+    {
+      "id": 616,
+      "name": "ASUS TUF Gaming B650M-PLUS WIFI AM5",
+      "brand": "ASUS",
+      "model": "TUF Gaming B650M-PLUS WIFI",
+      "category": "Motherboards",
+      "price": 340000,
+      "stock": 1,
+      "realPowerConsumption": "Dependent on installed CPU and components",
+      "manufacturerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650m-plus-wifi/",
+      "images": [
+        "/images/motherboard/asus_b650mplus.webp",
+        "/images/motherboard/asus_b650mplus_side.webp",
+        "/images/motherboard/asus_b650mplus_side2.webp",
+        "/images/motherboard/asus_b650mplus_side3.webp"
+      ],
+      "description": "Motherboard ASUS TUF Gaming B650M-PLUS WIFI para procesadores AMD Ryzen AM5 con soporte DDR5, PCIe 5.0, Wi-Fi 6 y diseño robusto orientado a gaming y alto rendimiento.",
+      "specifications": {
+        "Marca": "ASUS",
+        "Línea": "TUF Gaming",
+        "Modelo": "B650M-PLUS WIFI",
+        "Chipset": "AMD B650",
+        "Socket": "AM5",
+        "Formato": "Micro-ATX",
+        "MemoriaSoportada": "DDR5",
+        "CapacidadMaximaRAM": "128 GB",
+        "SlotsRAM": "4",
+        "FormatoRAM": "DIMM",
+        "FrecuenciaRAM": "Hasta 7600+ MHz (OC)",
+        "CanalesMemoria": "Dual Channel",
+        "PCIePrincipal": "PCIe 4.0 x16",
+        "M2Slots": "2",
+        "SoporteM2": "PCIe 5.0 / PCIe 4.0 NVMe",
+        "PuertosSATA": "4",
+        "Red": "2.5 Gigabit Ethernet",
+        "WiFi": "Wi-Fi 6",
+        "Bluetooth": "Bluetooth 5.2",
+        "Audio": "Realtek 7.1 HD Audio",
+        "USBTraseros": [
+          "USB 3.2 Gen 2 Type-C",
+          "USB 3.2 Gen 2",
+          "USB 2.0"
+        ],
+        "SalidaVideo": [
+          "HDMI",
+          "DisplayPort"
+        ],
+        "VRM": "12+2 DrMOS",
+        "BIOSFlashback": "Sí",
+        "CompatibilidadCPU": "AMD Ryzen 7000 / 8000 / 9000 Series",
+        "Color": "Negro"
+      },
+      "socket": "AM5",
+      "ddrType": "DDR5",
+      "formFactor": "Micro-ATX",
+      "wifi": true
+    }
   ]
 }

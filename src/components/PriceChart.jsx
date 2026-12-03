@@ -1,6 +1,6 @@
 import { usePriceHistory } from '../hooks/usePriceHistory';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
-import { ChartSkeleton } from './Shared/Skeleton';
+import { ChartSkeleton } from './ui/Skeleton';
 import {
   AreaChart,
   Area,

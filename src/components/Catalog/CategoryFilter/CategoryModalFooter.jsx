@@ -3,7 +3,7 @@ import { ShoppingCart, ChevronRight } from 'lucide-react';
 const CategoryModalFooter = () => {
   return (
     <div
-      className="flex-shrink-0 relative overflow-hidden rainbow-border-top-only font-barlow-condensed"
+className="flex-shrink-0 relative overflow-hidden border-t-2 border-transparent border-b-0 border-l-0 border-r-0 bg-[linear-gradient(var(--bg-color,#0a0a0a),var(--bg-color,#0a0a0a)),linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899,#f59e0b,#10b981,#3b82f6)] [background-origin:border-box] [background-clip:padding-box,border-box] font-barlow-condensed"
       style={{ '--bg-color': '#0a0a0a' }}
     >
       {/* Top glow line */}
@@ -40,7 +40,7 @@ const CategoryModalFooter = () => {
 
         {/* Right: Decorative badge */}
         <div
-          className="flex items-center gap-2 px-4 py-2.5 text-white font-black uppercase tracking-wider rainbow-gradient-bg cursor-default select-none"
+className="flex items-center gap-2 px-4 py-2.5 text-white font-black uppercase tracking-wider bg-[linear-gradient(90deg,#3b82f6,#8b5cf6)] cursor-default select-none"
           style={{
             clipPath: 'polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%)',
             fontSize: '12px',
@@ -54,7 +54,7 @@ const CategoryModalFooter = () => {
       </div>
 
       {/* Bottom micro-detail */}
-      <div className="h-0.5 w-full rainbow-gradient-line" />
+<div className="h-0.5 w-full bg-[linear-gradient(90deg,#3b82f6_0%,#8b5cf6_50%,transparent_100%)]" />
     </div>
   );
 };

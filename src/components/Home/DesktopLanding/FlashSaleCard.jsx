@@ -1,16 +1,24 @@
 import PropTypes from 'prop-types';
-import { Check, Zap } from 'lucide-react';
+import { Check, Package, Zap } from 'lucide-react';
 import { formatPrice } from '../../../utils/formatPrice';
+import { getPackPricing } from '../../../utils/packPricing';
 import FlashSaleWhatsAppButton from '../FlashSale/FlashSaleWhatsAppButton';
 
 
-const FlashSaleCard = ({ product, index }) => {
-  const originalPrice = product.price;
-  const discountedPrice = Math.round(
-    originalPrice * (1 - product.discountPercentage / 100),
-  );
-  const savings = originalPrice - discountedPrice;
+const FlashSaleCard = ({ product, index, packSize = 1, fixedDiscount = null }) => {
+  const { originalPrice, discountedPrice, savings, unitOriginal, unitDiscounted } =
+    getPackPricing({
+      price: product.price,
+      discountPercentage: product.discountPercentage,
+      fixedDiscount,
+      packSize,
+    });
+
+  const isPack = packSize > 1;
   const isLowStock = product.stock != null && product.stock <= 5;
+  const subtitle = isPack
+    ? `Pack de ${packSize} unidades iguales`
+    : product.subtitle;
 
   return (
     <article
@@ -43,15 +51,24 @@ const FlashSaleCard = ({ product, index }) => {
 
         {/* Descuento */}
         <span className="pill-lime flash-shine absolute right-3 top-3 z-10 px-3 py-1 font-mono text-sm font-black tracking-tight transition-transform duration-300 group-hover:scale-110">
-          -{product.discountPercentage}%
+          {fixedDiscount != null
+            ? `-${formatPrice(fixedDiscount)}`
+            : `-${product.discountPercentage}%`}
         </span>
 
-        {/* Stock bajo (urgencia) */}
-        {isLowStock && (
+        {/* Pack mayorista / stock bajo (urgencia) */}
+        {isPack ? (
           <span className="absolute left-3 top-3 z-10 flex items-center gap-1.5 bg-[#0e0e0e] px-3 py-1 font-mono text-[11px] font-black uppercase tracking-wide text-[#c8f519]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c8f519] motion-reduce:animate-none animate-pulse" />
-            ¡Últimas {product.stock}!
+            <Package className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+            Pack x{packSize}
           </span>
+        ) : (
+          isLowStock && (
+            <span className="absolute left-3 top-3 z-10 flex items-center gap-1.5 bg-[#0e0e0e] px-3 py-1 font-mono text-[11px] font-black uppercase tracking-wide text-[#c8f519]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#c8f519] motion-reduce:animate-none animate-pulse" />
+              ¡Últimas {product.stock}!
+            </span>
+          )
         )}
       </div>
 
@@ -59,7 +76,7 @@ const FlashSaleCard = ({ product, index }) => {
       <div className="flex flex-1 flex-col gap-3 p-6">
         {/* Índice + ícono */}
         <div className="flex items-center justify-between">
-          <span className="landing-mono text-[12px] font-black tracking-[0.14em] text-[#6f6f6f]">
+          <span className="font-landing text-[12px] font-black tracking-[0.14em] text-[#6f6f6f]">
             0{index + 1}
           </span>
           <Zap
@@ -75,9 +92,9 @@ const FlashSaleCard = ({ product, index }) => {
           {product.name}
         </h3>
 
-        {product.subtitle && (
-          <p className="landing-mono -mt-1 text-[13px] font-bold leading-snug text-[#3a3a3a]">
-            {product.subtitle}
+        {subtitle && (
+          <p className="font-landing -mt-1 text-[13px] font-bold leading-snug text-[#3a3a3a]">
+            {subtitle}
           </p>
         )}
 
@@ -85,7 +102,7 @@ const FlashSaleCard = ({ product, index }) => {
         <div className="mt-auto flex flex-col gap-2 border-t border-[#9e9e9e] pt-4">
           {/* Precio anterior (rojo) + ahorro (verde) */}
           <div className="flex items-center justify-between gap-2">
-            <span className="landing-mono text-[14px] font-bold text-red-600 line-through decoration-red-600 decoration-2">
+            <span className="font-landing text-[14px] font-bold text-red-600 line-through decoration-red-600 decoration-2">
               {formatPrice(originalPrice)}
             </span>
 
@@ -100,8 +117,15 @@ const FlashSaleCard = ({ product, index }) => {
             {formatPrice(discountedPrice)}
           </span>
 
+          {/* Precio unitario dentro del pack */}
+          {isPack && (
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.04em] text-[#6f6f6f]">
+              {formatPrice(unitOriginal)} c/u → {formatPrice(unitDiscounted)} c/u
+            </span>
+          )}
+
           {/* Ahorro (verde con indicador) */}
-          <span className="landing-mono flex items-center gap-1.5 text-[12px] font-black uppercase tracking-[0.05em] text-green-700">
+          <span className="font-landing flex items-center gap-1.5 text-[12px] font-black uppercase tracking-[0.05em] text-green-700">
             <span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-600 text-white">
               <Check className="h-2.5 w-2.5" strokeWidth={3.5} aria-hidden="true" />
             </span>
@@ -113,6 +137,9 @@ const FlashSaleCard = ({ product, index }) => {
         <FlashSaleWhatsAppButton
           product={product}
           discountPercentage={product.discountPercentage}
+          packSize={packSize}
+          fixedDiscount={fixedDiscount}
+          label={isPack ? 'Quiero el pack' : 'Lo Quiero'}
         />
       </div>
     </article>
@@ -130,6 +157,8 @@ FlashSaleCard.propTypes = {
     stock: PropTypes.number,
   }).isRequired,
   index: PropTypes.number.isRequired,
+  packSize: PropTypes.number,
+  fixedDiscount: PropTypes.number,
 };
 
 export default FlashSaleCard;

@@ -43,7 +43,7 @@ export default defineConfig({
           // que no terminen fusionados con pc-builder y se carguen en el
           // critical path de Home/Catálogo.
           if (
-            id.includes('src/components/Header/') ||
+            id.includes('src/components/layout/Header/') ||
             id.includes('src/hooks/useProductSearch') ||
             id.includes('src/hooks/useRecentSearches')
           ) {

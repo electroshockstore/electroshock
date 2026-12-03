@@ -7,7 +7,7 @@ import StickyCTA from './StickyCTA';
 import SpecsSection from './SpecsSection';
 import MetodosDePago from './MetodosDePago';
 import PuntosRetiroSection from './PuntosRetiroSection';
-import Portal from '../../Shared/Portal';
+import Portal from '../../ui/Portal';
 
 // recharts (~240KB) fuera del bundle inicial: solo detalle con historial
 const PriceChart = lazy(() =>

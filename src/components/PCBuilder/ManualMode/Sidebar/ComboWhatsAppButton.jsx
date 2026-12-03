@@ -1,7 +1,7 @@
 /**
  * ComboWhatsAppButton - Botón específico para consultar combo de PC Builder
  * Single Responsibility: Enviar combo completo por WhatsApp
- * Diferente de Shared/WhatsAppButton que es para productos individuales
+ * Diferente de ui/WhatsAppButton que es para productos individuales
  */
 const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
   const handleClick = () => {
@@ -21,15 +21,15 @@ const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
     <button
       onClick={handleClick}
       disabled={selectedCount < 2}
-      className={`w-full py-[11px] px-[14px] rounded-xl lg:rounded-none border-none font-sans font-extrabold lg:font-black lg:uppercase lg:tracking-[0.06em] text-xs tracking-tight flex items-center justify-center gap-[7px] transition-all duration-200 relative overflow-hidden ${
+      className={`w-full py-[11px] px-[14px] font-black uppercase tracking-[0.06em] text-xs flex items-center justify-center gap-[7px] transition-all duration-200 relative overflow-hidden ${
         selectedCount < 2 
-          ? 'bg-slate-800 text-slate-600 border border-slate-700 cursor-not-allowed' 
-          : 'text-white cursor-pointer whatsapp-btn-gradient lg:border-2 lg:border-[#0e0e0e] lg:shadow-[4px_4px_0_0_rgba(14,14,14,0.4)]'
+          ? 'bg-white/10 text-white/40 border border-white/20 cursor-not-allowed' 
+          : 'text-white cursor-pointer whatsapp-btn-gradient border-2 border-[#0e0e0e] shadow-[4px_4px_0_0_rgba(14,14,14,0.4)]'
       }`}
     >
       {selectedCount >= 2 && (
         <div 
-          className="absolute top-0 left-0 bottom-0 transition-all duration-500 whatsapp-progress-gradient"
+className="absolute top-0 left-0 bottom-0 transition-all duration-500 bg-[linear-gradient(90deg,rgba(255,255,255,0.15),transparent)]"
           style={{ width: `${(selectedCount / 8) * 100}%` }}
         />
       )}

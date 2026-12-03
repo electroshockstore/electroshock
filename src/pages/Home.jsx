@@ -1,15 +1,15 @@
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-import Header from '../components/Shared/Header';
-import Footer from '../components/Shared/Footer';
-import HeroCarousel from '../components/Home/HeroCarousel';
-import PCBuilderSection from '../components/Home/PCBuilderSection';
-import CategoryProductSection from '../components/Home/CategoryProductSection';
-import PuntosRetiroInfoSection from '../components/Home/PuntosRetiroInfoSection';
+// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import CategoryFilter from '../components/Catalog/CategoryFilter';
-import DiagonalDivider from '../components/Home/DiagonalDivider';
 import DesktopLanding from '../components/Home/DesktopLanding';
+import CircuitPattern from '../components/Home/DesktopLanding/CircuitPattern';
+// Mismas secciones del landing desktop, reutilizadas en mobile/tablet
+// (cada una es responsive por dentro: se apilan bajo lg).
+import ShowcaseHero from '../components/Home/DesktopLanding/ShowcaseHero';
+import ComboEntregaSection from '../components/Home/DesktopLanding/ComboEntregaSection';
+import MayoristaSection from '../components/Home/DesktopLanding/MayoristaSection';
 import { HotSaleSection } from '../components/Home/FlashSale';
 
 import { useFilter } from '../context/FilterContext';
@@ -19,7 +19,7 @@ import { useFlashSaleProducts } from '../hooks/useFlashSaleProducts';
 
 const Home = () => {
   const navigate = useNavigate();
-  const { searchQuery, setSearchQuery, setSelectedCategory, clearSubFilters } = useFilter();
+  const { setSearchQuery, setSelectedCategory } = useFilter();
   const [isLoaded, setIsLoaded] = useState(false);
   
   // Cargar productos de Flash Sale
@@ -56,21 +56,19 @@ const Home = () => {
     navigate(`/categoria/${slug}`);
   };
 
-  const handleGoHome = () => {
-    setSelectedCategory(null);
-    setSearchQuery('');
-    clearSubFilters();
-    navigate('/');
-  };
-
   const handleGoBuilder = () => {
     navigate('/armatupc');
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
+    <>
       {/* Background Gradients - Solo desktop */}
-      <div className="fixed inset-0 -z-10 bg-[#0a0a0f]">
+      {/* Background: claro brutalista en mobile/tablet (<lg), oscuro en
+          landing desktop (el DesktopLanding pinta su propia superficie).
+          El pattern PCB ya NO va acá: dejó de ser una capa `fixed` global
+          (se sentía "pegada" al scrollear) y ahora vive solo en el hero
+          mobile, como capa `absolute` que scrollea con la sección. */}
+      <div className="fixed inset-0 -z-10 bg-[#e4e4e4] lg:bg-[#0a0a0f]">
         {/* Wrapper interno para contener los gradientes */}
         <div className="absolute inset-0">
           <div className="hidden md:block absolute inset-0 overflow-hidden">
@@ -90,13 +88,8 @@ const Home = () => {
         </div>
       </div>
       
-      {/* El landing desktop trae su propio header claro (como la referencia) */}
-      <Header 
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onGoHome={handleGoHome}
-        className="lg:hidden"
-      />
+      {/* El landing desktop trae su propio header claro (como la referencia).
+          El Header global lo monta AppShell (oculto en lg solo en `/`). */}
 
       <main className="flex-1 w-full flex flex-col relative overflow-x-clip">
         <div className="w-full flex-1 flex flex-col">
@@ -115,64 +108,57 @@ const Home = () => {
           </div>
 
           {/* CategoryFilter - Solo Desktop con fade-in */}
-          <div className={`hidden sm:block lg:hidden px-3 sm:px-4 py-3 sm:py-4 bg-[#0a0a0f] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+          <div className={`hidden sm:block lg:hidden px-3 sm:px-4 py-3 sm:py-4 bg-[#e4e4e4] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
             <CategoryFilter 
               selectedCategory={null}
               onCategoryChange={handleCategoryClick}
             />
           </div>
 
-          {/* Hero — elemento LCP: sin gate de opacidad, pinta de inmediato */}
-          <div className="mb-4 sm:mb-6 lg:hidden">
-            <HeroCarousel />
+          {/* Hero — MISMO ShowcaseHero del desktop (responsive por dentro).
+              En mobile se apila: título + titular + tile + categorías + pasos. */}
+          <div className="relative lg:hidden">
+            {/* Textura PCB del hero mobile: capa `absolute` que scrollea con
+                la sección (antes era un fondo `fixed` global que el contenido
+                atravesaba al scrollear y daba sensación de app rota). */}
+            <CircuitPattern
+              id="es-circuit-mobile"
+              className="pointer-events-none absolute inset-0 z-0"
+            />
+            <div className="relative z-10">
+              <ShowcaseHero onCategoryClick={handleCategoryClick} />
+            </div>
           </div>
 
-          {/* Hot Sale Section - Debajo del carousel */}
+          {/* Flash Sale — 2ª posición, arquitectura original del mobile con skin claro */}
           {flashSaleConfig.enabled && flashSaleProducts.length > 0 && (
-            <div className={`lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            <div className={`relative lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+              {/* Grilla tenue (mismo patrón que la card de retiro) */}
+              <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
               <HotSaleSection
                 targetMs={new Date(flashSaleConfig.targetDate).getTime()}
                 products={flashSaleProducts}
-                onNavigate={() => navigate('/ofertas')}
               />
             </div>
           )}
 
-          {/* Mobile: PC Builder con fade-in */}
-          <div className={`sm:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <PCBuilderSection />
+          {/* Combo + entrega — MISMA sección del desktop (cards apiladas) */}
+          <div className={`relative lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Grilla tenue (mismo patrón que la card de retiro) */}
+            <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+            <ComboEntregaSection />
           </div>
 
-          {/* Mobile: Separador diagonal */}
-          <div className="sm:hidden">
-            <DiagonalDivider />
+          {/* Mayorista — MISMA sección del desktop (packs de 3) */}
+          <div className={`relative lg:hidden transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Grilla tenue (mismo patrón que la card de retiro) */}
+            <div className="landing-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+            <MayoristaSection />
           </div>
 
-          {/* Mobile: Puntos de Retiro con fade-in */}
-          <div className={`sm:hidden mb-4 transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <PuntosRetiroInfoSection />
-          </div>
-          
-          {/* Desktop: PC Builder y Puntos de Retiro con fade-in */}
-          <div className={`hidden sm:block lg:hidden mb-4 sm:mb-6 sm:px-4 transition-opacity duration-700 delay-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <div className="grid md:grid-cols-2 gap-3 sm:gap-4 h-[600px]">
-              <PCBuilderSection />
-              <PuntosRetiroInfoSection />
-            </div>
-          </div>
-
-          
-          {/* Categories con fade-in */}
-          <div className={`lg:hidden px-3 sm:px-4 mt-12 sm:mt-20 mb-6 sm:mb-10 transition-opacity duration-700 delay-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-            <CategoryProductSection onCategoryClick={handleCategoryClick} />
-          </div>
-
-     
         </div>
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

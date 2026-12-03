@@ -13,14 +13,18 @@ export const isMobile = () => {
 
 /**
  * Detecta si es un dispositivo de baja potencia
+ * (umbral real: 2 cores o 2GB; antes marcaba 4 cores como low-end,
+ * lo que degradaba a demasiados móviles modernos)
  */
 export const isLowEndDevice = () => {
   if (typeof window === 'undefined') return false;
-  
-  // Menos de 4 cores o menos de 4GB RAM
-  const lowCores = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
-  const lowMemory = navigator.deviceMemory && navigator.deviceMemory <= 4;
-  
+
+  const cores = navigator.hardwareConcurrency;
+  const memory = navigator.deviceMemory;
+
+  const lowCores = typeof cores === 'number' && cores <= 2;
+  const lowMemory = typeof memory === 'number' && memory <= 2;
+
   return lowCores || lowMemory;
 };
 
@@ -33,11 +37,12 @@ export const prefersReducedMotion = () => {
 };
 
 /**
- * Determina si se deben reducir las animaciones
- * Combina mobile, low-end device y preferencias del usuario
+ * Determina si se deben reducir las animaciones.
+ * Solo por hardware realmente limitado o preferencia del usuario.
+ * NO por ser mobile: un celular moderno corre las animaciones sin problema.
  */
 export const shouldReduceAnimations = () => {
-  return isMobile() || isLowEndDevice() || prefersReducedMotion();
+  return isLowEndDevice() || prefersReducedMotion();
 };
 
 /**

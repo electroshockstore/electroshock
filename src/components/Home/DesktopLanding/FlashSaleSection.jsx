@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { AlertTriangle, CheckCircle } from 'lucide-react';
 import { useCountdown } from '../../../hooks/useCountdown';
 import { TickerBanner } from '../FlashSale';
-import MotionReveal from '../../Shared/MotionReveal';
+import MotionReveal from '../../ui/MotionReveal';
 import FlashSaleCard from './FlashSaleCard';
 import FlashSaleTimer from './FlashSaleTimer';
 
@@ -37,7 +37,7 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
 
   return (
     <section className="relative">
-      <div className="mx-[72px]">
+      <div className="mx-4 lg:mx-[72px]">
         {/* Ticker lima */}
         <TickerBanner items={TICKER_ITEMS} />
 
@@ -56,12 +56,12 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
             ))}
           </div>
 
-          <div className="relative z-10 flex flex-col gap-8 px-8 py-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="relative z-10 flex flex-col gap-8 px-4 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-8">
             {/* Título + badges */}
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <span className="hero-square" aria-hidden="true" />
-                <span className="landing-mono bg-[#f6f6f6]/95 px-4 py-1.5 text-[13px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] backdrop-blur-[2px]">
+                <span className="font-landing bg-[#f6f6f6]/95 px-4 py-1.5 text-[13px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] backdrop-blur-[2px]">
                   Ofertas relámpago · Por tiempo limitado
                 </span>
               </div>
@@ -79,7 +79,7 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#9e9e9e] bg-[#f6f6f6] text-[#0e0e0e] transition-colors duration-200 group-hover/trust:bg-[#0e0e0e] group-hover/trust:text-[#c8f519]">
                       <Icon className="h-4 w-4" strokeWidth={2.25} />
                     </span>
-                    <span className="landing-mono text-[12px] font-black uppercase leading-[1.4] tracking-[0.08em] text-[#0e0e0e]">
+                    <span className="font-landing text-[12px] font-black uppercase leading-[1.4] tracking-[0.08em] text-[#0e0e0e]">
                       {text}
                     </span>
                   </div>
@@ -96,8 +96,8 @@ const FlashSaleSection = ({ targetMs, products = [], onNavigate }) => {
           </div>
         </div>
 
-        {/* Grilla de productos: fila full width, cards con tope de ancho */}
-        <div className="flex justify-center gap-0 p-8">
+        {/* Grilla de productos: apilada en mobile, fila en desktop */}
+        <div className="flex flex-col items-center gap-6 p-4 lg:flex-row lg:justify-center lg:gap-0 lg:p-8">
           {products.slice(0, 3).map((product, index) => (
             <MotionReveal
               key={product.id}

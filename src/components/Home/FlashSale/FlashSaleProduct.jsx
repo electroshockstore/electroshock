@@ -1,301 +1,218 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
+import { Check } from 'lucide-react';
 import { formatPrice } from '../../../utils/formatPrice';
 import FlashSaleWhatsAppButton from './FlashSaleWhatsAppButton';
 
 /**
- * FlashSaleProduct — Brutalist product card con acento lime
- * Soporta modo vertical (default) y horizontal para mobile
+ * Bloque de precios — jerarquía del Flash Sale:
+ *   · precio viejo (tachado)  → ROJO
+ *   · descuento + ahorro      → VERDE
+ *   · precio final            → tinta (protagonista)
  */
-const FlashSaleProduct = ({ 
-  product, 
+const PriceBlock = ({ originalPrice, discountedPrice, savings, compact = false, unitLabel = null }) => (
+  <div className={`flex flex-col gap-1 ${compact ? '' : 'mt-auto'}`}>
+    <div className="flex items-center justify-between gap-1.5">
+      <span className="font-landing text-[10px] font-bold text-[#dc2626] line-through decoration-[#dc2626] decoration-2">
+        {formatPrice(originalPrice)}
+      </span>
+      <span className="border border-[#0e0e0e] bg-[#16a34a] font-landing text-[9px] font-black px-1.5 py-0.5 text-white tracking-tight">
+        − {formatPrice(savings)}
+      </span>
+    </div>
+
+    <span className={`font-landing font-black text-[#0e0e0e] tracking-tight leading-none ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
+      {formatPrice(discountedPrice)}
+    </span>
+
+    {unitLabel && (
+      <span className="font-mono text-[9px] font-bold uppercase tracking-[0.02em] text-[#6f6f6f]">
+        {unitLabel}
+      </span>
+    )}
+
+    <div className="flex items-center gap-1">
+      <Check className="h-3 w-3 shrink-0 text-[#16a34a]" strokeWidth={3} />
+      <span className="font-landing text-[9px] font-bold tracking-wide text-[#16a34a]">
+        Ahorrás {formatPrice(savings)}
+      </span>
+    </div>
+  </div>
+);
+
+PriceBlock.propTypes = {
+  originalPrice: PropTypes.number.isRequired,
+  discountedPrice: PropTypes.number.isRequired,
+  savings: PropTypes.number.isRequired,
+  compact: PropTypes.bool,
+  unitLabel: PropTypes.string,
+};
+
+const MediaBadges = ({
+  discountPercentage,
+  fixedDiscount = null,
+  packSize = 1,
+  product,
+  isLowStock,
+}) => (
+  <>
+    <span className="absolute right-2 top-2 z-10 border border-[#0e0e0e] bg-[#0e0e0e] px-2 py-0.5">
+      <span className="flash-shine block font-landing text-xs font-black tracking-tight text-[#c8f519]">
+        {fixedDiscount != null
+          ? `-${formatPrice(fixedDiscount)}`
+          : `-${discountPercentage}%`}
+      </span>
+    </span>
+
+    {packSize > 1 ? (
+      <span className="absolute left-2 top-2 z-10 flex items-center gap-1 border border-[#0e0e0e] bg-[#c8f519] font-landing text-[9px] font-black px-2 py-0.5 uppercase tracking-wide text-[#0e0e0e]">
+        Pack x{packSize}
+      </span>
+    ) : (
+      isLowStock && (
+        <span className="absolute left-2 top-2 z-10 flex items-center gap-1 border border-[#0e0e0e] bg-[#c8f519] font-landing text-[9px] font-black px-2 py-0.5 uppercase tracking-wide text-[#0e0e0e]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0e0e0e] motion-reduce:animate-none animate-pulse" />
+          ¡{product.stock}!
+        </span>
+      )
+    )}
+  </>
+);
+
+MediaBadges.propTypes = {
+  discountPercentage: PropTypes.number,
+  fixedDiscount: PropTypes.number,
+  packSize: PropTypes.number,
+  product: PropTypes.shape({ stock: PropTypes.number }),
+  isLowStock: PropTypes.bool.isRequired,
+};
+
+/**
+ * FlashSaleProduct — card brutalista clara del Flash Sale.
+ * `horizontal` = variante ancha: imagen vertical a altura completa a la
+ * izquierda, resto de la info (nombre, precios, CTA) al costado.
+ */
+const FlashSaleProduct = ({
+  product,
   index,
   discountPercentage,
   originalPrice,
   discountedPrice,
   savings,
   isLowStock,
-  horizontal = false
+  horizontal = false,
+  packSize = 1,
+  fixedDiscount = null,
+  unitPriceLabel = null,
 }) => {
   const [hovered, setHovered] = useState(false);
-  const [imgHovered, setImgHovered] = useState(false);
 
-  // Layout horizontal para mobile (tercera card)
+  const cardBase = `
+    group relative flex overflow-hidden cursor-pointer
+    border-[3px] border-[#0e0e0e] bg-[#f6f6f6]
+    transition-all duration-200
+    ${hovered ? 'translate-x-[3px] translate-y-[3px] shadow-[3px_3px_0_0_#c8f519]' : 'shadow-[6px_6px_0_0_#0e0e0e]'}
+  `;
+
   if (horizontal) {
-    // Un solo acento lima para todas las cards
-    const accent = '#c8f519';
-    
     return (
       <div
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className={`
-          group relative flex flex-row cursor-pointer
-          rounded-xl overflow-hidden bg-[#0b0b0d]
-          transition-all duration-300 ease-out
-          ${hovered ? 'shadow-[0_12px_40px_rgba(0,0,0,0.5)]' : 'shadow-none'}
-          opacity-0 animate-[fadeSlideUp_0.45s_cubic-bezier(0.22,1,0.36,1)_forwards]
-        `}
-        style={{ 
-          animationDelay: `${index * 0.08 + 0.3}s`,
-          transform: 'translateY(-4px)',
-          boxShadow: `0 20px 60px rgba(0,0,0,0.8), 0 0 60px ${accent}35, 0 0 0 1px ${accent}60`,
-          borderColor: `${accent}70`,
-          border: '1px solid',
-        }}
+        className={`${cardBase} min-h-[200px] flex-row`}
       >
-        {/* Accent line left */}
-        <div
-          className="w-1 h-full"
-          style={{ background: `linear-gradient(to bottom, transparent 5%, ${accent} 40%, transparent 95%)` }}
-        />
-        {/* Image — lado izquierdo */}
-        <div
-          onMouseEnter={() => setImgHovered(true)}
-          onMouseLeave={() => setImgHovered(false)}
-          className="relative w-24 flex-shrink-0 bg-white overflow-hidden"
-        >
+        {/* Imagen vertical a altura completa */}
+        <div className="relative w-36 shrink-0 self-stretch overflow-hidden border-r-[3px] border-[#0e0e0e] bg-white sm:w-44">
           <img
-            src={product.images?.[0] || ""}
+            src={product.images?.[0] || ''}
             alt={product.name}
-            className={`w-full h-full object-contain p-2.5 transition-transform duration-500 ease-out ${
-              imgHovered ? 'scale-105' : 'scale-100'
-            }`}
+            className={`absolute inset-0 h-full w-full object-contain p-3 transition-transform duration-500 ease-out ${hovered ? 'scale-105' : 'scale-100'}`}
             loading="lazy"
-            onError={(e) => { e.target.style.display = "none"; }}
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
-
-          {/* Discount badge */}
-          <div className="pill-lime absolute top-2 right-2 z-10 text-xs font-black px-2 py-0.5 rounded-full font-mono tracking-tight">
-            -{discountPercentage}%
-          </div>
-
-          {isLowStock && (
-            <div className="absolute top-2 left-2 z-10 bg-cyber-lime text-[#09090d] text-[9px] font-black px-2 py-1 rounded-md uppercase tracking-wide font-mono flex items-center gap-1 shadow-md">
-              <span className="w-1.5 h-1.5 bg-[#09090d] rounded-full motion-reduce:animate-none animate-pulse" />
-              ¡{product.stock}!
-            </div>
-          )}
+          <MediaBadges
+            discountPercentage={discountPercentage}
+            fixedDiscount={fixedDiscount}
+            packSize={packSize}
+            product={product}
+            isLowStock={isLowStock}
+          />
         </div>
 
-        {/* Separator vertical */}
-        <div
-          className="w-px"
-          style={{
-            background: 'linear-gradient(180deg, transparent 0%, rgba(200,245,25,0.25) 50%, transparent 100%)'
-          }}
-        />
-
-        {/* Body — lado derecho */}
-        <div className="flex flex-col flex-1 p-2.5 gap-1.5">
-          {/* Nombre del producto */}
-          <h3
-            className={`font-sans text-[10px] font-extrabold uppercase tracking-wider leading-tight m-0 transition-colors duration-200 line-clamp-2 ${
-              hovered ? 'text-cyber-lime' : 'text-gray-200'
-            }`}
-          >
+        {/* Info al costado */}
+        <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3.5">
+          <h3 className="font-landing text-[11px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
             {product.name}
           </h3>
 
-          {/* Precios compactos */}
-          <div className="flex flex-col gap-1 mt-auto">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] text-gray-500 line-through">
-                {formatPrice(originalPrice)}
-              </span>
-              <span className="pill bg-cyber-lime/10 border border-cyber-lime/30 text-cyber-lime font-mono text-[8px] font-bold px-1.5 py-0.5 tracking-tight">
-                − {formatPrice(savings)}
-              </span>
-            </div>
-
-            <span className="font-mono text-xl font-bold text-white tracking-tight leading-none">
-              {formatPrice(discountedPrice)}
-            </span>
-
-            <div className="flex items-center gap-1">
-              <svg
-                width="10" height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-cyber-lime shrink-0"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span className="font-sans text-cyber-lime text-[9px] font-bold tracking-wide">
-                Ahorrás {formatPrice(savings)}
-              </span>
-            </div>
-          </div>
-
-          {/* Divider */}
-          <div className="h-px bg-white/5 w-full" />
-
-          {/* CTA compacto */}
-          <FlashSaleWhatsAppButton 
-            product={product}
-            discountPercentage={discountPercentage}
+          <PriceBlock
+            originalPrice={originalPrice}
+            discountedPrice={discountedPrice}
+            savings={savings}
+            unitLabel={unitPriceLabel}
           />
-        </div>
 
-        {/* Accent line right */}
-        <div
-          className="w-1 h-full"
-          style={{ background: `linear-gradient(to bottom, transparent 5%, ${accent} 40%, transparent 95%)` }}
-        />
+          <div className="mt-auto pt-1">
+            <FlashSaleWhatsAppButton
+              product={product}
+              discountPercentage={discountPercentage}
+              packSize={packSize}
+              fixedDiscount={fixedDiscount}
+            />
+          </div>
+        </div>
       </div>
     );
   }
-
-  // Layout vertical (default)
-  // Un solo acento lima para todas las cards
-  const accent = '#c8f519';
 
   return (
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`
-        group relative flex flex-col cursor-pointer
-        rounded-xl overflow-hidden bg-[#0b0b0d]
-        transition-all duration-300 ease-out
-        ${hovered ? '-translate-y-1 shadow-[0_12px_40px_rgba(0,0,0,0.5)]' : 'translate-y-0 shadow-none'}
-        opacity-0 animate-[fadeSlideUp_0.45s_cubic-bezier(0.22,1,0.36,1)_forwards]
-      `}
-      style={{ 
-        animationDelay: `${index * 0.08 + 0.3}s`,
-        transform: hovered ? 'translateY(-8px)' : 'translateY(-4px)',
-        boxShadow: `0 20px 60px rgba(0,0,0,0.8), 0 0 60px ${accent}35, 0 0 0 1px ${accent}60`,
-        borderColor: `${accent}70`,
-        border: '1px solid',
-      }}
+      className={`${cardBase} flex-col`}
     >
-      {/* Accent line top */}
-      <div
-        className="h-1 w-full"
-        style={{ background: `linear-gradient(to right, transparent 5%, ${accent} 40%, transparent 95%)` }}
-      />
-      {/* Image — fondo blanco uniforme */}
-      <div
-        onMouseEnter={() => setImgHovered(true)}
-        onMouseLeave={() => setImgHovered(false)}
-        className="relative aspect-[4/3] sm:aspect-square bg-white overflow-hidden"
-      >
-        <img
-          src={product.images?.[0] || ""}
-          alt={product.name}
-          className={`w-full h-full object-contain p-4 sm:p-5 transition-transform duration-500 ease-out ${
-            imgHovered ? 'scale-105' : 'scale-100'
-          }`}
-          loading="lazy"
-          onError={(e) => { e.target.style.display = "none"; }}
-        />
-
-        {/* Vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.06) 100%)'
-          }}
-        />
-
-        {/* Discount badge — más grande y bold */}
-        <div className="pill-lime absolute top-2 sm:top-3 right-2 sm:right-3 z-10 text-xs sm:text-sm font-black px-2 sm:px-3 py-0.5 sm:py-1 rounded-full font-mono tracking-tight">
-          -{discountPercentage}%
+      {/* Imagen */}
+      <div className="relative border-b-[3px] border-[#0e0e0e] bg-white">
+        <div className="relative aspect-square overflow-hidden">
+          <img
+            src={product.images?.[0] || ''}
+            alt={product.name}
+            className={`h-full w-full object-contain p-3 transition-transform duration-500 ease-out ${hovered ? 'scale-105' : 'scale-100'}`}
+            loading="lazy"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
         </div>
-
-        {isLowStock && (
-          <div className="absolute top-2 sm:top-3 left-2 sm:left-3 z-10 bg-cyber-lime text-[#09090d] text-[9px] sm:text-[11px] font-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg uppercase tracking-wide font-mono flex items-center gap-1 sm:gap-2 shadow-md">
-            <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 bg-[#09090d] rounded-full motion-reduce:animate-none animate-pulse" />
-            <span className="hidden sm:inline">¡Últimas {product.stock}!</span>
-            <span className="sm:hidden">¡{product.stock}!</span>
-          </div>
-        )}
+        <MediaBadges
+          discountPercentage={discountPercentage}
+          fixedDiscount={fixedDiscount}
+          packSize={packSize}
+          product={product}
+          isLowStock={isLowStock}
+        />
       </div>
 
-      {/* Separator lime */}
-      <div
-        className="h-px"
-        style={{
-          background: 'linear-gradient(90deg, transparent 0%, rgba(200,245,25,0.25) 50%, transparent 100%)'
-        }}
-      />
-
-      {/* Body — footer brutalist rediseñado */}
-      <div className="flex flex-col flex-1 p-2.5 sm:p-4 gap-1.5 sm:gap-3">
-
-        {/* Nombre del producto */}
-        <h3
-          className={`font-sans text-[10px] sm:text-xs font-extrabold uppercase tracking-wider leading-tight m-0 transition-colors duration-200 line-clamp-2 ${
-            hovered ? 'text-cyber-lime' : 'text-gray-200'
-          }`}
-        >
+      {/* Body */}
+      <div className="flex flex-1 flex-col gap-2 p-2.5">
+        <h3 className="font-landing text-[10px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
           {product.name}
         </h3>
 
-        {product.subtitle && (
-          <p className="hidden sm:block font-mono text-[10px] text-gray-500 -mt-1.5 leading-snug">
-            {product.subtitle}
-          </p>
-        )}
-
-        {/* Bloque de precio — jerarquía visual fuerte */}
-        <div className="flex flex-col gap-1 mt-auto">
-
-          {/* Precio tachado + badge ahorro en una fila */}
-          <div className="flex items-center justify-between gap-1 sm:gap-2">
-            <span className="font-mono text-[10px] sm:text-xs text-gray-500 line-through">
-              {formatPrice(originalPrice)}
-            </span>
-            <span className="bg-cyber-lime/10 border border-cyber-lime/30 text-cyber-lime font-mono text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md tracking-wide">
-              − {formatPrice(savings)}
-            </span>
-          </div>
-
-          {/* Precio final — protagonista absoluto */}
-          <span className="font-mono text-xl sm:text-[32px] font-bold text-white tracking-tight leading-none">
-            {formatPrice(discountedPrice)} 
-          </span>
-
-          {/* Cuotas o saving pill */}
-          <div className="flex items-center gap-1 sm:gap-1.5">
-            <svg
-              width="10" height="10"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-cyber-lime shrink-0 sm:w-3 sm:h-3"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span className="font-sans text-cyber-lime text-[9px] sm:text-[11px] font-bold tracking-wide">
-              Ahorrás {formatPrice(savings)}
-            </span>
-          </div>
-        </div>
-
-        {/* Divider interno sutil */}
-        <div className="h-px bg-white/5 w-full" />
-
-        {/* CTA — WhatsApp button para oferta flash */}
-        <FlashSaleWhatsAppButton 
-          product={product}
-          discountPercentage={discountPercentage}
+        <PriceBlock
+          originalPrice={originalPrice}
+          discountedPrice={discountedPrice}
+          savings={savings}
+          unitLabel={unitPriceLabel}
         />
 
-      </div>
+        <div className="mt-1 h-px w-full bg-[#0e0e0e]/10" />
 
-      {/* Accent line bottom */}
-      <div
-        className="h-1 w-full"
-        style={{ background: `linear-gradient(to right, transparent 5%, ${accent} 40%, transparent 95%)` }}
-      />
+        <FlashSaleWhatsAppButton
+          product={product}
+          discountPercentage={discountPercentage}
+          packSize={packSize}
+          fixedDiscount={fixedDiscount}
+        />
+      </div>
     </div>
   );
 };
@@ -315,6 +232,9 @@ FlashSaleProduct.propTypes = {
   savings: PropTypes.number.isRequired,
   isLowStock: PropTypes.bool.isRequired,
   horizontal: PropTypes.bool,
+  packSize: PropTypes.number,
+  fixedDiscount: PropTypes.number,
+  unitPriceLabel: PropTypes.string,
 };
 
 export default FlashSaleProduct;

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion, useDragControls } from 'framer-motion';
-import Portal from '../../Shared/Portal';
+import Portal from '../../ui/Portal';
 import { useLockAppScroll } from '../../../context/ScrollContext';
 import CategoryModalHeader from './CategoryModalHeader';
 import CategoryModalGrid from './CategoryModalGrid';

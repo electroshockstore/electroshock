@@ -53,11 +53,11 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
         {/* Encabezado de sección (solo desktop): combina con el ritmo del hero */}
         <div className="mb-8 hidden items-center gap-3 lg:flex" aria-hidden="true">
           <span className="hero-square" />
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             02 / Condiciones para retirar
           </span>
           <span className="h-px flex-1 bg-[#0e0e0e]/15" />
-          <span className="landing-mono text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+          <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Leé antes de venir
           </span>
         </div>
@@ -483,7 +483,7 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
         </div>
       </div>
       
-      <hr className="dotted-sep mb-4" />
+      <hr className="hidden border-0 border-t border-dashed border-black/10 my-2 lg:block" />
       
       <p className="text-base text-gray-200 font-medium max-w-2xl leading-relaxed">
         Los productos se entregan sellados, <strong className="text-yellow-400 font-black">Pago previo para apertura</strong>.

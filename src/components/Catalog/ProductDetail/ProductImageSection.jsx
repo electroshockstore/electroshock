@@ -1,7 +1,7 @@
 // Sección de imagen del producto — Editorial Premium
 import { useRef } from 'react';
 import { Package, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
-import Portal from '../../Shared/Portal';
+import Portal from '../../ui/Portal';
 import { useImageGallery } from '../../../hooks/useImageGallery';
 import { useLightbox } from '../../../hooks/useLightbox';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';

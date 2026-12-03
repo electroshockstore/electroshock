@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import Header from '../../Shared/Header';
-import { X } from 'lucide-react';
+// AppShell (layouts/AppShell.jsx) provee el Header global.
 
 import CategorySidebar from './CategorySidebar';
 import ProductGrid from './ProductGrid';
@@ -9,11 +8,10 @@ import { usePCBuilder } from '../../../context/PCBuilderContext';
 import { products } from '../../../data';
 import { getCompatibleProducts } from '../../../utils/compatibilityEngine';
 
-const ManualMode = ({ onGoHome }) => {
+const ManualMode = () => {
   const { pcBuild, selectComponent, recommendedWattage, totalWattage, evaluatePSU, removeComponent } = usePCBuilder();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
   
   // Ref para el contenedor con scroll en mobile
   const mobileScrollContainerRef = useRef(null);
@@ -71,15 +69,7 @@ const ManualMode = ({ onGoHome }) => {
   const selectedProductId = selectedCategory ? getSelectedProductId(selectedCategory) : null;
 
   return (
-    <div className="pcb-light h-screen w-full flex flex-col catalog-bg overflow-clip lg:bg-[#e4e4e4] lg:[background-image:none] lg:before:hidden lg:after:hidden">
-      <Header 
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onGoHome={onGoHome}
-        hideSearchOnMobile={true}
-      />
-      
-    
+    <div className="pcb-light h-screen w-full flex flex-col overflow-clip bg-[#e4e4e4]">
       <main className="hidden lg:flex flex-1 w-full overflow-hidden">
         <CategorySidebar 
           selectedCategory={selectedCategory}
@@ -130,37 +120,37 @@ const ManualMode = ({ onGoHome }) => {
           /* Show Product Grid full screen when category selected */
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Header con botón volver */}
-            <div className="flex-shrink-0 bg-white/80 backdrop-blur-sm border-b border-gray-200 shadow-sm p-4">
+            <div className="flex-shrink-0 border-b-[3px] border-[#0e0e0e] bg-[#e4e4e4] p-4">
               <div className="flex items-center gap-3 mb-3">
                 <button
                   onClick={() => {
                     setSelectedCategory(null);
                     setSelectedProduct(null);
                   }}
-                  className="p-2 hover:bg-gray-100 rounded-xl transition-all active:scale-95 bg-white shadow-sm border border-gray-200"
+                  className="p-2 border-2 border-[#0e0e0e] bg-[#f6f6f6] shadow-[3px_3px_0_0_#0e0e0e] transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
                 >
-                  <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 text-[#0e0e0e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
                 <div>
-                  <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                  <p className="font-landing text-[10px] font-black text-[#0e0e0e]/55 uppercase tracking-[0.14em]">
                     Paso {['Procesadores', 'Motherboards', 'Memorias RAM', 'Placas de Video', 'Refrigeración', 'Almacenamiento', 'Fuentes', 'Monitores'].indexOf(selectedCategory) + 1} de 8
                   </p>
-                  <h2 className="text-lg font-black text-gray-900">{selectedCategory}</h2>
+                  <h2 className="text-lg font-black uppercase tracking-tight text-[#0e0e0e]">{selectedCategory}</h2>
                 </div>
               </div>
               
-              <div className="bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-purple-500/10 rounded-xl p-3 border border-blue-200/50">
+              <div className="border-2 border-[#0e0e0e] bg-[#f6f6f6] p-3 shadow-[4px_4px_0_0_rgba(14,14,14,0.18)]">
                 <div className="flex items-start gap-2">
-                  <div className="p-1.5 bg-blue-500 rounded-lg flex-shrink-0">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="p-1.5 bg-[#0e0e0e] flex-shrink-0">
+                    <svg className="w-4 h-4 text-[#c8f519]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-bold text-gray-700 leading-relaxed">
-                      <span className="text-blue-600">Toca la imagen</span> para ver detalles o el botón <span className="text-indigo-600">"Agregar"</span> para seleccionar
+                    <p className="font-landing text-xs font-bold text-[#0e0e0e] leading-relaxed">
+                      <span className="bg-[#c8f519] px-1">Tocá la imagen</span> para ver detalles o el botón <span className="bg-[#c8f519] px-1">"Agregar"</span> para seleccionar
                     </p>
                   </div>
                 </div>
