@@ -12,7 +12,7 @@ const heavyWebpImages = [
   'public/images/hero/location_tiny.webp',
   'public/images/icons/storage_icon_tiny.webp',
   'public/images/icons/psu_icon_tiny.webp'
-];
+].filter((file) => fs.existsSync(file));
 
 let stats = {
   webpRecompressed: 0,
