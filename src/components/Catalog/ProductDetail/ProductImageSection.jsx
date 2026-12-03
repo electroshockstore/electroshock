@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Package, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import Portal from '../../ui/Portal';
+import ProductThumb from './ProductThumb';
 import { useImageGallery } from '../../../hooks/useImageGallery';
 import { useLightbox } from '../../../hooks/useLightbox';
 import { resolveGalleryImage } from '../../../utils/galleryIndex';
@@ -152,7 +153,7 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
                 onClick={() => gallery.goTo(i)}
                 aria-label={`Ver imagen ${i + 1}`}
               >
-                <img src={img} alt={`Miniatura ${i + 1}`} loading="lazy" decoding="async" width="160" height="160" />
+                <ProductThumb src={img} alt={`Miniatura ${i + 1}`} loading="lazy" decoding="async" width="160" height="160" />
               </button>
             ))}
           </div>
@@ -223,7 +224,7 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
                     onClick={(e) => { e.stopPropagation(); lightbox.goTo(i); }}
                     aria-label={`Imagen ${i + 1}`}
                   >
-                    <img src={img} alt={`Miniatura ${i + 1}`} />
+                    <ProductThumb src={img} alt={`Miniatura ${i + 1}`} />
                   </button>
                 ))}
               </div>
