@@ -1,15 +1,11 @@
 const ALLOWED_PROTOCOLS = new Set(['https:', 'mailto:', 'tel:']);
 
-const getBaseOrigin = () =>
-  typeof window !== 'undefined' && window.location?.origin
-    ? window.location.origin
-    : 'https://localhost';
-
 export const isSafeExternalUrl = (url) => {
   if (typeof url !== 'string' || url.trim() === '') return false;
 
   try {
-    return ALLOWED_PROTOCOLS.has(new URL(url, getBaseOrigin()).protocol);
+    // Sin base: solo pasan URLs absolutas con protocolo explicito.
+    return ALLOWED_PROTOCOLS.has(new URL(url.trim()).protocol);
   } catch {
     return false;
   }

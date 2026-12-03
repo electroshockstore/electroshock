@@ -18,6 +18,14 @@ describe('isSafeExternalUrl', () => {
     expect(isSafeExternalUrl('file:///etc/passwd')).toBe(false);
   });
 
+  it('rejects relative and protocol-relative urls', () => {
+    expect(isSafeExternalUrl('/producto/xyz')).toBe(false);
+    expect(isSafeExternalUrl('//evil.com/phish')).toBe(false);
+    expect(isSafeExternalUrl('evil.com/phish')).toBe(false);
+    expect(isSafeExternalUrl('./relativo')).toBe(false);
+    expect(isSafeExternalUrl('?text=hola')).toBe(false);
+  });
+
   it('rejects empty and non-string values', () => {
     expect(isSafeExternalUrl('')).toBe(false);
     expect(isSafeExternalUrl('   ')).toBe(false);
