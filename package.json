@@ -47,7 +47,7 @@
     "vitest": "^4.0.15"
   },
   "allowScripts": {
-    "@swc/core@1.15.18": true,
+    "@swc/core@1.15.47": true,
     "esbuild@0.25.12": true
   }
 }
