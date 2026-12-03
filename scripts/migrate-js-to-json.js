@@ -1,10 +1,3 @@
-#!/usr/bin/env node
-
-/**
- * Script de migración: Convierte archivos JS de categorías a JSON
- * Para que Decap CMS pueda editarlos
- */
-
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -17,7 +10,6 @@ const categoriesDir = path.join(rootDir, 'src/data/categories');
 
 console.log('🔄 Migrando archivos JS a JSON...\n');
 
-// Leer todos los archivos .js en categories
 const files = fs.readdirSync(categoriesDir).filter(f => f.endsWith('.js'));
 
 let migrated = 0;
@@ -28,19 +20,15 @@ files.forEach(file => {
     const jsPath = path.join(categoriesDir, file);
     const jsonPath = jsPath.replace('.js', '.json');
     
-    // Leer el archivo JS
     const content = fs.readFileSync(jsPath, 'utf-8');
     
-    // Extraer el array exportado
     const match = content.match(/export\s+const\s+(\w+Products)\s*=\s*(\[[\s\S]*\]);?/);
     
     if (match && match[2]) {
       const arrayStr = match[2];
       
-      // Evaluar el array de forma segura
       const products = eval('(' + arrayStr + ')');
       
-      // Escribir como JSON
       fs.writeFileSync(jsonPath, JSON.stringify(products, null, 2), 'utf-8');
       
       console.log(`✅ ${file} → ${file.replace('.js', '.json')}`);

@@ -7,14 +7,11 @@ import {
   useCallback,
 } from 'react';
 
-import { products as allProducts } from '../data';
-import { applyProductFilters } from '../utils/productFilter';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { getCategoryFromSlug } from '../utils/slugify';
 
 const FilterContext = createContext(null);
 
-// Helper para obtener categoría inicial desde URL
 const getInitialCategoryFromURL = () => {
   const path = window.location.pathname;
   const match = path.match(/\/categoria\/([^/]+)/);
@@ -26,8 +23,6 @@ const getInitialCategoryFromURL = () => {
   return null;
 };
 
-// Helper para aplicar View Transition si está disponible
-// Respeta reduced-motion y dispositivos lentos (perf-low) para no hacer jank
 const applyViewTransition = (callback) => {
   const reduceMotion =
     typeof window !== 'undefined' &&
@@ -54,24 +49,11 @@ export function FilterProvider({ children }) {
   );
   const [subFilters, setSubFilters] = useState({});
 
-  // Limpiar subfiltros cuando cambia la categoría
   useEffect(() => {
     setSubFilters({});
   }, [selectedCategory]);
 
-  // Búsqueda inmediata (input fluido) vs filtrada con debounce (sin refiltrar por tecla)
   const debouncedSearchQuery = useDebouncedValue(searchQuery, 250);
-
-  // Productos filtrados (conjuntivo: query + categoría + subfiltros)
-  const filteredProducts = useMemo(
-    () =>
-      applyProductFilters(allProducts, {
-        query: debouncedSearchQuery,
-        category: selectedCategory,
-        subFilters,
-      }),
-    [debouncedSearchQuery, selectedCategory, subFilters]
-  );
 
   const handleSubFilterChange = useCallback(
     (filterType, values) => {
@@ -102,21 +84,21 @@ export function FilterProvider({ children }) {
   const value = useMemo(
     () => ({
       searchQuery,
+      debouncedSearchQuery,
       setSearchQuery,
       selectedCategory,
       setSelectedCategory,
       subFilters,
       handleSubFilterChange,
-      filteredProducts,
       clearFilters,
       clearSubFilters,
     }),
     [
       searchQuery,
+      debouncedSearchQuery,
       selectedCategory,
       subFilters,
       handleSubFilterChange,
-      filteredProducts,
       clearFilters,
       clearSubFilters,
     ]

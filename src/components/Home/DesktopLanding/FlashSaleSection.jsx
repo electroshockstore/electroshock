@@ -17,15 +17,6 @@ const TRUST = [
   { icon: CheckCircle, text: 'REVISÁS Y PAGÁS AL MOMENTO' },
 ];
 
-/**
- * FlashSaleSection — Ofertas relámpago para el landing desktop.
- * Misma lógica que el Flash Sale mobile pero en el lenguaje del landing
- * (tema claro + grilla blueprint + acento lima). Reutiliza el contador
- * (useCountdown), el ticker y el botón de WhatsApp.
- *
- * Full width como el resto de secciones del landing: el contenido vive
- * dentro del área de contenido (mx-[72px]) para no pisar los sidebars.
- */
 const FlashSaleSection = ({ targetMs, products = [] }) => {
   const timeLeft = useCountdown(targetMs);
 
@@ -38,12 +29,9 @@ const FlashSaleSection = ({ targetMs, products = [] }) => {
   return (
     <section className="relative">
       <div className="mx-4 lg:mx-[72px]">
-        {/* Ticker lima */}
         <TickerBanner items={TICKER_ITEMS} />
 
-        {/* Encabezado + contador */}
         <div className="relative border-b border-[#9e9e9e]">
-          {/* Grilla vertical */}
           <div
             className="pointer-events-none absolute inset-0 z-0 grid grid-cols-4"
             aria-hidden="true"
@@ -57,7 +45,6 @@ const FlashSaleSection = ({ targetMs, products = [] }) => {
           </div>
 
           <div className="relative z-10 flex flex-col gap-8 px-4 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-            {/* Título + badges */}
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <span className="hero-square" aria-hidden="true" />
@@ -91,12 +78,10 @@ const FlashSaleSection = ({ targetMs, products = [] }) => {
               </div>
             </div>
 
-            {/* Contador (con rayo y tipografía Orbitron) */}
             <FlashSaleTimer timeLeft={timeLeft} />
           </div>
         </div>
 
-        {/* Grilla de productos: apilada en mobile, fila en desktop */}
         <div className="flex flex-col items-center gap-6 p-4 lg:flex-row lg:justify-center lg:gap-0 lg:p-8">
           {products.slice(0, 3).map((product, index) => (
             <MotionReveal

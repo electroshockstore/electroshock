@@ -9,7 +9,6 @@ const STEPS = [
 
 const STEP_FLEX = [1.05, 1.45, 0.85, 1.15];
 
-/** Card de paso (mobile) — brutalista, alternando blanco / negro. */
 const StepCard = ({ title, desc, index }) => {
   const dark = index % 2 === 1;
 
@@ -24,7 +23,6 @@ const StepCard = ({ title, desc, index }) => {
         }
       `}
     >
-      {/* Trama diagonal (micro-detalle) */}
       <div
         className={`pointer-events-none absolute inset-0 opacity-[0.06] ${dark ? 'invert' : ''}`}
         style={{
@@ -34,13 +32,11 @@ const StepCard = ({ title, desc, index }) => {
         aria-hidden="true"
       />
 
-      {/* Esquinas (micro-detalle) */}
       <span className={`absolute left-2 top-2 h-2 w-2 border-l-2 border-t-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
       <span className={`absolute right-2 top-2 h-2 w-2 border-r-2 border-t-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
       <span className={`absolute bottom-2 left-2 h-2 w-2 border-b-2 border-l-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
       <span className={`absolute bottom-2 right-2 h-2 w-2 border-b-2 border-r-2 ${dark ? 'border-[#c8f519]' : 'border-[#0e0e0e]'}`} aria-hidden="true" />
 
-      {/* Índice + rayo */}
       <div className="relative flex items-start justify-between">
         <span
           className={`landing-pixel text-4xl leading-none ${dark ? 'text-[#c8f519]' : 'text-[#0e0e0e]'}`}
@@ -54,7 +50,6 @@ const StepCard = ({ title, desc, index }) => {
         </span>
       </div>
 
-      {/* Texto */}
       <div className="relative flex flex-col gap-2">
         <span
           className={`font-black uppercase leading-[0.92] tracking-[-0.03em] text-2xl ${dark ? 'text-[#f6f6f6]' : 'text-[#0e0e0e]'}`}
@@ -68,7 +63,6 @@ const StepCard = ({ title, desc, index }) => {
         </span>
       </div>
 
-      {/* Acento inferior */}
       <span
         className={`relative h-[5px] w-12 ${dark ? 'bg-[#c8f519]' : 'bg-[#0e0e0e]'}`}
         aria-hidden="true"
@@ -77,22 +71,12 @@ const StepCard = ({ title, desc, index }) => {
   );
 };
 
-/**
- * ShowcaseHero — hero del landing.
- *
- * Desktop (lg+): layout original (grilla 4 col, título tech + puño
- * persistente detrás, titular, tile + categorías, tira de 4 pasos),
- * con las cintas brutalistas de colores en las etiquetas.
- * Mobile (<lg): título brutalista full-bleed apilado; el icono es el
- * BoltParallax original (animado), sin carousel de pasos.
- */
 const ShowcaseHero = ({ onCategoryClick }) => {
   return (
     <section
       data-centerpiece="0.46"
       className="relative flex flex-col overflow-x-clip lg:h-[calc(100vh-104px)]"
     >
-      {/* Grilla vertical — solo desktop (en mobile recorta espacio) */}
       <div
         className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] z-0 hidden grid-cols-4 lg:grid"
         aria-hidden="true"
@@ -105,11 +89,8 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         ))}
       </div>
 
-      {/* Área principal (sin z propio: el título lleva z negativa para
-          quedar DETRÁS del puño persistente en desktop) */}
       <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
 
-        {/* Fila 1: título */}
         <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
 
           <div
@@ -122,7 +103,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             aria-hidden="true"
           />
 
-          {/* Cintas superiores: SOLO desktop (mobile tiene su propia barra) */}
           <div className="absolute left-3 right-3 top-3 hidden items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:flex lg:gap-3">
             <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -rotate-2 text-[11px] lg:text-[15px]">
               ⚡ Hardware · Periféricos · Gaming
@@ -133,9 +113,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             </span>
           </div>
 
-          {/* Composición desktop — el ICONO (puño persistente) es el eje
-              central y va por DELANTE; el título va DETRÁS.
-              (En mobile se usa el bloque de abajo.) */}
           <div className="relative hidden w-full items-center justify-center lg:flex">
             <h1
               className="hero-title hero-title-tech relative z-0 select-none whitespace-nowrap text-center lg:z-[-1]"
@@ -159,11 +136,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             </h1>
           </div>
 
-          {/* HERO MOBILE — composición de la referencia (solo <lg):
-              título a la izq, rayo gigante al frente, panel lima lateral,
-              tagline y tira de info. Desktop intacto (bloques de arriba). */}
           <div className="relative flex w-full flex-col lg:hidden">
-            {/* Barra superior: negra a sangre izq + tab lima cortado der */}
             <div className="flex items-start justify-between gap-2 pt-3">
               <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">
                 ⚡ Hardware · Periféricos · Gaming
@@ -173,8 +146,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               </span>
             </div>
 
-            {/* Título + rayo + panel — el título es el foco (recto,
-                dominante); el rayo es el eje que lo cruza. */}
             <div className="relative mt-2 flex items-stretch gap-2 pl-2">
               <h1
                 className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 flex-1 select-none whitespace-nowrap"
@@ -196,9 +167,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 </span>
               </h1>
 
-              {/* Panel lima lateral: fino, solo datos cortos (embellecedor) */}
               <aside className="m-sidepanel" aria-hidden="true">
-                {/* Esquinas (micro-detalle) */}
                 <span className="m-sidepanel-corner left-1 top-1 border-l-2 border-t-2" />
                 <span className="m-sidepanel-corner right-1 top-1 border-r-2 border-t-2" />
                 <span className="m-sidepanel-corner bottom-1 left-1 border-b-2 border-l-2" />
@@ -212,7 +181,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 <p className="m-sidepanel-est">Est.<br />2019</p>
               </aside>
 
-              {/* Rayo gigante al frente (mismo puño, rotado) */}
               <div className="m-hero-bolt-wrap" aria-hidden="true">
                 <div className="hero-bolt-float">
                   <img
@@ -224,14 +192,12 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 </div>
               </div>
 
-              {/* Mini sticker inclinado sobre el rayo (como la referencia) */}
               <span className="m-ministicker">
                 Tecnología que te da ventaja
                 <Zap className="h-3 w-3" strokeWidth={2.75} fill="currentColor" />
               </span>
             </div>
 
-            {/* Tagline */}
             <div className="px-4 pt-3">
               <p className="text-[15px] font-light leading-tight text-[#0e0e0e]">
                 Catálogo virtual de
@@ -243,7 +209,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             </div>
           </div>
 
-          {/* Cinta inferior: SOLO desktop */}
           <div className="absolute bottom-3 left-3 right-3 hidden items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:flex lg:gap-3">
             <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
@@ -253,11 +218,9 @@ const ShowcaseHero = ({ onCategoryClick }) => {
           </div>
         </div>
 
-        {/* Fila 2: descripción, espacio visual y categorías — SOLO desktop */}
         <div className="relative hidden lg:grid lg:h-[clamp(260px,32vh,330px)] lg:grid-cols-[1.35fr_1.65fr_1fr]">
 
         
-{/* Columna 1: titular brutalista */}
 <div className="flex flex-col justify-center p-5 xl:p-8">
   <p
     aria-label="Catálogo virtual de componentes y tecnología"
@@ -278,12 +241,8 @@ const ShowcaseHero = ({ onCategoryClick }) => {
   </p>
 </div>
 
-
-
-          {/* Columna 2: espacio para el puño y el robot */}
           <div aria-hidden="true" />
 
-          {/* Columna 4: tile y categorías */}
           <div className="flex flex-col justify-between">
             <div className="hero-tile relative flex h-[190px] w-[190px] items-center justify-center">
               <span
@@ -313,7 +272,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               />
             </div>
 
-            {/* Barra de categorías */}
             <div className="flex h-[52px] items-stretch border-t border-[#9e9e9e] bg-[#f6f6f6]">
               <span className="font-landing flex flex-1 items-center justify-center text-[16px] font-black uppercase tracking-[0.04em]">
                 Categorías:
@@ -347,7 +305,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         </div>
       </div>
 
-      {/* Pasos — MOBILE: carousel brutalista alternado */}
       <div className="m-carousel relative z-30 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pt-6 lg:hidden">
         {STEPS.map((step, i) => (
           <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
@@ -355,7 +312,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         <span className="w-1 shrink-0" aria-hidden="true" />
       </div>
 
-      {/* Pasos — DESKTOP: tira de 4 */}
       <div className="relative z-30 mx-[72px] hidden h-[clamp(120px,16vh,150px)] shrink-0 lg:flex">
         {STEPS.map(({ title, desc }, i) => (
           <div
@@ -427,7 +383,6 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         ))}
       </div>
 
-      {/* Continuación de la grilla (desktop) */}
       <div className="hidden h-[28px] shrink-0 lg:block" aria-hidden="true" />
     </section>
   );

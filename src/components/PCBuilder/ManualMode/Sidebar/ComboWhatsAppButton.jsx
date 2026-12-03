@@ -1,8 +1,5 @@
-/**
- * ComboWhatsAppButton - Botón específico para consultar combo de PC Builder
- * Single Responsibility: Enviar combo completo por WhatsApp
- * Diferente de ui/WhatsAppButton que es para productos individuales
- */
+import { openExternalUrl } from '../../../../utils/openExternalUrl';
+import { WHATSAPP_PHONE } from '../../../../constants/contact';
 const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
   const handleClick = () => {
     const components = Object.entries(pcBuild)
@@ -14,7 +11,7 @@ const ComboWhatsAppButton = ({ selectedCount, pcBuild, totalPrice }) => {
       .join('%0A');
     
     const message = `¡Hola! Quiero este combo de PC:%0A%0A${components}%0A%0ATotal: ${totalPrice.toLocaleString('es-AR')}%0A%0A¿Está disponible?`;
-    window.open(`https://wa.me/5491125718382?text=${message}`, '_blank');
+    openExternalUrl(`https://wa.me/${WHATSAPP_PHONE}?text=${message}`);
   };
 
   return (

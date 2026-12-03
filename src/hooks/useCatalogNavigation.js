@@ -15,14 +15,11 @@ export const useCatalogNavigation = (setSelectedCategory, setSearchQuery, clearS
       ? `/categoria/${getSlugFromCategory(category)}`
       : '/';
     
-    // No navegar si ya estás en la ruta
     if (location.pathname === targetPath) {
       return;
     }
 
     startTransition(() => {
-      // Al cambiar de categoría la búsqueda anterior deja de tener sentido:
-      // se limpia para no dar resultados erróneos (vacío o cruzados).
       setSearchQuery('');
       setSelectedCategory(category);
       navigate(targetPath);
@@ -30,12 +27,9 @@ export const useCatalogNavigation = (setSelectedCategory, setSearchQuery, clearS
   }, [setSelectedCategory, setSearchQuery, navigate, location.pathname, startTransition]);
 
   const handleProductClick = useCallback((product) => {
-    // Precargar el chunk del detalle: sin esto el lazy todavía no montó la
-    // imagen destino cuando se captura el snapshot "nuevo" y no hay morph.
     import('../pages/ProductDetailPage');
 
     startTransition(async () => {
-      // Esperar a que el detalle monte antes de capturar el snapshot nuevo
       const detailMounted = canUseViewTransition() ? awaitDetailMount() : null;
 
       const categorySlug = getSlugFromCategory(product.category);
@@ -44,10 +38,6 @@ export const useCatalogNavigation = (setSelectedCategory, setSearchQuery, clearS
         state: { productId: product.id }
       });
 
-      // Reset del scroll del CONTAINER (no window): el scrollTop anidado SÍ
-      // aplica dentro del callback de la View Transition. Se hace sobre el
-      // contenido viejo (oculto tras el snapshot) para que el snapshot
-      // "nuevo" ya nazca arriba, sin salto posterior.
       const scroller = getAppScroller();
       if (scroller) {
         scroller.scrollTop = 0;
@@ -60,7 +50,6 @@ export const useCatalogNavigation = (setSelectedCategory, setSearchQuery, clearS
   }, [navigate, startTransition]);
 
   const handleGoHome = useCallback(() => {
-    // No navegar si ya estás en home
     if (location.pathname === '/') {
       return;
     }
@@ -74,7 +63,6 @@ export const useCatalogNavigation = (setSelectedCategory, setSearchQuery, clearS
   }, [setSelectedCategory, setSearchQuery, clearSubFilters, navigate, location.pathname, startTransition]);
 
   const handleReset = useCallback(() => {
-    // No navegar si ya estás en home
     if (location.pathname === '/') {
       clearSubFilters();
       return;

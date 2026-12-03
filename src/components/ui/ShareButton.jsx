@@ -1,3 +1,4 @@
+import { openExternalUrl } from '../../utils/openExternalUrl';
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Share2, Link2, Check, ChevronDown } from 'lucide-react';
@@ -75,10 +76,6 @@ const TILE_IN = { opacity: 0, y: 14 };
 const TILE_SHOWN = { opacity: 1, y: 0 };
 const TILE_EASE = { duration: 0.35, ease: [0.22, 1, 0.36, 1] };
 
-/**
- * Contenido premium del sheet mobile: preview del producto + tiles grandes
- * de acción con entrada escalonada + botón cancelar nativo.
- */
 const ShareSheetContent = ({ productName, product, copied, onCopyLink, onWhatsAppShare, onCancel }) => {
   const thumb = product?.images?.[0];
   const priceText = product?.price != null ? formatPrice(product.price) : null;
@@ -91,7 +88,6 @@ const ShareSheetContent = ({ productName, product, copied, onCopyLink, onWhatsAp
 
   return (
     <div className="px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-1">
-      {/* Preview del producto (estilo share-sheet nativo) */}
       <div className="flex items-center gap-3 px-1 pb-4">
         {thumb ? (
           <img
@@ -119,7 +115,6 @@ const ShareSheetContent = ({ productName, product, copied, onCopyLink, onWhatsAp
         </div>
       </div>
 
-      {/* Acciones grandes */}
       <div className="grid grid-cols-2 gap-3">
         <motion.button
           onClick={onCopyLink}
@@ -176,7 +171,6 @@ const ShareSheetContent = ({ productName, product, copied, onCopyLink, onWhatsAp
         </motion.button>
       </div>
 
-      {/* Cancelar (patrón nativo) */}
       <motion.button
         onClick={onCancel}
         style={tileTouch}
@@ -200,7 +194,6 @@ const ShareButton = ({ productName, product, className = '' }) => {
   const dropdownRef = useRef(null);
   const isDesktop = useIsDesktop();
 
-  // Calcular posición del dropdown (desktop) cuando se abre
   useEffect(() => {
     if (!showOptions || !buttonRef.current) return;
 
@@ -208,18 +201,15 @@ const ShareButton = ({ productName, product, className = '' }) => {
       const rect = buttonRef.current.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
 
-      // Calcular si hay espacio abajo o arriba
       const spaceBelow = viewportHeight - rect.bottom;
-      const dropdownHeight = 200; // Altura estimada del dropdown
+      const dropdownHeight = 200;
 
       let top, bottom;
 
       if (spaceBelow >= dropdownHeight + 16) {
-        // Hay espacio abajo - posicionar debajo del botón
         top = rect.bottom + 8;
         bottom = null;
       } else {
-        // No hay espacio abajo - posicionar arriba del botón
         top = null;
         bottom = viewportHeight - rect.top + 8;
       }
@@ -234,14 +224,10 @@ const ShareButton = ({ productName, product, className = '' }) => {
 
     updatePosition();
 
-    // Recalcular en resize (importante para iOS cuando cambia orientación)
     window.addEventListener('resize', updatePosition);
     return () => window.removeEventListener('resize', updatePosition);
   }, [showOptions]);
 
-  // Cerrar al hacer clic fuera o al hacer scroll (solo dropdown desktop;
-  // el sheet mobile se cierra con overlay/drag/Escape y su scroll interno
-  // no debe cerrarlo)
   useEffect(() => {
     if (!showOptions) return;
 
@@ -262,7 +248,6 @@ const ShareButton = ({ productName, product, className = '' }) => {
       setShowOptions(false);
     };
 
-    // iOS: agregar touchstart además de mousedown
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside, { passive: true });
     window.addEventListener('scroll', handleScroll, true);
@@ -299,7 +284,7 @@ const ShareButton = ({ productName, product, className = '' }) => {
     const url = getProductUrl();
     const text = `¡Mira este producto! ${productName}`;
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`;
-    window.open(whatsappUrl, '_blank');
+    openExternalUrl(whatsappUrl);
     setShowOptions(false);
   };
 
@@ -331,7 +316,6 @@ const ShareButton = ({ productName, product, className = '' }) => {
         />
       </span>
 
-      {/* Desktop: dropdown posicionado junto al botón */}
       {isDesktop && showOptions && dropdownPosition && (
         <Portal>
           <div
@@ -365,7 +349,6 @@ const ShareButton = ({ productName, product, className = '' }) => {
         </Portal>
       )}
 
-      {/* Mobile: bottom sheet nativo */}
       {!isDesktop && (
         <BottomSheet
           isOpen={showOptions}

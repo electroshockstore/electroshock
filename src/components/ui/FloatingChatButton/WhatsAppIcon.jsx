@@ -1,6 +1,3 @@
-/**
- * WhatsAppIcon - Icono SVG de WhatsApp moderno con color blanco
- */
 const WhatsAppIcon = ({ className = "w-6 h-6" }) => (
   <svg 
     className={className} 

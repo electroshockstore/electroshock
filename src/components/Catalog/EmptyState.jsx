@@ -1,16 +1,10 @@
 import { PackageSearch } from 'lucide-react';
 import OffsetGlowCTA from '../ui/OffsetGlowCTA';
 
-/**
- * EmptyState — catálogo sin resultados.
- * Lenguaje brutalista claro (tinta + lima + sombra dura), alineado con
- * el header y las pantallas nuevas.
- */
 const EmptyState = ({ onReset }) => {
   return (
     <section className="flex min-h-[50vh] items-center justify-center px-4 py-16">
       <div className="relative w-full max-w-md border-[3px] border-[#0e0e0e] bg-[#f6f6f6] px-6 py-10 text-center shadow-[8px_8px_0_0_#0e0e0e] sm:px-10">
-        {/* Índice superior */}
         <div className="mb-6 flex items-center justify-center gap-2.5" aria-hidden="true">
           <span className="hero-square" />
           <span className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
@@ -19,7 +13,6 @@ const EmptyState = ({ onReset }) => {
           <span className="hero-square" />
         </div>
 
-        {/* Icono: chip negro + tinta lima */}
         <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center border-[3px] border-[#0e0e0e] bg-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519]">
           <PackageSearch className="h-9 w-9 text-[#c8f519]" strokeWidth={2.5} />
         </div>

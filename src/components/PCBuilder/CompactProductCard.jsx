@@ -33,7 +33,6 @@ const CompactProductCard = memo(({ product, compatibilityResult, isSelected, onC
         }
       `}
     >
-      {/* Status Badge */}
       <div className="absolute top-1 right-1 lg:top-2 lg:right-2 z-10">
         {isSelected ? (
           <div className="flex items-center gap-1 bg-[#c8f519] border border-[#0e0e0e] text-[#0e0e0e] text-[9px] lg:text-xs font-black uppercase lg:tracking-[0.06em] px-1.5 lg:px-2.5 py-0.5 lg:py-1">
@@ -66,7 +65,6 @@ const CompactProductCard = memo(({ product, compatibilityResult, isSelected, onC
         ) : null}
       </div>
 
-      {/* Product Image */}
       <div className="aspect-square bg-[#f6f6f6] border-b-2 border-[#0e0e0e] flex items-center justify-center p-1.5 lg:p-2 xl:p-3 overflow-hidden">
         <img 
           src={productImage} 
@@ -75,7 +73,6 @@ const CompactProductCard = memo(({ product, compatibilityResult, isSelected, onC
         />
       </div>
 
-      {/* Product Info — jerarquía: marca > nombre > precio */}
       <div className="p-2 lg:p-2.5 xl:p-3 flex flex-col flex-1">
         {product.brand && (
           <p className="pcb-mono text-[9px] lg:text-[10px] font-black text-[#0e0e0e]/50 mb-1 uppercase tracking-[0.14em] truncate">
@@ -104,7 +101,6 @@ const CompactProductCard = memo(({ product, compatibilityResult, isSelected, onC
           )}
         </div>
 
-        {/* Aviso de compatibilidad — brutalista, imposible de ignorar */}
         {reasons.length > 0 && (status === 'red' || status === 'yellow') && (
           <div className={`mb-2 border-[3px] border-[#0e0e0e] shadow-[3px_3px_0_0_rgba(14,14,14,0.3)] ${status === 'red' ? 'bg-[#0e0e0e]' : 'bg-[#c8f519]'}`}>
             <p className={`px-2 pt-1.5 text-[9px] lg:text-[10px] font-black uppercase tracking-[0.16em] ${status === 'red' ? 'text-[#e11d48]' : 'text-[#0e0e0e]'}`}>
@@ -128,7 +124,6 @@ const CompactProductCard = memo(({ product, compatibilityResult, isSelected, onC
           </div>
         )}
 
-        {/* Agregar — los incompatibles NO tienen botón */}
         {status === 'red' ? (
           <div
             aria-disabled="true"

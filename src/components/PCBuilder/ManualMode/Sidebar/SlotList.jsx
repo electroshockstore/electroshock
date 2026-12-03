@@ -2,10 +2,6 @@ import { useRef, useState, useEffect } from 'react';
 import SlotCard from './SlotCard';
 import { CATEGORIES } from './constants';
 
-/**
- * SlotList - Lista de slots de componentes
- * Single Responsibility: Renderizar la lista de componentes
- */
 const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }) => {
   const scrollRef = useRef(null);
   const [showScrollIndicator, setShowScrollIndicator] = useState(false);
@@ -49,7 +45,6 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
           minHeight: 0
         }}
       >
-        {/* Section label */}
         <p className="pcb-mono" style={{
           margin: '0 0 4px 4px', 
           fontSize: 9, 
@@ -62,7 +57,6 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
           — Componentes
         </p>
 
-        {/* Cards container */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {CATEGORIES.map((category, idx) => (
             <div
@@ -82,7 +76,6 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
         </div>
       </div>
 
-      {/* Scroll indicator - only shows when there's more content below */}
       {showScrollIndicator && (
         <div 
           className="scroll-indicator"

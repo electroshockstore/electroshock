@@ -38,6 +38,7 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'react/prop-types': 'off',
       'react-refresh/only-export-components': 'off',
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
   {
@@ -50,6 +51,7 @@ export default [
     },
     rules: {
       ...js.configs.recommended.rules,
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
   {
@@ -68,6 +70,7 @@ export default [
     },
     rules: {
       ...js.configs.recommended.rules,
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
 ]

@@ -3,7 +3,6 @@ import { Grid, List } from 'lucide-react';
 
 const ViewToggleButton = memo(({ viewMode, toggleViewMode }) => {
   return (
-    // Segmented Control para vista - Responsive
     <div className="inline-flex bg-gray-100 rounded-full p-1 sm:p-1.5 shadow-lg shadow-gray-300/50">
       <button
         onClick={() => viewMode === 'list' && toggleViewMode()}

@@ -4,12 +4,6 @@ import { Check } from 'lucide-react';
 import { formatPrice } from '../../../utils/formatPrice';
 import FlashSaleWhatsAppButton from './FlashSaleWhatsAppButton';
 
-/**
- * Bloque de precios — jerarquía del Flash Sale:
- *   · precio viejo (tachado)  → ROJO
- *   · descuento + ahorro      → VERDE
- *   · precio final            → tinta (protagonista)
- */
 const PriceBlock = ({ originalPrice, discountedPrice, savings, compact = false, unitLabel = null }) => (
   <div className={`flex flex-col gap-1 ${compact ? '' : 'mt-auto'}`}>
     <div className="flex items-center justify-between gap-1.5">
@@ -87,11 +81,6 @@ MediaBadges.propTypes = {
   isLowStock: PropTypes.bool.isRequired,
 };
 
-/**
- * FlashSaleProduct — card brutalista clara del Flash Sale.
- * `horizontal` = variante ancha: imagen vertical a altura completa a la
- * izquierda, resto de la info (nombre, precios, CTA) al costado.
- */
 const FlashSaleProduct = ({
   product,
   discountPercentage,
@@ -120,7 +109,6 @@ const FlashSaleProduct = ({
         onMouseLeave={() => setHovered(false)}
         className={`${cardBase} min-h-[200px] flex-row`}
       >
-        {/* Imagen vertical a altura completa */}
         <div className="relative w-36 shrink-0 self-stretch overflow-hidden border-r-[3px] border-[#0e0e0e] bg-white sm:w-44">
           <img
             src={product.images?.[0] || ''}
@@ -138,7 +126,6 @@ const FlashSaleProduct = ({
           />
         </div>
 
-        {/* Info al costado */}
         <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3.5">
           <h3 className="font-landing text-[11px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
             {product.name}
@@ -170,7 +157,6 @@ const FlashSaleProduct = ({
       onMouseLeave={() => setHovered(false)}
       className={`${cardBase} flex-col`}
     >
-      {/* Imagen */}
       <div className="relative border-b-[3px] border-[#0e0e0e] bg-white">
         <div className="relative aspect-square overflow-hidden">
           <img
@@ -190,7 +176,6 @@ const FlashSaleProduct = ({
         />
       </div>
 
-      {/* Body */}
       <div className="flex flex-1 flex-col gap-2 p-2.5">
         <h3 className="font-landing text-[10px] font-black uppercase leading-tight tracking-wide text-[#0e0e0e] line-clamp-2">
           {product.name}

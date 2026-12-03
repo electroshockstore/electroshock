@@ -4,17 +4,11 @@ import { ramCompatibilityData } from './ramCompatibility';
 import { psuCompatibilityData } from './psuCompatibility';
 import { coolerCompatibilityData } from './coolerCompatibility';
 
-/**
- * Extend a product with compatibility data
- * @param {Object} product - Original product object
- * @returns {Object} Product with compatibility field added
- */
 export function extendProductWithCompatibility(product) {
   if (!product || !product.id) return product;
   
   let compatibilityData = null;
   
-  // Determine which compatibility data to use based on category
   switch (product.category) {
     case 'Procesadores':
       compatibilityData = cpuCompatibilityData[product.id];
@@ -32,16 +26,11 @@ export function extendProductWithCompatibility(product) {
       compatibilityData = coolerCompatibilityData[product.id];
       break;
     default:
-      // For other categories, create minimal compatibility data
       compatibilityData = {
         uso_principal: ['General']
       };
   }
   
-  // Return product with compatibility field.
-  // Si no hay entrada en el mapa (producto nuevo sin datos curados),
-  // sintetizar un fallback desde los specifications para no dejar {}
-  // vacío que envenene al motor.
   const firstInt = (v) => {
     if (v == null) return null;
     const m = String(v).match(/(\d+)/);
@@ -76,19 +65,11 @@ export function extendProductWithCompatibility(product) {
   };
 }
 
-/**
- * Extend an array of products with compatibility data
- * @param {Array} products - Array of product objects
- * @returns {Array} Products with compatibility fields
- */
 export function extendProductsWithCompatibility(products) {
   if (!Array.isArray(products)) return [];
   return products.map(extendProductWithCompatibility);
 }
 
-/**
- * Get all compatibility data maps
- */
 export const compatibilityDataMaps = {
   cpu: cpuCompatibilityData,
   motherboard: motherboardCompatibilityData,

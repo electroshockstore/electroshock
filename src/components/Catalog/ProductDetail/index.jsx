@@ -1,4 +1,4 @@
-import { memo, useMemo, useRef, lazy, Suspense } from 'react';
+import { memo, useMemo, useRef, Suspense } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import DetailHeader from './DetailHeader';
 import ProductImageSection from './ProductImageSection';
@@ -8,14 +8,15 @@ import SpecsSection from './SpecsSection';
 import MetodosDePago from './MetodosDePago';
 import PuntosRetiroSection from './PuntosRetiroSection';
 import Portal from '../../ui/Portal';
+import WidgetErrorBoundary from '../../ErrorBoundary/WidgetErrorBoundary';
+import { lazyWithRetry } from '../../../utils/lazyWithRetry';
+import InViewMount from '../../ui/InViewMount';
 
-// recharts (~240KB) fuera del bundle inicial: solo detalle con historial
-const PriceChart = lazy(() =>
+const PriceChart = lazyWithRetry(() =>
   import('../../PriceChart').then((m) => ({ default: m.PriceChart }))
 );
 
 const ProductDetail = memo(({ product, onClose, isPage = false }) => {
-  // Ref al bloque de CTAs de la ficha (dispara el StickyCTA al scrollear)
   const ctasRef = useRef(null);
 
   const stockStatus = useMemo(() => {
@@ -42,14 +43,12 @@ const ProductDetail = memo(({ product, onClose, isPage = false }) => {
 
   if (!product || !stockStatus) return null;
 
-  // Renderizado como página completa
   if (isPage) {
     return (
       <div className="w-full max-w-7xl mx-auto px-0 sm:px-4">
         <div className="bg-gray-50 rounded-none sm:rounded-xl lg:rounded-3xl shadow-lg border-0 sm:border border-gray-200">
           <DetailHeader onClose={onClose} isPage={true} product={product} />
           <div className="px-3 sm:px-4 lg:px-8 py-3 sm:py-6 pb-6 sm:pb-8 space-y-4 sm:space-y-6">
-            {/* Contenedor unificado sin bordes separados */}
             <div className="bg-white rounded-xl border-2 border-gray-200 shadow-lg overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 <ProductImageSection images={productImages} name={product.name} stock={product.stock} stockStatus={stockStatus} productId={product.id} />
@@ -65,7 +64,11 @@ const ProductDetail = memo(({ product, onClose, isPage = false }) => {
               </div>
             </div>
             <Suspense fallback={null}>
-              <PriceChart productId={product.id} />
+              <WidgetErrorBoundary name="PriceChart">
+                <InViewMount>
+                  <PriceChart productId={product.id} />
+                </InViewMount>
+              </WidgetErrorBoundary>
             </Suspense>
             <SpecsSection specifications={product.specifications} />
             <div className="space-y-4 sm:space-y-6">
@@ -99,7 +102,6 @@ const ProductDetail = memo(({ product, onClose, isPage = false }) => {
           <div className="bg-gray-50 rounded-3xl shadow-2xl">
             <DetailHeader onClose={onClose} product={product} />
             <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 pb-6 sm:pb-8 space-y-4 sm:space-y-6">
-              {/* Contenedor unificado sin bordes separados */}
               <div className="bg-white rounded-xl border-2 border-gray-200 shadow-lg overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   <ProductImageSection images={productImages} name={product.name} stock={product.stock} stockStatus={stockStatus} productId={product.id} />
@@ -114,7 +116,11 @@ const ProductDetail = memo(({ product, onClose, isPage = false }) => {
                 </div>
               </div>
               <Suspense fallback={null}>
-                <PriceChart productId={product.id} />
+                <WidgetErrorBoundary name="PriceChart">
+                  <InViewMount>
+                    <PriceChart productId={product.id} />
+                  </InViewMount>
+                </WidgetErrorBoundary>
               </Suspense>
               <SpecsSection specifications={product.specifications} />
               <div className="space-y-4 sm:space-y-6">

@@ -1,7 +1,3 @@
-/**
- * WattMeter - Medidor de consumo eléctrico
- * Single Responsibility: Visualizar el consumo de watts
- */
 const WattMeter = ({ percentage }) => {
   const bars = 20;
   const filledBars = Math.round((percentage / 100) * bars);

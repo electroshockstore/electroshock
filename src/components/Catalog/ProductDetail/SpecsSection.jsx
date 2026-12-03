@@ -1,4 +1,3 @@
-// SpecsSection — Editorial Premium
 import { useState } from 'react';
 
 const SpecsSection = ({ specifications }) => {
@@ -80,7 +79,6 @@ const SpecsSection = ({ specifications }) => {
 
   return (
     <div className="sp-root">
-      {/* HEADER */}
       <div className="flex items-start justify-between mb-1.5">
         <div>
           <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-blue-600 mb-1.5">
@@ -99,7 +97,6 @@ const SpecsSection = ({ specifications }) => {
       </div>
       <div className="sp-bar" />
 
-      {/* TABS — solo mobile */}
       <div className="md:hidden flex gap-1.5 mb-4 p-1 bg-slate-100 rounded-lg">
         <button
           className={`flex-1 px-2.5 py-2 rounded-lg border-none text-[11px] font-bold tracking-wider uppercase cursor-pointer transition-all duration-150 ${
@@ -123,12 +120,10 @@ const SpecsSection = ({ specifications }) => {
         </button>
       </div>
 
-      {/* MOBILE — una columna */}
       <div className="md:hidden">
         <Column specs={activeTab === 'main' ? leftCol : rightCol} side={activeTab} />
       </div>
 
-      {/* DESKTOP — dos columnas */}
       <div className="hidden md:grid md:grid-cols-2 gap-0">
         <div className="pr-7 border-r border-slate-100">
           <Column specs={leftCol} side="left" />

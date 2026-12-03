@@ -1,13 +1,6 @@
 import { useRef } from 'react';
 import { getCategoryIcon, getCategoryColor } from '../../../constants/categoryConfig';
 
-/**
- * Carrusel de categorías (desktop).
- *
- * Sin botones de flecha: se navega arrastrando con el mouse, con el
- * trackpad o con el táctil. Los fundidos de los bordes indican
- * intuitivamente hacia dónde hay más contenido.
- */
 const DesktopCarousel = ({
   categories,
   selectedCategory,
@@ -37,7 +30,6 @@ const DesktopCarousel = ({
     drag.current.active = false;
   };
 
-  // Si hubo arrastre, no disparar el click de la pill
   const guardClick = (e) => {
     if (drag.current.moved) {
       e.preventDefault();
@@ -46,8 +38,6 @@ const DesktopCarousel = ({
     }
   };
 
-  // Máscara de fundido: el contenido se desvanece solo en los bordes
-  // donde hay más para ver (nada se ve "rebanado"). 48px = zona de fundido.
   const maskImage =
     !canScrollLeft && !canScrollRight
       ? 'none'
@@ -55,7 +45,6 @@ const DesktopCarousel = ({
 
   return (
     <div className="hidden sm:block relative rounded-full p-2 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-      {/* Contenedor de Items (NUNCA WRAP, arrastrable, con snap) */}
       <div
         ref={scrollContainerRef}
         onPointerDown={beginDrag}
@@ -87,10 +76,8 @@ const DesktopCarousel = ({
               `}
               data-icon-color={iconColor}
             >
-              {/* Círculo líquido que crece desde abajo */}
               <span className="liquid-circle" aria-hidden="true"></span>
 
-              {/* Contenido del botón */}
 <span className="relative flex items-center gap-2 z-[1]">
                 <span className="liquid-icon">
                   <Icon
@@ -99,13 +86,11 @@ const DesktopCarousel = ({
                   />
                 </span>
 
-                {/* Texto original que se desliza hacia arriba */}
 <span className="relative block h-[1.25em] leading-[1.25] overflow-hidden">
                   <span className="liquid-text liquid-text-original">
                     {category}
                   </span>
 
-                  {/* Texto duplicado que aparece desde abajo */}
                   <span className="liquid-text liquid-text-hover" aria-hidden="true">
                     {category}
                   </span>

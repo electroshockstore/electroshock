@@ -1,27 +1,24 @@
 import { AppError } from './AppError';
 
-/**
- * Error Logger - Sistema centralizado de logging
- * Maneja el registro de errores en desarrollo y producción
- */
+const getCurrentUrl = () =>
+  typeof window !== 'undefined' && window.location ? window.location.href : '';
+
+const getUserAgent = () =>
+  typeof navigator !== 'undefined' ? navigator.userAgent : '';
+
 class ErrorLogger {
   constructor() {
     this.isDevelopment = import.meta.env.DEV;
     this.isProduction = import.meta.env.PROD;
   }
 
-  /**
-   * Log de error con contexto completo
-   */
   log(error, context = {}) {
     const errorInfo = this._buildErrorInfo(error, context);
     
-    // Log en consola (siempre en desarrollo, solo operacionales en producción)
     if (this.isDevelopment || error.isOperational) {
       this._logToConsole(errorInfo);
     }
     
-    // Enviar a servicio externo en producción
     if (this.isProduction) {
       this._sendToExternalService(errorInfo);
     }
@@ -29,16 +26,13 @@ class ErrorLogger {
     return errorInfo;
   }
 
-  /**
-   * Log de warning (no crítico)
-   */
   warn(message, context = {}) {
     const warnInfo = {
       level: 'warning',
       message,
       context,
       timestamp: new Date().toISOString(),
-      url: window.location.href
+      url: getCurrentUrl()
     };
     
     console.warn('[APP WARNING]', warnInfo);
@@ -48,18 +42,12 @@ class ErrorLogger {
     }
   }
 
-  /**
-   * Log de info (tracking general)
-   */
   info(message, context = {}) {
     if (this.isDevelopment) {
       console.info('[APP INFO]', { message, context, timestamp: new Date().toISOString() });
     }
   }
 
-  /**
-   * Construye objeto de información del error
-   */
   _buildErrorInfo(error, context) {
     const isAppError = error instanceof AppError;
     
@@ -72,10 +60,9 @@ class ErrorLogger {
       stack: error.stack,
       context: {
         ...context,
-        url: window.location.href,
-        userAgent: navigator.userAgent,
+        url: getCurrentUrl(),
+        userAgent: getUserAgent(),
         timestamp: new Date().toISOString(),
-        // Datos adicionales si es AppError
         ...(isAppError && error.field && { field: error.field }),
         ...(isAppError && error.resource && { resource: error.resource }),
         ...(isAppError && error.timeout && { timeout: error.timeout })
@@ -83,9 +70,6 @@ class ErrorLogger {
     };
   }
 
-  /**
-   * Log formateado en consola
-   */
   _logToConsole(errorInfo) {
     const style = errorInfo.isOperational 
       ? 'color: #f59e0b; font-weight: bold;' 
@@ -101,45 +85,32 @@ class ErrorLogger {
     console.groupEnd();
   }
 
-  /**
-   * Enviar a servicio externo (Sentry, LogRocket, etc.)
-   */
   _sendToExternalService(errorInfo) {
-    // Integración con Sentry
-    if (window.Sentry) {
-      if (errorInfo.level === 'error') {
-        window.Sentry.captureException(new Error(errorInfo.message), {
-          level: 'error',
-          extra: errorInfo.context,
-          tags: {
-            code: errorInfo.code,
-            isOperational: errorInfo.isOperational
-          }
-        });
-      } else if (errorInfo.level === 'warning') {
-        window.Sentry.captureMessage(errorInfo.message, {
-          level: 'warning',
-          extra: errorInfo.context
-        });
-      }
+    if (typeof window === 'undefined' || !window.Sentry) return;
+
+    if (errorInfo.level === 'error') {
+      window.Sentry.captureException(new Error(errorInfo.message), {
+        level: 'error',
+        extra: errorInfo.context,
+        tags: {
+          code: errorInfo.code,
+          isOperational: errorInfo.isOperational
+        }
+      });
+    } else if (errorInfo.level === 'warning') {
+      window.Sentry.captureMessage(errorInfo.message, {
+        level: 'warning',
+        extra: errorInfo.context
+      });
     }
-    
-    // Aquí podrías agregar otros servicios como LogRocket, Datadog, etc.
   }
 }
 
-// Singleton instance
 export const errorLogger = new ErrorLogger();
 
-/**
- * Handler principal de errores
- * Procesa el error y retorna información útil para el usuario
- */
 export const handleError = (error, context = {}) => {
-  // Log del error
   const errorInfo = errorLogger.log(error, context);
   
-  // Retornar mensaje amigable para el usuario
   return {
     message: getUserFriendlyMessage(error),
     code: errorInfo.code,
@@ -148,9 +119,6 @@ export const handleError = (error, context = {}) => {
   };
 };
 
-/**
- * Determina si un error es recuperable con retry
- */
 const isRetryable = (error) => {
   if (error instanceof AppError) {
     return ['NETWORK_ERROR', 'TIMEOUT_ERROR'].includes(error.code);
@@ -158,37 +126,29 @@ const isRetryable = (error) => {
   return false;
 };
 
-/**
- * Convierte errores técnicos en mensajes amigables
- */
 const getUserFriendlyMessage = (error) => {
   if (error instanceof AppError) {
-    // Mensajes personalizados por tipo
     const messages = {
       'NETWORK_ERROR': 'No pudimos conectar con el servidor. Verifica tu conexión a internet.',
       'TIMEOUT_ERROR': 'La operación tardó demasiado. Por favor, intenta nuevamente.',
-      'VALIDATION_ERROR': error.message, // Ya es amigable
-      'NOT_FOUND': error.message, // Ya es amigable
+      'VALIDATION_ERROR': error.message,
+      'NOT_FOUND': error.message,
       'DATA_ERROR': 'Hubo un problema con los datos. Por favor, intenta nuevamente.'
     };
     
     return messages[error.code] || error.message;
   }
   
-  // Error genérico
   return 'Ocurrió un error inesperado. Por favor, intenta nuevamente.';
 };
 
-/**
- * Wrapper para funciones async con manejo automático de errores
- */
 export const withErrorHandling = (fn, context = {}) => {
   return async (...args) => {
     try {
       return await fn(...args);
     } catch (error) {
       handleError(error, { ...context, args });
-      throw error; // Re-throw para que el componente pueda manejarlo
+      throw error;
     }
   };
 };

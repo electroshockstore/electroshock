@@ -1,9 +1,3 @@
-/**
- * Configuración de filtros por categoría - SOLID Open/Closed Principle
- * Fácil de extender sin modificar el código existente
- */
-
-// Filtros importantes por categoría (máximo 4-5 por categoría)
 export const CATEGORY_FILTERS = {
   'Memoria RAM': ['Marca', 'Iluminación', 'Tipo de memoria', 'Capacidad', 'Formato'],
   'Memorias RAM': ['Marca', 'Iluminación', 'Tipo de memoria', 'Capacidad', 'Formato'],
@@ -22,9 +16,7 @@ export const CATEGORY_FILTERS = {
   'Conectividad': ['Marca', 'Interfaz', 'Compatibilidad']
 };
 
-// Mapeo de claves alternativas a clave principal (para compatibilidad con datos antiguos)
 export const FILTER_KEY_ALIASES = {
-  // RGB/Iluminación
   'iluminacionRGB': 'Iluminación',
   'iluminacion': 'Iluminación',
   'RGB': 'Iluminación',
@@ -33,7 +25,6 @@ export const FILTER_KEY_ALIASES = {
   'IluminaciÃ³n': 'Iluminación',
   'Iluminación RGB': 'Iluminación',
   
-  // Tipo de memoria
   'tipoMemoria': 'Tipo de memoria',
   'tipoMemoriaRAM': 'Tipo de memoria',
   'TipoMemoria': 'Tipo de memoria',
@@ -42,19 +33,16 @@ export const FILTER_KEY_ALIASES = {
   'memoriaRam': 'Memoria RAM',
   'almacenamiento': 'Almacenamiento',
   
-  // Marca
   'marca': 'Marca',
   'MARCA': 'Marca',
   'brand': 'Marca',
   'Marca de la fuente': 'Marca',
   
-  // Capacidad
   'capacidad': 'Capacidad',
   'capacidadTotal': 'Capacidad',
   'Capacidad total': 'Capacidad',
   'Capacidad Total': 'Capacidad',
   
-  // Formato (almacenamiento)
   'formato': 'Formato',
   'Factor de forma': 'Formato',
   'factorDeForma': 'Formato',
@@ -65,15 +53,12 @@ export const FILTER_KEY_ALIASES = {
   'Protocolo': 'Interfaz',
   'Conector': 'Interfaz',
   
-  // Potencia (fuentes)
   'Potencia Continua': 'Potencia',
   
-  // Certificación (fuentes)
   'Certificacion': 'Certificación',
   'CertificaciÃ³n': 'Certificación',
   'Eficiencia': 'Certificación',
 
-  // Conectividad
   'conectividad': 'Conectividad',
   'tipoConectividad': 'Conectividad',
   'Tipo de conexión': 'Conectividad',
@@ -81,24 +66,18 @@ export const FILTER_KEY_ALIASES = {
   'bluetooth': 'Conectividad',
   'inalambrico': 'Conectividad',
   
-  // Sensor
   'tipoSensor': 'Sensor',
   
-  // DPI
   'dpi': 'DPI',
   
-  // Socket
   'socket': 'Socket',
 
-  // Núcleos
   'nucleos': 'Núcleos',
   'Nucleos': 'Núcleos',
   'hilos': 'Núcleos',
 
-  // Chipset
   'chipset': 'Chipset',
 
-  // TDP
   'tdp': 'TDP',
   'Consumo_TDP': 'TDP',
   'consumoTDP': 'TDP',
@@ -106,7 +85,6 @@ export const FILTER_KEY_ALIASES = {
   'Consumo energético': 'TDP',
   'tdpSoportado': 'TDP',
 
-  // Arquitectura
   'arquitectura': 'Arquitectura',
   'Arquitectura del teclado': 'Arquitectura',
 
@@ -119,7 +97,6 @@ export const FILTER_KEY_ALIASES = {
   'frecuenciaActualizacion': 'Frecuencia refresco',
   'Frecuencia refresco': 'Frecuencia refresco',
 
-  // Batería
   'bateria': 'Batería',
   'tipoBateria': 'Batería',
   'Bateria': 'Batería',
@@ -127,10 +104,8 @@ export const FILTER_KEY_ALIASES = {
   'AutonomÃ­a': 'Batería',
   'capacidadBateria': 'Batería',
 
-  // Compatibilidad
   'compatibilidad': 'Compatibilidad',
 
-  // Frecuencia
   'frecuenciaBase': 'Frecuencia base',
   'FrecuenciaBase': 'Frecuencia base',
   'Frecuencia': 'Frecuencia base',
@@ -139,7 +114,6 @@ export const FILTER_KEY_ALIASES = {
   'frecuencias': 'Frecuencia base',
   'Velocidad': 'Frecuencia base',
 
-  // Línea
   'linea': 'Línea',
   'Linea': 'Línea',
   'LÃ­nea': 'Línea',
@@ -147,38 +121,27 @@ export const FILTER_KEY_ALIASES = {
   'Modular': 'Cableado'
 };
 
-// Labels amigables para mostrar en UI
 export const FILTER_LABELS = {
-  // Memoria RAM
   'Marca': 'Marca',
   'Iluminación': 'Iluminación RGB',
   'Tipo de memoria': 'Tipo de Memoria',
   'Capacidad': 'Capacidad',
-  // Procesadores
   'Socket': 'Socket',
   'Núcleos': 'Núcleos',
   'Frecuencia base': 'Frecuencia',
-  // Motherboards
   'Chipset': 'Chipset',
   'Formato': 'Formato',
-  // Fuentes
   'Potencia': 'Potencia',
   'Certificación': 'Certificación',
   'Cableado': 'Cableado',
-  // Teclados
   'Arquitectura': 'Tipo',
   'Conectividad': 'Conexión',
-  // Mouse
   'Sensor': 'Sensor',
   'DPI': 'DPI',
-  // Auriculares
   'Compatibilidad': 'Compatibilidad',
   'Tipo de conexión': 'Tipo de Conexión',
-  // Joystick
   'Batería': 'Batería',
-  // Almacenamiento
   'Interfaz': 'Interfaz',
-  // Refrigeración
   'TDP': 'TDP',
   'Tamaño del ventilador': 'Tamaño',
   'Memoria': 'Memoria VRAM',
@@ -190,23 +153,14 @@ export const FILTER_LABELS = {
   'Almacenamiento': 'Almacenamiento'
 };
 
-/**
- * Obtiene los filtros permitidos para una categoría
- */
 export const getAllowedFilters = (category) => {
   return CATEGORY_FILTERS[category] || [];
 };
 
-/**
- * Obtiene la clave principal de un filtro (resuelve aliases)
- */
 export const getFilterKey = (key) => {
   return FILTER_KEY_ALIASES[key] || key;
 };
 
-/**
- * Obtiene el label amigable de un filtro
- */
 export const getFilterLabel = (key) => {
   return FILTER_LABELS[key] || key;
 };

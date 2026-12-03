@@ -6,7 +6,6 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollContainerRef = useRef(null);
 
-  // Detectar scroll para actualizar indicadores
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -14,7 +13,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
     const handleScroll = () => {
       const scrollLeft = container.scrollLeft;
       const containerWidth = container.offsetWidth;
-      const cardWidth = containerWidth * 0.82 + 20; // 82vw + gap de 20px
+      const cardWidth = containerWidth * 0.82 + 20;
       const index = Math.round(scrollLeft / cardWidth);
       setActiveIndex(Math.min(index, pickupPoints.length - 1));
     };
@@ -25,10 +24,8 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
 
   return (
     <div className="w-full">
-      {/* Header Section optimizado */}
       <MotionReveal animation="fade-in" duration={0.6}>
         <div className="text-left md:text-center mb-8 md:mb-12 px-4 md:px-0">
-          {/* Mobile Title */}
           <h2 className="mb-6 md:hidden font-black uppercase leading-[0.95] tracking-[-0.03em] text-[#0e0e0e] text-[2rem]">
             Elegí el que te<br />
             <span className="inline-block bg-[#c8f519] px-2 py-0.5 shadow-[4px_4px_0_0_#0e0e0e]">
@@ -36,7 +33,6 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
             </span>
           </h2>
 
-          {/* Desktop Header */}
           <div className="hidden md:block">
             <div className="flex items-center justify-center gap-3 mb-5">
               <span className="hero-square" aria-hidden="true" />
@@ -59,10 +55,8 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
         </div>
       </MotionReveal>
 
-      {/* Mobile Carousel */}
       <MotionReveal animation="fade-in" duration={0.7} delay={0.2}>
         <div className="md:hidden">
-          {/* Carousel Container - ASIMÉTRICO con overflow visible */}
           <div 
             ref={scrollContainerRef}
             className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide gap-5 pl-5 pr-16 pb-2"
@@ -82,7 +76,6 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
             ))}
           </div>
 
-          {/* Dot Indicators */}
           <div className="flex justify-center gap-2 mt-6">
             {pickupPoints.map((_, index) => (
               <button
@@ -90,7 +83,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
                 onClick={() => {
                   const container = scrollContainerRef.current;
                   if (container) {
-                    const cardWidth = container.offsetWidth * 0.82 + 20; // 82vw + gap
+                    const cardWidth = container.offsetWidth * 0.82 + 20;
                     container.scrollTo({
                       left: index * cardWidth,
                       behavior: 'smooth'
@@ -108,7 +101,6 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
           </div>
         </div>
 
-        {/* Desktop Grid */}
         <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
           {pickupPoints.map((point) => (
             <PickupPointCard key={point.id} point={point} />

@@ -20,21 +20,13 @@ const CONTACT = [
   { icon: Mail, label: 'Email', value: 'info@electroshock.com' },
 ];
 
-/**
- * Footer — cierre brutalista del landing (tinta + lima).
- * Mismo lenguaje que ShowcaseHero / ComboEntregaSection:
- * celdas cuadradas, mono uppercase, hero-square, hard shadows.
- * La marca Electroshock conserva su diseño original registrado.
- */
 const Footer = () => (
   <footer className="relative w-full overflow-hidden bg-[#0e0e0e] text-white">
-    {/* Filete lima superior con glow */}
     <div
       className="h-[5px] w-full bg-[#c8f519] shadow-[0_0_24px_rgba(200,245,25,0.55)]"
       aria-hidden="true"
     />
 
-    {/* Vida de fondo: glow lima + dots + grilla */}
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
       <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#c8f519]/10 blur-[90px]" />
       <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#c8f519]/[0.07] blur-[100px]" />
@@ -55,7 +47,6 @@ const Footer = () => (
     </div>
 
     <div className="relative mx-[24px] py-10 sm:mx-[48px] lg:mx-[72px] lg:py-14">
-      {/* Encabezado */}
       <div className="flex flex-wrap items-center gap-3 border-b border-white/15 pb-6">
         <span className="hero-square" aria-hidden="true" />
         <span className="font-landing bg-[#f6f6f6] px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
@@ -66,9 +57,7 @@ const Footer = () => (
         </span>
       </div>
 
-      {/* Cuerpo */}
       <div className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-12 lg:gap-0">
-        {/* Marca + CTA vivo */}
         <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-10">
           <BrandLockup size="sm" />
           <p className="max-w-sm text-[15px] font-medium leading-relaxed text-gray-200">
@@ -95,7 +84,6 @@ const Footer = () => (
           </div>
         </div>
 
-        {/* Contacto */}
         <div className="flex flex-col gap-5 lg:col-span-3 lg:px-10">
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
@@ -125,7 +113,6 @@ const Footer = () => (
           </ul>
         </div>
 
-        {/* Puntos de retiro + mapa */}
         <div className="flex flex-col gap-5 lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-10">
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
@@ -194,12 +181,10 @@ const Footer = () => (
         </div>
       </div>
 
-      {/* Barra inferior */}
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row">
         <p className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
           © 2025 ElectroShock · Buenos Aires, Argentina
         </p>
-        {/* Marca registrada Electroshock — diseño original intacto */}
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3 lg:gap-4">
           <span className="text-xs font-bold uppercase tracking-wider text-gray-600 sm:text-sm lg:text-[15px]">
             Desarrollado por

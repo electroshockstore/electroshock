@@ -1,12 +1,5 @@
 import PropTypes from 'prop-types';
 
-/**
- * FlashSaleTimer — Contador del Flash Sale para el landing desktop.
- *
- * Tipografía Orbitron (cargada en index.html) para dígitos grandes y
- * legibles, tiles negros coherentes con el hero y el rayo lima con el
- * efecto de glow reutilizado de FlashSale/HeroSection.
- */
 const DIGIT_FONT = "'Orbitron', 'Chakra Petch', ui-sans-serif, system-ui, sans-serif";
 
 const Tile = ({ value, label }) => (
@@ -35,7 +28,6 @@ Tile.propTypes = {
 
 const FlashSaleTimer = ({ timeLeft }) => (
   <div className="flex flex-col items-start gap-4 lg:items-end">
-    {/* Etiqueta + rayo */}
     <div className="flex items-center gap-2.5">
       <svg
         className="flash-bolt-glow h-6 w-4 shrink-0"
@@ -57,7 +49,6 @@ const FlashSaleTimer = ({ timeLeft }) => (
       </span>
     </div>
 
-    {/* Tiles + rayo grande al lado */}
     <div className="flex items-center gap-4">
       <svg
         className="flash-bolt-glow hidden h-16 w-12 shrink-0 lg:block"

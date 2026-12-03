@@ -1,22 +1,11 @@
 import { getSpecValue } from './filterConfig';
 import { normalizeFilterValue } from './filterNormalizers';
+import { normalizeText } from './normalizeText';
 
-/** Normaliza para comparar: minúsculas, sin acentos ni espacios extremos. */
-export const normalizeText = (str = '') =>
-  str
-    .toString()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim();
+export { normalizeText };
 
 const SEARCH_FIELDS = ['name', 'brand', 'model', 'sku', 'category'];
 
-/**
- * Búsqueda por tokens (AND): cada palabra del query debe aparecer en
- * alguno de los campos del producto. Insensible a acentos y mayúsculas.
- * "7600 ryzen" matchea "AMD Ryzen 5 7600" aunque el orden no coincida.
- */
 export function matchesSearch(product, query) {
   const tokens = normalizeText(query).split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return true;
@@ -51,11 +40,6 @@ export function matchesSubFilters(product, subFilters) {
   });
 }
 
-/**
- * Filtrado conjuntivo: query + categoría + subfiltros se aplican SIEMPRE
- * juntos (AND). Antes la búsqueda ignoraba la categoría y los subfiltros,
- * así que escribir en /categoria/procesadores mostraba GPUs y RAMs.
- */
 export function applyProductFilters(products, { query = '', category = null, subFilters = {} } = {}) {
   const q = (query ?? '').trim();
   return (products ?? []).filter((p) => {

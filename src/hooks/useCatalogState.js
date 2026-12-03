@@ -1,29 +1,19 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
+import { safeStorage } from '../utils/storage/safeStorage';
 
 export const useCatalogState = (filteredProducts) => {
-  // Recuperar viewMode de localStorage o usar 'grid' por defecto
-  const [viewMode, setViewMode] = useState(() => {
-    try {
-      return localStorage.getItem('catalogViewMode') || 'grid';
-    } catch {
-      return 'grid';
-    }
-  });
+  const [viewMode, setViewMode] = useState(() =>
+    safeStorage.getItem('catalogViewMode', 'grid')
+  );
   const [sortOrder, setSortOrder] = useState(null);
 
-  // Guardar viewMode en localStorage cuando cambie
   useEffect(() => {
-    try {
-      localStorage.setItem('catalogViewMode', viewMode);
-    } catch {
-      // modo privado / storage lleno: no bloquea el catálogo
-    }
+    safeStorage.setItem('catalogViewMode', viewMode);
   }, [viewMode]);
 
   const sortedProducts = useMemo(() => {
     if (!sortOrder || filteredProducts.length === 0) return filteredProducts;
     
-    // Sort in-place es más rápido, pero necesitamos copia para no mutar
     const sorted = filteredProducts.slice();
     
     if (sortOrder === 'asc') {

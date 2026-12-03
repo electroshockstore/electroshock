@@ -1,10 +1,3 @@
-/**
- * Script de normalización de datos de productos
- * Estandariza los nombres de campos en specifications para que coincidan con filterConfig
- * 
- * Uso: node scripts/normalizeProductData.js
- */
-
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -12,52 +5,41 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Mapeo de campos a normalizar (de nombre inconsistente -> nombre estándar)
 const FIELD_NORMALIZATIONS = {
-  // Capacidad (RAM y Almacenamiento)
   'capacidad': 'capacidadTotal',
   'Capacidad': 'capacidadTotal',
   'Capacidad total': 'capacidadTotal',
   'Capacidad Total': 'capacidadTotal',
   
-  // Marca
   'MARCA': 'Marca',
   'brand': 'Marca',
   'Marca de la fuente': 'Marca',
   
-  // RGB/Iluminación
   'iluminacionRGB': 'rgb',
   'Iluminación': 'rgb',
   'RGB': 'rgb',
   
-  // Tipo de memoria
   'tipoMemoria': 'tipoMemoriaRAM',
   'Tipo de memoria': 'tipoMemoriaRAM',
   'tipo': 'tipoMemoriaRAM',
   
-  // Formato (almacenamiento)
   'Factor de forma': 'formato',
   'Formato': 'formato',
   'Tipo': 'formato',
   'factorDeForma': 'formato',
   
-  // Potencia (fuentes)
   'Potencia Continua': 'Potencia',
   
-  // Certificación (fuentes)
   'Certificación': 'Certificacion',
   
-  // Conectividad
   'Conectividad': 'tipoConectividad',
   'tipoConectividad': 'tipoConectividad',
   'Tipo de conexión': 'tipoConectividad',
   'Tipo de conexiÃ³n': 'tipoConectividad',
   
-  // Compatibilidad
   'compatibilidad': 'Compatibilidad'
 };
 
-// Categorías a procesar
 const CATEGORIES = [
   'memorias',
   'procesadores',
@@ -75,20 +57,15 @@ const CATEGORIES = [
   'gabinetes'
 ];
 
-/**
- * Procesa un archivo de categoría
- */
 function processCategoryFile(categoryName) {
   const filePath = path.join(__dirname, '..', 'src', 'data', 'categories', `${categoryName}.json`);
   
-  // Verificar si el archivo existe
   if (!fs.existsSync(filePath)) {
     console.log(`⚠️  Archivo no encontrado: ${categoryName}.json`);
     return { processed: false, changes: 0 };
   }
 
   try {
-    // Leer archivo
     const fileContent = fs.readFileSync(filePath, 'utf8');
     const data = JSON.parse(fileContent);
 
@@ -99,11 +76,9 @@ function processCategoryFile(categoryName) {
 
     let changesCount = 0;
     
-    // Normalizar cada producto (claves Y valores)
     const normalizedProducts = data.products.map(product => {
       const normalized = normalizeProductValues(product);
       
-      // Contar cambios
       if (JSON.stringify(product.specifications) !== JSON.stringify(normalized.specifications)) {
         changesCount++;
       }
@@ -111,14 +86,12 @@ function processCategoryFile(categoryName) {
       return normalized;
     });
 
-    // Solo escribir si hubo cambios
     if (changesCount > 0) {
       const updatedData = {
         ...data,
         products: normalizedProducts
       };
 
-      // Escribir archivo con formato bonito
       fs.writeFileSync(filePath, JSON.stringify(updatedData, null, 2), 'utf8');
       console.log(`✅ ${categoryName}.json - ${changesCount} productos normalizados`);
     } else {
@@ -133,9 +106,6 @@ function processCategoryFile(categoryName) {
   }
 }
 
-/**
- * Función principal
- */
 function main() {
   console.log('🔧 Iniciando normalización de datos de productos...\n');
   
@@ -161,34 +131,24 @@ function main() {
   console.log('\n✨ Normalización completada!\n');
 }
 
-// Ejecutar
 main();
 
-
-/**
- * Normaliza el valor de capacidad para que tenga formato consistente
- */
 function normalizeCapacityValue(value) {
   if (!value) return value;
   
   const valueStr = value.toString().trim();
   
-  // Extraer número y unidad (con o sin espacio)
   const match = valueStr.match(/^(\d+)\s*(GB|TB|gb|tb)$/i);
   
   if (match) {
     const num = match[1];
     const unit = match[2].toUpperCase();
-    // Formato consistente: número + espacio + unidad
     return `${num} ${unit}`;
   }
   
   return value;
 }
 
-/**
- * Normaliza el valor de certificación de fuentes
- */
 function normalizeCertificationValue(value) {
   if (!value) return value;
   
@@ -205,15 +165,11 @@ function normalizeCertificationValue(value) {
   return value;
 }
 
-/**
- * Normaliza el valor de conectividad
- */
 function normalizeConnectivityValue(value) {
   if (!value) return value;
   
   const valueStr = value.toString().toLowerCase().trim();
   
-  // Detectar inalámbrico
   const isWireless = valueStr.includes('inalámbrico') || 
                      valueStr.includes('wireless') || 
                      valueStr.includes('bluetooth') || 
@@ -226,9 +182,6 @@ function normalizeConnectivityValue(value) {
   return isWireless ? 'Inalámbrico' : 'Alámbrico';
 }
 
-/**
- * Normaliza el valor de arquitectura de teclado
- */
 function normalizeArchitectureValue(value) {
   if (!value) return value;
   
@@ -241,21 +194,16 @@ function normalizeArchitectureValue(value) {
   
   return value;
 }
-/**
- * Normaliza el valor de marca para que tenga capitalización consistente
- */
 function normalizeBrandValue(value) {
   if (!value) return value;
   
   const valueStr = value.toString().toLowerCase().trim();
   
-  // Marcas especiales con variaciones
   if (valueStr.includes('xpg') || valueStr === 'adata') return 'ADATA';
   if (valueStr.includes('giga-byte') || valueStr.includes('gigabyte')) return 'Gigabyte';
   if (valueStr.includes('playstation') || valueStr.includes('sony')) return 'Sony/PlayStation';
   if (valueStr.includes('microsoft') || valueStr.includes('xbox')) return 'Microsoft/Xbox';
   
-  // Mantener capitalización correcta para marcas conocidas
   const brandMap = {
     'gigabyte': 'Gigabyte',
     'giga-byte technology': 'Gigabyte',
@@ -292,9 +240,6 @@ function normalizeBrandValue(value) {
   return brandMap[valueStr] || value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-/**
- * Normaliza los valores de specifications además de las claves
- */
 function normalizeProductValues(product) {
   if (!product.specifications) {
     return product;
@@ -303,10 +248,8 @@ function normalizeProductValues(product) {
   const normalizedSpecs = {};
   
   Object.entries(product.specifications).forEach(([key, value]) => {
-    // Normalizar la clave
     const normalizedKey = FIELD_NORMALIZATIONS[key] || key;
     
-    // Normalizar el valor según el tipo de campo
     let normalizedValue = value;
     
     if (normalizedKey === 'capacidadTotal' || normalizedKey === 'Capacidad') {
@@ -330,7 +273,6 @@ function normalizeProductValues(product) {
   };
 }
 
-// Exportar para testing
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { normalizeCapacityValue, normalizeBrandValue, normalizeProductValues };
 }

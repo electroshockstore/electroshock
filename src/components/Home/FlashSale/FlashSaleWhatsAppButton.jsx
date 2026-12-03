@@ -1,3 +1,4 @@
+import { openExternalUrl } from '../../../utils/openExternalUrl';
 import { memo, useCallback, useState } from 'react';
 import PropTypes from 'prop-types';
 import { trackWhatsAppClick } from '../../../utils/analytics';
@@ -7,10 +8,6 @@ import WhatsAppIcon from '../../ui/WhatsAppIcon';
 import { formatPrice } from '../../../utils/formatPrice';
 import { getPackPricing } from '../../../utils/packPricing';
 
-/**
- * Botón de WhatsApp para ofertas relámpago y packs mayoristas.
- * Incluye mensaje personalizado con descuento, cantidad y urgencia.
- */
 const FlashSaleWhatsAppButton = ({
   product,
   discountPercentage,
@@ -42,7 +39,6 @@ const FlashSaleWhatsAppButton = ({
 
     const isPack = packSize > 1;
 
-    // Construir mensaje específico para oferta relámpago o pack mayorista
     let message = isPack ? `📦 PACK MAYORISTA x${packSize} 📦\n\n` : `🔥 OFERTA RELAMPAGO 🔥\n\n`;
     message += isPack
       ? `Hola! Quiero aprovechar el pack mayorista:\n\n`
@@ -72,9 +68,8 @@ const FlashSaleWhatsAppButton = ({
       : `\nQuiero reservar este producto antes de que termine la oferta!`;
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    openExternalUrl(whatsappUrl);
 
-    // Limpiar estado
     setShowModal(false);
     setSelectedPoint(null);
   }, [product, discountPercentage, packSize, fixedDiscount]);
@@ -90,7 +85,6 @@ const FlashSaleWhatsAppButton = ({
 
   const handleSelectAndSend = (point) => {
     setSelectedPoint(point);
-    // Pequeño delay para mostrar la selección antes de enviar
     setTimeout(() => {
       sendWhatsAppMessage(point);
     }, 300);
@@ -111,7 +105,6 @@ const FlashSaleWhatsAppButton = ({
         }}
       />
 
-      {/* Modal de selección de punto de retiro */}
       <PickupPointModal
         isOpen={showModal}
         onClose={handleCloseModal}

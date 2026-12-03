@@ -1,8 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react';
 
-/**
- * SlotCard - Tarjeta de componente individual (brutalista clara).
- */
 const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
   const isMultiple = Array.isArray(component) && component.length > 0;
   const displayComponent = isMultiple ? component[0] : component;
@@ -22,7 +19,6 @@ const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
     >
       <div className="flex items-center p-3 gap-3">
         
-        {/* Image Container */}
         <div className={`flex-shrink-0 w-12 h-12 flex items-center justify-center relative overflow-hidden ${
           filled ? 'bg-white border-2 border-[#0e0e0e]' : 'bg-[#0e0e0e]/5 border-2 border-dashed border-[#0e0e0e]/40'
         }`}>
@@ -39,7 +35,6 @@ const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
             </span>
           )}
 
-          {/* Count badge */}
           {isMultiple && count > 1 && (
             <div className="absolute -top-1 -right-1 w-[18px] h-[18px] bg-[#c8f519] text-[#0e0e0e] text-[10px] font-black flex items-center justify-center border border-[#0e0e0e]">
               {count}
@@ -47,7 +42,6 @@ const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
           )}
         </div>
 
-        {/* Info */}
         <div className="flex-1 min-w-0">
           {!filled ? (
             <>
@@ -79,7 +73,6 @@ const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
           )}
         </div>
 
-        {/* Action Button */}
         {!filled ? (
           <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center transition-all duration-200 bg-[#c8f519] border-2 border-[#0e0e0e]">
             <Plus size={16} strokeWidth={2.5} className="text-[#0e0e0e]" />
@@ -94,7 +87,6 @@ const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
         )}
       </div>
 
-      {/* Selected indicator line */}
       {isSelected && (
         <div className="absolute bottom-0 left-0 right-0 h-[3px] slot-indicator-gradient" />
       )}

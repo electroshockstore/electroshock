@@ -1,18 +1,3 @@
-/* ============================================================================
-   ESTILOS GLOBALES — CONVENCIÓN TAILWIND-FIRST (rumbo a TypeScript)
-   ----------------------------------------------------------------------------
-   REGLA: nada de CSS suelto nuevo. Todo estilo nuevo vive en:
-     1. Utilidades Tailwind en el JSX (default), o
-     2. `theme.extend` en tailwind.config.js (keyframes, colores, fonts), o
-     3. `@layer components` + `@apply` aquí abajo (solo patrones repetidos,
-        ej. botones — ver docs Tailwind v3 "Reusing Styles"), o
-     4. Plugin `addUtilities` en tailwind.config.js (utilidades con variantes).
-   Lo que queda en este archivo es legacy por migrar: keyframes y efectos
-   complejos. Al migrar un bloque a Tailwind, BORRARLO de acá.
-   Estructura: @font-face → @tailwind → @layer base → componentes legacy.
-   ============================================================================ */
-
-/* Fuentes locales - Mejor performance y privacidad */
 @font-face {
   font-family: 'Bebas Neue';
   src: url('/fonts/bebas-neue-v16-latin-regular.woff2') format('woff2');
@@ -65,28 +50,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================
-   OPTIMIZACIONES GLOBALES - Anti-parpadeo
-   ============================================ */
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Optimización para animaciones Framer Motion */
 [data-projection-id] {
   transform: translateZ(0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-/* ============================================
-   FUENTES PERSONALIZADAS
-   ============================================ */
-
-/* ============================================
-   PORTAL ROOT - Simplificado
-   ============================================ */
 #portal-root {
   position: fixed;
   top: 0;
@@ -97,7 +71,6 @@
   z-index: 9999;
 }
 
-/* Fix para Android Chrome URL bar bug - fuerza recalculate del viewport */
 #portal-root::before {
   content: '';
   position: fixed;
@@ -112,9 +85,6 @@
   pointer-events: auto;
 }
 
-/* ============================================
-   APP SHELL + SCROLL CONTAINER
-   ============================================ */
 html,
 body {
   height: 100%;
@@ -133,10 +103,6 @@ body {
   overflow: hidden;
 }
 
-/* `.app-shell` y `.app-shell > .animated-bg-container` MIGRADOS a Tailwind
-   en App.jsx (`relative flex-1 min-h-0 flex flex-col overflow-hidden` y
-   `absolute inset-0 z-0 pointer-events-none`). */
-
 .app-scroll {
   position: relative;
   z-index: 10;
@@ -150,16 +116,6 @@ body {
   scrollbar-width: thin;
 }
 
-/* ============================================
-   ANIMACIONES @KEYFRAMES
-   ============================================ */
-
-/* Hero Animations */
-
-/* Scroll Animations */
-
-/* Product & Page Animations */
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -168,10 +124,6 @@ body {
     opacity: 1;
   }
 }
-
-/* Component Specific Animations */
-
-/* Chat Button Animations */
 
 @keyframes wiggle {
   0%, 100% { 
@@ -184,12 +136,6 @@ body {
     transform: rotate(-10deg); 
   }
 }
-
-/* Header Animations */
-
-/* Search & Modal Animations */
-
-/* Orbital Animations */
 
 @keyframes float {
   0%, 100% {
@@ -206,13 +152,6 @@ body {
   }
 }
 
-/* Rainbow border for featured card */
-
-/* ============================================
-   CLASES DE ANIMACIÓN
-   ============================================ */
-
-/* RGB Flowing Border - CategoryFilter */
 .animate-border-rotate {
   position: relative;
 }
@@ -246,14 +185,6 @@ body {
   will-change: transform;
 }
 
-/* ============================================
-   COMPONENTES ESPECÍFICOS
-   ============================================ */
-
-/* ============================================
-   FLOATING BUTTONS - Simplificado para Android Chrome
-   ============================================ */
-
 .floating-button-fixed {
   position: fixed !important;
   z-index: 99999 !important;
@@ -268,11 +199,6 @@ body {
   right: 24px !important;
 }
 
-/* ============================================
-   FLOATING CHAT BUTTON - Componentes
-   ============================================ */
-
-/* Variables CSS - Colores oficiales WhatsApp */
 :root {
   --fcb-whatsapp: #25D366;
   --fcb-whatsapp-dark: #128C7E;
@@ -284,9 +210,6 @@ body {
   --fcb-radius: 18px;
 }
 
-/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-   BOTÓN PRINCIPAL
-ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .fcb-main-button {
   position: relative;
   cursor: pointer;
@@ -307,7 +230,6 @@ body {
   transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Efecto de brillo animado en mobile */
 .fcb-main-button::after {
   content: '';
   position: absolute;
@@ -355,7 +277,6 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-/* Notification Badge - Naranja vibrante */
 .fcb-notification-badge {
   position: absolute;
   top: -0.125rem;
@@ -377,7 +298,6 @@ body {
   }
 }
 
-/* ÔöÇÔöÇ Button Content ÔöÇÔöÇ */
 .fcb-button-content {
   @apply relative flex items-center justify-center gap-0 p-0;
 }
@@ -388,7 +308,6 @@ body {
   }
 }
 
-/* ÔöÇÔöÇ Icon Container ÔöÇÔöÇ */
 .fcb-icon-container {
   width: 1.75rem;
   height: 1.75rem;
@@ -404,7 +323,6 @@ body {
   position: relative;
 }
 
-/* Efecto de resplandor en mobile */
 .fcb-icon-container::before {
   content: '';
   position: absolute;
@@ -449,7 +367,6 @@ body {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-/* ÔöÇÔöÇ Text Group (Desktop only) ÔöÇÔöÇ */
 .fcb-text-group {
   display: none;
 }
@@ -490,7 +407,6 @@ body {
   text-shadow: none;
 }
 
-/* ÔöÇÔöÇ Arrow Icon (Desktop only) ÔöÇÔöÇ */
 .fcb-arrow {
   display: none;
   color: rgba(255, 255, 255, 0.8);
@@ -509,7 +425,6 @@ body {
   transform: translateX(0.25rem);
 }
 
-/* ÔöÇÔöÇ Shine Effect (Desktop only) ÔöÇÔöÇ */
 .fcb-shine {
   display: none;
 }
@@ -529,7 +444,6 @@ body {
   }
 }
 
-/* Hint Tooltip - Legible y claro */
 .fcb-hint-tooltip {
   position: absolute;
   bottom: 100%;
@@ -566,9 +480,6 @@ body {
   border-top-color: #1e293b;
 }
 
-/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-   MENÚ EXPANDIDO
-ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .fcb-menu-wrapper {
   display: flex;
   flex-direction: column;
@@ -587,7 +498,6 @@ body {
   }
 }
 
-/* Panel glassmorphism - Legible */
 .fcb-panel {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
   border: 1px solid rgba(37, 211, 102, 0.2);
@@ -598,7 +508,6 @@ body {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
-/* SVG Header - WhatsApp colors */
 .fcb-svg-header {
   width: 100%;
   height: 4.5rem;
@@ -615,7 +524,6 @@ body {
   }
 }
 
-/* ÔöÇÔöÇ Menu Cards ÔöÇÔöÇ */
 .fcb-card {
   position: relative;
   display: flex;
@@ -658,7 +566,6 @@ body {
   transform: scale(0.98);
 }
 
-/* Card variants - WhatsApp colors */
 .fcb-card--green::before {
   background: linear-gradient(to right, rgba(37, 211, 102, 0.12), transparent);
 }
@@ -671,7 +578,6 @@ body {
   background: linear-gradient(to right, rgba(255, 109, 0, 0.12), transparent);
 }
 
-/* ÔöÇÔöÇ Icon Wrap ÔöÇÔöÇ */
 .fcb-icon-wrap {
   flex-shrink: 0;
   width: 3rem;
@@ -707,7 +613,6 @@ body {
   box-shadow: 0 0 16px rgba(255, 109, 0, 0.3);
 }
 
-/* ÔöÇÔöÇ Card Text ÔöÇÔöÇ */
 .fcb-card-label {
   font-size: 11px;
   font-weight: 700;
@@ -755,7 +660,6 @@ body {
   }
 }
 
-/* Live Indicator - WhatsApp green */
 .fcb-live {
   width: 0.625rem;
   height: 0.625rem;
@@ -774,7 +678,6 @@ body {
   }
 }
 
-/* Badge - Cyan */
 .fcb-badge {
   margin-left: auto;
   flex-shrink: 0;
@@ -796,7 +699,6 @@ body {
   }
 }
 
-/* Badge Alert - Orange */
 .fcb-badge-alert {
   margin-left: auto;
   flex-shrink: 0;
@@ -821,9 +723,6 @@ body {
   }
 }
 
-/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-   MODAL CONDICIONES
-ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .fcb-modal {
   position: relative;
   max-width: 40rem;
@@ -940,9 +839,6 @@ body {
   box-shadow: 0 0 32px rgba(255, 109, 0, 0.5);
 }
 
-/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-   PARTÍCULAS FLOTANTES
-ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .fcb-particle {
   position: absolute;
   border-radius: 9999px;
@@ -975,9 +871,6 @@ body {
   animation: fcb-float-3 3.6s ease-in-out infinite 1.1s;
 }
 
-/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-   ANIMACIONES SVG
-ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .fcb-wave-1 {
   animation: fcb-wave-1 2.8s ease-in-out infinite;
 }
@@ -1002,9 +895,6 @@ body {
   animation: fcb-orbit 4s linear infinite reverse 2s;
 }
 
-/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-   KEYFRAMES
-ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 @keyframes fcb-slide-up {
   from {
     opacity: 0;
@@ -1134,37 +1024,14 @@ body {
   }
 }
 
-
-/* ============================================
-   UTILIDADES PERSONALIZADAS
-   ============================================ */
-
-/* Grid auto rows */
-
-/* Grid Bento - Forzar misma altura en todas las filas */
 [data-catalog-results] .grid {
   grid-auto-rows: minmax(0, 1fr);
 }
 
-/* Textura de grano */
-
-/* Máscaras de gradiente */
-
-/* Sombra de texto premium */
-
-/* Glows de texto */
-
-/* ============================================
-   OPTIMIZACIONES MOBILE
-   ============================================ */
-
 @media (max-width: 768px) {
-  /* Simplificar glows en mobile */
   
-  /* Reducir animaciones en mobile */
 }
 
-/* Reducir motion para accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1175,11 +1042,6 @@ body {
   }
 }
 
-/* ============================================
-   VIEW TRANSITIONS
-   ============================================ */
-
-/* Category Filter Transitions */
 .category-filter {
   view-transition-name: category-filter;
 }
@@ -1208,25 +1070,17 @@ body {
   }
 }
 
-/* ============================================
-   BENTO LAYOUT - ProductGrid
-   ============================================ */
-
-/* Primer producto (Más Vendido) - Ocupa 2 columnas pero MISMA altura */
 .bento-item-featured {
   position: relative;
-  /* Crear contexto de apilamiento para el badge */
   z-index: 1;
 }
 
-/* Solo span 2 columnas en pantallas sm y mayores */
 @media (min-width: 640px) {
   .bento-item-featured {
     grid-column: span 2;
   }
 }
 
-/* Badge debe estar ANTES del border para que sea visible */
 .bento-item-featured .featured-badge {
   position: absolute;
   top: 12px;
@@ -1235,7 +1089,6 @@ body {
   pointer-events: none;
 }
 
-/* Border Shine Animado - Usando border-image nativo */
 .bento-item-featured .featured-card-wrapper {
   border: 2px solid transparent;
   border-radius: 1rem;
@@ -1263,7 +1116,6 @@ body {
   }
 }
 
-/* Efecto Pill - Expansión suave en hover (solo desktop) */
 @media (min-width: 1024px) {
   .bento-item-featured .featured-card-wrapper {
     transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1273,7 +1125,6 @@ body {
     transform: scale(1.02);
   }
   
-  /* Glass morphism effect en hover */
   .bento-item-featured .featured-card-wrapper::after {
     content: '';
     position: absolute;
@@ -1306,28 +1157,12 @@ body {
   }
 }
 
-/* Ocultar los glows internos en la card destacada - Selector más específico */
 .bento-item-featured div.group > div.relative.aspect-square > div.absolute.inset-0.pointer-events-none {
   opacity: 0 !important;
   visibility: hidden !important;
 }
 
-/* ============================================
-   BORDER BEAM - ELIMINADO (no se veía bien)
-   ============================================ */
-
-/* ============================================
-   OPTIMIZACIONES
-   ============================================ */
-
-/* Reducir motion para dispositivos de gama baja */
-
-/* ============================================
-   LIQUID PILL BUTTON - Premium Hover Effect
-   ============================================ */
-
 .liquid-pill-button {
-  /* Diseño original restaurado */
   position: relative;
   display: flex;
   align-items: center;
@@ -1342,7 +1177,6 @@ body {
   cursor: pointer;
   transition: all 0.3s ease;
   
-  /* GPU acceleration */
   transform: translateZ(0);
 }
 
@@ -1353,7 +1187,6 @@ body {
   }
 }
 
-/* Estados del botón - Diseño original */
 .liquid-pill-button:not(.liquid-pill-active) {
   color: #64748b;
   background: rgba(241, 245, 249, 0.8);
@@ -1367,7 +1200,6 @@ body {
   border-color: #bfdbfe;
 }
 
-/* Círculo líquido oculto debajo */
 .liquid-circle {
   position: absolute;
   bottom: -60%;
@@ -1382,9 +1214,6 @@ body {
   z-index: 0;
 }
 
-/* Contenido del botón */
-
-/* Icono con fondo - Diseño original */
 .liquid-icon {
   display: flex;
   align-items: center;
@@ -1400,14 +1229,12 @@ body {
   }
 }
 
-/* Fondo del icono - Estado normal */
 .liquid-pill-button:not(.liquid-pill-active) .liquid-icon {
   background: white;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   border: 1px solid rgb(241, 245, 249);
 }
 
-/* Fondo del icono - Estado activo */
 .liquid-pill-active .liquid-icon {
   background: rgba(255, 255, 255, 0.2);
 }
@@ -1416,9 +1243,6 @@ body {
   transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Wrapper de texto con posición relativa */
-
-/* Contenedor de texto */
 .liquid-text {
   display: block;
   letter-spacing: -0.025em;
@@ -1427,13 +1251,11 @@ body {
   transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Texto original */
 .liquid-text-original {
   transform: translateY(0);
   opacity: 1;
 }
 
-/* Texto hover (oculto inicialmente) */
 .liquid-text-hover {
   position: absolute;
   left: 0;
@@ -1445,7 +1267,6 @@ body {
   font-weight: 800;
 }
 
-/* ===== HOVER STATE (solo para botones NO activos) ===== */
 .liquid-pill-button:not(.liquid-pill-active):hover .liquid-circle {
   transform: translate(-50%, -30%) scale(1.2);
 }
@@ -1470,7 +1291,6 @@ body {
   opacity: 1;
 }
 
-/* ===== ACTIVE STATE (botón seleccionado) - Diseño original ===== */
 .liquid-pill-active {
   background: linear-gradient(to right, #2563eb, #1d4ed8);
   color: white;
@@ -1495,7 +1315,6 @@ body {
   display: none;
 }
 
-/* Reducir motion para accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   .liquid-pill-button,
   .liquid-circle,
@@ -1505,17 +1324,11 @@ body {
   }
 }
 
-/* ============================================
-   PREMIUM MICRO-EFFECTS - ProductCard
-   ============================================ */
-
-/* SCROLL REVEAL - Animación de entrada al hacer scroll */
 .product-card-reveal {
   opacity: 0;
   transform: translateY(30px) scale(0.95);
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
-  /* Sombra más pronunciada para mejor contraste */
   box-shadow: 
     0 4px 12px -2px rgba(0, 0, 0, 0.08),
     0 2px 6px -1px rgba(0, 0, 0, 0.06);
@@ -1528,32 +1341,26 @@ body {
               transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* 1. SMOOTH SCALE + LIFT - Mejorado con sombras más pronunciadas */
 .scroll-revealed.group.relative.bg-white.rounded-xl {
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
               box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
               border-color 0.3s ease,
               opacity 0.3s ease;
-  /* Sombra base más visible */
   box-shadow: 
     0 4px 12px -2px rgba(0, 0, 0, 0.08),
     0 2px 6px -1px rgba(0, 0, 0, 0.06);
 }
 
-/* Solo en desktop - Mobile no necesita hover effects */
 @media (min-width: 1024px) {
   .scroll-revealed.group.relative.bg-white.rounded-xl:hover {
     transform: translateY(-8px) scale(1.02);
-    /* will-change solo durante hover (evita reservar capas en 100+ cards) */
     will-change: transform;
-    /* Sombra dramática en hover con tinte azul */
     box-shadow: 
       0 20px 40px -8px rgba(0, 0, 0, 0.12),
       0 8px 16px -4px rgba(59, 130, 246, 0.15),
       0 0 0 1px rgba(59, 130, 246, 0.1);
   }
   
-  /* 2. MAGNETIC HOVER - Efecto sutil de "atracción" */
   .scroll-revealed.group.relative.bg-white.rounded-xl::before {
     content: '';
     position: absolute;
@@ -1575,14 +1382,12 @@ body {
     opacity: 1;
   }
   
-  /* Parallax sutil en la imagen */
   .scroll-revealed.group:hover .relative.aspect-square img {
     transform: scale(1.05);
     transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 
-/* 3. RIPPLE EFFECT - Click feedback (funciona en mobile y desktop) */
 @keyframes ripple {
   0% {
     transform: scale(0);
@@ -1612,7 +1417,6 @@ body {
   animation: ripple 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* 4. MICRO-BOUNCE en badges y elementos pequeños */
 @keyframes micro-bounce {
   0%, 100% {
     transform: translateY(0);
@@ -1622,7 +1426,6 @@ body {
   }
 }
 
-/* Badge de stock hace bounce sutil en hover de la card */
 @media (min-width: 1024px) {
   .scroll-revealed.group:hover .absolute.top-2 span,
   .scroll-revealed.group:hover .absolute.top-3 span {
@@ -1630,7 +1433,6 @@ body {
   }
 }
 
-/* 5. GLOW DINüMICO en precio - Pulsa sutilmente */
 @keyframes price-glow {
   0%, 100% {
     text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
@@ -1647,20 +1449,17 @@ body {
   }
 }
 
-/* 6. SMOOTH REVEAL para elementos decorativos */
 .scroll-revealed.group .absolute.inset-0.pointer-events-none > div {
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
               opacity 0.4s ease;
 }
 
-/* Los círculos decorativos se expanden en hover */
 @media (min-width: 1024px) {
   .scroll-revealed.group:hover .absolute.inset-0.pointer-events-none > div {
     transform: scale(1.15);
   }
 }
 
-/* 7. SHIMMER en imágenes mientras cargan */
 @keyframes shimmer-loading {
   0% {
     background-position: -200% 0;
@@ -1682,34 +1481,25 @@ body {
   animation: shimmer-loading 1.5s ease-in-out infinite;
 }
 
-/* Cuando la imagen carga, detener shimmer */
 .relative.aspect-square.bg-gradient-to-br:has(img[loading="eager"]),
 .relative.aspect-square.bg-gradient-to-br:has(img[loading="lazy"]) {
   animation: none;
   background: linear-gradient(to bottom right, #f9fafb, #f3f4f6);
 }
 
-/* ============================================
-   OPTIMIZACIONES MOBILE
-   ============================================ */
-
-/* En mobile, simplificar efectos para mejor rendimiento */
 @media (max-width: 1023px) {
-  /* Desactivar animaciones complejas en mobile */
   .scroll-revealed.group.relative.bg-white.rounded-xl::before,
   .scroll-revealed.group:hover .text-2xl.font-black,
   .scroll-revealed.group:hover .text-3xl.font-black {
     animation: none !important;
   }
   
-  /* Solo mantener el ripple en mobile (es el más satisfactorio) */
   .scroll-revealed.group.relative.bg-white.rounded-xl:active {
     transform: scale(0.98);
     transition: transform 0.1s ease;
   }
 }
 
-/* Reducir motion para accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   .product-card-reveal,
   .scroll-revealed.group.relative.bg-white.rounded-xl,
@@ -1720,7 +1510,6 @@ body {
     transition-duration: 0.01ms !important;
   }
   
-  /* Mostrar cards inmediatamente sin animación */
   .product-card-reveal {
     opacity: 1;
     transform: none;
@@ -1769,124 +1558,27 @@ body {
   }
 }
 
-/* ============================================
-   SIDEBAR FILTERS - Optimizaciones Mobile
-   ============================================ */
-
-/* Animación de imagen de categoría MIGRADA a Tailwind en SidebarFilters.jsx
-   (`animate-[category-fade-in_..._forwards]`, keyframe en
-   theme.extend.keyframes, `motion-reduce:animate-none`). */
-
-
-/* ============================================
-   AMBIENT LIGHT EFFECTS - Reutilizables
-   ============================================ */
-
-/* Ambient Light Base - Solo estructura */
-
-/* Variantes de color - Purple (PC Builder) */
-
-/* Variantes de color - Cyan (Puntos de Retiro) */
-
-/* Variantes de color - Amber (Revendedores/Kits) */
-
-/* Glow para texto - Solo afecta la palabra */
-
-/* Partículas de fondo - Reutilizable */
-
-/* Optimización de performance */
-
-
-/* ============================================
-   DRIFT ANIMATION - Para fondos animados
-   ============================================ */
-
-/* Optimización para dispositivos con movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
 }
 
-
-/* ============================================
-   BACKGROUND PATTERNS - Reutilizables
-   ============================================ */
-
-/* Grid pattern - Cuadrícula sutil (naranja)
-   USADO EN: Componentes legacy que aún no migraron a catalog-bg
-   DEPRECADO: Usar catalog-bg para nuevos componentes */
-
-/* Grid pattern - Variante azul
-   DEPRECADO: Reemplazado por catalog-bg en tailwind.config.js
-   ANTES USADO EN: ProductGrid.jsx (PC Builder) - Ya migrado a catalog-bg */
-
-/* Grid pattern - Variante púrpura
-   USADO EN: Componentes con tema púrpura (mantener para compatibilidad) */
-
-/* Grid pattern blanco sutil MIGRADO a Tailwind en SidebarHeader.jsx. */
-
-/* Mesh blob - Base para blobs animados
-   USADO EN: Clase base para todos los mesh blobs decorativos
-   NOTA: Combinar con variantes de color (mesh-blob-blue, mesh-blob-purple, etc.) */
-
-/* Mesh blob - Variante naranja
-   USADO EN: Decoración de fondos con tema naranja */
-
-/* Mesh blob - Variante roja
-   USADO EN: Decoración de fondos con tema rojo */
-
-/* Mesh blob - Variante azul
-   DEPRECADO: Ahora incluido en catalog-bg (tailwind.config.js)
-   ANTES USADO EN: ProductGrid.jsx - Ya migrado a catalog-bg */
 .mesh-blob-blue {
   background: radial-gradient(circle, rgba(59,130,246,0.4) 0%, transparent 70%);
 }
 
-/* Mesh blob - Variante púrpura
-   DEPRECADO: Ahora incluido en catalog-bg (tailwind.config.js)
-   ANTES USADO EN: ProductGrid.jsx - Ya migrado a catalog-bg */
-
-/* Mesh blob - Variante azul sutil para sidebar
-   USADO EN: Sidebar del PC Builder (decoración sutil en fondo oscuro) */
 .mesh-blob-blue-subtle {
   background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
 }
 
-/* Diagonal accent line - Línea vertical decorativa
-   USADO EN: Elementos decorativos verticales en layouts */
-
-/* ============================================
-   PC BUILDER SIDEBAR - Componentes específicos
-   ============================================ */
-
-/* Animación de pulso para el dot indicador */
-
-/* Progress bar segment activo */
 .progress-segment-active {
   background: linear-gradient(90deg, #0EA5E9, #38BDF8);
   box-shadow: 0 0 6px rgba(14,165,233,0.5);
 }
 
-/* Progress segment selected */
-
-/* Progress segment inactive */
-
-/* WhatsApp button gradient */
-
-/* WhatsApp button progress fill */
-
-/* Accent line - Variante ámbar */
-
-/* ============================================
-   PC BUILDER SIDEBAR - Efectos CSS Nativos
-   Solo gradientes, sombras y animaciones que Tailwind no cubre
-   ============================================ */
-
-/* Progress Bar Gradients */
 .progress-segment-active {
   background: linear-gradient(90deg, #0EA5E9, #38BDF8);
   box-shadow: 0 0 6px rgba(14,165,233,0.5);
 }
 
-/* Slot Card Gradients & Shadows */
 .slot-card-selected-bg {
   background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
 }
@@ -1907,13 +1599,11 @@ body {
   box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-/* Slot Selected Indicator */
 .slot-indicator-gradient {
   background: linear-gradient(90deg, #0EA5E9, #38BDF8, #7DD3FC);
   box-shadow: 0 -2px 8px rgba(14,165,233,0.3);
 }
 
-/* WhatsApp Button Gradients */
 .whatsapp-btn-gradient {
   background: linear-gradient(135deg, #25D366, #128C7E);
   box-shadow: 0 4px 16px rgba(37,211,102,0.3);
@@ -1923,17 +1613,6 @@ body {
   box-shadow: 0 6px 20px rgba(37,211,102,0.4);
 }
 
-/* Accent line - Variante ámbar */
-
-/* Accent line - Variante azul */
-
-/* Accent line - Variante púrpura */
-
-/* ============================================
-   ANIMATED BACKGROUND CONTAINER
-   ============================================ */
-
-/* Contenedor para fondos animados - Uso común */
 .animated-bg-container {
   position: absolute;
   inset: 0;
@@ -1941,30 +1620,6 @@ body {
   overflow: hidden;
   z-index: 0;
 }
-
-
-
-/* ============================================
-   HERO SECTION - Animaciones necesarias
-   ============================================ */
-
-/* Blob float animation */
-
-/* Badge pulse animation */
-
-/* Marker glow animation */
-
-/* Icon label pulse */
-
-/* Question SVG pulse (mobile) */
-
-/* Question SVG bounce animation */
-
-/* Icono "?" 3D: contenedor con tamaño propio (faltaba su definición) */
-
-/* Anillos orbitales */
-
-/* Partículas flotantes */
 
 .perf-low .hero-icon-orbit,
 .perf-low .hero-icon-particle,
@@ -1975,23 +1630,6 @@ body {
   animation: none;
 }
 
-/* Feature pill hover */
-
-/* CTA button hover */
-
-
-/* DOTTED SEPARATOR MIGRADO a Tailwind en
-   ImportantRulesBentoGrid.jsx
-   (`hidden border-0 border-t border-dashed border-black/10 my-2 lg:block`). */
-
-
-/* ============================================
-   PICKUP POINT CARD - Animaciones & Efectos
-   ============================================ */
-
-/* Card lift animation */
-
-/* Image zoom on hover */
 .ppc-img {
   transition: transform 0.55s cubic-bezier(.22,.68,0,1.1);
   transform: scale(1.0);
@@ -2000,11 +1638,6 @@ body {
   transform: scale(1.06);
 }
 
-/* Glowing dot pulse */
-
-/* Badge shimmer effect */
-
-/* CTA button shimmer */
 .ppc-cta::before {
   content: '';
   position: absolute;
@@ -2024,75 +1657,26 @@ body {
   transform: translateY(-1px);
 }
 
-/* Mobile: disable hover effects */
-
-
-/* ============================================
-   SCHEDULE GRID ANIMATIONS
-   ============================================ */
-
-
-/* ============================================
-   PUNTOS RETIRO - Optimizaciones CSS
-============================================ */
-
-/* Card Image Overlay MIGRADO a Tailwind en CardImage.jsx (incluye variante
-   `pr-light:` para el tema claro). */
-
-/* Map Button - Gradiente + Shadow */
 .map-button-gradient {
   background: linear-gradient(160deg, #34d399 0%, #10b981 50%, #059669 100%);
   box-shadow: 0 4px 24px rgba(16,185,129,0.3);
 }
 
-/* ============================================
-   HERO SECTION - Optimizaciones CSS
-============================================ */
-
-/* Hero Background - Grid Pattern (blueprint claro) */
-
-/* Hero Background - Top Accent Line */
-
-/* Hero Badge - Estilo completo */
 .hero-badge {
   border-color: rgba(239,68,68,0.6);
   background: rgba(220,38,38,0.15);
   box-shadow: 0 0 20px rgba(239,68,68,0.3);
 }
 
-/* Hero Title - Text Shadow */
-
-/* Hero Icon 3D - Background Layers */
-
-/* Hero CTA Button - Gradiente + Shadow */
-
-/* ============================================
-   PICKUP POINT CARD - Optimizaciones CSS
-============================================ */
-
-/* Card Background - Gradiente principal */
-
-/* Card Background (grid + glow) MIGRADO a Tailwind en CardBackground.jsx
-   (incluye variantes `pr-light:` para el tema claro). */
-
-/* Point Badge */
 .point-badge {
   background: rgba(15,25,35,0.88);
   border: 1px solid rgba(52,211,153,0.25);
 }
 
-/* Location Accent Line */
-
-/* ============================================
-   PRODUCT CARD - Optimizaciones CSS
-============================================ */
-
-/* Product Card - Top Accent Line */
 .product-card-accent {
   background: linear-gradient(90deg, #3b82f6, #6366f1, #8b5cf6);
 }
 
-/* Product Card - Featured Glow Corners */
 .featured-glow-tl {
   background: linear-gradient(135deg, rgba(59,130,246,0.12), transparent);
 }
@@ -2101,22 +1685,6 @@ body {
   background: linear-gradient(315deg, rgba(139,92,246,0.1), transparent);
 }
 
-/* Product Card - Separator Line */
-
-/* Product Card featured overlays MIGRADOS a Tailwind en
-   ProductCard/index.jsx (`bg-[linear-gradient(...)]`). */
-
-/* ============================================
-   FLOATING CHAT BUTTON - Animaciones Interactivas
-============================================ */
-
-/* Animación de entrada para items del menú - Staggered */
-
-/* Partícula flotante 3 - Nueva */
-
-/* Efecto de pulso sutil en el botón principal cuando no está expandido */
-
-/* Wiggle animation para el icono */
 @keyframes wiggle {
   0%, 100% {
     transform: rotate(0deg);
@@ -2129,12 +1697,10 @@ body {
   }
 }
 
-/* Aplicar wiggle al icono cuando el botón principal tiene hover */
 .group:hover .chat-icon {
   animation: wiggle 0.5s ease-in-out;
 }
 
-/* Bounce para la flecha */
 @keyframes bounce-arrow {
   0%, 100% {
     transform: translateX(0);
@@ -2148,13 +1714,6 @@ body {
   animation: bounce-arrow 0.6s ease-in-out infinite;
 }
 
-/* Efecto de brillo en los botones del menú */
-
-/* Animación de llamada de atención inicial */
-
-/* Pulso sutil continuo después de la animación inicial */
-
-/* Badge de notificación - Pulso y escala */
 @keyframes notification-pulse {
   0%, 100% {
     transform: scale(1);
@@ -2170,7 +1729,6 @@ body {
   animation: notification-pulse 2s ease-in-out infinite;
 }
 
-/* Efecto de onda en el badge */
 .notification-badge::after {
   content: '';
   position: absolute;
@@ -2191,7 +1749,6 @@ body {
   }
 }
 
-/* Tooltip Hint - Animación de entrada y salida */
 @keyframes hint-bounce-in {
   0% {
     opacity: 0;
@@ -2210,21 +1767,6 @@ body {
   animation: hint-bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* ============================================
-   FLOATING MENU CARDS - Diseño Modal-like
-============================================ */
-
-/* Efecto de brillo en el header de las cards */
-
-/* Efecto de elevación en hover */
-
-/* Animación del punto de estado online */
-
-/* Efecto de partículas en el fondo de las cards */
-
-/* ══════════════════════════════════════════
-   CONTENEDOR EXPANDIDO COMPLETO
-══════════════════════════════════════════ */
 .fcb-expanded-container {
   position: absolute;
   bottom: 100%;
@@ -2234,80 +1776,15 @@ body {
   animation: fcb-slide-up 0.32s cubic-bezier(0.22, 0.68, 0, 1.2) both;
 }
 
-/* ══════════════════════════════════════════
-   ANIMACIONES DEL ICONO DE COMUNICACIÓN
-══════════════════════════════════════════ */
-
-/* Keyframes para el icono de comunicación */
-
-/* ============================================
-   CATEGORY MODAL HEADER - Blue/Purple Theme
-   ============================================ */
-
-/* Custom clip-path MIGRADO a Tailwind en CategoryModalHeader.jsx
-   (arbitrary properties `[clip-path:polygon(...)]`). */
-
-/* Blue/Purple gradient accents */
-
-/* Blue accent line */
-
-/* Blue accent line for small elements */
-
-/* Hover effects for blue/purple theme */
-
-/* Font family for Barlow Condensed */
 .font-barlow-condensed {
   font-family: 'Barlow Condensed', sans-serif;
 }
-
-/* ============================================
-   ANIMACIONES PARA INDICADORES DE SCROLL
-   ============================================ */
-
-/* Clases para los nuevos componentes */
-
-/* Estilos para mejorar la experiencia de scroll */
-
-/* Mejora visual para indicar que hay más contenido */
-
-/* Efecto de desvanecimiento para contenido que continúa */
-
-/* Indicador visual sutil */
-
-/* ============================================
-   RAINBOW BORDER - Sin animación
-   ============================================ */
 
 .rainbow-border {
   border: 2px solid transparent;
   background: linear-gradient(white, white) padding-box,
               linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b, #10b981, #3b82f6) border-box;
 }
-
-/* Variantes de grosor */
-
-/* Para fondos oscuros */
-
-/* Dirección vertical */
-
-/* Dirección diagonal */
-
-/* Para elementos con fondo transparente (como overlays) */
-
-/* ============================================
-   RAINBOW BORDERS - Casos específicos
-   ============================================ */
-
-/* Para header/footer con solo un borde (top o bottom) */
-
-/* Para elementos con clip-path que necesitan borde rainbow */
-
-/* Gradiente rainbow para backgrounds */
-
-
-/* ============================================
-   PRODUCT INFO CARD - Editorial Premium
-   ============================================ */
 
 .pic-root {
   font-family: 'DM Sans', sans-serif;
@@ -2319,14 +1796,12 @@ body {
   overflow: hidden;
 }
 
-/* Línea de acento superior */
 .pic-accent-bar {
   height: 3px;
   background: linear-gradient(90deg, #2563eb 0%, #06b6d4 60%, transparent 100%);
   flex-shrink: 0;
 }
 
-/* ── ZONA BADGES ── */
 .pic-badges {
   display: flex;
   flex-wrap: wrap;
@@ -2384,7 +1859,6 @@ body {
   background: #dcfce7; 
 }
 
-/* ── ZONA TÍTULO ── */
 .pic-title-zone {
   padding: 10px 28px 20px;
   border-bottom: 1px solid #f1f5f9;
@@ -2399,7 +1873,6 @@ body {
   margin: 0;
 }
 
-/* ── ZONA DESCRIPCIÓN ── */
 .pic-desc-zone {
   padding: 18px 28px;
   flex: 1;
@@ -2413,7 +1886,6 @@ body {
   margin: 0;
 }
 
-/* ── ZONA PRECIO ── */
 .pic-price-zone {
   margin: 0 16px;
   border-radius: 16px;
@@ -2426,7 +1898,6 @@ body {
   overflow: hidden;
 }
 
-/* Glow de acento dentro del precio */
 .pic-price-zone::before {
   content: '';
   position: absolute;
@@ -2498,18 +1969,12 @@ body {
   margin-top: 5px;
 }
 
-/* ── ZONA CTAs ── */
 .pic-ctas {
   padding: 16px 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-
-
-/* ============================================
-   PRODUCT IMAGE SECTION - Editorial Premium
-   ============================================ */
 
 .pis-root {
   font-family: 'DM Sans', sans-serif;
@@ -2761,7 +2226,6 @@ body {
   border-radius: 2px 2px 0 0;
 }
 
-/* Lightbox */
 .pis-lb-backdrop {
   background: rgba(8, 12, 20, 0.97);
   display: flex;
@@ -2889,11 +2353,6 @@ body {
   border-color: rgba(255,255,255,0.5); 
 }
 
-
-/* ============================================
-   SPECS SECTION - Editorial Premium
-   ============================================ */
-
 .sp-root {
   font-family: 'DM Sans', sans-serif;
 }
@@ -2966,65 +2425,20 @@ body {
   margin-left: 2px;
 }
 
-
-/* ============================================
-   REVENDEDORES SECTION
-   ============================================ */
-
-/* Animations */
-
 @keyframes ticker {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-/* Animation classes */
-
-/* Background elements */
-
-/* Header elements */
-
-/* CTA Button */
-
-/* Ticker */
-
-/* Reduced motion */
-
-
-/* ============================================
-   REVENDEDORES CARD
-   ============================================ */
-
-/* Card hover transitions - usando variables CSS para colores dinámicos */
-
-/* Card image glow */
-
-/* Card image */
-
-/* Badge styles */
-
-/* CTA arrow */
-
-
-/* ============================================
-   PCBuilderCard - Estilos que no se pueden hacer con Tailwind
-   ============================================ */
-
-/* ============================================
-   PICKUP POINTS CAROUSEL - Mobile
-   ============================================ */
-
-/* Ocultar scrollbar en todos los navegadores */
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;  /* Chrome, Safari and Opera */
+  display: none;
 }
 
-/* Smooth scroll para el carousel */
 .snap-x {
   scroll-snap-type: x mandatory;
 }
@@ -3033,21 +2447,12 @@ body {
   scroll-snap-align: center;
 }
 
-/* Animación suave para el scroll */
 @media (prefers-reduced-motion: no-preference) {
   .snap-x {
     scroll-behavior: smooth;
   }
 }
 
-/* ============================================
-   PICKUP CARD PREMIUM - Diseño moderno
-   ============================================ */
-
-/* Cubic bezier suave MIGRADO a Tailwind en PickupPointCard/index.jsx
-   (`ease-[cubic-bezier(0.22,1,0.36,1)]`). */
-
-/* Card wrapper con hover */
 .pickup-card-wrapper {
   will-change: transform;
 }
@@ -3056,7 +2461,6 @@ body {
   transform: translateY(-4px) scale(1.01);
 }
 
-/* Card principal con glassmorphism premium + CAPAS DE PROFUNDIDAD */
 .pickup-card-premium {
   background: linear-gradient(
     180deg,
@@ -3076,7 +2480,6 @@ body {
   position: relative;
 }
 
-/* Overlay sutil para más profundidad */
 .pickup-card-premium::before {
   content: '';
   position: absolute;
@@ -3104,7 +2507,6 @@ body {
     0 30px 80px rgba(0, 0, 0, 0.4);
 }
 
-/* Point Badge Premium */
 .point-badge-premium {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(34, 245, 199, 0.3);
@@ -3113,7 +2515,6 @@ body {
     0 0 20px rgba(34, 245, 199, 0.2);
 }
 
-/* Security Block Premium */
 .security-block-premium {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -3122,12 +2523,9 @@ body {
   border-radius: 18px;
 }
 
-/* Schedule Block Premium - SIN WRAPPER RÍGIDO */
 .schedule-block-premium-fluid {
-  /* Sin background ni border - bloques flotantes independientes */
 }
 
-/* Schedule Items Fluidos - NO GRID */
 .schedule-item-fluid {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -3144,7 +2542,6 @@ body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Weekend Block Fluido */
 .weekend-block-fluid {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
@@ -3167,15 +2564,6 @@ body {
   border: 1px solid rgba(168, 85, 247, 0.25);
 }
 
-/* ============================================
-   MAP BUTTON PREMIUM - Borde RGB animado
-   ============================================ */
-
-/* Hover más rápido */
-
-/* Glow dinámico cyan */
-
-
 .perf-low .animated-bg-container .mesh-blob,
 .is-low-end .animated-bg-container .mesh-blob {
   display: none;
@@ -3187,18 +2575,6 @@ body {
   }
 }
 
-/* ============================================
-   FASE 3 — DETALLE / CONVERSIÓN
-   --------------------------------------------
-   REGLA DE MOVIMIENTO (Fase 0.3) — obligatoria para toda animación nueva:
-   - Solo se animan `transform` y `opacity` (compuestos por GPU, sin layout).
-   - Duración ≤ 450ms.
-   - Debe apagarse con `prefers-reduced-motion: reduce` y en equipos lentos
-     (`.perf-low` / `.is-low-end`).
-   - Nunca animar width/height/top/left en el critical path.
-   ============================================ */
-
-/* ── StickyCTA (3.1): barra fija mobile, safe-area, aparece al scrollear ── */
 .sticky-cta {
   position: fixed;
   left: 0;
@@ -3283,7 +2659,6 @@ body {
   transform: scale(0.94);
 }
 
-/* No tapar flotantes: al mostrar la barra, subirlos por encima (solo mobile) */
 @media (max-width: 1023.98px) {
   :root.has-sticky-cta .floating-button-fixed,
   :root.has-sticky-cta .floating-button-fixed-right {
@@ -3292,7 +2667,6 @@ body {
   }
 }
 
-/* ── Dots de galería (3.2): solo mobile ── */
 .pis-dots {
   position: absolute;
   bottom: 12px;
@@ -3331,7 +2705,6 @@ body {
   }
 }
 
-/* ── Fila de confianza (3.3) ── */
 .pic-trust {
   display: flex;
   flex-wrap: wrap;
@@ -3358,7 +2731,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Gate de movimiento (reduced-motion + equipos lentos) */
 @media (prefers-reduced-motion: reduce) {
   .sticky-cta,
   .pis-dot {
@@ -3373,37 +2745,6 @@ body {
   transition-duration: 0.01ms !important;
 }
 
-/* ============================================
-   FASE 6 — BÚSQUEDA (highlight del término)
-   ============================================ */
-/* `.search-mark` MIGRADO a Tailwind en SearchBar.jsx
-   (`bg-[rgba(96,165,250,0.22)] text-[#bfdbfe] rounded-[3px] px-[1px] font-bold`). */
-
-/* ============================================
-   FASE 7 — MICROINTERACCIONES
-   --------------------------------------------
-   MIGRADO A TAILWIND (no duplicar acá):
-   - `mi-press` → utilities en el JSX:
-     `transition-[transform,box-shadow,border-color,background-color,color]
-      duration-[140ms] ease-[ease] active:scale-95
-      motion-reduce:transition-none motion-reduce:active:transform-none
-      perf-low:transition-none`
-   - Gate perf-low → variant `perf-low:` (tailwind.config, plugin
-     addVariant: `.perf-low &`, `.is-low-end &`).
-   - `mi-lift` era fantasma (sin definición base ni usos): eliminado.
-   ============================================ */
-
-/* ============================================
-   FASE A — TOKENS CYBERPUNK MINIMALISTA (base)
-   --------------------------------------------
-   Sistema cerrado: fondo + superficie + hairline + 2 acentos.
-   - Cian #00E5FF = acción / info / estado activo.
-   - Lima #C6F52B = energía / ofertas.
-   Todo lo demás (púrpura, naranja, verde, arcoíris) queda fuera del
-   sistema y se migra en las Fases B→D.
-   Estas clases son ADITIVAS: ningún componente las usa todavía, así que
-   esta fase no cambia ningún píxel visible.
-   ============================================ */
 :root {
   --cyber-bg: #0A0A0F;
   --cyber-surface: #121218;
@@ -3412,28 +2753,11 @@ body {
   --cyber-lime: #C6F52B;
 }
 
-/* Superficie oscura + hairline (reemplaza cards blancas/blur en Fases B→D) */
-
-/* Borde hairline suelto para separar sin sombras */
-
-/* Datos fríos: mono + números tabulares + tracking técnico */
-
-/* Acento cian con glow SOLO para hover de interactivos (Fases B→D) */
-
 .perf-low .mi-glow-cyan,
 .is-low-end .mi-glow-cyan {
   transition-duration: 0.01ms !important;
 }
 
-/* ============================================
-   CTA PILL ESTILO APPLE — etiqueta + círculo de acción
-   --------------------------------------------
-   Patrón: pill con el texto a la izquierda y un círculo sólido con
-   flecha a la derecha. El hover desplaza la flecha, el press escala
-   la pill. Solo transform/filter/opacity, ≤200ms.
-   `.cta-pill-flat` desactiva el press-scale (para filas/botones anchos
-   donde escalar queda raro); el nudge de la flecha se mantiene.
-   ============================================ */
 .cta-pill {
   transition: transform 150ms ease, filter 150ms ease, background-color 200ms ease;
 }
@@ -3475,16 +2799,6 @@ body {
   transform: none;
 }
 
-/* ============================================
-   OFFSET GLOW CTA — frente carbón + backing lima
-   --------------------------------------------
-   Patrón de énfasis máximo para el CTA primario sobre superficies
-   oscuras. El backing es una capa estática (sombra fija, sin
-   animación). En press, el frente se traslada hacia el backing.
-   El `breathe` escala el círculo en loop (máx. 1 por pantalla);
-   se apaga con reduced-motion/low-end.
-   Todo GPU: solo transform + sombras estáticas.
-   ============================================ */
 .ogc {
   position: relative;
   display: inline-block;
@@ -3540,12 +2854,6 @@ body {
   box-shadow: none;
 }
 
-
-
-/* Fase C: las animaciones decorativas infinitas del FlashSale/Hero
-   (glow del rayo, glitch del título) se apagan con reduced-motion
-   y en equipos lentos. */
-
 .perf-low .animate-bolt-glow,
 .is-low-end .animate-bolt-glow,
 .perf-low .cyberpunk-glitch,
@@ -3553,14 +2861,6 @@ body {
   animation: none !important;
 }
 
-/* ============================================
-   LAVADOS CLAROS ESTÁTICOS (bento)
-   --------------------------------------------
-   Fondos con degradados suaves fijos aplicados como overlay `::before`
-   (nunca pisan el fondo propio de la card, ni siquiera los
-   `bg-gradient-*` de Tailwind) y SIN blur ni animación, así se pintan
-   una sola vez y no cuestan GPU en scroll.
-   ============================================ */
 .bg-wash-pink::before,
 .bg-wash-red::before,
 .bg-wash-mint::before {
@@ -3583,40 +2883,16 @@ body {
     radial-gradient(140px 140px at 88% 8%, rgba(167, 243, 208, 0.25), transparent 70%);
 }
 
-/* ============================================
-   LANDING DESKTOP (lg+) — tema claro + grilla blueprint
-   --------------------------------------------
-   Geometría copiada de la referencia: fondo #e4e4e4, contenedor
-   1320px, 4 columnas de 330px con líneas 1px #9e9e9e (fijas) y
-   celdas acotadas por reglas. Acento: lima (color insignia).
-   ============================================ */
 .landing-root {
   background: #e4e4e4;
   color: #0e0e0e;
-  /* Contiene el título en z negativa (va detrás del puño) */
   isolation: isolate;
 }
 
-/* Tipografías de la referencia */
 .landing-pixel {
   font-family: 'Silkscreen', 'Bebas Neue', monospace;
   font-weight: 400;
 }
-
-/* `.landing-mono` MIGRADO a Tailwind: `font-landing`
-   (theme.extend.fontFamily.landing en tailwind.config.js). */
-
-/* Líneas verticales fijas (jerarquía de la cuadrícula).
-   Gutters simétricos de 72px = ancho exacto de la botonera:
-   el borde interno de cada celda lateral coincide con la línea
-   de la grilla y con el borde del marco, sin huecos ni solapes. */
-
-/* Marco del hero (celdas acotadas — solo reglas horizontales;
-   las verticales las dan las líneas fijas de la grilla) */
-
-/* Clip cuadrado en las puntas del header (recorte estilo cubículo) */
-
-/* Decoración cuadrada de 9px (links del header / detalles) */
 
 .hero-square {
   width: 12px;
@@ -3626,9 +2902,6 @@ body {
   border: 1px solid #0e0e0e;
 }
 
-/* Grilla tenue del landing (mismo patrón que la card de retiro):
-   líneas de 1px #0e0e0e14 cada 22px. Pensada como capa de fondo
-   (`absolute inset-0`), scrollea con el contenido. */
 .landing-grid-bg {
   background-image:
     linear-gradient(#0e0e0e14 1px, transparent 1px),
@@ -3636,7 +2909,6 @@ body {
   background-size: 22px 22px;
 }
 
-/* Titular maximalista (pixel font, estático, ancho completo) */
 .hero-title {
   font-family: 'Silkscreen', 'Bebas Neue', monospace;
   font-weight: 400;
@@ -3652,7 +2924,6 @@ body {
   -webkit-text-stroke: 2px #0e0e0e;
 }
 
-/* Tile negro con esquinas */
 .hero-tile {
   position: relative;
   background: #0e0e0e;
@@ -3666,18 +2937,6 @@ body {
   border: 1px solid #bebebe;
 }
 
-/* Fila de categorías (estilo "Our Partners") */
-
-/* Celda cuadrada de navegación (rail lateral / botón de esquina) */
-
-/* Rail derecho: botonera grande pegada al borde (72px).
-   Gutter de 104px → quedan 32px de aire hasta la línea divisoria. */
-
-/* Celdas de la franja superior: cajas completas de 72px pegadas al
-   marco. Comparten sus 4 bordes con las líneas vecinas (header abajo,
-   franja abajo, grilla a los lados): nada sobresale ni se duplica. */
-
-/* Botón lima (color insignia) */
 .landing-btn {
   display: inline-flex;
   align-items: center;
@@ -3701,23 +2960,11 @@ body {
   transform: translateY(-1px);
 }
 
-/* Robot (SVG con mouse-follow) */
-
 .perf-low .landing-bot-dots,
 .is-low-end .landing-bot-dots {
   animation: none;
 }
 
-/* =====================================================================
-   ShowcaseHero — capa maximalista (título tech + puño/rayo + texturas)
-   Fuente Orbitron cargada desde index.html.
-   ===================================================================== */
-
-/* ---------- Título brutalista ----------
-   EL ICONO ES EL EJE CENTRAL y va por delante; el título ELECTRO SHOCK
-   completo va DETRÁS (z negativa). Palabras bien juntas y gigantes
-   (Anton condensado ultra-pesado), a sangre.
-   Embellecedores: sombra dura lima + sombra negra de bloque. */
 .hero-title.hero-title-tech {
   display: flex;
   flex-shrink: 0;
@@ -3734,8 +2981,6 @@ body {
   text-shadow: 0.04em 0.04em 0 #c8f519, 0.08em 0.08em 0 rgba(14, 14, 14, 0.9);
 }
 
-/* Mobile: palabras apiladas, gigantes pero LEGIBLES (entran en viewport).
-   ELECTRO y SHOCK al mismo ancho, a sangre sin cortarse. */
 .hero-title.hero-title-tech .hero-word-electro {
   font-size: min(27vw, 20vh);
 }
@@ -3752,13 +2997,11 @@ body {
   isolation: isolate;
 }
 
-/* Tinta plana: sin fantasmas de contorno */
 .hero-word:not(.hero-title-accent)::before,
 .hero-word:not(.hero-title-accent)::after {
   content: none;
 }
 
-/* SHOCK en la MISMA tinta negra (como la referencia) */
 .hero-title.hero-title-tech .hero-title-accent {
   color: #0a0a0a;
   -webkit-text-stroke: 0;
@@ -3766,11 +3009,6 @@ body {
   padding-right: 0;
 }
 
-/* =====================================================================
-   HERO MOBILE referencia — título izq + rayo gigante + panel lima.
-   Solo se usa dentro del bloque `lg:hidden`, así que estas reglas no
-   tocan desktop aunque vayan en base. Reutiliza puño, cintas y Anton.
-   ===================================================================== */
 .hero-title.hero-title-tech.m-hero-title {
   align-items: flex-start;
   text-align: left;
@@ -3785,8 +3023,6 @@ body {
   margin-top: -0.06em;
 }
 
-/* Rayo gigante al frente: mismo puño (glow original), rotado, a sangre.
-   El float va en el wrapper interno para no pelear el rotate. */
 .m-hero-bolt-wrap {
   position: absolute;
   z-index: 10;
@@ -3805,7 +3041,6 @@ body {
     drop-shadow(0 0 46px rgba(200, 245, 25, 0.3));
 }
 
-/* Panel lima lateral: fino (embellecedor), solo datos cortos */
 .m-sidepanel {
   position: relative;
   z-index: 1;
@@ -3872,7 +3107,6 @@ body {
   width: 80%;
 }
 
-/* Mini sticker inclinado sobre el rayo (como la referencia) */
 .m-ministicker {
   position: absolute;
   z-index: 20;
@@ -3895,7 +3129,6 @@ body {
   white-space: nowrap;
 }
 
-/* Barra negra bajo TECNOLOGÍA (jerarquía, como la referencia) */
 .m-tagline-bar {
   display: block;
   margin-top: 6px;
@@ -3905,9 +3138,6 @@ body {
 }
 
 @media (min-width: 1024px) {
-  /* Desktop: fila única ELECTRO · SHOCK gigantes y a sangre.
-     La unión O/S queda bajo el puño pero con la R y la O visibles
-     (ELECTRO corrido a la izquierda, hueco para el puño). */
   .hero-title.hero-title-tech {
     flex-direction: row;
     gap: 0.85em;
@@ -3924,10 +3154,6 @@ body {
   }
 }
 
-/* Cinta/sticker brutalista MIGRADA a Tailwind en ShowcaseHero.jsx
-   (utilities + `font-landing`; variante lima inline). */
-
-/* ---------- Texturas de la fila del título ---------- */
 .hero-dots {
   background-image: radial-gradient(#9e9e9e 1px, transparent 1.2px);
   background-size: 18px 18px;
@@ -3946,25 +3172,12 @@ body {
   );
 }
 
-/* ---------- Resplandor detrás del rayo ---------- */
-
-/* ---------- Puño + rayo ---------- */
 .hero-fist-img {
   user-select: none;
   filter: drop-shadow(0 0 14px rgba(255, 214, 0, 0.55))
     drop-shadow(0 0 46px rgba(200, 245, 25, 0.3));
 }
 
-/* ---------- Chispas ---------- */
-
-/* ---------- Accesibilidad: sin movimiento ---------- */
-
-/* =====================================================================
-   Flash Sale (landing desktop) — rayo con glow + tiles del contador
-   Reutiliza el efecto "moderno" del rayo de FlashSale/HeroSection.
-   ===================================================================== */
-
-/* Rayo lima con pulso de glow (drop-shadow animado) */
 .flash-bolt-glow {
   filter: drop-shadow(0 0 10px rgba(200, 245, 25, 0.55))
     drop-shadow(0 0 24px rgba(200, 245, 25, 0.25));
@@ -3983,7 +3196,6 @@ body {
   }
 }
 
-/* Tile negro del contador (coherente con los tiles del hero) */
 .flash-timer-tile {
   position: relative;
   background: #0e0e0e;
@@ -3991,7 +3203,6 @@ body {
   box-shadow: inset 0 0 0 1px rgba(200, 245, 25, 0.08);
 }
 
-/* Ranura central tipo "flip clock" */
 .flash-timer-tile::after {
   content: '';
   position: absolute;
@@ -4008,7 +3219,6 @@ body {
   box-shadow: 0 0 8px rgba(200, 245, 25, 0.4);
 }
 
-/* Brillo que recorre el badge de descuento (señal de oferta) */
 .flash-shine {
   position: relative;
   overflow: hidden;
@@ -4054,9 +3264,6 @@ body {
   animation: none;
 }
 
-/* Título "RELÁMPAGO": lima con glow eléctrico + subrayado. Reutiliza el
-   efecto neon del FlashSale mobile (cyberpunk-text) y le suma una sombra
-   dura oscura para que se lea sobre el fondo claro del landing. */
 .flash-title-glow {
   position: relative;
   display: inline-block;
@@ -4105,28 +3312,20 @@ body {
   }
 }
 
-/* =====================================================================
-   PC BUILDER — lenguaje claro del landing (mobile + desktop)
-   Scope `.pcb-light`: aplica en TODOS los breakpoints.
-   ===================================================================== */
-  /* Hook tipográfico mono */
   .pcb-light .pcb-mono {
     font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
-  /* Hook tipográfico pixel para precios fríos (solo desktop) */
   .pcb-light .pcb-pixel {
     font-family: 'Silkscreen', 'Bebas Neue', monospace;
     font-weight: 400;
   }
 
-  /* Progreso: lima en lugar de sky */
   .pcb-light .progress-segment-active {
     background: #c8f519;
     box-shadow: 0 0 6px rgba(200, 245, 25, 0.55);
   }
 
-  /* Slot seleccionado: tinta + filete lima */
   .pcb-light .slot-card-selected-bg {
     background: #0e0e0e;
   }
@@ -4149,17 +3348,10 @@ body {
     box-shadow: none;
   }
 
-  /* Glow decorativo del header: lima en lugar de azul */
   .pcb-light .mesh-blob-blue-subtle {
     background: radial-gradient(circle, rgba(200, 245, 25, 0.14) 0%, transparent 70%);
   }
 
-/* =====================================================================
-   PUNTOS RETIRO — lenguaje claro del landing (mobile + desktop)
-   Scope `.pr-light`: aplica en TODOS los breakpoints.
-   Especifidad 0-2-0 para imponerse a las clases dark del sistema.
-   ===================================================================== */
-  /* Card principal: superficie clara + borde tinta + sombra dura */
   .pr-light .pickup-card-premium {
     background: #f6f6f6;
     backdrop-filter: none;
@@ -4183,7 +3375,6 @@ body {
     );
   }
 
-  /* Filete lima superior al hover */
   .pr-light .pickup-card-premium::after {
     content: '';
     position: absolute;
@@ -4201,7 +3392,6 @@ body {
     transform: scaleX(1);
   }
 
-  /* Textura + glow + watermark en tinta */
   .pr-light .card-bg-grid {
     background-image: radial-gradient(circle at 1px 1px, rgba(14,14,14,0.06) 1px, transparent 0);
   }
@@ -4214,7 +3404,6 @@ body {
     color: rgba(14, 14, 14, 0.07);
   }
 
-  /* Overlay de imagen cinematográfico: el título blanco siempre legible */
   .pr-light .card-image-overlay {
     background: linear-gradient(to top, rgba(5,5,8,0.92) 0%, rgba(5,5,8,0.55) 42%, rgba(5,5,8,0.12) 68%, transparent 85%);
   }
@@ -4223,7 +3412,6 @@ body {
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
   }
 
-  /* Badge: pastilla negra con lima */
   .pr-light .point-badge-premium {
     background: #0e0e0e;
     border: 1px solid #0e0e0e;
@@ -4231,12 +3419,10 @@ body {
     box-shadow: 3px 3px 0 0 rgba(14, 14, 14, 0.3);
   }
 
-  /* Marco de foto: filete tinta que separa foto del cuerpo */
   .pr-light .ppc-media {
     border-bottom: 3px solid #0e0e0e;
   }
 
-  /* Bloque seguridad claro */
   .pr-light .security-block-premium {
     background: #ffffff;
     border: 2px solid #0e0e0e;
@@ -4246,7 +3432,6 @@ body {
     box-shadow: 4px 4px 0 0 #0e0e0e;
   }
 
-  /* Items de horario claros */
   .pr-light .schedule-item-fluid {
     background: #ffffff;
     border: 2px solid #0e0e0e;
@@ -4283,7 +3468,6 @@ body {
     border-left-color: #c8f519;
   }
 
-  /* CTA Maps: botón lima estilo landing */
   .pr-light .map-button-gradient {
     background: #c8f519;
     border: 2px solid #0e0e0e;
@@ -4303,21 +3487,12 @@ body {
     box-shadow: none;
   }
 
-  /* Badge del hero desktop: pastilla negra (pisa .hero-badge rojo) */
   .pr-light .hero-badge {
     border-color: #0e0e0e;
     background: #0e0e0e;
     box-shadow: 4px 4px 0 0 rgba(14, 14, 14, 0.25);
   }
 
-/* ============================================
-   MOBILE LIGHT (<lg) — el árbol mobile/tablet habla el
-   lenguaje claro del landing: #e4e4e4 + tinta + lima.
-   Los componentes cambian su skin en JSX; acá solo van
-   los apoyos globales que Tailwind no resuelve.
-   ============================================ */
-/* Carrusel horizontal de pasos (mobile): oculta la barra de scroll y
-   ofrece scroll-snap. En desktop se usa una tira de 4 separada. */
 .m-carousel {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -4327,8 +3502,6 @@ body {
   display: none;
 }
 
-/* Mano + rayo del hero mobile: flotación idle suave. El parallax lo
-   aporta framer-motion en un wrapper aparte (composiciones de transform). */
 @keyframes hero-bolt-float {
   0%,
   100% {
@@ -4349,10 +3522,6 @@ body {
   }
 }
 
-/* Highlight del término buscado MIGRADO a Tailwind (componente Highlight
-   en SearchBar.jsx, variante `brutalist` incluida). */
-
-/* Hero brutalista mobile: sin movimiento si el usuario lo pide */
 @media (prefers-reduced-motion: reduce) {
 
   .hero-title.hero-title-tech {

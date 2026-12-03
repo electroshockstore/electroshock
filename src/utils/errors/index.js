@@ -1,4 +1,3 @@
-// Exportar todas las clases de error
 export {
   AppError,
   NetworkError,
@@ -8,7 +7,6 @@ export {
   DataError
 } from './AppError';
 
-// Exportar utilidades de manejo de errores
 export {
   errorLogger,
   handleError,

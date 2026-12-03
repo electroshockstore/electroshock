@@ -12,21 +12,17 @@ function addCertType() {
   let modified = 0;
   
   data.products.forEach(product => {
-    // Si ya tiene certType, saltar
     if (product.certType) {
       return;
     }
     
     let certType = null;
     
-    // Buscar en el nombre del producto
     const nameUpper = product.name?.toUpperCase() || '';
     
-    // Buscar en las especificaciones
     const certSpec = product.specifications?.Certificacion?.toUpperCase() || 
                      product.specifications?.certificacion?.toUpperCase() || '';
     
-    // Detectar certificación
     if (nameUpper.includes('80 PLUS GOLD') || nameUpper.includes('80+ GOLD') || 
         certSpec.includes('80 PLUS GOLD') || certSpec.includes('GOLD')) {
       certType = '80_PLUS_GOLD';
@@ -53,7 +49,6 @@ function addCertType() {
     }
   });
   
-  // Guardar archivo
   fs.writeFileSync(fullPath, JSON.stringify(data, null, 2), 'utf8');
   console.log(`\n✅ ${filePath}: ${modified} productos actualizados`);
   console.log('\n🎉 ¡Proceso completado!');

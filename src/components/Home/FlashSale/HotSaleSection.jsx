@@ -4,8 +4,6 @@ import HeroSection from './HeroSection';
 import TickerBanner from './TickerBanner';
 import ProductsGrid from './ProductsGrid';
 
-
-
 const HotSaleSection = ({ targetMs, products = [] }) => {
   const timeLeft = useCountdown(targetMs);
 
@@ -13,7 +11,6 @@ const HotSaleSection = ({ targetMs, products = [] }) => {
 
   return (
     <section className="relative w-full overflow-hidden">
-      {/* Filete lima superior */}
       <div className="relative z-10 h-[3px] w-full bg-[#c8f519]" />
 
       <div className="relative z-10">

@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 
-// Archivos a procesar
 const files = [
   'src/data/categories/memorias.json',
   'src/data/categories/motherboards.json',
@@ -18,14 +17,12 @@ function addDdrType() {
     let modified = 0;
     
     data.products.forEach(product => {
-      // Si ya tiene ddrType, saltar
       if (product.ddrType) {
         return;
       }
       
       let ddrType = null;
       
-      // MEMORIAS RAM
       if (product.category === 'Memorias RAM') {
         if (product.name?.toUpperCase().includes('DDR5') || 
             product.specifications?.tipoMemoriaRAM?.toUpperCase().includes('DDR5')) {
@@ -39,7 +36,6 @@ function addDdrType() {
         }
       }
       
-      // MOTHERBOARDS
       if (product.category === 'Motherboards') {
         if (product.specifications?.tipoMemoriaRAM?.toUpperCase().includes('DDR5') ||
             product.specifications?.tipoMemoria?.toUpperCase().includes('DDR5')) {
@@ -53,20 +49,16 @@ function addDdrType() {
         }
       }
       
-      // PROCESADORES
       if (product.category === 'Procesadores') {
         const socket = product.specifications?.socket?.toUpperCase();
         
-        // AMD
         if (socket === 'AM5') {
           ddrType = 'DDR5';
         } else if (socket === 'AM4' || socket === 'AM3+' || socket === 'AM3') {
           ddrType = 'DDR4';
         }
         
-        // Intel
         if (socket?.includes('LGA1700') || socket?.includes('1700')) {
-          // LGA1700 puede ser DDR4 o DDR5, verificar en specs
           if (product.specifications?.memoriaRAM?.toUpperCase().includes('DDR5')) {
             ddrType = 'DDR5';
           } else {
@@ -85,7 +77,6 @@ function addDdrType() {
       }
     });
     
-    // Guardar archivo
     fs.writeFileSync(fullPath, JSON.stringify(data, null, 2), 'utf8');
     console.log(`\n✅ ${filePath}: ${modified} productos actualizados`);
   });

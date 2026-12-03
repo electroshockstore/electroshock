@@ -1,4 +1,3 @@
-// Sección de imagen del producto — Editorial Premium
 import { useRef } from 'react';
 import { Package, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import Portal from '../../ui/Portal';
@@ -10,7 +9,6 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
   const gallery = useImageGallery(images);
   const lightbox = useLightbox(images);
 
-  // Swipe mobile: distingue gesto horizontal de scroll vertical.
   const touchStart = useRef(null);
   const swiped = useRef(false);
 
@@ -25,7 +23,6 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStart.current.x;
     const dy = t.clientY - touchStart.current.y;
-    // Gesto claramente horizontal y con recorrido mínimo
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       swiped.current = true;
       if (dx < 0) gallery.next();
@@ -34,7 +31,6 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
     touchStart.current = null;
   };
 
-  // Evita abrir el lightbox justo después de un swipe
   const handleFrameClick = () => {
     if (swiped.current) {
       swiped.current = false;
@@ -45,7 +41,6 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
 
   const stockBg = stockStatus?.badgeColor || 'bg-emerald-500';
 
-  // Nombre compartido para el morph card→detalle (solo si el navegador lo soporta)
   const sharedImageName =
     canUseViewTransition() && productId
       ? productImageTransitionName(productId)
@@ -54,10 +49,8 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
   return (
     <>
       <div className="pis-root">
-        {/* Línea de acento — Solo desktop */}
         <div className="pis-accent-bar hidden lg:block" />
 
-        {/* ── FRAME IMAGEN PRINCIPAL ── */}
         <div
           className="pis-frame"
           style={{ aspectRatio: gallery.hasMultiple ? undefined : '1/1', flex: 1 }}
@@ -119,7 +112,6 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
             </>
           )}
 
-          {/* Dots de paginación — Solo mobile (Fase 3.2) */}
           {gallery.hasMultiple && (
             <div className="pis-dots lg:hidden" role="tablist" aria-label="Seleccionar imagen">
               {images.map((img, i) => (
@@ -161,7 +153,6 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
               zIndex: 2147483647,
               WebkitTransform: 'translate3d(0,0,0)',
               transform: 'translate3d(0,0,0)',
-              // El lightbox vive en el portal fijo (= viewport): top 0 siempre.
               ...(lightbox.isIOS
                 ? { position: 'absolute', top: 0, left: 0, right: 0, height: lightbox.viewportHeight }
                 : { position: 'fixed', inset: 0 }),

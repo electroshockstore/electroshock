@@ -3,10 +3,9 @@ import { useState, useEffect, useRef } from 'react';
 
 const PromoCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(true); // ⚡ NUEVO: Detectar si está visible
-  const carouselRef = useRef(null); // ⚡ NUEVO: Ref para IntersectionObserver
+  const [isVisible, setIsVisible] = useState(true);
+  const carouselRef = useRef(null);
 
-  // Mensajes del carousel central (vertical)
   const centerMessages = [
     {
       icon: ShieldCheck,
@@ -18,7 +17,6 @@ const PromoCarousel = () => {
     }
   ];
 
-  // ⚡ OPTIMIZACIÓN CRÍTICA: Detectar visibilidad
   useEffect(() => {
     if (!carouselRef.current) return;
 
@@ -39,7 +37,6 @@ const PromoCarousel = () => {
     return () => observer.unobserve(carousel);
   }, []);
 
-  // ⚡ Auto-rotate solo si está visible
   useEffect(() => {
     if (!isVisible) return;
 
@@ -47,7 +44,7 @@ const PromoCarousel = () => {
       setCurrentIndex((prev) => (prev + 1) % centerMessages.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, [centerMessages.length, isVisible]); // ⚡ Dependencia de isVisible
+  }, [centerMessages.length, isVisible]);
 
   return (
     <div 
@@ -60,7 +57,6 @@ const PromoCarousel = () => {
       }}
     >
       <div className="flex items-center justify-between px-3 gap-2">
-        {/* LEFT START - No hacemos envío */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
           <Truck className="w-3.5 h-3.5 text-cyber-cyan flex-shrink-0" strokeWidth={2.5} />
           <span className="text-[10px] font-black tracking-tight uppercase text-gray-300 whitespace-nowrap">
@@ -68,7 +64,6 @@ const PromoCarousel = () => {
           </span>
         </div>
 
-        {/* CENTER - Vertical Carousel con CSS transitions (mejor para iOS) */}
         <div className="flex-1 flex justify-center overflow-hidden h-5 relative">
           {centerMessages.map((promo, idx) => {
             const Icon = promo.icon;
@@ -94,7 +89,6 @@ const PromoCarousel = () => {
           })}
         </div>
 
-        {/* RIGHT END - No tenemos local físico */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
           <Store className="w-3.5 h-3.5 text-cyber-cyan flex-shrink-0" strokeWidth={2.5} />
           <span className="text-[10px] font-black tracking-tight uppercase text-gray-300 whitespace-nowrap">

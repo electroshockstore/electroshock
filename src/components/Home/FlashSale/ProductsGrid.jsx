@@ -10,11 +10,6 @@ const toPrices = (product) => {
   return { originalPrice, discountedPrice, savings, isLowStock };
 };
 
-/**
- * ProductsGrid — grilla de productos del Flash Sale mobile.
- * Arquitectura original: header (N productos + % off) y grilla
- * mobile de 2 cards verticales + 1 horizontal. Skin claro brutalista.
- */
 const ProductsGrid = ({ products = [] }) => {
   const avgDiscount = products.length > 0
     ? Math.round(products.reduce((sum, p) => sum + p.discountPercentage, 0) / products.length)
@@ -22,7 +17,6 @@ const ProductsGrid = ({ products = [] }) => {
 
   return (
     <div className="relative px-3 py-4 pb-8 sm:px-6 sm:py-8">
-      {/* Side labels - Solo desktop */}
       <span className="hidden lg:block absolute left-2.5 top-1/2 -translate-y-1/2 font-landing text-[8px] font-medium tracking-[0.22em] uppercase text-[#0e0e0e]/40 [writing-mode:vertical-rl] rotate-180 pointer-events-none">
         Ofertas que vuelan
       </span>
@@ -30,7 +24,6 @@ const ProductsGrid = ({ products = [] }) => {
         No te las pierdas
       </span>
 
-      {/* Products header */}
       <div className="mb-4 flex flex-row items-center justify-between gap-3 border-b border-[#9e9e9e] pb-3 sm:mb-5 sm:gap-4 sm:pb-4">
         <div className="flex items-center gap-2">
           <Zap className="h-4 w-4 shrink-0 text-[#0e0e0e]" strokeWidth={2.5} fill="currentColor" />
@@ -43,9 +36,7 @@ const ProductsGrid = ({ products = [] }) => {
         </span>
       </div>
 
-      {/* Grilla: Mobile 2 verticales + 1 horizontal | Tablet 2 col | Desktop 3 col */}
       <div className="mb-5">
-        {/* Mobile layout */}
         <div className="sm:hidden">
           <div className="mb-2.5 grid grid-cols-2 gap-2.5">
             {products.slice(0, 2).map((product, index) => (
@@ -59,7 +50,6 @@ const ProductsGrid = ({ products = [] }) => {
             ))}
           </div>
 
-          {/* Tercera card horizontal */}
           {products[2] && (
             <FlashSaleProduct
               product={products[2]}
@@ -71,7 +61,6 @@ const ProductsGrid = ({ products = [] }) => {
           )}
         </div>
 
-        {/* Desktop/tablet layout */}
         <div className="hidden sm:grid sm:grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-5">
           {products.slice(0, 3).map((product, index) => (
             <FlashSaleProduct

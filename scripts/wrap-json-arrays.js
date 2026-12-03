@@ -1,10 +1,3 @@
-#!/usr/bin/env node
-
-/**
- * Convierte arrays JSON directos a objetos con propiedad 'products'
- * Para que Decap CMS pueda editarlos correctamente
- */
-
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -24,7 +17,6 @@ files.forEach(file => {
   const content = fs.readFileSync(jsonPath, 'utf-8');
   const data = JSON.parse(content);
   
-  // Si es un array directo, convertirlo a objeto
   if (Array.isArray(data)) {
     const wrapped = { products: data };
     fs.writeFileSync(jsonPath, JSON.stringify(wrapped, null, 2), 'utf-8');

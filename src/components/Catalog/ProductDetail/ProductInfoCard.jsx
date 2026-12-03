@@ -1,8 +1,7 @@
-// Card unificada de información del producto - Editorial Premium
 import { Cpu, Tag, ExternalLink, MapPin, Banknote, MessageCircle } from 'lucide-react';
 import WhatsAppButton from '../../ui/WhatsAppButton';
 import ShareButton from '../../ui/ShareButton';
-import { formatPriceNumber } from '../../../utils/priceFormatter';
+import { formatPriceNumber } from '../../../utils/formatPrice';
 
 const ProductInfoCard = ({
   name,
@@ -15,10 +14,8 @@ const ProductInfoCard = ({
 }) => {
   return (
     <div className="pic-root">
-      {/* Línea de acento - Solo desktop */}
       <div className="pic-accent-bar hidden lg:block" />
 
-      {/* ── BADGES ── */}
       <div className="pic-badges">
         <span className="pic-badge-brand">
           <Cpu style={{ width: 10, height: 10 }} />
@@ -36,17 +33,14 @@ const ProductInfoCard = ({
         )}
       </div>
 
-      {/* ── TÍTULO ── */}
       <div className="pic-title-zone">
         <h1 className="pic-title">{name}</h1>
       </div>
 
-      {/* ── DESCRIPCIÓN ── */}
       <div className="pic-desc-zone">
         <p className="pic-desc">{description}</p>
       </div>
 
-      {/* ── PRECIO ── */}
       <div className="pic-price-zone">
         <div>
           <div className="pic-price-label">Precio</div>
@@ -61,13 +55,11 @@ const ProductInfoCard = ({
         </div>
       </div>
 
-      {/* ── CTAs ── */}
       <div className="pic-ctas" ref={ctasRef}>
         <ShareButton productName={name} product={product} />
         <WhatsAppButton productName={name} product={product} />
       </div>
 
-      {/* ── FILA DE CONFIANZA (Fase 3.3) ── */}
       <div className="pic-trust" aria-label="Información de compra">
         <div className="pic-trust-item">
           <MapPin className="pic-trust-icon" strokeWidth={2.25} />

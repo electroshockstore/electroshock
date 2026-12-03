@@ -1,7 +1,6 @@
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, useCallback, useMemo } from 'react';
 import { useProducts } from '../hooks/useProducts';
-// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import ProductDetail from '../components/Catalog/ProductDetail/index';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import { useFilter } from '../context/FilterContext';
@@ -18,7 +17,6 @@ const ProductDetailPage = () => {
   const { getProductById, products } = useProducts();
   const { selectedCategory, setSelectedCategory } = useFilter();
   
-  // Scroll al inicio al cambiar de producto (instantáneo, en el container)
   useEffect(() => {
     const scroller = getAppScroller();
     if (scroller) {
@@ -28,12 +26,10 @@ const ProductDetailPage = () => {
     }
   }, [id, productSku]);
 
-  // Avisar a la View Transition que el detalle ya está en el DOM (morph card→detalle)
   useEffect(() => {
     notifyDetailMounted();
   }, []);
 
-  // Buscar producto por ID (ruta legacy) o por SKU — memoizado (evita O(n) por render)
   const product = useMemo(() => {
     if (id) {
       const parsed = parseInt(id, 10);
@@ -48,8 +44,6 @@ const ProductDetailPage = () => {
     return undefined;
   }, [id, productSku, location.state, getProductById, products]);
 
-  // URL canónica del producto (ruta SKU). Las URLs legacy /producto/:id
-  // o con slug desactualizado redirigen sin cambiar la UI.
   const canonicalPath = useMemo(() => {
     if (!product) return null;
     return `/categoria/${getSlugFromCategory(product.category)}/${generateSKU(product.name, product.brand)}`;
@@ -80,13 +74,10 @@ const ProductDetailPage = () => {
     }
   };
 
-  // OPTIMIZACIÓN CRÍTICA: usar history.back() en lugar de navigate()
   const handleClose = useCallback(() => {
-    // history.back() es 10x más rápido que navigate() en iOS
     if (window.history.length > 2) {
       window.history.back();
     } else {
-      // Fallback si no hay historial
       if (categorySlug) {
         navigate(`/categoria/${categorySlug}`, { replace: true });
       } else {

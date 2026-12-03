@@ -1,23 +1,13 @@
-/**
- * Compatibility Engine v2.0
- * Sistema profesional de validación de compatibilidad para PC Builder
- *
- * Mejoras clave:
- * - Normalización centralizada de campos
- * - Validación exhaustiva de RAM (tipo, velocidad, capacidad máxima, slots)
- * - Validación de TDP y cooling
- * - Validación de form factor (ATX / mATX / ITX)
- * - Validación de conectores PCIe de la PSU vs GPU
- * - Validación de slots M.2 / SATA
- * - Sistema de severidad de errores (error / warning / info)
- * - Todos los mensajes limpios y estructurados
- */
+import { pick, norm, extractInt } from './compatibility/utils';
+import {
+  getPowerConsumption,
+  getStorageInterface,
+  calculateTotalPowerConsumption,
+  getPsuRequirements,
+} from './compatibility/powerCalculator';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CONSTANTES
-// ─────────────────────────────────────────────────────────────────────────────
+export { calculateTotalPowerConsumption };
 
-/** Jerarquía de form factors (mayor número = más grande) */
 const FORM_FACTOR_HIERARCHY = {
   'MINIITX': 1,
   'ITX': 1,
@@ -28,62 +18,7 @@ const FORM_FACTOR_HIERARCHY = {
   'EXTENDEDATX': 4,
 };
 
-/** Factor de seguridad de picos por rango de GPU */
-const GPU_SPIKE_FACTORS = [
-  { threshold: 300, factor: 1.55 },
-  { threshold: 200, factor: 1.45 },
-  { threshold: 100, factor: 1.35 },
-  { threshold: 0,   factor: 1.25 },
-];
 
-/** Consumos estimados de componentes sin dato explícito (W) */
-const ESTIMATED_POWER = {
-  motherboard: 50,
-  ram_per_module: 4,
-  storage_ssd: 5,
-  storage_hdd: 8,
-  cooling: 10,
-  case_fans: 5,
-};
-
-// ─────────────────────────────────────────────────────────────────────────────
-// HELPERS DE NORMALIZACIÓN
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Busca un valor en múltiples rutas de un objeto.
- * Retorna el primer valor no nulo/undefined encontrado.
- */
-function pick(obj, ...paths) {
-  for (const path of paths) {
-    const keys = path.split('.');
-    let cur = obj;
-    for (const k of keys) {
-      if (cur == null) break;
-      cur = cur[k];
-    }
-    if (cur != null && cur !== '') return cur;
-  }
-  return null;
-}
-
-/** Normaliza a string en mayúsculas sin espacios superfluos */
-function norm(val) {
-  return val != null ? String(val).trim().toUpperCase() : null;
-}
-
-/** Extrae el primer número de un string (ej: "650W" → 650, "DDR5-6000" → 6000) */
-function extractInt(val) {
-  if (val == null) return null;
-  const m = String(val).match(/(\d+)/);
-  return m ? parseInt(m[1], 10) : null;
-}
-
-/**
- * Normaliza sockets entre vendors:
- * "FCLGA1200" → "LGA1200", "LGA 1700" → "LGA1700", "AM4" → "AM4".
- * Sin esto, un i5-11400 (FCLGA1200) jamás matchea su mother (LGA1200).
- */
 function normSocket(val) {
   if (!val) return null;
   let s = norm(val).replace(/[\s\-_]/g, '');
@@ -91,10 +26,6 @@ function normSocket(val) {
   return s;
 }
 
-/**
- * Compara tipos de RAM aceptando multisoporte ("DDR4/DDR5" del 12700KF):
- * hay match si comparten al menos un tipo.
- */
 function ramTypesMatch(a, b) {
   if (!a || !b) return false;
   const setA = new Set(String(a).toUpperCase().split('/').map(s => s.replace(/[\s\-_]/g, '')).filter(Boolean));
@@ -103,22 +34,11 @@ function ramTypesMatch(a, b) {
   return false;
 }
 
-/** Normaliza form factor */
 function normFF(val) {
   if (!val) return null;
   return norm(val).replace(/[\s\-_]/g, '');
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// EXTRACTORES DE CAMPOS
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * FUENTE DE VERDAD: los `specifications` del producto mandan.
- * Los mapas de extensión (`compatibility.*`) son viejos y tienen IDs
- * desactualizados: solo se consultan como último recurso para campos
- * que no existen en specs (chipsets, slots, watts).
- */
 function getSocket(p) {
   const raw = pick(p,
     'specifications.Socket', 'specifications.socket',
@@ -140,7 +60,6 @@ function getRAMType(p) {
     'compatibility.tipo',
   );
   if (!raw) return null;
-  // Multisoporte ("DDR4/DDR5"): normalizar cada parte
   return String(raw).toUpperCase().split('/').map(s => s.replace(/[\s\-_]/g, '')).filter(Boolean).join('/');
 }
 
@@ -151,12 +70,10 @@ function getRAMFormat(p) {
     'specs.formato',
   ));
   
-  // Fallback: buscar SODIMM en el nombre del producto
   const nameHasSODIMM = p.name && norm(p.name).includes('SODIMM');
   
   if (!raw && !nameHasSODIMM) return 'DIMM';
   
-  // Normalizado ya está en mayúsculas sin espacios
   if ((raw && (raw.includes('SODIMM') || raw.includes('SO-DIMM'))) || nameHasSODIMM) {
     return 'SODIMM';
   }
@@ -174,7 +91,6 @@ function getRAMSpeed(p) {
   ));
 }
 
-/** Velocidades máximas soportadas por la motherboard (array o string separada por comas) */
 function getMBMaxRAMSpeed(p) {
   const raw = pick(p,
     'specifications.velocidadRAMSoportada', 'specifications.maxRAMSpeed',
@@ -184,11 +100,9 @@ function getMBMaxRAMSpeed(p) {
   );
   if (!raw) return null;
   if (Array.isArray(raw)) return raw.map(Number);
-  // Podría ser "6000, 5600, 5200"
   return String(raw).split(/[,;]/).map(v => extractInt(v)).filter(Boolean);
 }
 
-/** Capacidad máxima de RAM soportada por MB (GB) */
 function getMBMaxRAMCapacity(p) {
   return extractInt(pick(p,
     'specifications.capacidadMaximaRAM', 'specifications.memoriaMaxima',
@@ -198,7 +112,6 @@ function getMBMaxRAMCapacity(p) {
   ));
 }
 
-/** Número de slots de RAM en la MB */
 function getMBRAMSlots(p) {
   return extractInt(pick(p,
     'specifications.slotsMemoria', 'specifications.SlotsRAM',
@@ -208,7 +121,6 @@ function getMBRAMSlots(p) {
   ));
 }
 
-/** Capacidad de un módulo de RAM en GB */
 function getRAMCapacityGB(p) {
   return extractInt(pick(p,
     'specifications.capacidadTotal', 'specifications.capacidad',
@@ -219,7 +131,6 @@ function getRAMCapacityGB(p) {
   ));
 }
 
-/** TDP del procesador (W) */
 function getCPUTDP(p) {
   return extractInt(pick(p,
     'compatibility.tdp', 'specifications.tdp',
@@ -227,7 +138,6 @@ function getCPUTDP(p) {
   ));
 }
 
-/** TDP máximo soportado por el cooler */
 function getCoolerMaxTDP(p) {
   return extractInt(pick(p,
     'specifications.TDP', 'specifications.tdpSoportado',
@@ -237,9 +147,7 @@ function getCoolerMaxTDP(p) {
   ));
 }
 
-/** Sockets soportados por el cooler (array o string separada por comas) */
 function getCoolerSockets(p) {
-  // Algunos coolers traen los sockets Intel/AMD en campos separados
   const intel = pick(p, 'specifications.Socket Intel', 'specifications.socketIntel');
   const amd = pick(p, 'specifications.Socket AMD', 'specifications.socketAMD');
   if (intel || amd) {
@@ -257,15 +165,6 @@ function getCoolerSockets(p) {
   return String(raw).split(/[,;/]/).map(normSocket).filter(Boolean);
 }
 
-function getPowerConsumption(p) {
-  return extractInt(pick(p,
-    'compatibility.consumo_watts', 'compatibility.tdp',
-    'specifications.consumo_watts', 'specifications.tdp',
-    'powerConsumption', 'tdp',
-    'specs.consumo_watts', 'specs.tdp',
-  )) || 0;
-}
-
 function getPSUCapacity(p) {
   return extractInt(pick(p,
     'specifications.Potencia', 'specifications.potencia',
@@ -276,7 +175,6 @@ function getPSUCapacity(p) {
   ));
 }
 
-/** Conectores PCIe que ofrece la PSU (ej: ["8-pin", "6+2-pin"]) */
 function getPSUPCIeConnectors(p) {
   const raw = pick(p,
     'compatibility.conectoresPCIe', 'specifications.conectoresPCIe',
@@ -287,7 +185,6 @@ function getPSUPCIeConnectors(p) {
   return String(raw).split(/[,;]/).map(s => s.trim()).filter(Boolean);
 }
 
-/** Conectores PCIe requeridos por la GPU */
 function getGPUPCIeConnectors(p) {
   const raw = pick(p,
     'compatibility.conectoresPCIe', 'specifications.conectoresPCIe',
@@ -298,7 +195,6 @@ function getGPUPCIeConnectors(p) {
   return String(raw).split(/[,;]/).map(s => s.trim()).filter(Boolean);
 }
 
-/** Chipset del motherboard (ej: "B550") */
 function getChipset(p) {
   const raw = pick(p,
     'specifications.Chipset', 'specifications.chipset',
@@ -310,7 +206,6 @@ function getChipset(p) {
   return m ? m[1] : norm(raw).replace(/[\s\-_]/g, '');
 }
 
-/** Chipsets soportados por el procesador según el mapa de extensión */
 function getCPUChipsets(p) {
   const raw = pick(p, 'compatibility.chipsetsCompatibles');
   if (!raw) return null;
@@ -318,11 +213,6 @@ function getCPUChipsets(p) {
   return String(raw).split(/[,;/]/).map(s => s.toUpperCase().replace(/[\s\-_]/g, '')).filter(Boolean);
 }
 
-/**
- * Chequeo cruzado de chipset (especialista): advierte si el chipset del
- * mother no está en la lista de chipsets validados para ese procesador.
- * Es warning (no error): puede funcionar con actualización de BIOS.
- */
 function checkChipset(cpu, mb) {
   if (!cpu || !mb) return null;
   const chipset = getChipset(mb);
@@ -345,7 +235,6 @@ function getFormFactor(p) {
   return normFF(raw);
 }
 
-/** Slots M.2 disponibles en la MB */
 function getMBM2Slots(p) {
   return extractInt(pick(p,
     'compatibility.slotsM2', 'specifications.slotsM2',
@@ -353,25 +242,12 @@ function getMBM2Slots(p) {
   ));
 }
 
-/** Puertos SATA disponibles en la MB */
 function getMBSATAPorts(p) {
   return extractInt(pick(p,
     'compatibility.puertosSATA', 'specifications.puertosSATA',
     'specs.puertosSATA',
   ));
 }
-
-/** Interfaz del storage (M.2, SATA, NVMe) */
-function getStorageInterface(p) {
-  return norm(pick(p,
-    'compatibility.interfaz', 'specifications.interfaz',
-    'specs.interfaz', 'interfaz',
-  ));
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// SISTEMA DE MENSAJES
-// ─────────────────────────────────────────────────────────────────────────────
 
 const MSG = {
   ok:   (msg) => ({ type: 'ok',      icon: '✓', text: msg }),
@@ -380,14 +256,9 @@ const MSG = {
   info: (msg) => ({ type: 'info',    icon: 'ℹ', text: msg }),
 };
 
-/** Convierte mensajes estructurados al formato legacy de strings para compatibilidad hacia atrás */
 function toLegacyReasons(messages) {
   return messages.map(m => `${m.icon} ${m.text}`);
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// VALIDADORES POR CATEGORÍA
-// ─────────────────────────────────────────────────────────────────────────────
 
 function validateCPU(pcBuild, cpu) {
   const messages = [];
@@ -397,7 +268,6 @@ function validateCPU(pcBuild, cpu) {
   const cpuRAMType = getRAMType(cpu);
   const cpuTDP     = getCPUTDP(cpu);
 
-  // — Socket vs Motherboard —
   if (pcBuild.motherboard) {
     const mbSocket = getSocket(pcBuild.motherboard);
     if (!cpuSocket) {
@@ -416,7 +286,6 @@ function validateCPU(pcBuild, cpu) {
     messages.push(MSG.info(`Socket: ${cpuSocket}`));
   }
 
-  // — Tipo de RAM vs módulos instalados —
   if (pcBuild.ram.length > 0) {
     const ramType = getRAMType(pcBuild.ram[0]);
     if (cpuRAMType && ramType && !ramTypesMatch(cpuRAMType, ramType)) {
@@ -429,7 +298,6 @@ function validateCPU(pcBuild, cpu) {
     messages.push(MSG.info(`Requiere RAM ${cpuRAMType}`));
   }
 
-  // — TDP vs Cooler —
   if (pcBuild.cooling && cpuTDP) {
     const maxTDP = getCoolerMaxTDP(pcBuild.cooling);
     if (maxTDP && cpuTDP > maxTDP) {
@@ -442,7 +310,6 @@ function validateCPU(pcBuild, cpu) {
     messages.push(MSG.info(`TDP: ${cpuTDP}W`));
   }
 
-  // — Gráficos integrados —
   const iGPU = pick(cpu, 'compatibility.graficosIntegrados', 'specifications.graficosIntegrados');
   if (iGPU && iGPU !== 'No' && iGPU !== false) {
     messages.push(MSG.ok('Incluye gráficos integrados'));
@@ -452,8 +319,6 @@ function validateCPU(pcBuild, cpu) {
 
   return { compatible, messages };
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
 
 function validateMotherboard(pcBuild, mb) {
   const messages = [];
@@ -465,7 +330,6 @@ function validateMotherboard(pcBuild, mb) {
   const mbRAMSlots = getMBRAMSlots(mb);
   const mbMaxRAM   = getMBMaxRAMCapacity(mb);
 
-  // — Socket vs CPU —
   if (pcBuild.cpu) {
     const cpuSocket = getSocket(pcBuild.cpu);
     if (!mbSocket) {
@@ -484,7 +348,6 @@ function validateMotherboard(pcBuild, mb) {
     messages.push(MSG.info(`Socket: ${mbSocket}`));
   }
 
-  // — Tipo de RAM —
   if (pcBuild.ram.length > 0) {
     const ramType = getRAMType(pcBuild.ram[0]);
     if (mbRAMType && ramType) {
@@ -499,7 +362,6 @@ function validateMotherboard(pcBuild, mb) {
     messages.push(MSG.info(`Soporta ${mbRAMType}`));
   }
 
-  // — Capacidad total de RAM vs slots —
   if (pcBuild.ram.length > 0 && mbRAMSlots != null) {
     if (pcBuild.ram.length > mbRAMSlots) {
       compatible = false;
@@ -519,7 +381,6 @@ function validateMotherboard(pcBuild, mb) {
     }
   }
 
-  // — Form Factor vs Case —
   if (pcBuild.case) {
     const caseFF = getFormFactor(pcBuild.case);
     if (mbFF && caseFF) {
@@ -536,7 +397,6 @@ function validateMotherboard(pcBuild, mb) {
     messages.push(MSG.info(`Form factor: ${mbFF}`));
   }
 
-  // — Slots M.2 disponibles —
   if (mbFF) {
     const usedM2 = pcBuild.storage.filter(s => {
       const iface = getStorageInterface(s);
@@ -556,8 +416,6 @@ function validateMotherboard(pcBuild, mb) {
   return { compatible, messages };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-
 function validateRAM(pcBuild, ram) {
   const messages = [];
   let compatible = true;
@@ -566,7 +424,6 @@ function validateRAM(pcBuild, ram) {
   const ramFormat = getRAMFormat(ram);
   const ramSpeed  = getRAMSpeed(ram);
 
-  // — Formato SODIMM (para laptop) —
   if (ramFormat === 'SODIMM') {
     compatible = false;
     messages.push(MSG.err('Solo para notebooks'));
@@ -576,7 +433,6 @@ function validateRAM(pcBuild, ram) {
   let checkedAny = false;
   let typeOk = false;
 
-  // — Tipo vs CPU —
   if (pcBuild.cpu) {
     const cpuRAMType = getRAMType(pcBuild.cpu);
     if (cpuRAMType && ramType) {
@@ -590,7 +446,6 @@ function validateRAM(pcBuild, ram) {
     }
   }
 
-  // — Tipo vs Motherboard —
   if (pcBuild.motherboard) {
     const mbRAMType = getRAMType(pcBuild.motherboard);
     if (mbRAMType && ramType) {
@@ -603,7 +458,6 @@ function validateRAM(pcBuild, ram) {
       }
     }
 
-    // — Velocidad vs MB —
     const maxSpeeds = getMBMaxRAMSpeed(pcBuild.motherboard);
     if (ramSpeed && maxSpeeds && maxSpeeds.length > 0) {
       const maxSupported = Math.max(...maxSpeeds);
@@ -614,10 +468,9 @@ function validateRAM(pcBuild, ram) {
       }
     }
 
-    // — Slots disponibles —
     const slots = getMBRAMSlots(pcBuild.motherboard);
     if (slots != null) {
-      const existingCount = pcBuild.ram.length; // módulos ya en el build (sin contar el candidato)
+      const existingCount = pcBuild.ram.length;
       if (existingCount >= slots) {
         compatible = false;
         messages.push(MSG.err(`No hay slots disponibles: motherboard tiene ${slots} slots y ya están ocupados`));
@@ -626,7 +479,6 @@ function validateRAM(pcBuild, ram) {
       }
     }
 
-    // — Capacidad máxima —
     const maxCap = getMBMaxRAMCapacity(pcBuild.motherboard);
     if (maxCap != null) {
       const currentGB  = pcBuild.ram.reduce((acc, r) => acc + (getRAMCapacityGB(r) || 0), 0);
@@ -650,18 +502,14 @@ function validateRAM(pcBuild, ram) {
   return { compatible, messages };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-
 function validateGPU(pcBuild, gpu) {
   const messages = [];
   let compatible = true;
 
-  // — Conectores PCIe requeridos vs PSU —
   if (pcBuild.psu) {
     const required  = getGPUPCIeConnectors(gpu);
     const available = getPSUPCIeConnectors(pcBuild.psu);
     if (required && available) {
-      // Conteo simple: verificar que PSU tenga al menos la misma cantidad
       if (required.length > available.length) {
         messages.push(MSG.warn(`La GPU requiere ${required.length} conectores PCIe; verifica que la PSU los provea`));
       } else {
@@ -678,8 +526,6 @@ function validateGPU(pcBuild, gpu) {
   return { compatible, messages };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-
 function validateCooling(pcBuild, cooler) {
   const messages = [];
   let compatible = true;
@@ -687,7 +533,6 @@ function validateCooling(pcBuild, cooler) {
   const maxTDP      = getCoolerMaxTDP(cooler);
   const coolerSockets = getCoolerSockets(cooler);
 
-  // — TDP vs CPU —
   if (pcBuild.cpu) {
     const cpuTDP    = getCPUTDP(pcBuild.cpu);
     const cpuSocket = getSocket(pcBuild.cpu);
@@ -704,7 +549,6 @@ function validateCooling(pcBuild, cooler) {
       messages.push(MSG.info(`TDP máximo soportado: ${maxTDP}W`));
     }
 
-    // — Compatibilidad de socket con cooler —
     if (coolerSockets && cpuSocket) {
       const socketMatch = coolerSockets.some(s => s === cpuSocket);
       if (!socketMatch) {
@@ -721,8 +565,6 @@ function validateCooling(pcBuild, cooler) {
 
   return { compatible, messages };
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
 
 function validateStorage(pcBuild, storage) {
   const messages = [];
@@ -784,26 +626,22 @@ function validateStorage(pcBuild, storage) {
   return { compatible, messages };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-
 function validatePSU(pcBuild, psu) {
   const messages = [];
   let compatible = true;
 
   const psuCapacity    = getPSUCapacity(psu);
-  const totalConsumption = calculateTotalPowerConsumption(pcBuild);
+  const {
+    consumption: totalConsumption,
+    spikeFactor,
+    minRequired,
+    recommended: recommendedMargin,
+  } = getPsuRequirements(pcBuild);
 
   if (!psuCapacity) {
     messages.push(MSG.warn('Potencia de la fuente no especificada — verifica manualmente'));
     return { compatible: true, messages };
   }
-
-  // Factor de seguridad dinámico
-  const gpuConsumption = pcBuild.gpu ? getPowerConsumption(pcBuild.gpu) : 0;
-  let spikeFactor = GPU_SPIKE_FACTORS.find(({ threshold }) => gpuConsumption > threshold)?.factor ?? 1.25;
-
-  const minRequired        = Math.round(totalConsumption * spikeFactor);
-  const recommendedMargin  = Math.round(totalConsumption * spikeFactor * 1.15);
 
   if (totalConsumption === 0) {
     messages.push(MSG.info(`Capacidad: ${psuCapacity}W (agrega componentes para calcular consumo)`));
@@ -826,18 +664,6 @@ function validatePSU(pcBuild, psu) {
   return { compatible, messages };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// PUNTO DE ENTRADA PRINCIPAL
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Verifica la compatibilidad de un producto candidato con el build actual.
- *
- * @param {Object} pcBuild       - Build actual: { cpu, motherboard, ram[], gpu, storage[], cooling, psu, case }
- * @param {Object} candidateProduct
- * @param {string} category      - Categoría del candidato
- * @returns {{ compatible: boolean, status: 'neutral'|'green'|'yellow'|'red', reasons: string[], messages: Object[] }}
- */
 export function checkCompatibility(pcBuild, candidateProduct, category) {
   if (!candidateProduct) {
     return { compatible: true, status: 'neutral', reasons: [], messages: [] };
@@ -880,56 +706,19 @@ export function checkCompatibility(pcBuild, candidateProduct, category) {
     else if (hasWarnings) status = 'yellow';
     else if (hasOk)       status = 'green';
   } else {
-    // Even without components, show errors (like SODIMM) as red
     if (hasErrors) status = 'red';
   }
 
   return {
     compatible,
     status,
-    messages,                         // formato rico: [{ type, icon, text }]
-    reasons: toLegacyReasons(messages), // formato legacy: string[]
+    messages,
+    reasons: toLegacyReasons(messages),
   };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CÁLCULO DE CONSUMO ENERGÉTICO
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Calcula el consumo total estimado en watts del build.
- * Usa valores reales cuando existen; aplica estimaciones cuando no.
- */
-export function calculateTotalPowerConsumption(pcBuild) {
-  let total = 0;
-
-  if (pcBuild.cpu)        total += getPowerConsumption(pcBuild.cpu) || ESTIMATED_POWER.motherboard; // MB ~50W included sep.
-  if (pcBuild.gpu)        total += getPowerConsumption(pcBuild.gpu);
-  if (pcBuild.motherboard) total += ESTIMATED_POWER.motherboard;
-  if (pcBuild.cooling)    total += ESTIMATED_POWER.cooling;
-
-  // RAM
-  total += (pcBuild.ram?.length ?? 0) * ESTIMATED_POWER.ram_per_module;
-
-  // Storage
-  for (const s of (pcBuild.storage ?? [])) {
-    const iface = getStorageInterface(s);
-    total += iface?.includes('HDD') ? ESTIMATED_POWER.storage_hdd : ESTIMATED_POWER.storage_ssd;
-  }
-
-  return total;
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// LISTADO CON COMPATIBILIDAD
-// ─────────────────────────────────────────────────────────────────────────────
-
 const STATUS_ORDER = { green: 0, neutral: 1, yellow: 2, red: 3 };
 
-/**
- * Retorna todos los productos de una categoría con su resultado de compatibilidad,
- * ordenados de más a menos compatible.
- */
 export function getCompatibleProducts(pcBuild, products, category) {
   return products
     .filter(p => norm(p.category) === norm(category))
@@ -943,19 +732,6 @@ export function getCompatibleProducts(pcBuild, products, category) {
     );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// RESUMEN GLOBAL DEL BUILD
-// ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Devuelve un resumen de compatibilidad de todo el build.
- *
- * @returns {{
- *   overallStatus: 'ok'|'warnings'|'errors',
- *   issues: Array<{ component: string, message: Object }>,
- *   totalPower: number
- * }}
- */
 export function getBuildSummary(pcBuild) {
   const COMPONENT_CATEGORIES = [
     { key: 'cpu',         label: 'Procesador',      category: 'Procesadores'     },
@@ -973,7 +749,6 @@ export function getBuildSummary(pcBuild) {
     const product = pcBuild[key];
     if (!product) continue;
 
-    // Re-evaluar cada componente contra el resto del build
     const tempBuild = { ...pcBuild, [key]: null };
     const { messages } = checkCompatibility(tempBuild, product, category);
 
@@ -986,7 +761,6 @@ export function getBuildSummary(pcBuild) {
     }
   }
 
-  // Validar también los arreglos (RAM, Storage)
   for (const ram of (pcBuild.ram ?? [])) {
     const tempBuild = { ...pcBuild, ram: pcBuild.ram.filter(r => r !== ram) };
     const { messages } = checkCompatibility(tempBuild, ram, 'Memorias RAM');

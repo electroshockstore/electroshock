@@ -10,55 +10,28 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          // Vendors principales
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'react-core';
-            }
-            if (id.includes('react-router')) {
-              return 'react-router';
-            }
-            if (id.includes('framer-motion')) {
-              return 'framer-motion';
-            }
-            if (id.includes('lucide-react')) {
-              return 'lucide-icons';
-            }
-            if (id.includes('recharts')) {
-              return 'recharts';
-            }
-            if (id.includes('react-toastify')) {
-              return 'toastify';
-            }
-            return 'vendor';
-          }
-          
-          // CRÍTICO: Separar cada categoría en su propio chunk
-          if (id.includes('src/data/categories/')) {
-            const category = id.split('categories/')[1]?.split('.')[0];
-            return category ? `category-${category}` : 'data';
-          }
+          if (!id.includes('node_modules')) return undefined;
 
-          // Header + búsqueda: se usan en TODAS las páginas. Chunk propio para
-          // que no terminen fusionados con pc-builder y se carguen en el
-          // critical path de Home/Catálogo.
-          if (
-            id.includes('src/components/layout/Header/') ||
-            id.includes('src/hooks/useProductSearch') ||
-            id.includes('src/hooks/useRecentSearches')
-          ) {
-            return 'header';
-          }
+          const path = id.replace(/\\/g, '/');
 
-          // Separar componentes grandes
-          if (id.includes('src/components/PCBuilder/')) {
-            return 'pc-builder';
+          if (/\/node_modules\/(react|react-dom|scheduler|react-is)\//.test(path)) {
+            return 'react-core';
           }
-          
-          if (id.includes('src/Modules/')) {
-            const module = id.split('Modules/')[1]?.split('.')[0];
-            return module ? `module-${module.toLowerCase()}` : 'modules';
+          if (/\/node_modules\/(react-router|react-router-dom|@remix-run\/router)\//.test(path)) {
+            return 'react-router';
           }
+          if (/\/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(path)) {
+            return 'framer-motion';
+          }
+          if (/\/node_modules\/lucide-react\//.test(path)) {
+            return 'lucide-icons';
+          }
+          // recharts and its private dependency tree are only reachable from the
+          // lazily imported PriceChart, so let Rollup keep them in that chunk.
+          if (/\/node_modules\/(recharts|recharts-scale|react-smooth|victory-vendor|d3-[a-z0-9-]+|internmap|lodash|clsx|eventemitter3|tiny-invariant)\//.test(path)) {
+            return undefined;
+          }
+          return 'vendor';
         }
       }
     },

@@ -8,13 +8,11 @@ import GhostNumber from './GhostNumber';
 import InfoBand from './InfoBand';
 import { FLOATING_BADGES } from './constants';
 
-/** Card "Coordiná la Entrega" (puntos de retiro). */
 const PuntosRetiroCard = () => {
   const navigate = useNavigate();
 
   const media = (
     <div className="relative aspect-[16/8] overflow-hidden bg-[#eaeaea]">
-      {/* Grilla de fondo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
@@ -25,7 +23,6 @@ const PuntosRetiroCard = () => {
         }}
       />
 
-      {/* Resplandor que pulsa al hover */}
       <div
         className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/25 transition-all duration-500 group-hover:scale-125 group-hover:bg-cyan-400/35"
         style={{ filter: 'blur(56px)' }}

@@ -1,6 +1,3 @@
-/**
- * MenuHeader - SVG animado decorativo para el menú expandido
- */
 const MenuHeader = () => (
   <svg
     className="fcb-svg-header"
@@ -8,7 +5,6 @@ const MenuHeader = () => (
     preserveAspectRatio="xMidYMid slice"
     xmlns="http://www.w3.org/2000/svg"
   >
-    {/* Gradientes */}
     <defs>
       <linearGradient id="wg1" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stopColor="#00e676" stopOpacity="0" />
@@ -22,7 +18,6 @@ const MenuHeader = () => (
       </linearGradient>
     </defs>
 
-    {/* Ondas animadas */}
     <path
       d="M0 36 Q40 18 80 36 T160 36 T240 36 T300 36"
       fill="none"
@@ -38,14 +33,12 @@ const MenuHeader = () => (
       className="fcb-wave fcb-wave-2"
     />
 
-    {/* Punto central con ping */}
     <g transform="translate(150,32)">
       <circle cx="0" cy="0" r="3" fill="#00e676" opacity="0.9" />
       <circle cx="0" cy="0" r="3" fill="none" stroke="#00e676" strokeWidth="1.5" className="fcb-ping fcb-ping-1" />
       <circle cx="0" cy="0" r="3" fill="none" stroke="#00e676" strokeWidth="1" className="fcb-ping fcb-ping-2" />
     </g>
 
-    {/* Dots orbitando */}
     <g transform="translate(150,32)" className="fcb-orbit fcb-orbit-1">
       <circle cx="0" cy="0" r="2" fill="#00e5ff" opacity="0.7" />
     </g>
@@ -53,7 +46,6 @@ const MenuHeader = () => (
       <circle cx="0" cy="0" r="1.5" fill="#00e676" opacity="0.5" />
     </g>
 
-    {/* Texto */}
     <text
       x="150"
       y="56"

@@ -6,7 +6,6 @@ const SecurityFeatures = memo(({ security }) => {
 
   return (
     <div className="security-block-premium relative overflow-hidden">
-      {/* Header clickeable */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3.5 transition-all duration-[350ms] hover:bg-[#0e0e0e]/[0.03]"
@@ -24,7 +23,6 @@ const SecurityFeatures = memo(({ security }) => {
         />
       </button>
 
-      {/* Contenido expandible */}
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out ${
           isExpanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'

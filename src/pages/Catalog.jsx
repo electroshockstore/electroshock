@@ -1,20 +1,19 @@
 import { useParams } from 'react-router-dom';
 import { useFilter } from '../context/FilterContext';
+import { FilterResultsProvider, useFilteredProducts } from '../context/FilterResultsContext';
 import { useCatalogState } from '../hooks/useCatalogState';
 import { useCatalogNavigation } from '../hooks/useCatalogNavigation';
 import { useCatalogSync } from '../hooks/useCatalogSync';
 import { useCategorySEO } from '../hooks/useSEO';
 import { useProductListView, useCategoryTracking } from '../hooks/useAnalytics';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import SectionTitle from '../components/ui/SectionTitle';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import CatalogContent from '../components/Catalog/CatalogContent';
 
-const Catalog = () => {
+const CatalogView = () => {
   const { categorySlug } = useParams();
   
-  // Context
   const { 
     searchQuery, 
     setSearchQuery, 
@@ -22,14 +21,13 @@ const Catalog = () => {
     setSelectedCategory,
     subFilters,
     handleSubFilterChange,
-    filteredProducts,
     clearSubFilters
   } = useFilter();
 
-  // Scroll al inicio al montar la página
+  const filteredProducts = useFilteredProducts();
+
   useScrollToTop();
 
-  // Custom Hooks
   const { viewMode, sortOrder, sortedProducts, setSortOrder, toggleViewMode } = useCatalogState(filteredProducts);
   
   const {
@@ -38,25 +36,20 @@ const Catalog = () => {
     handleReset
   } = useCatalogNavigation(setSelectedCategory, setSearchQuery, clearSubFilters);
 
-  // Sync URL with state (sin transición)
   useCatalogSync(categorySlug, selectedCategory, setSelectedCategory, clearSubFilters);
 
-  // Analytics
   const listName = selectedCategory && selectedCategory !== 'Todos' 
     ? `Category: ${selectedCategory}` 
     : 'All Products';
   useProductListView(sortedProducts, listName);
   useCategoryTracking(selectedCategory, sortedProducts.length);
 
-  // SEO (/buscar no se indexa: resultados efímeros)
   useCategorySEO(selectedCategory, filteredProducts.length, {
     robots: categorySlug ? undefined : 'noindex, follow',
   });
 
   return (
-    //BG component (el shell Header/Footer lo monta AppShell)
     <div className="w-full catalog-bg overflow-clip relative">
-      {/* Category Filter - Solo Desktop */}
       <div className="hidden sm:block px-4 sm:px-6 py-4 sm:py-6 relative z-30">
         <CategoryFilter 
           selectedCategory={selectedCategory}
@@ -64,7 +57,6 @@ const Catalog = () => {
         />
       </div>
 
-      {/* Encabezado firma: categoría o resultados de búsqueda (/buscar) */}
       {(selectedCategory || searchQuery.trim()) && (
         <div className="px-4 sm:px-6 pt-4 sm:pt-6">
           {selectedCategory ? (
@@ -102,7 +94,6 @@ const Catalog = () => {
         </div>
       )}
 
-      {/* Catalog Content (sin key remount: preserva scroll/DOM al cambiar vista) */}
       <CatalogContent
         selectedCategory={selectedCategory}
         filters={subFilters}
@@ -119,5 +110,11 @@ const Catalog = () => {
     </div>
   );
 };
+
+const Catalog = () => (
+  <FilterResultsProvider>
+    <CatalogView />
+  </FilterResultsProvider>
+);
 
 export default Catalog;

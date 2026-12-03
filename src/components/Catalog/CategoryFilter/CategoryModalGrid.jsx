@@ -13,7 +13,6 @@ const CategoryModalGrid = ({ categories, selectedCategory, onCategorySelect }) =
         overscrollBehavior: 'contain',
       }}
     >
-      {/* Noise texture overlay */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.04]"
         style={{
@@ -23,7 +22,6 @@ const CategoryModalGrid = ({ categories, selectedCategory, onCategorySelect }) =
         }}
       />
 
-      {/* Diagonal stripe accent */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.025]"
         style={{
@@ -32,7 +30,6 @@ const CategoryModalGrid = ({ categories, selectedCategory, onCategorySelect }) =
         }}
       />
 
-      {/* Ambient glow top */}
       <div
         className="absolute top-0 left-0 right-0 h-32 pointer-events-none"
         style={{
@@ -40,9 +37,7 @@ const CategoryModalGrid = ({ categories, selectedCategory, onCategorySelect }) =
         }}
       />
 
-      {/* Grid */}
       <div className="px-4 py-5 relative z-10">
-        {/* Section label */}
         <div className="flex items-center gap-3 mb-5">
           <div
             className="h-px flex-1"
@@ -77,7 +72,6 @@ const CategoryModalGrid = ({ categories, selectedCategory, onCategorySelect }) =
           ))}
         </div>
 
-        {/* Bottom spacing */}
         <div className="h-4" />
       </div>
     </div>

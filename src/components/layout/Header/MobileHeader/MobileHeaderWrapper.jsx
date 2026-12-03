@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useFilter } from '../../../../context/FilterContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getSlugFromCategory } from '../../../../utils/slugify';
-import { categories } from '../../../../data';
+import { CATALOG_CATEGORIES as categories } from '../../../../constants/catalogCategories';
 import CategoryModal from '../../../Catalog/CategoryFilter/CategoryModal';
 import SearchBar from '../SearchBar';
 import MobileHeader from './index';
@@ -22,7 +22,6 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
     }
     
     setSelectedCategory(category);
-    // La búsqueda anterior no aplica a la nueva categoría
     setSearchQuery('');
     navigate(targetPath);
     setShowCategoryModal(false);
@@ -46,7 +45,6 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
 
   return (
     <>
-      {/* Modal de categorías - Directo sin CategoryFilter (diseño original) */}
       <CategoryModal
         isOpen={showCategoryModal}
         onClose={() => setShowCategoryModal(false)}
@@ -55,7 +53,6 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
         onCategorySelect={handleCategoryClick}
       />
 
-      {/* Header Mobile */}
       <div className="sm:hidden">
         {!showMobileSearch ? (
           <MobileHeader 

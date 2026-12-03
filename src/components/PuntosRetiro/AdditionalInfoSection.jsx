@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { AlertTriangle, Clock, MapPinOff } from 'lucide-react';
 
 const AdditionalInfoSection = memo(() => {
-  // Animation variants - GPU-accelerated properties only
   const containerVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
@@ -37,7 +36,6 @@ const AdditionalInfoSection = memo(() => {
       viewport={{ once: true, margin: "-100px" }}
       variants={containerVariants}
     >
-      {/* Card tinta brutalista (mismo lenguaje en mobile y desktop) */}
       <motion.div
         className="relative overflow-hidden border-[3px] border-[#0e0e0e] bg-[#0e0e0e] p-5 shadow-[8px_8px_0_0_rgba(14,14,14,0.3)] sm:p-8 md:p-10"
         variants={itemVariants}
@@ -46,14 +44,12 @@ const AdditionalInfoSection = memo(() => {
 
         <div className="relative flex flex-col items-center gap-5 md:flex-row md:items-start sm:gap-8">
 
-          {/* Icono */}
           <motion.div className="relative flex-shrink-0" variants={itemVariants}>
             <div className="relative border-2 border-[#c8f519] bg-[#161616] p-4 shadow-[4px_4px_0_0_rgba(200,245,25,0.25)] sm:p-6">
               <AlertTriangle className="h-8 w-8 text-[#c8f519] sm:h-12 sm:w-12" strokeWidth={2.5} />
             </div>
           </motion.div>
 
-          {/* Contenido de Texto */}
           <motion.div
             className="flex-1 text-center md:text-left"
             variants={itemVariants}
@@ -91,7 +87,6 @@ const AdditionalInfoSection = memo(() => {
           </motion.div>
         </div>
 
-        {/* Barra decorativa inferior */}
         <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#c8f519]" />
       </motion.div>
     </motion.div>

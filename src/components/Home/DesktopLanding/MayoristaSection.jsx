@@ -23,7 +23,6 @@ const TRUST = [
 
 const PackSummary = ({ packSize, discountAmount }) => (
   <div className="flex items-stretch justify-between gap-3 border border-[#0e0e0e] bg-[#f6f6f6] px-3 py-2.5 lg:flex-col lg:items-end lg:justify-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0">
-    {/* Etiqueta + ícono */}
     <div className="flex items-center gap-2">
       <Package
         className="h-5 w-5 shrink-0 text-[#0e0e0e] lg:h-6 lg:w-6"
@@ -36,7 +35,6 @@ const PackSummary = ({ packSize, discountAmount }) => (
       </span>
     </div>
 
-    {/* Pack + descuento por unidad */}
     <div className="flex items-center gap-2.5 lg:items-end lg:gap-3">
       <div className="flash-timer-tile flex h-[54px] w-[54px] shrink-0 items-center justify-center lg:h-[76px] lg:w-[76px]">
         <span
@@ -68,11 +66,6 @@ PackSummary.propTypes = {
   discountAmount: PropTypes.number.isRequired,
 };
 
-/**
- * PackProduct — card de pack con el mismo componente visual que Ofertas
- * Relámpago (FlashSaleProduct), alimentado con los totales del pack y el
- * descuento fijo por unidad.
- */
 const PackProduct = ({ product, index, packSize, horizontal = false }) => {
   const { unitDiscounted, originalPrice, discountedPrice, savings } =
     getPackPricing({
@@ -121,13 +114,6 @@ const chunk = (items, size) => {
   return groups;
 };
 
-/**
- * MayoristaSection — venta por cantidad para el landing.
- *
- * Replica la estructura de Ofertas relámpago (ticker lima, encabezado con
- * grilla vertical, trust badges y grilla de cards) pero cada card vende un
- * pack de 3 unidades iguales con $5.000 de descuento por unidad.
- */
 const MayoristaSection = () => {
   const { products, config } = useMayoristaProducts();
 
@@ -138,12 +124,9 @@ const MayoristaSection = () => {
   return (
     <section className="relative">
       <div className="mx-4 lg:mx-[72px]">
-        {/* Ticker lima */}
         <TickerBanner items={TICKER_ITEMS} />
 
-        {/* Encabezado + resumen del pack */}
         <div className="relative border-b border-[#9e9e9e]">
-          {/* Grilla vertical */}
           <div
             className="pointer-events-none absolute inset-0 z-0 grid grid-cols-4"
             aria-hidden="true"
@@ -157,7 +140,6 @@ const MayoristaSection = () => {
           </div>
 
           <div className="relative z-10 flex flex-col gap-5 px-4 py-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8 lg:py-10">
-            {/* Título + badges */}
             <div className="flex flex-col gap-4 lg:gap-5">
               <div className="flex items-center gap-3">
                 <span className="hero-square" aria-hidden="true" />
@@ -191,7 +173,6 @@ const MayoristaSection = () => {
               </div>
             </div>
 
-            {/* Resumen del pack (reemplaza el contador del Flash Sale) */}
             <PackSummary
               packSize={config.packSize}
               discountAmount={discountAmount}
@@ -199,8 +180,6 @@ const MayoristaSection = () => {
           </div>
         </div>
 
-        {/* Mobile/tablet — misma distribución que Ofertas Relámpago:
-            2 cards verticales + 1 horizontal por grupo de 3 */}
         <div className="-mx-4 px-3 py-4 pb-8 sm:mx-0 sm:p-6 lg:hidden">
           {chunk(products, 3).map((group, groupIndex) => (
             <div key={group[0].id} className={groupIndex > 0 ? 'mt-2.5' : ''}>
@@ -227,7 +206,6 @@ const MayoristaSection = () => {
           ))}
         </div>
 
-        {/* Desktop: filas de packs */}
         <div className="hidden p-8 lg:block">
           {chunk(products, 3).map((group, groupIndex) => (
             <div

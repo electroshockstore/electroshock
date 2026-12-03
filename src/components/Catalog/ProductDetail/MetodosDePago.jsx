@@ -17,7 +17,7 @@ const MetodosDePago = () => {
       id: 'transferencia',
       icon: CreditCard,
       title: 'Transferencia',
-      description: 'Mayores a $100.000', // Texto mejorado
+      description: 'Mayores a $100.000',
       color: 'blue',
       iconBg: 'bg-blue-500',
       accentLine: 'bg-blue-500',
@@ -28,9 +28,7 @@ const MetodosDePago = () => {
   return (
     <div className="bg-white border border-gray-200 p-4 sm:p-6 rounded-xl relative overflow-hidden">
       <div className="relative">
-        {/* Header Section — composición maximalista */}
         <div className="relative overflow-hidden text-center mb-6 sm:mb-8">
-          {/* Número fantasma */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-2 top-0 select-none font-black leading-none text-gray-900/[0.05] text-[clamp(4rem,12vw,8rem)]"
@@ -39,7 +37,6 @@ const MetodosDePago = () => {
             01
           </span>
 
-          {/* Eyebrow con reglas */}
           <div className="relative flex items-center justify-center gap-3 mb-4 sm:mb-5">
             <span className="hidden h-px w-10 bg-gray-300 sm:block" />
             <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">
@@ -61,7 +58,6 @@ const MetodosDePago = () => {
           </p>
         </div>
 
-        {/* Payment Methods Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {paymentMethods.map((method) => {
             const Icon = method.icon;
@@ -71,10 +67,8 @@ const MetodosDePago = () => {
                 key={method.id}
                 className="group relative"
               >
-                {/* Card */}
                 <div className={`relative bg-white rounded-2xl sm:rounded-3xl border-2 overflow-hidden shadow-lg ${method.id === 'efectivo' ? 'border-emerald-300' : 'border-blue-300'}`}>
                   
-                  {/* Background image for efectivo method */}
                   {method.id === 'efectivo' && (
                     <div 
                       className="absolute inset-0 bg-cover bg-center "
@@ -87,7 +81,6 @@ const MetodosDePago = () => {
                     />
                   )}
                   
-                  {/* Background image for transferencia method */}
                   {method.id === 'transferencia' && (
                     <div 
                       className="absolute inset-0 bg-cover bg-center"
@@ -100,14 +93,11 @@ const MetodosDePago = () => {
                     />
                   )}
                   
-                  {/* Content */}
                   <div className="relative p-4 sm:p-6">
-                    {/* Icon Circle */}
                     <div className={`inline-flex p-3 sm:p-4 rounded-xl sm:rounded-2xl ${method.iconBg} shadow-lg mb-3 sm:mb-4`}>
                       <Icon className="h-5 w-5 sm:h-8 sm:w-8 text-white" strokeWidth={2.5} />
                     </div>
 
-                    {/* Título y descripción */}
                     <div className="max-w-[60%] sm:max-w-none">
                       <h3 className={`text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight mb-1 sm:mb-2 ${method.id === 'efectivo' ? 'text-emerald-700' : 'text-blue-700'}`}>
                         {method.title}
@@ -119,7 +109,6 @@ const MetodosDePago = () => {
                     </div>
                   </div>
 
-                  {/* Bottom accent line */}
                   <div className={`h-1.5 sm:h-2 ${method.accentLine}`} />
                 </div>
               </div>

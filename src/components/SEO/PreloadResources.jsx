@@ -2,11 +2,9 @@ import { useEffect } from 'react';
 
 const PreloadResources = () => {
   useEffect(() => {
-    // Preload condicional basado en pathname
     const currentPath = window.location.pathname;
     const criticalImages = [];
     
-    // Solo preload en Home
     if (currentPath === '/' || currentPath === '/home') {
       criticalImages.push('/images/hero/megaphone_tiny.webp');
     }

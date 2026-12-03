@@ -14,7 +14,6 @@ const MobileDropdown = ({ isOpen, selectedCategory, onClick, dropdownRef }) => {
         <div className="flex items-center gap-3">
           {selectedCategory ? (
             <>
-              {/* Mini preview de la imagen de categoría */}
               <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-md ring-2 ring-white">
                 <img
                   src={getCategoryImage(selectedCategory)}

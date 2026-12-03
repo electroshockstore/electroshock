@@ -1,12 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getAppScroller } from '../context/ScrollContext';
 
-/**
- * Hook para detectar el scroll y aplicar efectos visuales
- * Lee el scroll del ScrollContainer de la app (con fallback a window).
- * @param {number} threshold - Píxeles de scroll antes de activar el efecto (default: 20)
- * @returns {boolean} - true si el scroll supera el threshold
- */
 export const useScrollEffect = (threshold = 20) => {
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -28,7 +22,6 @@ export const useScrollEffect = (threshold = 20) => {
       }
     };
 
-    // Verificar posición inicial
     handleScroll();
 
     const el = getAppScroller();

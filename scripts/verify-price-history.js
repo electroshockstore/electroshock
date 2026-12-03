@@ -8,11 +8,9 @@ const __dirname = path.dirname(__filename);
 const HISTORY_FILE = path.join(__dirname, '../public/data/price-history.json');
 const PROCESADORES_FILE = path.join(__dirname, '../src/data/categories/procesadores.json');
 
-// Leer archivos
 const history = JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf-8'));
 const procesadores = JSON.parse(fs.readFileSync(PROCESADORES_FILE, 'utf-8'));
 
-// Buscar Ryzen 5 5600 y 5600GT
 const ryzen5600 = procesadores.products.find(p => p.id === 306);
 const ryzen5600gt = procesadores.products.find(p => p.id === 308);
 

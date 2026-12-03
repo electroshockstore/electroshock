@@ -40,13 +40,10 @@ const HeroSection = () => {
     <section className="relative flex min-h-[calc(100svh-13.5rem)] flex-col items-start overflow-hidden px-4 pt-2 pb-4 sm:px-6 sm:items-center lg:min-h-[85vh] lg:items-stretch lg:justify-center lg:px-0 lg:pb-0">
       <HeroBackground />
 
-      {/* Texturas del landing (solo desktop) */}
       <div className="hero-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
       <div className="hero-scan pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
 
-      {/* Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col lg:px-6">
-        {/* Fila de índice (solo desktop) */}
         <div className="mb-5 hidden items-center gap-3 lg:flex" aria-hidden="true">
           <span className="hero-square" />
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
@@ -58,12 +55,9 @@ const HeroSection = () => {
           </span>
         </div>
 
-        {/* Content */}
         <div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-12">
 
-          {/* Text Content */}
           <motion.div {...reveal(0)} className="w-full min-w-0 flex-1 text-left lg:order-1">
-            {/* Badges */}
             <HeroBadge
               text="Puntos de retiro disponibles"
               icon={<MapPin strokeWidth={2.5} />}
@@ -76,11 +70,9 @@ const HeroSection = () => {
               className="inline-flex lg:hidden"
             />
 
-            {/* Titles */}
             <HeroTitleDesktop />
             <HeroTitleMobile
               rightSlot={
-                /* Icono "?" (mobile): acompaña al título, arriba a la derecha */
                 <motion.div
                   {...reveal(0.12)}
                   className="relative h-28 w-24 shrink-0"
@@ -95,25 +87,20 @@ const HeroSection = () => {
               }
             />
 
-            {/* Description */}
             <div className="mb-2 max-w-md lg:mb-6 lg:max-w-xl">
               <p className="text-base font-medium leading-relaxed text-[#0e0e0e] lg:text-lg">
                 Elegí el punto seguro y coordiná el retiro
               </p>
             </div>
 
-            {/* CTA + Stats */}
             <HeroCTA onSeePoints={scrollToContent} />
           </motion.div>
 
-          {/* Icono "?" 3D (desktop) */}
           <HeroIcon3D />
         </div>
 
-        {/* Feature pills (desktop) */}
         <HeroFeatures />
 
-        {/* Indicador "Ver más" (mobile) — en flujo, siempre dentro del viewport */}
         <motion.button
           {...reveal(0.24)}
           onClick={scrollToContent}
@@ -132,7 +119,6 @@ const HeroSection = () => {
         </motion.button>
       </div>
 
-      {/* Tira inferior de wayfinding (solo desktop) */}
       <div className="relative z-10 mt-10 hidden border-t border-[#9e9e9e] bg-[#f6f6f6] lg:block" aria-hidden="true">
         <div className="mx-auto flex max-w-7xl items-stretch px-6">
           {HERO_STRIP.map((item, i) => (

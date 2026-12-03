@@ -1,36 +1,20 @@
 import { useCallback, useState } from 'react';
+import { safeStorage } from '../utils/storage/safeStorage';
 
 const STORAGE_KEY = 'recentSearches';
 const MAX = 5;
 
 const readStored = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed)
-      ? parsed.filter((s) => typeof s === 'string').slice(0, MAX)
-      : [];
-  } catch {
-    return [];
-  }
+  const parsed = safeStorage.getJSON(STORAGE_KEY, []);
+  return Array.isArray(parsed)
+    ? parsed.filter((s) => typeof s === 'string').slice(0, MAX)
+    : [];
 };
 
 const persist = (next) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // modo privado / storage lleno: no bloquea la búsqueda
-  }
+  safeStorage.setJSON(STORAGE_KEY, next);
 };
 
-/**
- * Búsquedas recientes persistidas (máx. 5), sin duplicados.
- *
- * Persistimos de forma SÍNCRONA (leyendo el storage como fuente de verdad)
- * antes del setState: la búsqueda navega en el mismo tick, el componente se
- * desmonta y un updater de setState diferido se descartaría sin llegar a
- * guardar.
- */
 export const useRecentSearches = () => {
   const [recent, setRecent] = useState(readStored);
 

@@ -4,11 +4,6 @@ import { getModalStyles, getBackdropStyles } from '../../constants/platform';
 import { useLockAppScroll } from '../../context/ScrollContext';
 import Portal from './Portal';
 
-/**
- * Wrapper de modal con estilos optimizados por plataforma
- * iOS FIX: Usa position absolute + scrollY solo para iOS
- * Desktop/Android: Usa position fixed (funciona perfecto)
- */
 const PlatformModal = memo(({ 
   isOpen, 
   onClose, 
@@ -21,30 +16,24 @@ const PlatformModal = memo(({
   const isIOS = useIsIOS();
   const [viewportHeight, setViewportHeight] = useState(window.innerHeight);
 
-  // Bloquear el scroll del container (el window está fijo globalmente)
   useLockAppScroll(isOpen);
 
-  // Bloquear scroll al abrir modal
   useEffect(() => {
     if (isOpen) {
       if (isIOS) {
-        // iOS: viewport visible (el modal es absolute dentro del portal fijo)
         setViewportHeight(window.innerHeight);
       }
       
-      // Bloquear scroll para todas las plataformas
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
       
       return () => {
-        // Restaurar scroll
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
       };
     }
   }, [isOpen, isIOS]);
 
-  // Actualizar viewport height en resize (solo iOS)
   useEffect(() => {
     if (!isOpen || !isIOS) return;
     
@@ -58,9 +47,6 @@ const PlatformModal = memo(({
   const modalStyles = getModalStyles(isIOS);
   const backdropStyles = getBackdropStyles(isIOS);
 
-  // Estilos condicionales por plataforma
-  // NOTA: con el ScrollContainer el window no scrollea; el modal vive en
-  // #portal-root (fixed = viewport), así que el top visible siempre es 0.
   const backdropPositionStyles = isIOS ? {
     position: 'absolute',
     top: 0,
@@ -93,7 +79,6 @@ const PlatformModal = memo(({
 
   return (
     <Portal>
-      {/* Backdrop */}
       {showBackdrop && (
         <div
           className={`bg-black/60 transition-opacity duration-300 ${backdropClassName}`}
@@ -106,7 +91,6 @@ const PlatformModal = memo(({
         />
       )}
 
-      {/* Modal Container */}
       <div
         className={`flex items-center justify-center p-3 sm:p-4 pointer-events-none ${className}`}
         style={{ 

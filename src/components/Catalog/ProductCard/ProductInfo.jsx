@@ -10,11 +10,9 @@ const ProductInfo = ({ name, brand, isUsed = false, isDDR5, isDDR4, certType }) 
     ? `${stripLeadingBrand(name, brand)} - USADA`
     : stripLeadingBrand(name, brand);
   
-  // Mapeo de certificaciones a imágenes
   const getCertImage = () => {
     if (certType === '80_PLUS_GOLD') return '/images/fuentes/80_plusgold.webp';
     if (certType === '80_PLUS_BRONZE') return '/images/fuentes/80_plusbz.webp';
-    // Puedes agregar más certificaciones aquí en el futuro
     return null;
   };
   
@@ -22,7 +20,6 @@ const ProductInfo = ({ name, brand, isUsed = false, isDDR5, isDDR4, certType }) 
   
   return (
     <div className="space-y-1 text-left">
-      {/* 1. Marca + badge (DDR / certificación, el que corresponda) - Altura fija */}
       <div className="flex items-center justify-between mb-1 sm:mb-2 min-h-[44px]">
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] sm:text-xs font-bold text-blue-600 tracking-wider uppercase truncate">
@@ -30,9 +27,7 @@ const ProductInfo = ({ name, brand, isUsed = false, isDDR5, isDDR4, certType }) 
           </span>
         </div>
 
-        {/* Badge - Visible en mobile y desktop */}
         <div className="flex items-center gap-2">
-          {/* Logo DDR5 o DDR4 */}
           {isDDR5 && (
             <img
               src="/images/ram/ddr5_logo.webp"
@@ -50,7 +45,6 @@ const ProductInfo = ({ name, brand, isUsed = false, isDDR5, isDDR4, certType }) 
             />
           )}
 
-          {/* Certificación 80 Plus */}
           {certImage && (
             <img
               src={certImage}
@@ -62,7 +56,6 @@ const ProductInfo = ({ name, brand, isUsed = false, isDDR5, isDDR4, certType }) 
         </div>
       </div>
 
-      {/* 2. Título - Altura fija con line-clamp (block para que el clamp sea fiable) */}
       <div className="min-h-[52px] sm:min-h-[56px]">
         <h3 className="block text-left px-2 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl
                       font-black text-xs sm:text-xs text-white line-clamp-2 max-w-full break-words

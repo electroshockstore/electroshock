@@ -46,8 +46,6 @@ export const updateMetaTags = ({
     updateLinkTag('canonical', fullUrl);
   }
 
-  // Open Graph no tiene tipo "product": las fichas usan "website" y el
-  // marcado de producto vive en JSON-LD (Schema.org).
   updateMetaTag('og:type', type === 'product' ? 'website' : type);
 
   if (twitterCard) {
@@ -62,8 +60,6 @@ export const updateMetaTags = ({
 };
 
 const updateMetaTag = (name, content) => {
-  // Solo Open Graph usa `property`. Twitter y meta estándar usan `name`.
-  // Además eliminamos restos legacy `property="twitter:..."` para no duplicar.
   if (name.startsWith('twitter:')) {
     const legacy = document.querySelector(`meta[property="${name}"]`);
     if (legacy) legacy.remove();
@@ -227,9 +223,10 @@ export const generateProductKeywords = (product) => {
   return keywords.filter(Boolean).join(', ');
 };
 
-export const generateProductDescription = (product) => {
-  const baseDesc = product.description || `${product.name} - ${product.brand}`;
-  const price = `$${product.price.toLocaleString('es-AR')}`;
+export const generateProductDescription = (product = {}) => {
+  const baseDesc = product.description || [product.name, product.brand].filter(Boolean).join(' - ');
+  const priceValue = product.price == null ? null : Number(product.price);
+  const price = Number.isFinite(priceValue) ? `$${priceValue.toLocaleString('es-AR')}` : 'Consultar';
   const stock = product.stock > 0 ? 'Disponible' : 'Sin stock';
   
   return `${baseDesc}. Precio: ${price}. ${stock} en ElectroShock. Envíos a todo el país. Zona Sur,  Buenos Aires. y Florencio Varela.`;

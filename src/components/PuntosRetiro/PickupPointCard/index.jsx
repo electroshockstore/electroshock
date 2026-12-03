@@ -14,45 +14,35 @@ const waLink = (pointName) =>
 const PickupPointCard = memo(({ point }) => {
   return (
     <div className="h-full font-sans pickup-card-wrapper">
-      {/* Card principal con diseño premium */}
 <div className="pickup-card-premium group relative h-full flex flex-col overflow-hidden transition-all duration-[350ms] ease-emphasized">
 
-        {/* Background elements */}
         <CardBackground pointId={point.id} />
 
-        {/* Foto cinematográfica con título */}
         <div className="relative flex-shrink-0">
           <CardImage image={point.image} name={point.name} index={point.id} />
           <PointBadge pointId={point.id} />
           <LocationInfo name={point.name} address={point.address} index={point.id} />
         </div>
 
-        {/* Cuerpo */}
         <div className="relative flex-1 flex flex-col p-4 lg:p-5 gap-3 lg:gap-3.5">
 
-          {/* Security features - Expandible */}
           <SecurityFeatures security={point.security} />
 
-          {/* Horarios */}
           <ScheduleGrid
             days={point.days}
             schedule={point.schedule}
             weekendSchedule={point.weekendSchedule}
           />
 
-          {/* Spacer flexible */}
           <div className="flex-1 min-h-[12px]" />
 
-          {/* Separador punteado (solo desktop) */}
           <div
             aria-hidden="true"
             className="hidden border-t-2 border-dashed border-[#0e0e0e]/20 lg:block"
           />
 
-          {/* CTA principal */}
           <MapButton mapUrl={point.mapUrl} />
 
-          {/* CTA secundario: coordinar por WhatsApp */}
           <a
             href={waLink(point.name)}
             target="_blank"

@@ -9,8 +9,6 @@ const __dirname = path.dirname(__filename);
 const categoriesPath = path.join(__dirname, '../src/data/categories');
 const baseUrl = 'https://www.electroshock.com.ar';
 
-// Mapa display -> archivo. Debe cubrir las mismas categorías que src/data/index.js.
-// (placas_video.json usa guion bajo en disco, pero el slug de ruta usa guion.)
 const CATEGORY_FILES = {
   'Procesadores': 'procesadores.json',
   'Motherboards': 'motherboards.json',
@@ -28,10 +26,6 @@ const CATEGORY_FILES = {
   'Placas de Video': 'placas_video.json',
 };
 
-// Rutas estáticas canónicas. Se excluyen a propósito:
-// - /pc-builder (duplicada de /armatupc)
-// - /buscar (resultados efímeros, con noindex en runtime)
-// - /producto/:id (legacy, redirige a la URL SKU canónica)
 const STATIC_ROUTES = ['/', '/puntos-de-retiro', '/armatupc'];
 
 const escapeXml = (value) =>

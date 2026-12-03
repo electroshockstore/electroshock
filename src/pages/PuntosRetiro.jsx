@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useFilter } from '../context/FilterContext';
-// AppShell (layouts/AppShell.jsx) provee Header + Footer globales.
 import {
   HeroSection,
   ImportantRulesBentoGrid,
@@ -14,10 +13,8 @@ import { PICKUP_POINTS, IMPORTANT_RULES } from '../components/PuntosRetiro/const
 const PuntosRetiro = () => {
   const { setSelectedCategory } = useFilter();
 
-  // Scroll al inicio al montar la página
   useScrollToTop();
 
-  // Limpiar categoría seleccionada al entrar a Puntos de Retiro
   useEffect(() => {
     setSelectedCategory(null);
   }, [setSelectedCategory]);
@@ -25,7 +22,6 @@ const PuntosRetiro = () => {
   return (
     <div className="pr-light w-full bg-[#e4e4e4]">
       <main className="relative overflow-hidden">
-        {/* Grilla blueprint clara (solo desktop) */}
         <div
           className="pointer-events-none absolute inset-0 z-0 hidden grid-cols-4 lg:grid lg:mx-[72px]"
           aria-hidden="true"

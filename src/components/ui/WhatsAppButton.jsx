@@ -1,3 +1,4 @@
+import { openExternalUrl } from '../../utils/openExternalUrl';
 import { memo, useCallback, useState } from 'react';
 import { trackWhatsAppClick } from '../../utils/analytics';
 import PickupPointModal from './PickupPointModal';
@@ -28,7 +29,7 @@ const WhatsAppButton = ({ productName, product, className = '' }) => {
     message += `\nNecesitaria mas informacion. Podrian ayudarme?`;
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    openExternalUrl(whatsappUrl);
 
     setShowModal(false);
     setSelectedPoint(null);

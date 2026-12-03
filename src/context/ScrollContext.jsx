@@ -8,17 +8,6 @@ import {
 } from 'react';
 import { useLocation } from 'react-router-dom';
 
-/**
- * ScrollContainer: el scroll de la app vive en un único contenedor
- * (`[data-app-scroll]`) en lugar del window.
- *
- * Por qué: el scroll del window queda CONGELADO durante una View Transition,
- * así que resetearlo rompe el morph. El scrollTop de un contenedor anidado
- * SÍ aplica dentro del callback, y cada navegación parte de un estado
- * controlado sin heredar el scroll de la página anterior.
- */
-
-// Registro a nivel módulo (funciona también fuera de React)
 let appScroller = null;
 
 export const setAppScroller = (el) => {
@@ -40,7 +29,6 @@ export const getAppScrollTop = () => {
   return 0;
 };
 
-/** Scroll instantáneo al tope (evita el smooth global del html). */
 export const scrollAppToTop = () => {
   const el = getAppScroller();
   if (el) {
@@ -52,7 +40,6 @@ export const scrollAppToTop = () => {
   }
 };
 
-// Contador de locks (varios modales pueden convivir)
 let lockCount = 0;
 
 export const lockAppScroll = () => {
@@ -71,10 +58,6 @@ export const unlockAppScroll = () => {
 
 const ScrollContext = createContext(null);
 
-/**
- * Provee el scroll container. Renderiza el div scrolleable que envuelve
- * el contenido ruteado.
- */
 export const ScrollProvider = ({ children }) => {
   const scrollerRef = useRef(null);
 
@@ -104,10 +87,6 @@ export const ScrollProvider = ({ children }) => {
 
 export const useScroll = () => useContext(ScrollContext);
 
-/**
- * Hook rAF-throttled: true si el scroll del container supera el threshold.
- * Reemplazo de useScrollEffect (que leía window.scrollY).
- */
 export const useAppScrolled = (threshold = 20) => {
   const [scrolled, setScrolled] = useState(false);
 
@@ -136,11 +115,6 @@ export const useAppScrolled = (threshold = 20) => {
   return scrolled;
 };
 
-/**
- * Resetea el scroll del container en cada cambio de ruta.
- * (Para la navegación producto→detalle con morph, el callback de la
- * View Transition ya lo deja en 0, así que esto es no-op ahí.)
- */
 export const ScrollRestoration = () => {
   const location = useLocation();
   const first = useRef(true);
@@ -157,7 +131,6 @@ export const ScrollRestoration = () => {
   return null;
 };
 
-/** Bloquea el scroll del container mientras `active` (modales, sheets, lightbox). */
 export const useLockAppScroll = (active) => {
   useEffect(() => {
     if (!active) return;
@@ -166,7 +139,6 @@ export const useLockAppScroll = (active) => {
   }, [active]);
 };
 
-/** Suscribe un handler al scroll del container (con cleanup). */
 export const useAppScrollListener = (handler) => {
   const handlerRef = useRef(handler);
   handlerRef.current = handler;

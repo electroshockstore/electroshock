@@ -1,11 +1,9 @@
 import armaTuPcImage from '/images/arma_tu_pc.webp';
 
-// Extract key features from product specifications dynamically
 const extractKeyFeatures = (product) => {
   const features = [];
   const specs = product.specifications || product.specs || {};
   
-  // Graphics integrated
   if (specs.graficosIntegrados || specs['Gráficos Integrados']) {
     const hasGraphics = specs.graficosIntegrados !== 'No' && specs['Gráficos Integrados'] !== 'No';
     features.push({
@@ -24,7 +22,6 @@ const extractKeyFeatures = (product) => {
     });
   }
   
-  // Cooler included (only for CPUs) - Check if product is a CPU by category
   if (product.category === 'Procesadores' && specs.disipador) {
     const hasCooler = specs.disipador && specs.disipador !== 'No incluido' && specs.disipador !== 'No';
     features.push({
@@ -39,7 +36,6 @@ const extractKeyFeatures = (product) => {
     });
   }
   
-  // WiFi
   if (specs.wifi || specs['WiFi Integrado']) {
     const hasWifi = specs.wifi === 'Sí' || specs['WiFi Integrado'] === 'Sí';
     if (hasWifi) {
@@ -56,7 +52,6 @@ const extractKeyFeatures = (product) => {
     }
   }
   
-  // Bluetooth
   if (specs.bluetooth || specs['Bluetooth']) {
     const hasBluetooth = specs.bluetooth === 'Sí' || specs['Bluetooth'] === 'Sí';
     if (hasBluetooth) {
@@ -73,7 +68,6 @@ const extractKeyFeatures = (product) => {
     }
   }
   
-  // Cores/Threads
   if (specs.nucleos || specs['Núcleos']) {
     features.push({
       label: 'Procesamiento',
@@ -87,7 +81,6 @@ const extractKeyFeatures = (product) => {
     });
   }
   
-  // RAM Capacity
   if (specs.capacidad || specs['Capacidad']) {
     features.push({
       label: 'Capacidad',
@@ -101,7 +94,6 @@ const extractKeyFeatures = (product) => {
     });
   }
   
-  // Speed
   if (specs.velocidad || specs['Velocidad']) {
     features.push({
       label: 'Velocidad',
@@ -115,7 +107,6 @@ const extractKeyFeatures = (product) => {
     });
   }
   
-  // RAM RGB - Always show for RAM products
   if (specs.rgb !== undefined || specs['RGB'] !== undefined) {
     const hasRGB = specs.rgb === 'Sí' || specs['RGB'] === 'Sí';
     features.push({
@@ -134,7 +125,6 @@ const extractKeyFeatures = (product) => {
     });
   }
   
-  // RAM Heatsink/Dissipator - Only show for RAM products
   if (product.category === 'Memorias RAM' && (specs.disipador !== undefined || specs['Disipador'] !== undefined)) {
     const hasHeatsink = specs.disipador === 'Sí' || specs['Disipador'] === 'Sí';
     features.push({
@@ -220,7 +210,6 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
 
   return (
     <aside className="w-full lg:w-72 xl:w-80 bg-[#f6f6f6] lg:border-l border-[#9e9e9e] overflow-y-auto">
-      {/* Desktop Close Button */}
       <div className="hidden lg:block sticky top-0 bg-white/95 lg:bg-[#f6f6f6]/95 backdrop-blur-sm border-b border-gray-200 lg:border-[#9e9e9e] p-4 z-10">
         <button
           onClick={onBack}
@@ -233,7 +222,6 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
         </button>
       </div>
 
-      {/* Mobile Back Button */}
       <div className="lg:hidden sticky top-0 z-10 border-b-[3px] border-[#0e0e0e] bg-[#e4e4e4] p-4">
         <button
           onClick={onBack}
@@ -247,7 +235,6 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
       </div>
       
       <div className="p-4 md:p-6 lg:p-6 xl:p-8 space-y-4 md:space-y-6">
-        {/* Product Image */}
         <div className="flex aspect-square items-center justify-center border-[3px] border-[#0e0e0e] bg-white p-6 shadow-[6px_6px_0_0_#0e0e0e] md:p-8 lg:p-10">
           <img 
             src={selectedProduct.images?.[0] || selectedProduct.image} 
@@ -256,7 +243,6 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           />
         </div>
         
-        {/* Product Name & Brand */}
         <div>
           {selectedProduct.brand && (
             <div className="mb-3 inline-block border border-[#0e0e0e] bg-[#0e0e0e] px-4 py-2">
@@ -270,14 +256,12 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           </h2>
         </div>
         
-        {/* Price */}
         <div className="pcb-pixel text-3xl font-black text-[#0e0e0e] md:text-4xl lg:text-4xl">
           ${selectedProduct.price.toLocaleString('es-AR')}
         </div>
         
       
         
-        {/* Description */}
         {selectedProduct.description && (
           <div className="border-2 border-[#0e0e0e] bg-white p-5">
             <p className="text-sm leading-relaxed text-[#0e0e0e]/75">
@@ -286,7 +270,6 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           </div>
         )}
         
-        {/* Key Features - Pills Style */}
         {keyFeatures.length > 0 && (
           <div>
             <h3 className="pcb-mono text-xs font-black text-[#0e0e0e]/55 mb-4 uppercase tracking-[0.16em]">
@@ -300,7 +283,6 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           </div>
         )}
         
-        {/* Compatibility Info - brutalista, imposible de ignorar */}
         {compatibilityResult && compatibilityResult.reasons.length > 0 && (
           <div>
             <h3 className="pcb-mono text-xs font-black text-[#0e0e0e]/55 mb-3 uppercase tracking-[0.16em]">

@@ -61,16 +61,13 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
         }
       `}
     >
-      {/* Clip-path container for angled corners */}
       <div
         style={{
           clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))',
           position: 'relative',
         }}
       >
-        {/* Aspect ratio box */}
         <div className="relative" style={{ aspectRatio: '4/3' }}>
-          {/* Image */}
           <img
             src={categoryImage}
             alt={category}
@@ -84,7 +81,6 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
             decoding="async"
           />
 
-     {/* Overlay: Solo se muestra cuando está seleccionado */}
 {isSelected && (
   <div
     className="absolute inset-0 pointer-events-none transition-opacity duration-300 animate-in fade-in"
@@ -96,7 +92,6 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
 
        
 
-          {/* Corner accent top-right */}
           <div
             className="absolute top-0 right-0 pointer-events-none"
             style={{
@@ -109,7 +104,6 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
             }}
           />
 
-          {/* Selected badge */}
           {isSelected && (
             <div
               className={`
@@ -129,9 +123,7 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
             </div>
           )}
 
-          {/* Bottom content */}
           <div className="absolute inset-x-0 bottom-0 p-3 pointer-events-none">
-            {/* Category name */}
             <span
               className={`
                 block text-white font-black leading-none tracking-tight transition-all duration-300
@@ -147,7 +139,6 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
               {category}
             </span>
 
-            {/* Tap hint */}
             {!isSelected && (
               <div className="flex items-center gap-1 mt-1 opacity-70 group-hover:opacity-100 transition-opacity">
                 <Zap className="w-2.5 h-2.5 text-orange-400" fill="#f97316" />
@@ -161,7 +152,6 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
             )}
           </div>
 
-          {/* Selected glow border - solo un borde sutil */}
           {isSelected && (
             <div
               className="absolute inset-0 pointer-events-none"
@@ -173,7 +163,6 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
         </div>
       </div>
 
-      {/* Bottom label bar for selected */}
       {isSelected && (
         <div
           className="h-1"

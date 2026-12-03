@@ -1,0 +1,16 @@
+export const CATALOG_CATEGORIES = [
+  'Procesadores',
+  'Motherboards',
+  'Memorias RAM',
+  'Almacenamiento',
+  'Fuentes',
+  'Refrigeración',
+  'Teclados',
+  'Mouse',
+  'Auriculares',
+  'Joystick',
+  'Conectividad',
+  'Monitores',
+  'Portátiles',
+  'Placas de Video',
+];

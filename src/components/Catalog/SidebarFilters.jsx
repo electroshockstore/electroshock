@@ -7,7 +7,6 @@ import { getFilterLabel } from '../../utils/filterConfig';
 import { matchesSubFilters } from '../../utils/productFilter';
 import BottomSheet from '../ui/BottomSheet';
 
-// Imágenes por categoría (usadas en el sidebar desktop y como miniatura en mobile)
 const CATEGORY_IMAGES = {
   'Fuentes': '/images/category_filter/fuentes.webp',
   'Almacenamiento': '/images/category_filter/almacenamiento.webp',
@@ -31,7 +30,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
   const { products } = useProducts();
   const isDesktop = useIsDesktop();
 
-  // Hook personalizado que maneja toda la lógica de filtros
   const categoryFilters = useCategoryFilters(selectedCategory, products);
 
   const categoryImage = CATEGORY_IMAGES[selectedCategory] || null;
@@ -43,10 +41,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
   const hasActiveFilters = Object.values(filters).some((arr) => arr && arr.length > 0);
   const activeFiltersCount = Object.values(filters).reduce((acc, arr) => acc + (arr?.length || 0), 0);
 
-  // Disponibilidad dinámica (facetas): una opción se habilita si existe al
-  // menos 1 producto que combine las selecciones de los OTROS grupos + esa
-  // opción. Las opciones sin stock se muestran en gris/desactivadas, así el
-  // usuario ve qué combinaciones no existen y nunca cae en el EmptyState.
   const optionAvailability = useMemo(() => {
     const categoryProducts = products.filter((p) => p.category === selectedCategory);
     const activeEntries = Object.entries(filters).filter(([, values]) => values?.length > 0);
@@ -89,7 +83,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
     onFilterChange(filterType, newFilters);
   };
 
-  // Acordeón de filtros (compartido por mobile y desktop)
   const filterSections = (
     <div className="space-y-3">
       {Object.entries(categoryFilters).map(([filterType, options]) => {
@@ -168,7 +161,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
 
   return (
     <>
-      {/* Botón para abrir filtros - SOLO MOBILE */}
       <button
         onClick={() => setIsSheetOpen(true)}
         className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-gray-100 px-3 text-gray-600 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-200 hover:bg-gray-50 hover:text-gray-900 sm:h-12 sm:px-4 lg:hidden"
@@ -182,7 +174,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
         )}
       </button>
 
-      {/* Filtros mobile: bottom sheet en vivo (aplican al instante) */}
       {!isDesktop && (
         <BottomSheet
           isOpen={isSheetOpen}
@@ -192,7 +183,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
           contentClassName="overflow-hidden"
         >
           <div className="flex h-full min-h-0 flex-col">
-            {/* Header brutalista: miniatura + título + acciones */}
             <div className="flex flex-shrink-0 items-center gap-3 border-b-2 border-[#0e0e0e] px-5 pb-4">
               {categoryImage && (
                 <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center border-2 border-[#0e0e0e] bg-white p-1.5 shadow-[3px_3px_0_0_#0e0e0e]">
@@ -234,7 +224,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
               </div>
             </div>
 
-            {/* Cuerpo scrolleable: grupos con chips (sin acordeón ni checkboxes) */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">
               <div className="flex flex-col gap-6">
                 {Object.entries(categoryFilters).map(([filterType, options]) => {
@@ -289,7 +278,6 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
               </div>
             </div>
 
-            {/* Footer fijo: resumen + cerrar */}
             <div className="flex flex-shrink-0 items-center gap-3 border-t-2 border-[#0e0e0e] bg-[#f6f6f6] px-5 py-4">
               <span className="font-landing text-[10px] font-black uppercase tracking-[0.1em] text-[#0e0e0e]/55">
                 {activeFiltersCount > 0
@@ -307,17 +295,13 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
         </BottomSheet>
       )}
 
-      {/* Sidebar desktop - sin cambios */}
       <div className="hidden w-full lg:block lg:w-80">
         <div className="mt-6 h-full overflow-y-auto rounded-2xl border border-gray-200/50 bg-gradient-to-br from-white to-gray-50 p-5 shadow-2xl shadow-gray-300/50 backdrop-blur-sm">
-          {/* Imagen de categoría - SIN framer-motion, solo CSS */}
           {categoryImage && (
 <div className="animate-category-fade-in will-change-[opacity,transform] motion-reduce:animate-none" key={selectedCategory}>
               <div className="relative flex flex-col items-center">
-                {/* Sombra flotante debajo de la imagen */}
                 <div className="absolute bottom-12 left-1/2 h-10 w-48 -translate-x-1/2 rounded-full bg-gray-400/20 blur-2xl" />
 
-                {/* Contenedor de la imagen - tamaño máximo */}
                 <div className="relative -mt-5 flex h-84 w-full max-w-[280px] items-center justify-center">
                   <img
                     src={categoryImage}

@@ -1,24 +1,21 @@
-// Función para convertir texto a slug URL-friendly
 export const slugify = (text) => {
   return text
     .toString()
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, '-')           // Reemplazar espacios con -
-    .replace(/[^\w-]+/g, '')        // Remover caracteres no alfanuméricos
-    .replace(/--+/g, '-')           // Reemplazar múltiples - con uno solo
-    .replace(/^-+/, '')             // Remover - del inicio
-    .replace(/-+$/, '');            // Remover - del final
+    .replace(/\s+/g, '-')
+    .replace(/[^\w-]+/g, '')
+    .replace(/--+/g, '-')
+    .replace(/^-+/, '')
+    .replace(/-+$/, '');
 };
 
-// Función para generar SKU desde nombre de producto
 export const generateSKU = (productName, brand) => {
   const brandSlug = brand ? slugify(brand) : '';
   const nameSlug = slugify(productName);
   return brandSlug ? `${brandSlug}-${nameSlug}` : nameSlug;
 };
 
-// Función para obtener categoría desde slug
 export const getCategoryFromSlug = (slug) => {
   const categoryMap = {
     'todos': 'Todos',
@@ -40,7 +37,6 @@ export const getCategoryFromSlug = (slug) => {
   return categoryMap[slug] || null;
 };
 
-// Función para obtener slug desde categoría
 export const getSlugFromCategory = (category) => {
   const slugMap = {
     'Todos': 'todos',

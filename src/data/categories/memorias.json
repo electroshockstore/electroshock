@@ -835,7 +835,7 @@
       "category": "Memorias RAM",
       "price": 90000,
       "stock": 3,
-      "sku": "AiMERICAN-DDR4-16GB",
+      "sku": "AiMERICAN-DDR4-8GB",
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
         "/images/ram/AIMERICAN_DDR416.webp"
@@ -843,7 +843,7 @@
       "description": "Memoria RAM Aimerican DDR4 8GB 3200MHz UDIMM CL22 sin disipador, ideal para PC de escritorio y workstation",
       "specifications": {
         "Marca": "Aimerican",
-        "capacidadTotal": "16 GB",
+        "capacidadTotal": "8 GB",
         "modulos": "1",
         "tipoMemoriaRAM": "DDR4 SDRAM",
         "formato": "UDIMM (288-pin)",

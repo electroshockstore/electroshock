@@ -1,24 +1,3 @@
-/**
- * SectionTitle — jerarquía de títulos firma maximalista.
- *
- * Patrón: pill eyebrow + título gigante Bebas de dos líneas
- * (línea blanca/oscura + palabra en degradado azul→púrpura).
- * Mismo lenguaje que SectionHeader del home y el badge Electroshock.
- *
- * - `tone="dark"`: superficies claras (título grafito).
- * - `tone="light"`: superficies oscuras (título blanco).
- * Sin JS ni animaciones: solo texto y CSS (cero costo de rendimiento,
- * pinta inmediato y ayuda al LCP). Tamaños con clamp → mobile safe.
- *
- * @param {React.ReactNode} eyebrow - Contenido de la pill superior.
- * @param {string} titleTop - Primera línea del título.
- * @param {string} [titleAccent] - Segunda línea en degradado.
- * @param {React.ReactNode} [description] - Bajada pequeña.
- * @param {React.ReactNode} [action] - Acción a la derecha del eyebrow.
- * @param {'dark'|'light'} [tone]
- * @param {'h1'|'h2'} [as] - Nivel de heading (uno solo h1 por página).
- * @param {'md'|'lg'} [size]
- */
 const BEBAS = "'Bebas Neue','Arial Black',sans-serif";
 const ACCENT =
   'bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent';

@@ -17,7 +17,6 @@ import { IMPORTANT_RULES } from './constants';
 const ImportantRulesBentoGrid = ({ rules = [] }) => {
   const rulesData = rules.length > 0 ? rules : IMPORTANT_RULES;
 
-  // Variants para animación sin parpadeo
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -45,12 +44,10 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
 
   return (
     <div className="relative w-full bg-transparent p-2 sm:p-4 lg:p-6 lg:px-6 font-sans">
-      {/* Mismo pattern del hero superior (solo desktop) */}
       <div className="hero-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
       <div className="hero-scan pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
 
       <div className="relative w-full max-w-6xl lg:max-w-7xl mx-auto">
-        {/* Encabezado de sección (solo desktop): combina con el ritmo del hero */}
         <div className="mb-8 hidden items-center gap-3 lg:flex" aria-hidden="true">
           <span className="hero-square" />
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
@@ -62,9 +59,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
           </span>
         </div>
         
-        {/* ============================================
-            LAYOUT MOBILE
-            ============================================ */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -74,7 +68,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
           >
             <div className="grid grid-cols-2 gap-3">
             
-            {/* MOBILE CARD 1: SIN DEPÓSITOS */}
             <motion.div
               variants={cardVariants}
               className="bg-pink-50 bg-wash-pink rounded-2xl p-3 border-2 border-pink-200 flex flex-col justify-between relative overflow-hidden group"
@@ -99,7 +92,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               </div>
             </motion.div>
 
-            {/* MOBILE CARD 2: PAGO INMEDIATO */}
             <motion.div
               variants={cardVariants}
               className="bg-white bg-wash-mint rounded-2xl p-3 border-2 border-gray-200 shadow-lg flex flex-col justify-between relative overflow-hidden group"
@@ -132,7 +124,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500" />
             </motion.div>
 
-            {/* MOBILE CARD 3: IMAGEN - FIJA Y PRIMERA */}
             <motion.div
               variants={cardVariants}
               className="row-span-2 bg-white rounded-2xl border-2 border-pink-200 relative flex items-center justify-center overflow-hidden shadow-sm group"
@@ -144,7 +135,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               />
             </motion.div>
 
-            {/* MOBILE CARD 4: RECARGO 10% */}
             <motion.div
               variants={cardVariants}
               className="bg-gradient-to-br from-red-50 to-rose-100 bg-wash-pink rounded-2xl p-2.5 border-2 border-red-300 flex flex-col justify-center relative overflow-hidden group"
@@ -168,7 +158,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               </div>
             </motion.div>
 
-            {/* MOBILE CARD 5: NO ENVÍOS */}
             <motion.div
               variants={cardVariants}
               className="bg-gradient-to-br from-slate-50 to-gray-100 bg-wash-pink rounded-2xl p-3 border-2 border-slate-300 flex flex-col justify-center relative overflow-hidden group"
@@ -197,7 +186,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               <X className="absolute top-2 right-2 w-5 h-5 text-red-600 opacity-10" />
             </motion.div>
 
-            {/* MOBILE CARD 6: VENTA PARTICULAR */}
             <motion.div
               variants={cardVariants}
               className="col-span-2 bg-gray-900/95 rounded-2xl p-3 border border-white/10 relative overflow-hidden group"
@@ -236,9 +224,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             </div>
           </motion.div>
 
-        {/* ============================================
-            LAYOUT DESKTOP
-            ============================================ */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -257,7 +242,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             className="hidden lg:grid lg:grid-cols-3 gap-4 auto-rows-min"
           >
 
-          {/* --- CARD 2: IMAGEN CENTRAL - APARECE PRIMERO (ANCLA) --- */}
           <motion.div
             variants={{
               hidden: { opacity: 0, scale: 0.8 },
@@ -279,7 +263,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             />
           </motion.div>
 
-          {/* --- CARD 1: SEGURIDAD (Izquierda arriba) --- */}
           <motion.div
             variants={{
               hidden: { opacity: 0, x: -40, y: 20 },
@@ -318,7 +301,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-pink-600" />
           </motion.div>
 
-          {/* --- CARD 3: PAGO (Derecha arriba) --- */}
           <motion.div
             variants={{
               hidden: { opacity: 0, x: 40, y: 20 },
@@ -362,7 +344,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-emerald-500" />
           </motion.div>
 
-          {/* --- CARD 4: RECARGO (Izquierda abajo) --- */}
           <motion.div
             variants={{
               hidden: { opacity: 0, x: -40, y: -20 },
@@ -398,7 +379,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             </div>
           </motion.div>
 
-          {/* --- CARD 5: NO ENVÍOS (Derecha abajo) --- */}
           <motion.div
             variants={{
               hidden: { opacity: 0, x: 40, y: -20 },
@@ -443,7 +423,6 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-red-600" />
           </motion.div>
 
-        {/* --- CARD 6: VENTA PARTICULAR (Abajo completo) --- */}
 <motion.div
   variants={{
     hidden: { opacity: 0, y: 40 },

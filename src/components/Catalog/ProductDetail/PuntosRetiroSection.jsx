@@ -10,9 +10,7 @@ const PuntosRetiroSection = () => {
   return (
     <div>
       <div className="relative">
-        {/* Header Section — composición maximalista */}
         <div className="relative overflow-hidden text-center mb-4 sm:mb-6">
-          {/* Número fantasma */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-2 top-0 select-none font-black leading-none text-gray-900/[0.05] text-[clamp(4rem,12vw,8rem)]"
@@ -21,7 +19,6 @@ const PuntosRetiroSection = () => {
             02
           </span>
 
-          {/* Eyebrow con reglas */}
           <div className="relative flex items-center justify-center gap-3 mb-4 sm:mb-5">
             <span className="hidden h-px w-10 bg-gray-300 sm:block" />
             <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">
@@ -43,12 +40,10 @@ const PuntosRetiroSection = () => {
           </p>
         </div>
 
-        {/* Bento Grid */}
         <div className="mb-4 sm:mb-6">
           <ImportantRulesBentoGrid rules={IMPORTANT_RULES} />
         </div>
 
-        {/* CTA Button */}
         <div className="flex justify-center">
           <OffsetGlowCTA
             size="lg"

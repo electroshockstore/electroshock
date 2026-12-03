@@ -1,24 +1,38 @@
-import { useMemo } from 'react';
-import { products as allProducts } from '../data';
+import { useEffect, useState } from 'react';
 import { mayoristaConfig } from '../data/mayoristaConfig';
+import { fetchWithCache } from '../utils/api/fetchWithRetry';
 
-/**
- * Resuelve los productos de la sección Mayorista contra el catálogo y les
- * adjunta el descuento fijo por unidad que define la configuración.
- */
+const FEATURED_URL = '/data/featured-products.json';
+const FEATURED_TTL = 5 * 60 * 1000;
+
 export const useMayoristaProducts = () => {
-  const products = useMemo(
-    () =>
-      mayoristaConfig.products
-        .map(({ id, discountAmount }) => {
-          const product = allProducts.find((item) => item.id === id);
-          if (!product) return null;
+  const [products, setProducts] = useState([]);
 
-          return { ...product, fixedDiscount: discountAmount, discountPercentage: 0 };
-        })
-        .filter(Boolean),
-    [],
-  );
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchWithCache(FEATURED_URL, {}, { ttl: FEATURED_TTL })
+      .then((featured) => {
+        if (cancelled) return;
+
+        const byId = new Map(featured.map((product) => [product.id, product]));
+        const packProducts = mayoristaConfig.products
+          .map(({ id, discountAmount }) => {
+            const product = byId.get(id);
+            if (!product) return null;
+
+            return { ...product, fixedDiscount: discountAmount, discountPercentage: 0 };
+          })
+          .filter(Boolean);
+
+        setProducts(packProducts);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return { products, config: mayoristaConfig };
 };

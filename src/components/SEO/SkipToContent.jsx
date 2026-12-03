@@ -1,7 +1,3 @@
-/**
- * Componente de accesibilidad: Skip to main content
- * Mejora la navegación por teclado y accesibilidad
- */
 const SkipToContent = () => {
   return (
     <a

@@ -1,24 +1,14 @@
 import { NetworkError, TimeoutError } from '../errors/AppError';
 import { errorLogger } from '../errors/errorHandler';
 
-/**
- * Configuración por defecto
- */
 const DEFAULT_CONFIG = {
   retries: 3,
   timeout: 5000,
   retryDelay: 1000,
-  retryOn: [408, 429, 500, 502, 503, 504], // Status codes que permiten retry
-  shouldRetry: null // Función custom para determinar si hacer retry
+  retryOn: [408, 429, 500, 502, 503, 504],
+  shouldRetry: null
 };
 
-/**
- * Fetch con retry automático y timeout
- * @param {string} url - URL a consultar
- * @param {Object} options - Opciones de fetch
- * @param {Object} config - Configuración de retry
- * @returns {Promise<Response>}
- */
 export const fetchWithRetry = async (url, options = {}, config = {}) => {
   const finalConfig = { ...DEFAULT_CONFIG, ...config };
   const { retries, timeout, retryDelay, retryOn, shouldRetry } = finalConfig;
@@ -27,7 +17,6 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
   
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      // Crear AbortController para timeout
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
       
@@ -39,7 +28,6 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
         
         clearTimeout(timeoutId);
         
-        // Verificar si el status code permite retry
         if (!response.ok) {
           const shouldRetryRequest = shouldRetry 
             ? shouldRetry(response, attempt)
@@ -52,13 +40,14 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
               status: response.status
             });
             
-            await delay(retryDelay * (attempt + 1)); // Exponential backoff
+            await delay(retryDelay * (attempt + 1));
             continue;
           }
           
           throw new NetworkError(
             `HTTP ${response.status}: ${response.statusText}`,
-            { status: response.status, url }
+            { status: response.status, url },
+            false
           );
         }
         
@@ -67,7 +56,6 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
       } catch (fetchError) {
         clearTimeout(timeoutId);
         
-        // Timeout error
         if (fetchError.name === 'AbortError') {
           throw new TimeoutError(`Fetch to ${url}`, timeout);
         }
@@ -78,7 +66,6 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
     } catch (error) {
       lastError = error;
       
-      // Si es el último intento, lanzar el error
       if (attempt === retries) {
         errorLogger.log(error, {
           operation: 'fetchWithRetry',
@@ -88,8 +75,11 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
         throw error;
       }
       
-      // Si es un error de red, reintentar
-      if (error instanceof NetworkError || error instanceof TimeoutError) {
+      if (
+        error instanceof TimeoutError ||
+        error instanceof TypeError ||
+        (error instanceof NetworkError && error.retryable)
+      ) {
         errorLogger.warn(`Fetch attempt ${attempt + 1} failed, retrying...`, {
           url,
           error: error.message
@@ -99,7 +89,6 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
         continue;
       }
       
-      // Otros errores no son recuperables
       throw error;
     }
   }
@@ -107,16 +96,13 @@ export const fetchWithRetry = async (url, options = {}, config = {}) => {
   throw lastError;
 };
 
-/**
- * Fetch JSON con retry y validación
- */
 export const fetchJSON = async (url, options = {}, config = {}) => {
   try {
     const response = await fetchWithRetry(url, options, config);
     
     const contentType = response.headers.get('content-type');
     if (!contentType || !contentType.includes('application/json')) {
-      throw new NetworkError('La respuesta no es JSON válido');
+      throw new NetworkError('La respuesta no es JSON válido', null, false);
     }
     
     const data = await response.json();
@@ -124,52 +110,65 @@ export const fetchJSON = async (url, options = {}, config = {}) => {
     
   } catch (error) {
     if (error instanceof SyntaxError) {
-      throw new NetworkError('Error al parsear JSON', error);
+      throw new NetworkError('Error al parsear JSON', error, false);
     }
     throw error;
   }
 };
 
-/**
- * Delay helper
- */
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-/**
- * Fetch con cache (para datos estáticos)
- */
 const cache = new Map();
+const inFlight = new Map();
+const MAX_CACHE_ENTRIES = 50;
+const DEFAULT_CACHE_TTL = 5 * 60 * 1000;
+
+const buildCacheKey = (url, options = {}) => {
+  const method = (options.method || 'GET').toUpperCase();
+  const headers = options.headers ? JSON.stringify(options.headers) : '';
+  return `${method}:${url}:${headers}`;
+};
 
 export const fetchWithCache = async (url, options = {}, config = {}) => {
-  const cacheKey = `${url}-${JSON.stringify(options)}`;
-  
-  // Verificar cache
-  if (cache.has(cacheKey)) {
-    const cached = cache.get(cacheKey);
-    const age = Date.now() - cached.timestamp;
-    
-    // Cache válido por 5 minutos
-    if (age < 5 * 60 * 1000) {
+  const ttl = config.ttl ?? DEFAULT_CACHE_TTL;
+  const cacheKey = buildCacheKey(url, options);
+  const cached = cache.get(cacheKey);
+
+  if (cached) {
+    if (Date.now() - cached.timestamp < ttl) {
+      // Refresh recency so the eviction policy behaves like an LRU.
+      cache.delete(cacheKey);
+      cache.set(cacheKey, cached);
       errorLogger.info('Returning cached data', { url });
       return cached.data;
     }
+    cache.delete(cacheKey);
   }
-  
-  // Fetch nuevo
-  const data = await fetchJSON(url, options, config);
-  
-  // Guardar en cache
-  cache.set(cacheKey, {
-    data,
-    timestamp: Date.now()
-  });
-  
-  return data;
+
+  if (inFlight.has(cacheKey)) {
+    return inFlight.get(cacheKey);
+  }
+
+  const request = fetchJSON(url, options, config)
+    .then((data) => {
+      cache.set(cacheKey, { data, timestamp: Date.now() });
+
+      if (cache.size > MAX_CACHE_ENTRIES) {
+        const oldestKey = cache.keys().next().value;
+        cache.delete(oldestKey);
+      }
+
+      return data;
+    })
+    .finally(() => {
+      inFlight.delete(cacheKey);
+    });
+
+  inFlight.set(cacheKey, request);
+
+  return request;
 };
 
-/**
- * Limpiar cache
- */
 export const clearCache = () => {
   cache.clear();
 };

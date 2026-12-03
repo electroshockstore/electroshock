@@ -1,4 +1,3 @@
-// Performance tier classification for bottleneck detection
 export const performanceTiers = {
   cpu: {
     entry: {
@@ -46,12 +45,6 @@ export const performanceTiers = {
   }
 };
 
-/**
- * Get performance tier for a component
- * @param {Object} component - Product object
- * @param {string} category - 'cpu' or 'gpu'
- * @returns {Object} Tier information
- */
 export function getPerformanceTier(component, category) {
   if (!component || !category) return { tier: 'unknown', score: 0 };
   
@@ -71,12 +64,6 @@ export function getPerformanceTier(component, category) {
   return { tier: 'unknown', score: 0 };
 }
 
-/**
- * Detect bottleneck between CPU and GPU
- * @param {Object} cpu - CPU product
- * @param {Object} gpu - GPU product
- * @returns {Object} Bottleneck analysis
- */
 export function detectBottleneck(cpu, gpu) {
   if (!cpu || !gpu) {
     return { hasBottleneck: false, severity: 'none', message: '' };

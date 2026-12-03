@@ -1,6 +1,3 @@
-/**
- * Exportaciones del módulo FlashSale
- */
 export { default as HotSaleSection } from './HotSaleSection';
 export { default as HeroSection } from './HeroSection';
 export { default as TickerBanner } from './TickerBanner';

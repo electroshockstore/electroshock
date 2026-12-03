@@ -29,10 +29,8 @@ export const useLightbox = (images = []) => {
     setCurrentIndex(index);
   };
 
-  // Bloquear el scroll del container (el window está fijo globalmente)
   useLockAppScroll(isOpen);
 
-  // Bloquear scroll cuando lightbox está abierto
   useEffect(() => {
     if (!isOpen) return;
 
@@ -49,7 +47,6 @@ export const useLightbox = (images = []) => {
     };
   }, [isOpen, isIOS]);
 
-  // Actualizar viewport height en resize (solo iOS)
   useEffect(() => {
     if (!isOpen || !isIOS) return;
 
@@ -58,7 +55,6 @@ export const useLightbox = (images = []) => {
     return () => window.removeEventListener('resize', handleResize);
   }, [isOpen, isIOS]);
 
-  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
 

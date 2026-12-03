@@ -6,7 +6,6 @@ import { getAppScroller } from '../../context/ScrollContext';
 const ScrollButton = () => {
   const [showButton, setShowButton] = useState(false);
   const buttonRef = useRef(null);
-  // Usá una ref para trackear el estado sin re-registrar el listener
   const showButtonRef = useRef(false);
 
   useEffect(() => {
@@ -35,7 +34,7 @@ const ScrollButton = () => {
       }
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []); // Array vacío, se registra UNA SOLA VEZ
+  }, []);
 
   const scrollToTop = () => {
     const el = getAppScroller();
@@ -74,19 +73,15 @@ const ScrollButton = () => {
                      }`}
           aria-label="Ir al inicio"
         >
-          {/* Glow effect animado */}
           <div className="absolute inset-0 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-400 to-purple-500 opacity-0 group-hover:opacity-50 blur-xl transition-opacity duration-300" />
           
-          {/* Icono con animación de rebote al hover */}
           <ArrowUp 
             className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 relative z-10 group-hover:-translate-y-0.5 transition-transform duration-200" 
             strokeWidth={2.5} 
           />
           
-          {/* Ripple effect en el borde */}
           <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-blue-400/50 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
           
-          {/* Tooltip mejorado - Solo desktop */}
           <span className="hidden md:block absolute right-full mr-4 px-4 py-2.5
                            bg-gray-900/98 text-white text-sm font-bold
                            rounded-xl whitespace-nowrap

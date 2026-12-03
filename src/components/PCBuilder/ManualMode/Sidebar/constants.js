@@ -1,7 +1,3 @@
-/**
- * Constantes del Sidebar - Single Responsibility
- */
-
 export const CATEGORIES = [
   { key: 'Procesadores',   label: 'CPU',  sublabel: 'Procesador',     buildKey: 'cpu',         allowMultiple: false },
   { key: 'Motherboards',   label: 'MOBO', sublabel: 'Motherboard',    buildKey: 'motherboard', allowMultiple: false },

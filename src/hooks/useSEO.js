@@ -31,7 +31,6 @@ export const useSEO = ({
     const url = location.pathname;
     const baseUrl = SITE_URL;
     
-    // Títulos y descripciones más atractivos y sintetizados
     const defaultTitle = 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur, Buenos Aires';
     const defaultDescription = '🚀 Tu tienda de tecnología en Zona Sur, Buenos Aires. ✅ Componentes PC ⚡ Gaming 💻 Hardware 🎮 Periféricos. Catálogo actualizado, mejores precios y envíos rápidos.';
     const defaultKeywords = 'ElectroShock, componentes pc, hardware gaming, periféricos, tecnología, Zona Sur, Buenos Aires, placas video, procesadores, memorias ram, ssd, fuentes, refrigeración';
@@ -48,7 +47,6 @@ export const useSEO = ({
       twitterCard
     });
 
-    // Schema.org mejorado
     insertStructuredData(generateOrganizationSchema(), 'org-schema');
 
     if (product) {
@@ -69,15 +67,12 @@ export const useSEO = ({
       ];
       insertStructuredData(generateBreadcrumbSchema(breadcrumbs), 'breadcrumb-schema');
     } else {
-      // Limpiar schemas no necesarios
       ['product-schema', 'breadcrumb-schema'].forEach(id => {
         const element = document.getElementById(id);
         if (element) element.remove();
       });
     }
 
-    // Reset de scroll instantáneo en el container de la app
-    // (el window está fijo; el smooth global no aplica a scrollTop directo)
     const scroller = getAppScroller();
     if (scroller) {
       scroller.scrollTop = 0;
@@ -97,7 +92,7 @@ export const useProductSEO = (product, { robots } = {}) => {
     : '🚀 Catálogo completo ElectroShock. ✅ Componentes PC 🎮 Gaming 💻 Hardware 🖱️ Periféricos. Mejores precios y calidad garantizada.';
   
   const keywords = product 
-    ? `${generateProductKeywords(product)}, ElectroShock, Zona Sur,  Buenos Aires., ${product.brand.toLowerCase()}, ${product.category.toLowerCase()}`
+    ? [generateProductKeywords(product), 'ElectroShock', 'Zona Sur,  Buenos Aires.', product.brand?.toLowerCase(), product.category?.toLowerCase()].filter(Boolean).join(', ')
     : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
   
   const image = product?.images?.[0] || '/logotipo_tiny.webp';

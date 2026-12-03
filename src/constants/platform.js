@@ -1,32 +1,21 @@
-/**
- * Constantes de plataforma para estilos y configuración
- * Centraliza valores mágicos y configuraciones específicas de plataforma
- */
-
-// Z-Index hierarchy
 export const Z_INDEX = {
-  // Modales y overlays
-  MODAL_MAX: 2147483647,        // Max z-index para iOS Safari
-  MODAL_BACKDROP: 2147483646,   // Backdrop de modales
-  MODAL_STANDARD: 999999,       // Modales estándar
+  MODAL_MAX: 2147483647,
+  MODAL_BACKDROP: 2147483646,
+  MODAL_STANDARD: 999999,
   
-  // UI Elements
-  FLOATING_BUTTON: 99999,       // Botones flotantes
-  FLOATING_BACKDROP: 99998,     // Backdrop de botones flotantes
-  HEADER: 50,                   // Header sticky
-  DROPDOWN: 40,                 // Dropdowns
-  TOOLTIP: 30,                  // Tooltips
+  FLOATING_BUTTON: 99999,
+  FLOATING_BACKDROP: 99998,
+  HEADER: 50,
+  DROPDOWN: 40,
+  TOOLTIP: 30,
   
-  // Base
   BASE: 1
 };
 
-// Breakpoints (solo se usa MOBILE; el resto se eliminó por código muerto)
 export const BREAKPOINTS = {
   MOBILE: 768
 };
 
-// Detección de performance del dispositivo
 export const detectPerformance = () => {
   if (typeof window === 'undefined') {
     return {
@@ -46,28 +35,20 @@ export const detectPerformance = () => {
     memory: navigator.deviceMemory || 8
   };
 
-  // Factores de detección
   const factors = {
-    // 1. Memoria RAM (umbral real de gama baja: 2GB)
     lowMemory: result.memory <= 2,
     
-    // 2. Núcleos de CPU (2 o menos = gama baja)
     lowCores: result.cores <= 2,
     
-    // 3. Resolución de pantalla (más píxeles = más trabajo)
-    highResolution: window.innerWidth * window.innerHeight > 2073600, // > 1920x1080
+    highResolution: window.innerWidth * window.innerHeight > 2073600,
     
-    // 4. Device pixel ratio alto
     highDPR: window.devicePixelRatio > 2,
     
-    // 5. GPU integrada débil (heurística basada en UA)
     integratedGPU: /Intel|HD Graphics|UHD Graphics/i.test(navigator.userAgent)
   };
 
-  // Calcular score (0-5, donde 5 es peor)
   const score = Object.values(factors).filter(Boolean).length;
 
-  // Clasificar tier
   if (score >= 3) {
     result.tier = 'low';
     result.isLowEnd = true;
@@ -79,7 +60,6 @@ export const detectPerformance = () => {
     result.isLowEnd = false;
   }
 
-  // Logging solo en desarrollo (evita ruido en producción)
   if (import.meta.env.DEV) {
     console.log('[Performance Detection]', {
       tier: result.tier,
@@ -95,14 +75,12 @@ export const detectPerformance = () => {
   return result;
 };
 
-// Obtener estilos de modal según plataforma
 export const getModalStyles = (isIOS = false) => {
   return {
     zIndex: isIOS ? Z_INDEX.MODAL_MAX : Z_INDEX.MODAL_STANDARD
   };
 };
 
-// Obtener estilos de backdrop según plataforma
 export const getBackdropStyles = (isIOS = false) => {
   return {
     zIndex: isIOS ? Z_INDEX.MODAL_BACKDROP : Z_INDEX.MODAL_STANDARD - 1

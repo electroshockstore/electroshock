@@ -1,20 +1,15 @@
-import { ValidationError, DataError } from '../errors/AppError';
+import { ValidationError, DataError } from '../errors/AppError.js';
 
-/**
- * Validadores para productos
- */
-
-/**
- * Valida que un producto tenga la estructura correcta
- */
 export const validateProduct = (product) => {
   if (!product || typeof product !== 'object') {
     throw new ValidationError('El producto debe ser un objeto válido');
   }
 
-  // Campos requeridos
   const requiredFields = ['id', 'name', 'price', 'category'];
-  const missingFields = requiredFields.filter(field => !product[field]);
+  const missingFields = requiredFields.filter((field) => {
+    const value = product[field];
+    return value === undefined || value === null || value === '';
+  });
 
   if (missingFields.length > 0) {
     throw new ValidationError(
@@ -23,7 +18,6 @@ export const validateProduct = (product) => {
     );
   }
 
-  // Validar tipos
   if (typeof product.id !== 'number' && typeof product.id !== 'string') {
     throw new ValidationError('El ID del producto debe ser un número o string', 'id');
   }
@@ -40,7 +34,6 @@ export const validateProduct = (product) => {
     throw new ValidationError('La categoría debe ser un string no vacío', 'category');
   }
 
-  // Validar imágenes si existen
   if (product.images) {
     if (!Array.isArray(product.images) || product.images.length === 0) {
       throw new ValidationError('Las imágenes deben ser un array no vacío', 'images');
@@ -50,9 +43,6 @@ export const validateProduct = (product) => {
   return true;
 };
 
-/**
- * Valida un array de productos
- */
 export const validateProducts = (products) => {
   if (!Array.isArray(products)) {
     throw new DataError('Los productos deben ser un array');
@@ -82,9 +72,6 @@ export const validateProducts = (products) => {
   return true;
 };
 
-/**
- * Sanitiza un producto (limpia datos innecesarios o peligrosos)
- */
 export const sanitizeProduct = (product) => {
   return {
     id: product.id,
@@ -96,24 +83,17 @@ export const sanitizeProduct = (product) => {
     images: Array.isArray(product.images) ? product.images : [],
     stock: Number(product.stock) || 0,
     isUsed: Boolean(product.isUsed),
-    // Campos opcionales
     ...(product.ddrType && { ddrType: product.ddrType }),
     ...(product.certType && { certType: product.certType }),
     ...(product.description && { description: product.description?.trim() })
   };
 };
 
-/**
- * Valida y sanitiza un producto
- */
 export const validateAndSanitizeProduct = (product) => {
   validateProduct(product);
   return sanitizeProduct(product);
 };
 
-/**
- * Valida y sanitiza un array de productos
- */
 export const validateAndSanitizeProducts = (products) => {
   validateProducts(products);
   return products.map(sanitizeProduct);

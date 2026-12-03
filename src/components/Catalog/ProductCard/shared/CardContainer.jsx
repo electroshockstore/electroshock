@@ -26,10 +26,8 @@ const CardContainer = memo(({
                  transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full
                  active:scale-[0.98] sm:active:scale-100 ${className}`}
     >
-      {/* Top gradient accent line */}
       <div className="product-card-accent absolute top-0 left-0 right-0 h-[2px] z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
 
-      {/* Featured glow corners */}
       {isFeatured && (
         <>
           <div className="featured-glow-tl absolute top-0 left-0 w-16 h-16 pointer-events-none z-10" />

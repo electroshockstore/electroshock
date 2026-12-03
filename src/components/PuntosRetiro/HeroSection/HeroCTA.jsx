@@ -1,8 +1,5 @@
 import OffsetGlowCTA from '../../ui/OffsetGlowCTA';
 
-/**
- * CTA + stats del hero. Visible en mobile y desktop (lenguaje claro).
- */
 const HeroCTA = ({ onSeePoints }) => {
   return (
     <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-stretch">

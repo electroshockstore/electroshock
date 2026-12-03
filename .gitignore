@@ -39,6 +39,10 @@ Thumbs.db
 # Deploy worktree temporal
 .gh-pages-deploy/
 
+# Datos generados por predev/prebuild
+public/data/featured-products.json
+public/data/search-index.json
+
 # Screenshots y artefactos de verificación (no versionar)
 .playwright-mcp/
 /*.png

@@ -4,16 +4,8 @@ import { getAppScroller } from '../../../context/ScrollContext';
 
 const FIST_SRC = '/herologo.png';
 
-// Proporción real de la imagen (ancho / alto)
 const FIST_ASPECT = 581 / 387;
 
-/**
- * LandingCenterpiece — la imagen del puño/rayo como pieza persistente del
- * landing. Sigue el scroll (glide + spring) y se posiciona centrada en la
- * sección activa; en el hero se ve a tamaño completo y en el resto más chica.
- *
- * Detrás del contenido (z-0), sin capturar eventos.
- */
 const LandingCenterpiece = () => {
   const topMV = useMotionValue(0);
   const scaleMV = useMotionValue(1);
@@ -41,7 +33,6 @@ const LandingCenterpiece = () => {
       const vh = scroller.clientHeight;
       const viewCenter = vh / 2;
 
-      // Sección activa: la que tiene su centro más cerca del centro del viewport.
       let best = null;
       let bestDist = Infinity;
       sections.forEach((s, i) => {

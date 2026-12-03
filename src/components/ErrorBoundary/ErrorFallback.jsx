@@ -1,8 +1,5 @@
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 
-/**
- * UI de fallback cuando ocurre un error
- */
 const ErrorFallback = ({ error, errorInfo, resetError, errorCount }) => {
   const isDevelopment = import.meta.env.DEV;
   const hasRepeatedErrors = errorCount > 2;
@@ -14,7 +11,6 @@ const ErrorFallback = ({ error, errorInfo, resetError, errorCount }) => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
-        {/* Header */}
         <div className="bg-gradient-to-r from-red-500 to-orange-500 p-6 sm:p-8">
           <div className="flex items-center gap-4">
             <div className="flex-shrink-0 w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
@@ -31,9 +27,7 @@ const ErrorFallback = ({ error, errorInfo, resetError, errorCount }) => {
           </div>
         </div>
 
-        {/* Body */}
         <div className="p-6 sm:p-8">
-          {/* Mensaje principal */}
           <div className="mb-6">
             <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
               {hasRepeatedErrors ? (
@@ -50,7 +44,6 @@ const ErrorFallback = ({ error, errorInfo, resetError, errorCount }) => {
             </p>
           </div>
 
-          {/* Detalles del error (solo en desarrollo) */}
           {isDevelopment && error && (
             <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
               <h3 className="text-sm font-bold text-gray-900 mb-2">
@@ -75,7 +68,6 @@ const ErrorFallback = ({ error, errorInfo, resetError, errorCount }) => {
             </div>
           )}
 
-          {/* Acciones */}
           <div className="flex flex-col sm:flex-row gap-3">
             {!hasRepeatedErrors && (
               <button
@@ -96,7 +88,6 @@ const ErrorFallback = ({ error, errorInfo, resetError, errorCount }) => {
             </button>
           </div>
 
-          {/* Info adicional */}
           <div className="mt-6 pt-6 border-t border-gray-200">
             <p className="text-xs text-gray-500 text-center">
               Si el problema persiste, contacta con soporte técnico

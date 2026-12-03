@@ -7,11 +7,6 @@ const FEATURES = [
   { Icon: BadgeCheck, text: 'Confirmación instantánea' },
 ];
 
-/**
- * Feature pills desktop (lg+): celdas brutalistas claras con
- * chip negro + icono lima, mismo lenguaje que el landing.
- * Solo se muestran en desktop; en mobile este bloque se omite.
- */
 const HeroFeatures = () => {
   return (
     <div className="mt-6 hidden flex-wrap justify-start gap-2.5 lg:flex">

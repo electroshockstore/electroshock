@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 
-/** Badge flotante brutalista (borde + sombra dura) que se apoya sobre el render. */
 const FloatingBadge = ({ prefix, label, Icon, className }) => (
   <span
     className={`absolute z-20 inline-flex items-center gap-1.5 border-[3px] border-[#0e0e0e] px-2.5 py-1.5 text-white shadow-[4px_4px_0_0_#0e0e0e] transition-transform duration-300 group-hover:scale-105 ${className}`}

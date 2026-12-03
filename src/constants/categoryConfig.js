@@ -4,7 +4,6 @@ import {
   Monitor, Wifi, Laptop, Layers
 } from 'lucide-react';
 
-// CONFIGURACIÓN ESTÁTICA - Se crea una sola vez, nunca se re-crea
 export const CATEGORY_CONFIG = {
   'Todos': {
     icon: Grid3X3,
@@ -113,7 +112,6 @@ export const CATEGORY_CONFIG = {
   }
 };
 
-// Fallback config
 const DEFAULT_CONFIG = {
   icon: Grid3X3,
   color: 'text-gray-500',
@@ -122,7 +120,6 @@ const DEFAULT_CONFIG = {
   image: '/images/category_filter/thumbs/builder.webp'
 };
 
-// Funciones helper ultra-rápidas (lookup directo, sin iteraciones)
 export const getCategoryConfig = (category) => CATEGORY_CONFIG[category] || DEFAULT_CONFIG;
 export const getCategoryIcon = (category) => getCategoryConfig(category).icon;
 export const getCategoryColor = (category, isSelected) => 

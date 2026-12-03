@@ -1,18 +1,5 @@
 import { motion } from 'framer-motion';
 
-/**
- * BentoGrid - Layout reutilizable para grids tipo bento
- * 
- * @param {Object} props
- * @param {Array} props.items - Array de items a renderizar
- * @param {Function} props.renderItem - Función que renderiza cada item (item, index) => JSX
- * @param {Object} props.mobileLayout - Configuración del layout móvil
- * @param {string} props.mobileLayout.cols - Columnas del grid (ej: '2fr 1fr' o 'repeat(2, 1fr)')
- * @param {Array} props.mobileLayout.areas - Array de objetos con gridColumn, gridRow para cada item
- * @param {string} props.mobileLayout.gap - Gap entre items (default: 'gap-3')
- * @param {Object} props.desktopLayout - Configuración del layout desktop (opcional)
- * @param {boolean} props.animate - Habilitar animaciones (default: true)
- */
 const BentoGrid = ({
   items = [],
   renderItem,

@@ -3,10 +3,6 @@ import PropTypes from 'prop-types';
 
 const DIGIT_FONT = "'Orbitron', 'Chakra Petch', ui-sans-serif, system-ui, sans-serif";
 
-/**
- * TimerDigit — dígito del contador del Flash Sale (mobile).
- * Tile negro con glow lima (mismo lenguaje que el contador del landing).
- */
 const TimerDigit = ({ value, label }) => {
   const fmt = String(value).padStart(2, '0');
   const [display, setDisplay] = useState(fmt);

@@ -1,10 +1,6 @@
 import { useMemo } from 'react';
 import { products as allProducts } from '../data';
 
-/**
- * Hook simple y performante para acceder a productos
- * Sin estado innecesario, sin re-renders, solo datos estáticos
- */
 export const useProducts = () => {
   return useMemo(() => ({
     products: allProducts,

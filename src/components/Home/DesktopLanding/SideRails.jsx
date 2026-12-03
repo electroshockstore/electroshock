@@ -9,7 +9,6 @@ import {
   Wrench,
 } from 'lucide-react';
 
-
 const RAIL = [
   { label: 'Catálogo', icon: Grid3X3, category: 'Procesadores' },
   { label: 'Armá tu PC', icon: Wrench, builder: true },
@@ -20,12 +19,6 @@ const RAIL = [
 const cellBase =
   'flex h-[64px] w-[64px] shrink-0 items-center justify-center bg-[#f6f6f6] text-[#0e0e0e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519]';
 
-/**
- * SideRails — barras laterales fijas del landing.
- *
- * Conserva el CTA de catálogo a la izquierda y los cuatro
- * CTA de navegación a la derecha, sin el botón de volver arriba.
- */
 const SideRails = ({
   onCategoryClick,
   onBuilder,
@@ -35,7 +28,6 @@ const SideRails = ({
 
   return (
     <>
-      {/* Barra lateral izquierda: Catálogo */}
       <aside
         className="absolute inset-y-0 left-0 z-20 w-[72px] border-r border-[#9e9e9e]"
         aria-label="Barra lateral izquierda"
@@ -56,7 +48,6 @@ const SideRails = ({
         </div>
       </aside>
 
-      {/* Barra lateral derecha: navegación */}
       <aside
         className="absolute inset-y-0 right-0 z-20 w-[72px] border-l border-[#9e9e9e]"
         aria-label="Barra lateral derecha"
@@ -105,4 +96,3 @@ SideRails.propTypes = {
 };
 
 export default SideRails;
-

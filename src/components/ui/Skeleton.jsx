@@ -1,14 +1,7 @@
-/**
- * Skeletons de carga (Fase 2): placeholders con la forma del contenido real
- * para las esperas async genuinas (chunks lazy por ruta, price-history).
- * Solo `animate-pulse` (opacidad, GPU) + dimensiones fijas anti-CLS.
- */
-
 const Block = ({ className = '' }) => (
   <div aria-hidden="true" className={`animate-pulse bg-gray-200 ${className}`} />
 );
 
-/** Card de grilla (misma geometría aproximada que ProductCard). */
 export const ProductCardSkeleton = () => (
   <div className="flex h-full flex-col overflow-hidden rounded-xl bg-white sm:rounded-2xl">
     <div className="aspect-square bg-gray-100 p-6">
@@ -24,7 +17,6 @@ export const ProductCardSkeleton = () => (
   </div>
 );
 
-/** Fila de lista (misma geometría que la vista lista). */
 export const ProductRowSkeleton = () => (
   <div className="flex items-center gap-3 rounded-lg bg-white p-3 sm:gap-4 sm:p-4">
     <Block className="h-16 w-16 flex-shrink-0 rounded-md sm:h-20 sm:w-20" />
@@ -36,7 +28,6 @@ export const ProductRowSkeleton = () => (
   </div>
 );
 
-/** Grilla del catálogo: toolbar + 6 cards. */
 export const CatalogSkeleton = () => (
   <div className="flex min-h-[60vh] flex-col gap-6 px-2 pb-8 pt-4 sm:px-6 sm:pt-6">
     <div className="flex items-center justify-end gap-2 sm:gap-3">
@@ -51,7 +42,6 @@ export const CatalogSkeleton = () => (
   </div>
 );
 
-/** Detalle de producto: header + imagen + info + specs. */
 export const ProductDetailSkeleton = () => (
   <div className="mx-auto w-full max-w-7xl px-0 sm:px-4">
     <div className="rounded-none border border-gray-200 bg-gray-50 shadow-lg sm:rounded-xl lg:rounded-3xl">
@@ -81,7 +71,6 @@ export const ProductDetailSkeleton = () => (
   </div>
 );
 
-/** Home: hero + bento de categorías (geometría del Home real, sin product cards). */
 export const HomeSkeleton = () => (
   <div className="flex w-full flex-1 flex-col gap-4 px-3 pt-4 sm:px-4">
     <Block className="h-56 w-full rounded-3xl sm:h-80" />
@@ -102,7 +91,6 @@ export const HomeSkeleton = () => (
   </div>
 );
 
-/** Gráfico de historial de precios (espera fetchJSON). */
 export const ChartSkeleton = () => (
   <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
     <div className="space-y-3 p-4">

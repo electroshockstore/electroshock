@@ -2,7 +2,6 @@ import sharp from 'sharp';
 import fs from 'fs/promises';
 import path from 'path';
 
-// Imágenes WebP pesadas que necesitan re-compresión
 const heavyWebpImages = [
   'public/images/category_grid/refrigeracion_grid_tiny.webp',
   'public/images/icons/motherboard_icon_tiny.webp',
@@ -25,7 +24,6 @@ let stats = {
   errors: 0
 };
 
-// Función para re-comprimir WebP pesados
 async function recompressWebP(imagePath) {
   try {
     await fs.access(imagePath);
@@ -33,7 +31,6 @@ async function recompressWebP(imagePath) {
     const originalSize = (await fs.stat(imagePath)).size;
     stats.webpOriginalSize += originalSize;
     
-    // Re-comprimir con calidad 75
     await sharp(imagePath)
       .webp({ quality: 75, effort: 6 })
       .toFile(imagePath + '.tmp');
@@ -55,16 +52,14 @@ async function recompressWebP(imagePath) {
   }
 }
 
-// Función para convertir PNG/JPG a WebP
 async function convertToWebP(imagePath) {
   const webpPath = imagePath.replace(/\.(png|jpg|jpeg)$/i, '.webp');
   
   try {
-    // Si ya existe el WebP, skip
     try {
       await fs.access(webpPath);
       return false;
-    } catch { /* el WebP no existe: hay que generarlo */ }
+    } catch { }
     
     const originalSize = (await fs.stat(imagePath)).size;
     stats.pngJpgOriginalSize += originalSize;
@@ -89,7 +84,6 @@ async function convertToWebP(imagePath) {
   }
 }
 
-// Función recursiva para buscar PNG/JPG
 async function findAndConvertImages(dir) {
   try {
     const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -108,22 +102,18 @@ async function findAndConvertImages(dir) {
   }
 }
 
-// Función principal
 async function optimizeAll() {
   console.log('🚀 OPTIMIZACIÓN COMPLETA DE IMÁGENES\n');
   console.log('='.repeat(60));
   
-  // Paso 1: Re-comprimir WebP pesados
   console.log('\n📦 PASO 1: Re-comprimiendo WebP pesados (calidad 75%)...\n');
   for (const img of heavyWebpImages) {
     await recompressWebP(img);
   }
   
-  // Paso 2: Convertir PNG/JPG a WebP
   console.log('\n📦 PASO 2: Convirtiendo PNG/JPG a WebP (calidad 80%)...\n');
   await findAndConvertImages('./public/images');
   
-  // Resumen final
   console.log('\n' + '='.repeat(60));
   console.log('✓ OPTIMIZACIÓN COMPLETADA');
   console.log('='.repeat(60));
@@ -169,7 +159,6 @@ async function optimizeAll() {
   console.log('3. Mide el rendimiento con Lighthouse');
 }
 
-// Ejecutar
 optimizeAll().catch(error => {
   console.error('\n❌ Error fatal:', error);
   process.exit(1);

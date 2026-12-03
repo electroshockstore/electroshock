@@ -1,13 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { shouldReduceAnimations } from '../../utils/deviceDetection';
 
-/**
- * Componente de imagen optimizado para mobile
- * - Lazy loading nativo
- * - Blur placeholder
- * - Responsive con srcset (opcional)
- * - Optimizado para performance
- */
 const OptimizedImage = ({
   src,
   alt,
@@ -36,7 +29,7 @@ const OptimizedImage = ({
         });
       },
       {
-        rootMargin: '50px', // Cargar 50px antes de que sea visible
+        rootMargin: '50px',
       }
     );
 
@@ -56,12 +49,10 @@ const OptimizedImage = ({
       className={`relative overflow-hidden ${className}`}
       style={{ width, height }}
     >
-      {/* Placeholder blur - Solo si no reduce animaciones */}
       {!isLoaded && !reduceAnimations && (
         <div className="absolute inset-0 bg-gray-200 animate-pulse" />
       )}
       
-      {/* Imagen real (width/height en el <img> para reservar layout y evitar CLS) */}
       {isInView && (
         <img
           src={src}

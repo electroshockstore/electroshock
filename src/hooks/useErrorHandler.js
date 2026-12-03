@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
+import { isChunkLoadError } from '../utils/lazyWithRetry';
 
 export const useErrorHandler = () => {
   const [networkError, setNetworkError] = useState(null);
   const [resourceError, setResourceError] = useState(null);
 
-  // Auto-clear errors after 8 seconds
   useEffect(() => {
     if (networkError) {
       const timer = setTimeout(() => {
@@ -24,7 +24,6 @@ export const useErrorHandler = () => {
   }, [resourceError]);
 
   useEffect(() => {
-    // Solo manejar errores de conexión críticos
     const handleOnline = () => {
       setNetworkError(null);
     };
@@ -37,11 +36,9 @@ export const useErrorHandler = () => {
       });
     };
 
-    // Solo manejar errores de recursos críticos (CSS/JS propios)
     const handleResourceError = (event) => {
       const target = event.target || event.srcElement;
       
-      // Solo mostrar errores de recursos críticos propios
       if (target.tagName === 'LINK' && target.rel === 'stylesheet' && 
           target.href && (target.href.includes(window.location.hostname) || target.href.startsWith('/'))) {
         setResourceError({
@@ -58,19 +55,28 @@ export const useErrorHandler = () => {
           action: 'Recarga la página para intentar nuevamente'
         });
       }
-      // Ignorar todos los demás errores (imágenes, servicios externos, etc.)
     };
 
-    // Event listeners solo para errores críticos
+    const handleUnhandledRejection = (event) => {
+      if (isChunkLoadError(event.reason)) {
+        setResourceError({
+          type: 'chunk',
+          message: 'Se actualizó la aplicación',
+          action: 'Recarga la página para continuar'
+        });
+      }
+    };
+
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
     window.addEventListener('error', handleResourceError, true);
+    window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
-    // Cleanup
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('error', handleResourceError, true);
+      window.removeEventListener('unhandledrejection', handleUnhandledRejection);
     };
   }, []);
 

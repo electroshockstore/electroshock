@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-// AppShell (layouts/AppShell.jsx) provee el Header global.
 
 import CategorySidebar from './CategorySidebar';
 import ProductGrid from './ProductGrid';
@@ -7,16 +6,15 @@ import ProductPreviewPanel from './ProductPreviewPanel';
 import { usePCBuilder } from '../../../context/PCBuilderContext';
 import { products } from '../../../data';
 import { getCompatibleProducts } from '../../../utils/compatibilityEngine';
+import { PC_BUILDER_CATEGORIES, buildKeyForCategory } from '../../../constants/pcBuilderSlots';
 
 const ManualMode = () => {
   const { pcBuild, selectComponent } = usePCBuilder();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   
-  // Ref para el contenedor con scroll en mobile
   const mobileScrollContainerRef = useRef(null);
 
-  // Scroll al inicio cuando se selecciona un producto en mobile
   useEffect(() => {
     if (selectedProduct && mobileScrollContainerRef.current) {
       mobileScrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
@@ -47,16 +45,7 @@ const ManualMode = () => {
   };
 
   const getSelectedProductId = (category) => {
-    const categoryMap = {
-      'Procesadores': 'cpu',
-      'Motherboards': 'motherboard',
-      'Memorias RAM': 'ram',
-      'Fuentes': 'psu',
-      'Refrigeración': 'cooling',
-      'Almacenamiento': 'storage'
-    };
-    
-    const buildKey = categoryMap[category];
+    const buildKey = buildKeyForCategory(category);
     if (!buildKey) return null;
     
     const value = pcBuild[buildKey];
@@ -84,11 +73,10 @@ const ManualMode = () => {
             onProductClick={handleProductClick}
             onAddProduct={handleAddProduct}
             onSkipCategory={() => {
-              const categories = ['Procesadores', 'Motherboards', 'Memorias RAM', 'Placas de Video', 'Refrigeración', 'Almacenamiento', 'Fuentes', 'Monitores'];
-              const currentIndex = categories.indexOf(selectedCategory);
+              const currentIndex = PC_BUILDER_CATEGORIES.indexOf(selectedCategory);
               
-              if (currentIndex !== -1 && currentIndex < categories.length - 1) {
-                setSelectedCategory(categories[currentIndex + 1]);
+              if (currentIndex !== -1 && currentIndex < PC_BUILDER_CATEGORIES.length - 1) {
+                setSelectedCategory(PC_BUILDER_CATEGORIES[currentIndex + 1]);
                 setSelectedProduct(null);
               }
             }}
@@ -108,18 +96,14 @@ const ManualMode = () => {
         )}
       </main>
 
-      {/* Mobile Layout: Sidebar OR Product Grid (full screen) */}
       <main className="flex lg:hidden flex-1 w-full overflow-hidden">
         {!selectedCategory ? (
-          /* Show Sidebar when no category selected */
           <CategorySidebar 
             selectedCategory={selectedCategory}
             onCategoryChange={handleCategoryChange}
           />
         ) : (
-          /* Show Product Grid full screen when category selected */
           <div className="flex-1 flex flex-col overflow-hidden">
-            {/* Header con botón volver */}
             <div className="flex-shrink-0 border-b-[3px] border-[#0e0e0e] bg-[#e4e4e4] p-4">
               <div className="flex items-center gap-3 mb-3">
                 <button
@@ -135,7 +119,7 @@ const ManualMode = () => {
                 </button>
                 <div>
                   <p className="font-landing text-[10px] font-black text-[#0e0e0e]/55 uppercase tracking-[0.14em]">
-                    Paso {['Procesadores', 'Motherboards', 'Memorias RAM', 'Placas de Video', 'Refrigeración', 'Almacenamiento', 'Fuentes', 'Monitores'].indexOf(selectedCategory) + 1} de 8
+                    Paso {PC_BUILDER_CATEGORIES.indexOf(selectedCategory) + 1} de {PC_BUILDER_CATEGORIES.length}
                   </p>
                   <h2 className="text-lg font-black uppercase tracking-tight text-[#0e0e0e]">{selectedCategory}</h2>
                 </div>
@@ -157,7 +141,6 @@ const ManualMode = () => {
               </div>
             </div>
 
-            {/* Product Grid or Preview */}
             {!selectedProduct ? (
               <div className="flex-1 overflow-y-auto p-4" ref={mobileScrollContainerRef}>
                 <ProductGrid
@@ -167,11 +150,10 @@ const ManualMode = () => {
                   onProductClick={handleProductClick}
                   onAddProduct={handleAddProduct}
                   onSkipCategory={() => {
-                    const categories = ['Procesadores', 'Motherboards', 'Memorias RAM', 'Placas de Video', 'Refrigeración', 'Almacenamiento', 'Fuentes', 'Monitores'];
-                    const currentIndex = categories.indexOf(selectedCategory);
+                    const currentIndex = PC_BUILDER_CATEGORIES.indexOf(selectedCategory);
                     
-                    if (currentIndex !== -1 && currentIndex < categories.length - 1) {
-                      setSelectedCategory(categories[currentIndex + 1]);
+                    if (currentIndex !== -1 && currentIndex < PC_BUILDER_CATEGORIES.length - 1) {
+                      setSelectedCategory(PC_BUILDER_CATEGORIES[currentIndex + 1]);
                       setSelectedProduct(null);
                     } else {
                       setSelectedCategory(null);

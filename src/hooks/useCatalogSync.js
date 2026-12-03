@@ -6,13 +6,11 @@ export const useCatalogSync = (categorySlug, selectedCategory, setSelectedCatego
     if (categorySlug) {
       const category = getCategoryFromSlug(categorySlug);
       if (category && category !== selectedCategory) {
-        // Limpiar filtros y cambiar categoría de forma síncrona e inmediata
         clearSubFilters();
         setSelectedCategory(category);
       }
     }
   }, [categorySlug, selectedCategory, setSelectedCategory, clearSubFilters]);
 
-  // Siempre retornar false - no hay transición
   return false;
 };

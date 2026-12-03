@@ -3,11 +3,6 @@ import { fetchWithCache } from '../utils/api/fetchWithRetry';
 import { handleError } from '../utils/errors/errorHandler';
 import { DataError } from '../utils/errors/AppError';
 
-/**
- * Hook para obtener el histórico de precios de un producto
- * @param {number|string} productId - ID del producto
- * @returns {Object} { history, loading, error }
- */
 export function usePriceHistory(productId) {
   const [history, setHistory] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -26,7 +21,6 @@ export function usePriceHistory(productId) {
         setLoading(true);
         setError(null);
 
-        // Fetch con retry, timeout y caché (el JSON es estático y se pide 2x)
         const data = await fetchWithCache('/data/price-history.json', {}, {
           retries: 2,
           timeout: 8000
@@ -40,12 +34,10 @@ export function usePriceHistory(productId) {
 
         if (isMounted) {
           if (productHistory && productHistory.h && Array.isArray(productHistory.h)) {
-            // Validar estructura de datos
             if (!productHistory.name) {
               throw new DataError('Falta el nombre del producto en el histórico');
             }
 
-            // Transformar datos para el gráfico
             const formattedHistory = productHistory.h.map(([timestamp, price]) => {
               if (!timestamp || typeof price !== 'number') {
                 throw new DataError('Datos de histórico inválidos');
@@ -68,7 +60,6 @@ export function usePriceHistory(productId) {
               : formattedHistory[0]?.price;
             const oldestPrice = formattedHistory[0]?.price;
             
-            // Calcular cambio respecto al precio anterior (no el más antiguo)
             const priceChange = formattedHistory.length > 1 
               ? currentPrice - previousPrice
               : 0;
@@ -111,10 +102,6 @@ export function usePriceHistory(productId) {
   return { history, loading, error };
 }
 
-/**
- * Hook para obtener el histórico completo (todos los productos)
- * @returns {Object} { allHistory, loading, error }
- */
 export function useAllPriceHistory() {
   const [allHistory, setAllHistory] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -128,7 +115,6 @@ export function useAllPriceHistory() {
         setLoading(true);
         setError(null);
 
-        // Fetch con retry, timeout y caché
         const data = await fetchWithCache('/data/price-history.json', {}, {
           retries: 2,
           timeout: 8000
@@ -162,4 +148,3 @@ export function useAllPriceHistory() {
 
   return { allHistory, loading, error };
 }
-

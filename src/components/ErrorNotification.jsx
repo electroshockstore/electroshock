@@ -36,12 +36,10 @@ const ErrorNotification = ({ error, onClose, onReload }) => {
     <div className="fixed top-4 left-4 right-4 z-[100] mx-auto max-w-md animate-in fade-in slide-in-from-top-2 duration-300">
       <div className={`bg-gradient-to-r ${getErrorColor()} text-white rounded-2xl shadow-2xl p-4 border border-white/20`}>
         <div className="flex items-start gap-3">
-          {/* Icono */}
           <div className="flex-shrink-0 mt-0.5">
             {getErrorIcon()}
           </div>
 
-          {/* Contenido */}
           <div className="flex-1 min-w-0">
             <h4 className="font-bold text-sm mb-1">
               {error.message}
@@ -50,7 +48,6 @@ const ErrorNotification = ({ error, onClose, onReload }) => {
               {error.action}
             </p>
 
-            {/* Botones de acción */}
             <div className="flex gap-2">
               <button
                 onClick={onReload}
@@ -69,7 +66,6 @@ const ErrorNotification = ({ error, onClose, onReload }) => {
             </div>
           </div>
 
-          {/* Botón cerrar */}
           <button
             onClick={onClose}
             className="flex-shrink-0 p-1 hover:bg-white/20 rounded-lg transition-colors duration-200"

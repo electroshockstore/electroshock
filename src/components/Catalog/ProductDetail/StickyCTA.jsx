@@ -1,31 +1,17 @@
-/**
- * StickyCTA (Fase 3.1) — barra de conversión persistente en mobile.
- *
- * Aparece cuando los CTAs de la ficha (`.pic-ctas`) salen del viewport,
- * mostrando precio + WhatsApp + compartir para no perder la acción principal
- * al scrollear.
- *
- * Reglas respetadas:
- * - Safe-area inferior (notch / home indicator): `env(safe-area-inset-bottom)`.
- * - No tapa flotantes: al mostrarse agrega `has-sticky-cta` al <html> y el CSS
- *   reubica el botón de chat (abajo-izq) y el "volver arriba" (abajo-der) por
- *   encima de la barra (solo <1024px).
- * - Movimiento: solo `transform`/`opacity`, 300ms, sin `translate` en low-end.
- */
 import { useEffect, useRef, useState } from 'react';
 import { Share2 } from 'lucide-react';
 import CTAPill from '../../ui/CTAPill';
 import WhatsAppIcon from '../../ui/WhatsAppIcon';
-import { formatPriceNumber } from '../../../utils/priceFormatter';
+import { formatPriceNumber } from '../../../utils/formatPrice';
 import { trackWhatsAppClick, trackShareProduct } from '../../../utils/analytics';
 
-const WHATSAPP_PHONE = '5491125718382';
+import { openExternalUrl } from '../../../utils/openExternalUrl';
+import { WHATSAPP_PHONE } from '../../../constants/contact';
 
 const StickyCTA = ({ product, productName, price, triggerRef }) => {
   const [visible, setVisible] = useState(false);
   const barRef = useRef(null);
 
-  // Mostrar cuando el bloque de CTAs de la ficha ya scrolleó fuera (arriba).
   useEffect(() => {
     const el = triggerRef?.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -41,7 +27,6 @@ const StickyCTA = ({ product, productName, price, triggerRef }) => {
     return () => observer.disconnect();
   }, [triggerRef]);
 
-  // Al mostrarse, avisar al CSS para reubicar los botones flotantes.
   useEffect(() => {
     const root = document.documentElement;
     if (visible) root.classList.add('has-sticky-cta');
@@ -57,9 +42,8 @@ const StickyCTA = ({ product, productName, price, triggerRef }) => {
       `Producto: ${productName}\n` +
       `Precio: ${priceText}\n\n` +
       `Necesitaria mas informacion. Podrian ayudarme?`;
-    window.open(
-      `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`,
-      '_blank'
+    openExternalUrl(
+      `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`
     );
   };
 
@@ -73,14 +57,12 @@ const StickyCTA = ({ product, productName, price, triggerRef }) => {
         trackShareProduct(product, 'native');
         return;
       } catch {
-        // usuario canceló o no soportado: seguimos con copiar al portapapeles
       }
     }
     try {
       await navigator.clipboard.writeText(url);
       trackShareProduct(product, 'clipboard');
     } catch {
-      /* sin permiso de portapapeles: no-op */
     }
   };
 

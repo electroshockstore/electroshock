@@ -7,8 +7,6 @@ import { useIsDesktop } from '../../hooks/useMediaQuery';
 import Portal from './Portal';
 import BottomSheet from './BottomSheet';
 
-
-
 const OVERLAY_FADE = { duration: 0.25, ease: [0.22, 1, 0.36, 1] };
 const MODAL_SPRING = { type: 'spring', stiffness: 380, damping: 32, mass: 0.9 };
 
@@ -23,7 +21,6 @@ const SecurityChip = ({ Icon, label }) => (
 
 const PickupPointHeader = ({ onClose, subtitle }) => (
   <div className="relative flex-shrink-0 border-b-[3px] border-[#0e0e0e] bg-[#e4e4e4] px-4 pt-4 pb-4 sm:px-6 sm:pt-5">
-    {/* Eyebrow + cerrar */}
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-2">
         <span className="hero-square" aria-hidden="true" />
@@ -40,7 +37,6 @@ const PickupPointHeader = ({ onClose, subtitle }) => (
       </button>
     </div>
 
-    {/* Título */}
     <h3 className="mt-3 text-2xl font-black uppercase leading-[0.92] tracking-[-0.03em] text-[#0e0e0e] sm:text-3xl">
       ¿Dónde{' '}
       <span className="inline-block bg-[#c8f519] px-2 shadow-[3px_3px_0_0_#0e0e0e]">retirás</span>?
@@ -50,7 +46,6 @@ const PickupPointHeader = ({ onClose, subtitle }) => (
       Solo retiro en Zona Sur · sin local físico
     </p>
 
-    {/* Contexto del producto */}
     {subtitle && (
       <div className="mt-4 flex items-stretch border-2 border-[#0e0e0e] bg-[#f6f6f6]">
         <span className="w-1.5 shrink-0 bg-[#c8f519]" aria-hidden="true" />
@@ -86,7 +81,6 @@ const SecurityBand = () => (
 
 const PickupPointList = ({ onSelectPoint, selectedPoint }) => (
   <div className="scrollbar-custom relative min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#e4e4e4]">
-    {/* Header de sección */}
     <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-6">
       <span className="font-landing text-[11px] font-black uppercase tracking-[0.16em] text-[#0e0e0e]">
         Elegí tu punto
@@ -114,11 +108,9 @@ const PickupPointList = ({ onSelectPoint, selectedPoint }) => (
                 : 'bg-[#f6f6f6] shadow-[6px_6px_0_0_#0e0e0e] hover:bg-white'
             }`}
           >
-            {/* Barra lima cuando está seleccionado */}
             {isSelected && <span className="absolute inset-y-0 left-0 w-1.5 bg-[#c8f519]" aria-hidden="true" />}
 
             <div className="flex gap-3 p-3 sm:gap-4 sm:p-4">
-              {/* Imagen + número */}
               <div className="relative flex-shrink-0">
                 <div className="h-16 w-16 overflow-hidden border-2 border-[#0e0e0e] sm:h-20 sm:w-20">
                   <img
@@ -134,7 +126,6 @@ const PickupPointList = ({ onSelectPoint, selectedPoint }) => (
                 </div>
               </div>
 
-              {/* Info */}
               <div className="min-w-0 flex-1">
                 <div className="mb-1 flex items-start gap-2">
                   <h4 className="min-w-0 flex-1 font-black uppercase leading-[0.95] tracking-tight text-[#0e0e0e] text-base sm:text-lg">
@@ -158,7 +149,6 @@ const PickupPointList = ({ onSelectPoint, selectedPoint }) => (
                   <span className="line-clamp-1">{point.address}</span>
                 </div>
 
-                {/* Horarios */}
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
                   <div className="flex items-center gap-2 border border-[#0e0e0e]/25 bg-white px-2 py-1.5">
                     <Calendar className="h-3.5 w-3.5 flex-shrink-0 text-[#0e0e0e] sm:h-4 sm:w-4" strokeWidth={2.5} />
@@ -188,7 +178,6 @@ const PickupPointList = ({ onSelectPoint, selectedPoint }) => (
               </div>
             </div>
 
-            {/* Affordance clara */}
             <div
               className={`flex items-center justify-between gap-2 border-t-[3px] border-[#0e0e0e] px-3 py-2 sm:px-4 ${
                 isSelected ? 'bg-[#c8f519]' : 'bg-[#0e0e0e]'
@@ -260,7 +249,6 @@ const PickupPointModal = memo(({ isOpen, onClose, onSelectPoint, selectedPoint, 
 
   return (
     <>
-      {/* Mobile: bottom sheet nativo */}
       {!isDesktop && (
         <BottomSheet
           isOpen={isOpen}
@@ -273,7 +261,6 @@ const PickupPointModal = memo(({ isOpen, onClose, onSelectPoint, selectedPoint, 
         </BottomSheet>
       )}
 
-      {/* Desktop: modal centrado */}
       {isDesktop && (
         <Portal>
           <AnimatePresence>
@@ -298,7 +285,6 @@ const PickupPointModal = memo(({ isOpen, onClose, onSelectPoint, selectedPoint, 
                     transition={reduceMotion ? { duration: 0 } : MODAL_SPRING}
                   >
                     {content}
-                    {/* Nota de WhatsApp: solo desktop (en mobile se quitó) */}
                     <PickupPointFooter />
                   </motion.div>
                 </div>

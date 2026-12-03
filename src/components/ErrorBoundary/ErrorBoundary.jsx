@@ -2,10 +2,6 @@ import { Component } from 'react';
 import { errorLogger } from '../../utils/errors/errorHandler';
 import ErrorFallback from './ErrorFallback';
 
-/**
- * Error Boundary - Captura errores de renderizado en React
- * Previene que toda la app se rompa por un error en un componente
- */
 class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
@@ -18,7 +14,6 @@ class ErrorBoundary extends Component {
   }
 
   static getDerivedStateFromError(error) {
-    // Actualizar estado para mostrar UI de fallback
     return {
       hasError: true,
       error
@@ -26,20 +21,17 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    // Log del error
     errorLogger.log(error, {
       componentStack: errorInfo.componentStack,
       boundary: this.props.name || 'ErrorBoundary',
       errorCount: this.state.errorCount + 1
     });
 
-    // Actualizar estado con información adicional
     this.setState(prevState => ({
       errorInfo,
       errorCount: prevState.errorCount + 1
     }));
 
-    // Callback opcional
     if (this.props.onError) {
       this.props.onError(error, errorInfo);
     }
@@ -52,7 +44,6 @@ class ErrorBoundary extends Component {
       errorInfo: null
     });
 
-    // Callback opcional de reset
     if (this.props.onReset) {
       this.props.onReset();
     }
@@ -60,7 +51,6 @@ class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
-      // Usar fallback personalizado si se proporciona
       if (this.props.fallback) {
         return this.props.fallback({
           error: this.state.error,
@@ -69,7 +59,6 @@ class ErrorBoundary extends Component {
         });
       }
 
-      // Fallback por defecto
       return (
         <ErrorFallback
           error={this.state.error}

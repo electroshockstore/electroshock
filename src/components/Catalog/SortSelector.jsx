@@ -1,7 +1,6 @@
 import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 
 const SortSelector = ({ sortOrder, onSortChange }) => {
-  // Función para rotar los estados: null -> asc -> desc -> null
   const handleToggle = () => {
     if (!sortOrder) onSortChange('asc');
     else if (sortOrder === 'asc') onSortChange('desc');

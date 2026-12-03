@@ -1,20 +1,13 @@
-/**
- * Normalizadores de filtros - SOLID Single Responsibility
- * Cada función tiene una única responsabilidad de normalización
- */
 import { getFilterKey } from './filterConfig.js';
 
-// Normalizar marcas relacionadas
 export const normalizeBrand = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
-  // Marcas especiales con variaciones
   if (valueStr.includes('xpg') || valueStr === 'adata') return 'ADATA';
   if (valueStr.includes('giga-byte') || valueStr.includes('gigabyte')) return 'Gigabyte';
   if (valueStr.includes('playstation') || valueStr.includes('sony')) return 'Sony/PlayStation';
   if (valueStr.includes('microsoft') || valueStr.includes('xbox')) return 'Microsoft/Xbox';
   
-  // Mantener capitalización correcta para marcas conocidas
   const brandMap = {
     'gigabyte': 'Gigabyte',
     'giga-byte technology': 'Gigabyte',
@@ -49,7 +42,6 @@ export const normalizeBrand = (value) => {
   return brandMap[valueStr] || value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
 };
 
-// Normalizar RGB/Iluminación
 export const normalizeRGB = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
@@ -60,7 +52,6 @@ export const normalizeRGB = (value) => {
   return hasRGB ? 'RGB' : 'Sin RGB';
 };
 
-// Normalizar tipo de memoria (DDR)
 export const normalizeMemoryType = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
@@ -72,7 +63,6 @@ export const normalizeMemoryType = (value) => {
   return value.toUpperCase();
 };
 
-// Normalizar conectividad
 export const normalizeConnectivity = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
 
@@ -85,11 +75,9 @@ export const normalizeConnectivity = (value) => {
   return isWireless ? 'Inalámbrico' : 'Alámbrico';
 };
 
-// Normalizar conectividad para teclados (detecta cualquier tipo de inalámbrico)
 export const normalizeKeyboardConnectivity = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
-  // Detectar inalámbrico (Bluetooth, 2.4GHz, Wireless, Dongle)
   const isWireless = valueStr.includes('inalámbrico') || 
                      valueStr.includes('wireless') || 
                      valueStr.includes('bluetooth') || 
@@ -102,11 +90,9 @@ export const normalizeKeyboardConnectivity = (value) => {
   return isWireless ? 'Inalámbrico' : 'Alámbrico';
 };
 
-// Normalizar tipo de conexión para auriculares (simple: Alámbrico o Inalámbrico)
 export const normalizeHeadphoneConnection = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
-  // Detectar inalámbrico (Bluetooth, USB wireless, Lightspeed, etc.)
   const isWireless = valueStr.includes('bluetooth') || 
                      valueStr.includes('inalámbrico') || 
                      valueStr.includes('wireless') || 
@@ -116,7 +102,6 @@ export const normalizeHeadphoneConnection = (value) => {
   return isWireless ? 'Inalámbrico' : 'Alámbrico';
 };
 
-// Normalizar compatibilidad para auriculares (simple: PC, Consola o Multiplataforma)
 export const normalizeHeadphoneCompatibility = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
@@ -128,17 +113,15 @@ export const normalizeHeadphoneCompatibility = (value) => {
                     valueStr.includes('celular') || valueStr.includes('móvil') ||
                     valueStr.includes('tablet') || valueStr.includes('dispositivos móviles');
   
-  // Si tiene PC + Consola, o más de 2 plataformas = Multiplataforma
   const platformCount = (hasPC ? 1 : 0) + (hasConsole ? 1 : 0) + (hasMobile ? 1 : 0);
   
   if (platformCount >= 2) return 'Multiplataforma';
   if (hasConsole) return 'Consola';
   if (hasPC) return 'PC';
   
-  return 'Multiplataforma'; // Por defecto
+  return 'Multiplataforma';
 };
 
-// Normalizar batería
 export const normalizeBattery = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
@@ -148,7 +131,6 @@ export const normalizeBattery = (value) => {
   return isInternal ? 'Batería Interna' : 'Pilas AA';
 };
 
-// Normalizar compatibilidad
 export const normalizeCompatibility = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
@@ -166,13 +148,11 @@ export const normalizeCompatibility = (value) => {
   return value;
 };
 
-// Normalizar potencia
 export const normalizePower = (value) => {
   const match = value.toString().match(/(\d+)\s*w/i);
   return match ? `${match[1]}W` : value;
 };
 
-// Normalizar certificación
 export const normalizeCertification = (value) => {
   const valueStr = value.toString().toLowerCase();
   
@@ -185,23 +165,19 @@ export const normalizeCertification = (value) => {
   return value;
 };
 
-// Normalizar capacidad - EXACTO, sin conversiones
 export const normalizeCapacity = (value) => {
   if (!value) return null;
   
   const valueStr = value.toString().trim();
   
-  // Extraer número y unidad (con o sin espacio)
   const match = valueStr.match(/^(\d+)\s*(GB|TB|gb|tb)$/i);
   
   if (match) {
     const num = match[1];
     const unit = match[2].toUpperCase();
-    // Formato consistente: número + espacio + unidad
     return `${num} ${unit}`;
   }
   
-  // Si ya está en formato sin espacio, agregar espacio
   const compactMatch = valueStr.match(/^(\d+)(GB|TB)$/i);
   if (compactMatch) {
     return `${compactMatch[1]} ${compactMatch[2].toUpperCase()}`;
@@ -210,7 +186,6 @@ export const normalizeCapacity = (value) => {
   return valueStr;
 };
 
-// Normalizar arquitectura
 export const normalizeArchitecture = (value) => {
   const valueStr = value.toString().toLowerCase();
   
@@ -222,7 +197,6 @@ export const normalizeArchitecture = (value) => {
   return value;
 };
 
-// Normalizar sensor
 export const normalizeSensor = (value) => {
   const valueStr = value.toString().toLowerCase();
   
@@ -232,33 +206,27 @@ export const normalizeSensor = (value) => {
   return value;
 };
 
-// Normalizar DPI
 export const normalizeDPI = (value) => {
   const match = value.toString().match(/(\d+)/);
   return match ? `${match[1]} DPI` : value;
 };
 
-// Normalizar formato de almacenamiento
 export const normalizeStorageFormat = (value) => {
   const valueStr = value.toString().toLowerCase().trim();
   
-  // Externo - debe detectarse primero
   if (valueStr.includes('externo') || valueStr.includes('portable') || valueStr.includes('hdd externo') || valueStr.includes('elements')) {
     return 'Externo';
   }
   
-  // M.2 (cualquier variante: M.2 2280, M.2 NVMe, NVMe, PCIe Gen)
   if (valueStr.includes('m.2') || valueStr.includes('m2') || 
       valueStr.includes('nvme') || valueStr.includes('pcie gen')) {
     return 'M.2';
   }
   
-  // SSD 2.5" SATA
   if (valueStr.includes('2.5') || (valueStr.includes('sata') && !valueStr.includes('3.5') && !valueStr.includes('externo'))) {
     return 'SATA';
   }
   
-  // HDD 3.5"
   if (valueStr.includes('3.5')) {
     return 'HDD';
   }
@@ -312,7 +280,6 @@ export const normalizeMemorySize = (value) => {
   return normalized ?? value.toString().trim();
 };
 
-// Mapa de normalizadores por tipo de filtro
 const NORMALIZER_MAP = {
   'Marca': normalizeBrand,
 
@@ -358,10 +325,6 @@ const NORMALIZER_MAP = {
   'Línea': normalizeTechnical
 };
 
-/**
- * Función principal de normalización
- * Aplica el normalizador correspondiente según el tipo de filtro
- */
 export const normalizeFilterValue = (filterType, value) => {
   if (value == null) return null;
   if (typeof value !== 'string') value = value.toString();

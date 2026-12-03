@@ -4,9 +4,7 @@ import { Calendar, Clock } from 'lucide-react';
 const ScheduleGrid = memo(({ days, schedule, weekendSchedule }) => {
   return (
     <div className="schedule-block-premium-fluid space-y-3">
-      {/* Bloques flotantes */}
       <div className="flex flex-wrap gap-2.5">
-        {/* Días */}
         <div className="schedule-item-fluid flex-1 min-w-[140px]">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border border-[#0e0e0e] bg-[#0e0e0e] shadow-[2px_2px_0_0_rgba(14,14,14,0.3)]">
@@ -19,7 +17,6 @@ const ScheduleGrid = memo(({ days, schedule, weekendSchedule }) => {
           </div>
         </div>
 
-        {/* Horario */}
         <div className="schedule-item-fluid flex-1 min-w-[120px]">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border border-[#0e0e0e] bg-[#0e0e0e] shadow-[2px_2px_0_0_rgba(14,14,14,0.3)]">
@@ -33,7 +30,6 @@ const ScheduleGrid = memo(({ days, schedule, weekendSchedule }) => {
         </div>
       </div>
 
-      {/* Fines de semana */}
       {weekendSchedule && (
         <div className={`weekend-block-fluid ${weekendSchedule === 'NO' ? 'weekend-closed' : 'weekend-open'}`}>
           <div className="flex items-center gap-3 p-3.5">

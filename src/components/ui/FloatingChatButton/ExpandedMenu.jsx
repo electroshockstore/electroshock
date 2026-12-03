@@ -1,18 +1,17 @@
+import { openExternalUrl } from '../../../utils/openExternalUrl';
+import { WHATSAPP_PHONE } from '../../../constants/contact';
 import { Send, MapPin, FileText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import WhatsAppIcon from './WhatsAppIcon';
 import MenuHeader from './MenuHeader';
 
-/**
- * ExpandedMenu - Menú expandido con opciones de contacto
- */
 const ExpandedMenu = ({ onWhatsAppClick, onConditionsClick }) => {
   const navigate = useNavigate();
 
   const handleWhatsApp = () => {
-    const phoneNumber = '5491125718382';
+    const phoneNumber = WHATSAPP_PHONE;
     const message = encodeURIComponent('Hola, vengo desde su catálogo web para realizar una consulta. ¿Podrían ayudarme?');
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    openExternalUrl(`https://wa.me/${phoneNumber}?text=${message}`);
     onWhatsAppClick();
   };
 
@@ -25,10 +24,8 @@ const ExpandedMenu = ({ onWhatsAppClick, onConditionsClick }) => {
     <div className="fcb-expanded-container">
       <div className="fcb-menu-wrapper">
         <div className="fcb-panel">
-        {/* Header decorativo animado */}
         <MenuHeader />
 
-        {/* WhatsApp */}
         <button className="fcb-card fcb-card--green" onClick={handleWhatsApp}>
           <div className="fcb-icon-wrap fcb-icon-wrap--green">
             <WhatsAppIcon className="w-5 h-5 sm:w-[18px] sm:h-[18px]" color="#25D366" strokeWidth={2.5} />
@@ -42,7 +39,6 @@ const ExpandedMenu = ({ onWhatsAppClick, onConditionsClick }) => {
           <Send className="fcb-arrow" size={16} strokeWidth={2.5} />
         </button>
 
-        {/* Puntos de Retiro */}
         <button className="fcb-card fcb-card--cyan" onClick={handlePuntosRetiro}>
           <div className="fcb-icon-wrap fcb-icon-wrap--cyan">
             <MapPin className="w-5 h-5 sm:w-[18px] sm:h-[18px]" color="#00bcd4" strokeWidth={2.5} />
@@ -56,7 +52,6 @@ const ExpandedMenu = ({ onWhatsAppClick, onConditionsClick }) => {
           <Send className="fcb-arrow" size={16} strokeWidth={2.5} />
         </button>
 
-        {/* Condiciones */}
         <button className="fcb-card fcb-card--orange" onClick={onConditionsClick}>
           <div className="fcb-icon-wrap fcb-icon-wrap--orange">
             <FileText className="w-5 h-5 sm:w-[18px] sm:h-[18px]" color="#ff6d00" strokeWidth={2.5} />

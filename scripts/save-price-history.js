@@ -5,12 +5,10 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Rutas
 const CATEGORIES_DIR = path.join(__dirname, '../src/data/categories');
 const HISTORY_FILE = path.join(__dirname, '../public/data/price-history.json');
 const DATA_DIR = path.join(__dirname, '../public/data');
 
-// Colores para consola
 const colors = {
   reset: '\x1b[0m',
   green: '\x1b[32m',
@@ -19,7 +17,6 @@ const colors = {
   red: '\x1b[31m'
 };
 
-// Leer todos los productos de las categorías
 async function getAllProducts() {
   const files = fs.readdirSync(CATEGORIES_DIR).filter(f => f.endsWith('.json'));
   const allProducts = [];
@@ -41,7 +38,6 @@ async function getAllProducts() {
   return allProducts;
 }
 
-// Leer histórico existente
 function loadHistory() {
   if (!fs.existsSync(HISTORY_FILE)) {
     return {};
@@ -54,9 +50,7 @@ function loadHistory() {
   }
 }
 
-// Guardar histórico
 function saveHistory(history) {
-  // Crear directorio si no existe
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
@@ -64,7 +58,6 @@ function saveHistory(history) {
   fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2), 'utf-8');
 }
 
-// Formatear precio para mostrar
 function formatPrice(price) {
   return new Intl.NumberFormat('es-AR', {
     style: 'currency',
@@ -73,18 +66,15 @@ function formatPrice(price) {
   }).format(price);
 }
 
-// Main
 async function main() {
   console.log(`\n${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`);
   console.log(`${colors.blue}  📊 Actualizador de Histórico de Precios${colors.reset}`);
   console.log(`${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}\n`);
 
-  // Leer productos actuales
   console.log(`${colors.yellow}⏳ Leyendo productos...${colors.reset}`);
   const products = await getAllProducts();
   console.log(`${colors.green}✓ ${products.length} productos encontrados${colors.reset}\n`);
 
-  // Leer histórico
   const history = loadHistory();
   const timestamp = Date.now();
   const date = new Date(timestamp).toLocaleDateString('es-AR');
@@ -93,7 +83,6 @@ async function main() {
   let newProductsCount = 0;
   const changes = [];
 
-  // Procesar cada producto
   for (const product of products) {
     const { id, price, name } = product;
     
@@ -101,7 +90,6 @@ async function main() {
 
     const productId = String(id);
     
-    // Si el producto no existe en el histórico
     if (!history[productId]) {
       history[productId] = {
         name: name,
@@ -118,14 +106,12 @@ async function main() {
       continue;
     }
 
-    // Obtener último precio guardado
     const lastEntry = history[productId].h[history[productId].h.length - 1];
     const lastPrice = lastEntry[1];
 
-    // Si el precio cambió
     if (lastPrice !== price) {
       history[productId].h.push([timestamp, price]);
-      history[productId].name = name; // Actualizar nombre por si cambió
+      history[productId].name = name;
       changesCount++;
       changes.push({
         id,
@@ -137,7 +123,6 @@ async function main() {
     }
   }
 
-  // Mostrar resultados
   console.log(`${colors.blue}📅 Fecha: ${date}${colors.reset}\n`);
 
   if (changes.length === 0) {
@@ -161,13 +146,11 @@ async function main() {
       });
     }
 
-    // Guardar
     console.log(`\n${colors.yellow}⏳ Guardando histórico...${colors.reset}`);
     saveHistory(history);
     console.log(`${colors.green}✓ Histórico actualizado en ${HISTORY_FILE}${colors.reset}`);
   }
 
-  // Estadísticas
   const totalProducts = Object.keys(history).length;
   const totalEntries = Object.values(history).reduce((sum, p) => sum + p.h.length, 0);
   const avgEntriesPerProduct = (totalEntries / totalProducts).toFixed(1);
@@ -179,7 +162,6 @@ async function main() {
   console.log(`  Total registros: ${totalEntries}`);
   console.log(`  Promedio por producto: ${avgEntriesPerProduct} registros`);
   
-  // Calcular tamaño del archivo
   if (fs.existsSync(HISTORY_FILE)) {
     const stats = fs.statSync(HISTORY_FILE);
     const sizeKB = (stats.size / 1024).toFixed(2);

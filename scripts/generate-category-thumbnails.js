@@ -9,19 +9,17 @@ const __dirname = dirname(__filename);
 
 const INPUT_DIR = join(__dirname, '../public/images/category_filter');
 const OUTPUT_DIR = join(__dirname, '../public/images/category_filter/thumbs');
-const THUMB_SIZE = 200; // 200x200px para mobile
-const QUALITY = 80; // Calidad WebP
+const THUMB_SIZE = 200;
+const QUALITY = 80;
 
 async function generateThumbnails() {
   console.log('🖼️  Generando thumbnails optimizados para mobile...\n');
 
-  // Crear directorio de salida si no existe
   if (!existsSync(OUTPUT_DIR)) {
     await mkdir(OUTPUT_DIR, { recursive: true });
     console.log('✅ Directorio thumbs/ creado\n');
   }
 
-  // Leer todas las imágenes
   const files = await readdir(INPUT_DIR);
   const imageFiles = files.filter(file => 
     file.endsWith('.webp') || file.endsWith('.jpg') || file.endsWith('.png')
@@ -35,10 +33,9 @@ async function generateThumbnails() {
   for (const file of imageFiles) {
     try {
       const inputPath = join(INPUT_DIR, file);
-      const outputFile = file.replace(/\.(jpg|png)$/, '.webp'); // Convertir todo a webp
+      const outputFile = file.replace(/\.(jpg|png)$/, '.webp');
       const outputPath = join(OUTPUT_DIR, outputFile);
 
-      // Generar thumbnail optimizado
       const originalSize = (await import('fs')).statSync(inputPath).size;
       await sharp(inputPath)
         .resize(THUMB_SIZE, THUMB_SIZE, {
@@ -47,11 +44,10 @@ async function generateThumbnails() {
         })
         .webp({ 
           quality: QUALITY,
-          effort: 6 // Mejor compresión
+          effort: 6
         })
         .toFile(outputPath);
 
-      // Obtener tamaño nuevo
       const newSize = (await import('fs')).statSync(outputPath).size;
       const reduction = ((originalSize - newSize) / originalSize * 100).toFixed(1);
 

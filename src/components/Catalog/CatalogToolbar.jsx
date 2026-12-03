@@ -19,7 +19,6 @@ const CatalogToolbar = memo(({
 
   return (
     <div className="pb-4 sm:pb-6 px-4 sm:px-0 flex justify-between lg:justify-end items-center gap-3">
-      {/* Filtros Mobile */}
       {showFilters && (
         <div className="lg:hidden">
           <SidebarFilters
@@ -31,7 +30,6 @@ const CatalogToolbar = memo(({
         </div>
       )}
       
-      {/* Controles de Vista */}
       <div className="flex items-center gap-2 sm:gap-3">
         <SortSelector 
           sortOrder={sortOrder}

@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 
-/** Número gigante de fondo (outline) que se apoya en la esquina de la card. */
 const GhostNumber = ({ value }) => (
   <span
     aria-hidden="true"

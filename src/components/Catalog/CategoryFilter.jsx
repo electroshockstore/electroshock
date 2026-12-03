@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { categories } from '../../data';
+import { CATALOG_CATEGORIES as categories } from '../../constants/catalogCategories';
 import { useIsIOS } from '../../hooks/useDevice';
 import CategoryModal from './CategoryFilter/CategoryModal';
 import MobileDropdown from './CategoryFilter/MobileDropdown';
@@ -15,7 +15,6 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
   const dropdownRef = useRef(null);
   const scrollContainerRef = useRef(null);
 
-  // Detecta si hay más contenido a cada lado (mueve los fundidos del carousel)
   useEffect(() => {
     const checkScroll = () => {
       if (scrollContainerRef.current) {
@@ -41,7 +40,6 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
     };
   }, []);
 
-  // Cerrar dropdown al hacer clic fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -53,22 +51,17 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Bloquear scroll cuando modal está abierto
   useEffect(() => {
     if (isOpen) {
       setSavedScrollPosition(window.scrollY);
-      // ⚡ Scroll nativo - No necesita pausarse
       
-      // iOS: Agregar clase modal-open
       if (isIOS) {
         document.body.classList.add('modal-open');
         document.body.style.top = `-${window.scrollY}px`;
       }
       
       return () => {
-        // ⚡ Scroll nativo - No necesita reanudarse
         
-        // iOS: Remover clase y restaurar scroll
         if (isIOS) {
           document.body.classList.remove('modal-open');
           document.body.style.position = '';
@@ -86,7 +79,6 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
 
   return (
     <>
-      {/* Modal de categorías */}
       <CategoryModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
@@ -96,14 +88,11 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
       />
 
       <div className="relative group z-20 w-full category-filter">
-        {/* CAPAS DE RESPLANDOR */}
         <div className="category-glow-outer absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full -z-10 opacity-30 blur-[24px]" />
         <div className="category-glow-inner absolute -inset-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 rounded-full -z-10 opacity-25 blur-2xl" />
 
-        {/* RGB FLOWING BORDER */}
         <div className="relative rounded-full overflow-hidden p-[3px] animate-border-rotate">
           <div className="relative bg-white rounded-full z-10">
-            {/* MOBILE: Dropdown */}
             <MobileDropdown
               isOpen={isOpen}
               selectedCategory={selectedCategory}
@@ -111,7 +100,6 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
               dropdownRef={dropdownRef}
             />
 
-            {/* DESKTOP: Carousel */}
             <DesktopCarousel
               categories={categories}
               selectedCategory={selectedCategory}

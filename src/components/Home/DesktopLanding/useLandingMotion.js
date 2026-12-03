@@ -2,12 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useScroll, useTransform } from 'framer-motion';
 import { useIsDesktop } from '../../../hooks/useMediaQuery';
 
-/**
- * Gates de motion para el landing desktop.
- * El parallax / stacking solo se habilita en desktop real (lg),
- * sin prefers-reduced-motion, sin tier bajo (perf-low / is-low-end)
- * y fuera de iOS (el motion pesado se desactiva en iOS).
- */
 export const useLandingEnabled = () => {
   const isDesktop = useIsDesktop();
   const [enabled, setEnabled] = useState(false);
@@ -39,12 +33,6 @@ export const useLandingEnabled = () => {
   return enabled;
 };
 
-/**
- * Parallax vertical atado al progreso de una sección dentro del
- * scroll-container de la app ([data-app-scroll], no window).
- * `useScroll({ target })` trackea por elemento, así que funciona
- * con cualquier scroller.
- */
 export const useParallaxY = (from = 50, to = -50) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({

@@ -9,8 +9,6 @@ const procesadoresProducts = procesadoresData.products;
 const motherboardsProducts = motherboardsData.products;
 const memoriasProducts = memoriasData.products;
 
-// Feature: pc-builder-asistido, Property 2: RAM Type Consistency
-// Validates: Requirements 3.3, 11.3
 describe('Compatibility Data Model', () => {
   test('all CPUs have required compatibility fields', () => {
     const extendedCPUs = extendProductsWithCompatibility(procesadoresProducts);
@@ -24,7 +22,6 @@ describe('Compatibility Data Model', () => {
       expect(cpu.compatibility).toHaveProperty('graficosIntegrados');
       expect(cpu.compatibility).toHaveProperty('uso_principal');
       
-      // Validate types
       expect(typeof cpu.compatibility.socket).toBe('string');
       expect(typeof cpu.compatibility.memoriaRAM).toBe('string');
       expect(Array.isArray(cpu.compatibility.chipsetsCompatibles)).toBe(true);
@@ -46,7 +43,6 @@ describe('Compatibility Data Model', () => {
       expect(mb.compatibility).toHaveProperty('slotsRAM');
       expect(mb.compatibility).toHaveProperty('uso_principal');
       
-      // Validate types
       expect(typeof mb.compatibility.socket).toBe('string');
       expect(typeof mb.compatibility.chipset).toBe('string');
       expect(typeof mb.compatibility.tipoMemoriaRAM).toBe('string');
@@ -66,7 +62,6 @@ describe('Compatibility Data Model', () => {
       expect(ram.compatibility).toHaveProperty('velocidad_mhz');
       expect(ram.compatibility).toHaveProperty('uso_principal');
       
-      // Validate types
       expect(typeof ram.compatibility.tipo).toBe('string');
       expect(typeof ram.compatibility.capacidad_gb).toBe('number');
       expect(typeof ram.compatibility.velocidad_mhz).toBe('number');
@@ -74,7 +69,6 @@ describe('Compatibility Data Model', () => {
     });
   });
   
-  // Property test: RAM Type Consistency
   test('property: RAM type must be consistent across CPU, Motherboard, and RAM', () => {
     fc.assert(
       fc.property(
@@ -86,22 +80,17 @@ describe('Compatibility Data Model', () => {
           const extendedMB = extendProductWithCompatibility(motherboard);
           const extendedRAM = extendProductWithCompatibility(ram);
           
-          // If all three components are selected together
           if (extendedCPU.compatibility.memoriaRAM && 
               extendedMB.compatibility.tipoMemoriaRAM && 
               extendedRAM.compatibility.tipo) {
             
-            // Check if they are compatible
             const cpuRAMType = extendedCPU.compatibility.memoriaRAM;
             const mbRAMType = extendedMB.compatibility.tipoMemoriaRAM;
             const ramType = extendedRAM.compatibility.tipo;
             
-            // If CPU and MB match, RAM must also match
             if (cpuRAMType === mbRAMType) {
-              // This is a valid configuration only if RAM type matches
               const isCompatible = ramType === cpuRAMType;
               
-              // Property: In a compatible configuration, all RAM types must be identical
               if (isCompatible) {
                 expect(cpuRAMType).toBe(mbRAMType);
                 expect(mbRAMType).toBe(ramType);
@@ -128,13 +117,11 @@ describe('Compatibility Data Model', () => {
           if (extendedCPU.compatibility.socket && extendedMB.compatibility.socket) {
             const socketsMatch = extendedCPU.compatibility.socket === extendedMB.compatibility.socket;
             
-            // Property: If sockets match, chipset must be compatible
             if (socketsMatch && extendedCPU.compatibility.chipsetsCompatibles) {
               const chipsetCompatible = extendedCPU.compatibility.chipsetsCompatibles.includes(
                 extendedMB.compatibility.chipset
               );
               
-              // This validates the data integrity
               expect(typeof socketsMatch).toBe('boolean');
               expect(typeof chipsetCompatible).toBe('boolean');
             }

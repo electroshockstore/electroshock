@@ -6,7 +6,6 @@ import CardTag from './CardTag';
 import GhostNumber from './GhostNumber';
 import InfoBand from './InfoBand';
 
-/** Card "Armá tu Combo ideal" (configurador). */
 const ConfiguradorCard = () => {
   const navigate = useNavigate();
 
@@ -20,7 +19,6 @@ const ConfiguradorCard = () => {
         className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
       />
 
-      {/* Fundido inferior para integrar con el cuerpo */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f6f6f6] via-transparent to-transparent opacity-70" />
 
       <span

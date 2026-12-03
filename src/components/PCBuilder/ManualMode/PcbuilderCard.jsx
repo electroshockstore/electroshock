@@ -38,7 +38,6 @@ const PCBuilderCard = ({
                 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#c8f500]
             "
         >
-            {/* ═══════ HEADER BAR ═══════ */}
             <div className="flex items-stretch justify-between bg-black h-9 sm:h-10 shrink-0">
                 <div className="
                     font-landing font-mono
@@ -60,17 +59,14 @@ const PCBuilderCard = ({
                 </span>
             </div>
 
-            {/* ═══════ BODY ═══════ */}
             <div className="flex-1 flex flex-col sm:flex-row min-h-0">
 
-                {/* ── TEXT PANEL ── */}
                 <div className="
                     relative flex-1 min-w-0 overflow-hidden
                     flex flex-col justify-between gap-8
                     p-4 sm:p-7 lg:p-9
                     bg-[#f7f7f7]
                 ">
-                    {/* Ghost number (outline) */}
                     <div
                         aria-hidden="true"
                         className="
@@ -84,7 +80,6 @@ const PCBuilderCard = ({
                         01
                     </div>
 
-                    {/* Tag */}
                     <div className="relative z-10">
                         <span className="
                             font-landing font-mono inline-block
@@ -96,7 +91,6 @@ const PCBuilderCard = ({
                         </span>
                     </div>
 
-                    {/* Title + description */}
                     <div className="relative z-10 mt-auto">
                         <h3 className="
                             font-black uppercase text-black
@@ -132,7 +126,6 @@ const PCBuilderCard = ({
                         )}
                     </div>
 
-                    {/* CTA */}
                     <div className="relative z-10 flex items-center justify-between gap-3">
                         <div className="
                             font-landing font-mono
@@ -153,7 +146,6 @@ const PCBuilderCard = ({
                     </div>
                 </div>
 
-                {/* ── IMAGE PANEL ── */}
                 <div className="
                     relative order-first sm:order-last
                     h-52 sm:h-auto sm:w-[46%] shrink-0 overflow-hidden
@@ -175,7 +167,6 @@ const PCBuilderCard = ({
                         "
                     />
 
-                    {/* Dot grid */}
                     <div
                         aria-hidden="true"
                         className="
@@ -185,13 +176,11 @@ const PCBuilderCard = ({
                         "
                     />
 
-                    {/* Bottom fade for the number */}
                     <div
                         aria-hidden="true"
                         className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/60 to-transparent pointer-events-none"
                     />
 
-                    {/* Big index number */}
                     <span
                         aria-hidden="true"
                         className="

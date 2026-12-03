@@ -11,7 +11,6 @@ import { formatPrice } from '../../../utils/formatPrice';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Resalta el término buscado dentro del texto (case-insensitive). */
 const Highlight = ({ text = '', query = '', brutalist = false }) => {
   const q = query.trim();
   if (q.length < 2) return <>{text}</>;
@@ -35,11 +34,6 @@ const Highlight = ({ text = '', query = '', brutalist = false }) => {
   );
 };
 
-/**
- * Buscador unificado (Fase 6): una sola implementación para desktop y mobile,
- * conectada a FilterContext (fuente única) con debounce, ranking, navegación
- * por teclado, búsquedas recientes y "ver todos los resultados" (/buscar).
- */
 const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
   const { searchQuery, setSearchQuery, setSelectedCategory } = useFilter();
   const navigate = useNavigate();
@@ -55,16 +49,12 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
   const debouncedInput = useDebouncedValue(inputValue, 200);
 
   const searchRef = useRef(null);
-  // En mobile conviven dos instancias (la desktop oculta sigue montada):
-  // solo la que escribió la query puede pisarla o limpiarla.
   const ownedRef = useRef(false);
   const listId = useId();
 
   const trimmed = inputValue.trim();
   const hasQuery = trimmed.length >= 2;
 
-  // Empujar al contexto (debounced): filtrado del catálogo en vivo sin
-  // re-renderizar la página entera en cada tecla.
   useEffect(() => {
     if (debouncedInput !== searchQuery) {
       if (debouncedInput !== '') {
@@ -79,7 +69,6 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
     }
   }, [debouncedInput, searchQuery, setSearchQuery]);
 
-  // Adoptar limpiezas externas (p. ej. "ir a home") solo sin foco.
   useEffect(() => {
     if (searchQuery === '' && !isFocused && !isOpen) {
       setInputValue('');
@@ -87,7 +76,6 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
     }
   }, [searchQuery, isFocused, isOpen]);
 
-  // Cerrar al hacer click afuera.
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
@@ -115,11 +103,8 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
   };
 
   const handleViewAll = () => {
-    // Sin coincidencias ya avisamos en el dropdown: no navegar al catálogo
-    // vacío por insistir con Enter/“Ver todos”.
     if (!hasQuery || total === 0) return;
     add(trimmed);
-    // /buscar es búsqueda global: soltar la categoría para no sesgar
     setSelectedCategory(null);
     setSearchQuery(trimmed);
     setIsOpen(false);
@@ -194,7 +179,6 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
 
   const field = (
     <div className={containerClass} ref={searchRef}>
-      {/* Icono */}
       <div
         className={`absolute top-1/2 -translate-y-1/2 z-10 pointer-events-none ${
           brutalist ? 'left-1.5' : isMobile ? 'left-4' : 'left-2'
@@ -392,8 +376,6 @@ const SearchBar = ({ isMobile = false, onClose, tone = 'dark' }) => {
 
   if (!isMobile) return field;
 
-  // Mobile: el campo va acompañado de un botón para salir del buscador
-  // y volver al header padre.
   return (
     <div className="flex items-center gap-2">
       {field}

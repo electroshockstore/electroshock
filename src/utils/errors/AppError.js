@@ -1,28 +1,21 @@
-/**
- * Custom Error Class - Base para todos los errores de la aplicación
- * Permite categorizar y manejar errores de forma consistente
- */
 export class AppError extends Error {
   constructor(message, code = 'UNKNOWN_ERROR', isOperational = true, statusCode = 500) {
     super(message);
     this.name = this.constructor.name;
     this.code = code;
-    this.isOperational = isOperational; // true = error esperado, false = bug
+    this.isOperational = isOperational;
     this.statusCode = statusCode;
     this.timestamp = new Date().toISOString();
     
-    // Captura el stack trace
     Error.captureStackTrace(this, this.constructor);
   }
 }
 
-/**
- * Errores específicos por tipo
- */
 export class NetworkError extends AppError {
-  constructor(message = 'Error de red', originalError = null) {
+  constructor(message = 'Error de red', originalError = null, retryable = true) {
     super(message, 'NETWORK_ERROR', true, 503);
     this.originalError = originalError;
+    this.retryable = retryable;
   }
 }
 

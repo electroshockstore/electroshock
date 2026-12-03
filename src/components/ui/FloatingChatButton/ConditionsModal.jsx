@@ -1,9 +1,6 @@
 import { X, FileText } from 'lucide-react';
 import Portal from '../Portal';
 
-/**
- * ConditionsModal - Modal para mostrar condiciones de venta
- */
 const ConditionsModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
@@ -17,15 +14,12 @@ const ConditionsModal = ({ isOpen, onClose }) => {
           className="fcb-modal animate-in zoom-in-95 duration-300"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Accent decorativo */}
           <div className="fcb-modal-accent" />
 
-          {/* Botón cerrar */}
           <button className="fcb-modal-close" onClick={onClose} aria-label="Cerrar modal">
             <X size={16} strokeWidth={2.5} />
           </button>
 
-          {/* Header */}
           <div className="fcb-modal-header">
             <div className="fcb-modal-icon">
               <FileText size={22} strokeWidth={2} />
@@ -36,7 +30,6 @@ const ConditionsModal = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Contenido */}
           <div className="fcb-modal-body">
             <img
               src="/images/condiciones_tiny.webp"
@@ -45,7 +38,6 @@ const ConditionsModal = ({ isOpen, onClose }) => {
             />
           </div>
 
-          {/* Footer */}
           <div className="fcb-modal-footer">
             <button className="fcb-modal-btn" onClick={onClose}>
               Entendido

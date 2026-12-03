@@ -6,13 +6,11 @@ const CategoryModalFooter = () => {
 className="flex-shrink-0 relative overflow-hidden border-t-2 border-transparent border-b-0 border-l-0 border-r-0 bg-[linear-gradient(var(--bg-color,#0a0a0a),var(--bg-color,#0a0a0a)),linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899,#f59e0b,#10b981,#3b82f6)] [background-origin:border-box] [background-clip:padding-box,border-box] font-barlow-condensed"
       style={{ '--bg-color': '#0a0a0a' }}
     >
-      {/* Top glow line */}
       <div
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
         style={{ background: 'linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.6) 30%, rgba(59, 130, 246, 0.6) 70%, transparent)' }}
       />
 
-      {/* Diagonal accent */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -22,7 +20,6 @@ className="flex-shrink-0 relative overflow-hidden border-t-2 border-transparent 
       />
 
       <div className="flex items-center justify-between px-5 py-4 relative z-10">
-        {/* Left: instruction text */}
         <div className="flex flex-col">
           <span
             className="text-gray-500 font-bold uppercase tracking-widest"
@@ -38,7 +35,6 @@ className="flex-shrink-0 relative overflow-hidden border-t-2 border-transparent 
           </span>
         </div>
 
-        {/* Right: Decorative badge */}
         <div
 className="flex items-center gap-2 px-4 py-2.5 text-white font-black uppercase tracking-wider bg-[linear-gradient(90deg,#3b82f6,#8b5cf6)] cursor-default select-none"
           style={{
@@ -53,7 +49,6 @@ className="flex items-center gap-2 px-4 py-2.5 text-white font-black uppercase t
         </div>
       </div>
 
-      {/* Bottom micro-detail */}
 <div className="h-0.5 w-full bg-[linear-gradient(90deg,#3b82f6_0%,#8b5cf6_50%,transparent_100%)]" />
     </div>
   );

@@ -16,7 +16,6 @@ const emptyBuild = () => ({
 
 const byName = (list, part) => list.find(p => p.name.includes(part));
 
-// Feature: builder-especializado — el socket manda, sin importar los mapas viejos
 describe('Especialista en sockets', () => {
   test('matriz completa CPU×Mother: el specification.Socket siempre manda', () => {
     const specSocket = (p) =>

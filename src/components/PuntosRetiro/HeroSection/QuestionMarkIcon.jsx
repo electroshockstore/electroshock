@@ -24,7 +24,6 @@ const QuestionMarkIcon = () => {
         transform: `perspective(800px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(${isHovered ? 1.08 : 1})`,
       }}
     >
-      {/* Orbit rings */}
       <div className="absolute left-1/2 top-1/2 rounded-full pointer-events-none border border-[#c8f519]/40 -translate-x-1/2 -translate-y-1/2 w-[82%] h-[82%] animate-icon-spin motion-reduce:animate-none perf-low:animate-none" />
       <div className="absolute left-1/2 top-1/2 rounded-full pointer-events-none border border-[#c8f519]/40 -translate-x-1/2 -translate-y-1/2 w-[104%] h-[104%] border-dashed opacity-50 animate-icon-spin-rev motion-reduce:animate-none perf-low:animate-none" />
 
@@ -45,7 +44,6 @@ const QuestionMarkIcon = () => {
           </linearGradient>
         </defs>
         
-        {/* 3D depth layers */}
         <ellipse cx="102" cy="208" rx="17" ry="15" fill="url(#qGradSide)" />
         <path
           d="M 68 74 Q 64 42 100 30 Q 148 16 152 54 Q 158 84 132 98 Q 118 108 112 122 L 108 148"
@@ -56,7 +54,6 @@ const QuestionMarkIcon = () => {
           transform="translate(4, 5)"
         />
         
-        {/* Main question mark */}
         <path
           d="M 68 74 Q 64 42 100 30 Q 148 16 152 54 Q 158 84 132 98 Q 118 108 112 122 L 108 148"
           fill="none"
@@ -65,7 +62,6 @@ const QuestionMarkIcon = () => {
           strokeLinecap="round"
         />
         
-        {/* Highlight */}
         <path
           d="M 72 72 Q 70 48 100 36 Q 140 24 146 54"
           fill="none"
@@ -74,15 +70,12 @@ const QuestionMarkIcon = () => {
           strokeLinecap="round"
         />
         
-        {/* Dot */}
         <ellipse cx="100" cy="196" rx="17" ry="16" fill="url(#qGrad)" />
         <ellipse cx="95" cy="190" rx="7" ry="5" fill="rgba(255,255,255,0.4)" />
         
-        {/* Specular highlight */}
         <circle cx="88" cy="56" r="6" fill="rgba(255,255,255,0.5)" />
       </svg>
 
-      {/* Floating particles */}
       <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none top-[5%] left-[6%] animate-icon-float-1 motion-reduce:animate-none perf-low:animate-none" />
       <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none top-[12%] right-[6%] animate-icon-float-2 motion-reduce:animate-none perf-low:animate-none" />
       <div className="absolute w-1.5 h-1.5 bg-[#c8f519] border border-[#0e0e0e] pointer-events-none bottom-[14%] left-[9%] animate-icon-float-3 motion-reduce:animate-none perf-low:animate-none" />

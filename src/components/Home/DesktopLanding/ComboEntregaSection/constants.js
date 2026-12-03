@@ -1,6 +1,5 @@
 import { Ban, MapPin, Truck } from 'lucide-react';
 
-/** Badges flotantes de la card de Puntos de Retiro. */
 export const FLOATING_BADGES = [
   {
     label: 'Anticipos',

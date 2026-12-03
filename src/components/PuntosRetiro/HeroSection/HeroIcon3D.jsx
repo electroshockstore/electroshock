@@ -9,11 +9,9 @@ const HeroIcon3D = () => {
       width: 'clamp(240px, 22vw, 360px)', 
       height: 'clamp(300px, 28vw, 450px)' 
     }}>
-      {/* Background layers */}
       <div className="absolute inset-[10%] border-[2px] border-[#0e0e0e] bg-[#f6f6f6] transform rotate-[3deg] shadow-[6px_6px_0_0_#0e0e0e]" />
       <div className="absolute inset-[10%] border border-[#0e0e0e]/20 transform -rotate-[2deg]" />
       
-      {/* Icon container */}
       <div className="absolute inset-0 z-10 flex items-center justify-center p-6 sm:p-8">
         {!isIOS ? (
           <QuestionMarkIcon />
@@ -41,7 +39,6 @@ const HeroIcon3D = () => {
         )}
       </div>
 
-      {/* Label */}
       <div
         className="font-landing absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#c8f519] px-3 py-1.5 z-20 border-[2px] border-[#0e0e0e] bg-[#0e0e0e] shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]"
       >

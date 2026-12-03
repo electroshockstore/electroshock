@@ -1,6 +1,3 @@
-/**
- * FloatingParticles - Partículas flotantes decorativas
- */
 const FloatingParticles = () => (
   <>
     <span className="fcb-particle fcb-particle-1" />

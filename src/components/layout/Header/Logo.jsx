@@ -5,7 +5,6 @@ const Logo = ({ onGoHome, isMobile = false }) => {
   const location = useLocation();
 
   const handleClick = () => {
-    // No navegar si ya estás en home
     if (location.pathname === '/') {
       return;
     }
@@ -33,10 +32,8 @@ const Logo = ({ onGoHome, isMobile = false }) => {
       onClick={handleClick}
       className="relative flex items-center gap-4 flex-shrink-0 group"
     >
-      {/* Resplandor de fondo */}
       <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/20 via-purple-600/15 to-blue-600/20 blur-xl rounded-full animate-pulse" style={{ animationDuration: '6s' }} />
       
-      {/* Contenedor del Logo */}
       <div className="relative">
         <div className="absolute inset-0 bg-blue-500/30 blur-lg rounded-full" />
         
@@ -49,7 +46,6 @@ const Logo = ({ onGoHome, isMobile = false }) => {
         </div>
       </div>
       
-      {/* Texto */}
       <div className="relative z-10 flex flex-col items-start">
         <h1 className="text-5xl font-black tracking-tighter bg-gradient-to-r from-white via-blue-200 to-white bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
           Shock Store

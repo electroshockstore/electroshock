@@ -1,11 +1,3 @@
-/**
- * Calcula los precios de una card de producto o de un pack.
- *
- * Sin `fixedDiscount` se conserva la lógica de Flash Sale (porcentaje).
- * Con `fixedDiscount` se descuenta un monto fijo por unidad, que es la
- * regla de la sección mayorista: pack de N unidades iguales, $5.000 off
- * en cada una.
- */
 export const getPackPricing = ({
   price,
   discountPercentage = 0,

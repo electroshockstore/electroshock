@@ -47,7 +47,6 @@ describe('applyProductFilters', () => {
       category: null,
       subFilters: { Marca: ['AMD'] },
     });
-    // GPU NVIDIA con spec Marca ausente → excluida
     expect(res.map((p) => p.id)).toEqual([1]);
   });
 

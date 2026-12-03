@@ -2,16 +2,14 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://raw.githubusercontent.com https://www.google.com https://www.google.com.ar; connect-src 'self' ws://localhost:* http://localhost:* https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://analytics.google.com https://www.google.com.ar; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     
-    <!-- Favicon simple -->
     <link rel="icon" type="image/webp" href="/logotipo_tiny.webp" />
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
-    <!-- Manifest estatico: sin service worker, sin cache. -->
     <link rel="manifest" href="/site.webmanifest" />
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- SEO Meta Tags -->
     <title>ElectroShock | Tecnología y Componentes PC</title>
     <meta name="description" content="🔥 ElectroShock - Zona Sur, Buenos Aires. Componentes PC, gaming, periféricos y hardware. ✅ Catálogo actualizado 💳 Mejores precios" />
     <meta name="keywords" content="ElectroShock, componentes pc, hardware gaming, periféricos, tecnología, Zona Sur,  Buenos Aires., florencio varela, placas video, procesadores, memorias ram" />
@@ -19,7 +17,6 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0a0a0f" />
     
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.electroshock.com.ar/" />
     <meta property="og:title" content="ElectroShock | Tecnología y Componentes PC / Zona Sur, Buenos Aires" />
@@ -29,7 +26,6 @@
     <meta property="og:site_name" content="ElectroShock" />
     <meta property="og:locale" content="es_AR" />
     
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:url" content="https://www.electroshock.com.ar/" />
     <meta name="twitter:title" content="ElectroShock | Tecnología y Componentes PC" />
@@ -37,18 +33,14 @@
     <meta name="twitter:image" content="https://www.electroshock.com.ar/logotipo_tiny.webp" />
     <meta name="twitter:image:alt" content="ElectroShock" />
     
-    <!-- Canonical URL -->
     <link rel="canonical" href="https://www.electroshock.com.ar/" />
     
-    <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@900&family=Orbitron:wght@700;800;900&family=Outfit:wght@100;300;600;900&family=JetBrains+Mono:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@900&family=Orbitron:wght@700;800;900&family=Outfit:wght@100;300;600;900&family=Roboto+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     
-    <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -87,21 +79,28 @@
     }
     </script>
     
-    <!-- SPA redirect script -->
     <script type="text/javascript">
       (function(l) {
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) { 
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          window.history.replaceState(null, null,
-              l.pathname.slice(0, -1) + decoded + l.hash
-          );
+        if (l.search[1] === '/') {
+          try {
+            var decoded = l.search.slice(1).split('&').map(function(s) {
+              return s.replace(/~and~/g, '&');
+            }).join('?');
+            var target = l.pathname.slice(0, -1) + decoded + l.hash;
+            var normalized = target.replace(/[\u0000-\u001f\u007f]/g, '');
+            var isSameOriginPath = normalized.charAt(0) === '/' &&
+              normalized.charAt(1) !== '/' &&
+              normalized.charAt(1) !== '\\';
+            if (isSameOriginPath) {
+              window.history.replaceState(null, null, normalized);
+            }
+          } catch (error) {
+            // A crafted URL must never block the app from booting.
+          }
         }
       }(window.location))
     </script>
     
-    <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3QWBT9X9KE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];

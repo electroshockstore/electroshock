@@ -21,24 +21,20 @@ const AlreadyOwnCard = ({ category, onSkip }) => {
       onClick={onSkip}
       className="group relative bg-[#f6f6f6] p-3 lg:p-6 border-2 border-dashed border-[#0e0e0e] hover:border-solid transition-all duration-200 cursor-pointer hover:shadow-[4px_4px_0_0_#c8f519] hover:translate-x-[4px] hover:translate-y-[4px] lg:shadow-[6px_6px_0_0_#0e0e0e] active:translate-x-[6px] active:translate-y-[6px] active:shadow-none min-h-[200px] lg:min-h-[280px] flex flex-col items-center justify-center text-center"
     >
-      {/* Icon */}
       <div className="w-10 h-10 lg:w-16 lg:h-16 bg-[#0e0e0e] flex items-center justify-center mb-2 lg:mb-4 group-hover:bg-[#c8f519] transition-colors shadow-[3px_3px_0_0_rgba(14,14,14,0.3)]">
         <svg className="w-5 h-5 lg:w-8 lg:h-8 text-[#c8f519] group-hover:text-[#0e0e0e] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
         </svg>
       </div>
       
-      {/* Title */}
       <h3 className="text-xs lg:text-lg font-black uppercase tracking-tight text-[#0e0e0e] mb-1 lg:mb-2 px-1">
         Ya poseo este componente
       </h3>
       
-      {/* Description */}
       <p className="text-[10px] lg:text-xs font-bold uppercase tracking-[0.1em] text-[#0e0e0e]/55 mb-2 lg:mb-4">
         Omitir {category}
       </p>
       
-      {/* Badge */}
       <div className="inline-flex items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1 lg:py-2 bg-[#c8f519] border-2 border-[#0e0e0e]">
         <span className="pcb-mono text-[10px] lg:text-xs font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
           Clic para continuar
@@ -116,7 +112,6 @@ const ProductGrid = ({
   return (
     <div className="h-full relative">
       <div className="relative z-10">
-        {/* Header Section con instrucciones */}
         <div className="mb-3 lg:mb-6">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div>
@@ -131,7 +126,6 @@ const ProductGrid = ({
             </p>
           </div>
           
-          {/* Instrucciones desktop */}
           <div className="hidden lg:block">
             <div className="bg-[#0e0e0e] p-3 border-2 border-[#0e0e0e] shadow-[4px_4px_0_0_rgba(14,14,14,0.25)] max-w-sm">
               <div className="flex items-start gap-2">
@@ -152,20 +146,16 @@ const ProductGrid = ({
        
       </div>
       
-      {/* Reminder if needed */}
       {reminder && (
         <CategoryReminder message={reminder.message} type={reminder.type} />
       )}
       
-      {/* Product Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 lg:gap-3 xl:gap-4 pb-20 lg:pb-32">
-        {/* Already Own Card - Always first */}
         <AlreadyOwnCard 
           category={selectedCategory}
           onSkip={onSkipCategory}
         />
         
-        {/* Product Cards */}
         {products.map(product => {
           const isSelected = product.id === selectedProductId;
           

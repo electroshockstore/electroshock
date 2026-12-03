@@ -1,18 +1,7 @@
-// ═══════════════════════════════════════════════════════════════
-// Google Analytics 4 - Tracking Utilities
-// Eventos de e-commerce y personalizados para medir interacción con productos
-// ═══════════════════════════════════════════════════════════════
-
-/**
- * Verifica si gtag está disponible
- */
 const isGtagAvailable = () => {
   return typeof window !== 'undefined' && typeof window.gtag === 'function';
 };
 
-/**
- * Formatea un producto al formato de GA4 e-commerce
- */
 const formatProductForGA4 = (product, index = 0, listName = 'Product List') => {
   return {
     item_id: product.id?.toString() || 'unknown',
@@ -28,10 +17,6 @@ const formatProductForGA4 = (product, index = 0, listName = 'Product List') => {
   };
 };
 
-/**
- * EVENT 1: View Item List - Cuando se carga una lista de productos
- * Usar en: Store.jsx cuando se muestran productos filtrados
- */
 export const trackViewItemList = (products, listName = 'Product List') => {
   if (!isGtagAvailable() || !products || products.length === 0) return;
 
@@ -54,10 +39,6 @@ export const trackViewItemList = (products, listName = 'Product List') => {
   }
 };
 
-/**
- * EVENT 2: Select Item - Cuando se hace click en un producto del listado
- * Usar en: ProductCard cuando se hace click
- */
 export const trackSelectItem = (product, index = 0, listName = 'Product List') => {
   if (!isGtagAvailable() || !product) return;
 
@@ -78,10 +59,6 @@ export const trackSelectItem = (product, index = 0, listName = 'Product List') =
   }
 };
 
-/**
- * EVENT 3: View Item - Cuando se abre el detalle de un producto
- * Usar en: ProductDetail cuando se muestra el modal/página
- */
 export const trackViewItem = (product) => {
   if (!isGtagAvailable() || !product) return;
 
@@ -89,7 +66,7 @@ export const trackViewItem = (product) => {
     const item = formatProductForGA4(product);
 
     window.gtag('event', 'view_item', {
-      currency: 'COP',
+      currency: 'ARS',
       value: product.price || 0,
       items: [item]
     });
@@ -102,10 +79,6 @@ export const trackViewItem = (product) => {
   }
 };
 
-/**
- * EVENT 4: WhatsApp Click - Evento personalizado para clicks en WhatsApp
- * Usar en: Botones de WhatsApp
- */
 export const trackWhatsAppClick = (product, actionType = 'consult') => {
   if (!isGtagAvailable() || !product) return;
 
@@ -117,7 +90,7 @@ export const trackWhatsAppClick = (product, actionType = 'consult') => {
       product_name: product.name,
       product_category: product.category,
       product_price: product.price,
-      action_type: actionType, // 'consult', 'buy', 'quote'
+      action_type: actionType,
       value: product.price || 0
     });
 
@@ -129,10 +102,6 @@ export const trackWhatsAppClick = (product, actionType = 'consult') => {
   }
 };
 
-/**
- * EVENT 5: Add to Cart - Cuando se agrega al carrito o PC Builder
- * Usar en: PC Builder cuando se agrega un componente
- */
 export const trackAddToCart = (product, quantity = 1) => {
   if (!isGtagAvailable() || !product) return;
 
@@ -141,7 +110,7 @@ export const trackAddToCart = (product, quantity = 1) => {
     item.quantity = quantity;
 
     window.gtag('event', 'add_to_cart', {
-      currency: 'COP',
+      currency: 'ARS',
       value: (product.price || 0) * quantity,
       items: [item]
     });
@@ -154,10 +123,6 @@ export const trackAddToCart = (product, quantity = 1) => {
   }
 };
 
-/**
- * EVENT 6: Begin Checkout - Cuando inicia proceso de compra/consulta
- * Usar en: PC Builder cuando se va a consultar la build completa
- */
 export const trackBeginCheckout = (products, totalValue) => {
   if (!isGtagAvailable() || !products || products.length === 0) return;
 
@@ -167,7 +132,7 @@ export const trackBeginCheckout = (products, totalValue) => {
     );
 
     window.gtag('event', 'begin_checkout', {
-      currency: 'COP',
+      currency: 'ARS',
       value: totalValue || 0,
       items: items
     });
@@ -180,10 +145,6 @@ export const trackBeginCheckout = (products, totalValue) => {
   }
 };
 
-/**
- * EVENT 7: Search - Cuando se busca un producto
- * Usar en: Barra de búsqueda si existe
- */
 export const trackSearch = (searchTerm, resultsCount = 0) => {
   if (!isGtagAvailable() || !searchTerm) return;
 
@@ -201,10 +162,6 @@ export const trackSearch = (searchTerm, resultsCount = 0) => {
   }
 };
 
-/**
- * EVENT 8: View Category - Evento personalizado para filtros de categoría
- * Usar en: CategoryFilter cuando se selecciona una categoría
- */
 export const trackViewCategory = (categoryName, productCount = 0) => {
   if (!isGtagAvailable() || !categoryName) return;
 
@@ -224,9 +181,6 @@ export const trackViewCategory = (categoryName, productCount = 0) => {
   }
 };
 
-/**
- * EVENT 9: Share Product - Cuando se comparte un producto
- */
 export const trackShareProduct = (product, method = 'unknown') => {
   if (!isGtagAvailable() || !product) return;
 
@@ -247,9 +201,6 @@ export const trackShareProduct = (product, method = 'unknown') => {
   }
 };
 
-/**
- * EVENT 10: PC Builder Interaction - Eventos del PC Builder
- */
 export const trackPCBuilderAction = (action, componentCategory = '', productName = '') => {
   if (!isGtagAvailable()) return;
 
@@ -257,7 +208,7 @@ export const trackPCBuilderAction = (action, componentCategory = '', productName
     window.gtag('event', 'pc_builder_action', {
       event_category: 'pc_builder',
       event_label: action,
-      action: action, // 'open', 'add_component', 'remove_component', 'clear_build', 'consult_build'
+      action: action,
       component_category: componentCategory,
       product_name: productName
     });
@@ -270,7 +221,6 @@ export const trackPCBuilderAction = (action, componentCategory = '', productName
   }
 };
 
-// Exportar todas las funciones
 export default {
   trackViewItemList,
   trackSelectItem,
