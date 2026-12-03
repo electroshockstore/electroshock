@@ -332,8 +332,8 @@
   "stock": 2,
   "sku": "ACHO-UC300-128G-RBK/GN",
   "description": "Pendrive ADATA UC300 de 128GB con interfaz USB 3.2 Gen1 y conector USB Type-C, compatible con PC, notebooks, smartphones y tablets.",
-   "images": ["/images/conectividad/adata_128usbc.jpg",
-        "/images/conectividad/adata_128usbc_side.jpg"
+   "images": ["/images/conectividad/adata_128usbc.webp",
+        "/images/conectividad/adata_128usbc_side.webp"
       ],
   "specifications": {
     "Marca": "ADATA",
@@ -364,8 +364,8 @@
   "stock": 5,
   "sku": "DTXM/128GB",
   "description": "Pendrive Kingston DataTraveler Exodia M de 128GB con interfaz USB 3.2 Gen 1, conector USB Type-A y tapa móvil para proteger el conector.",
-   "images": ["/images/conectividad/kingston_128exodia.jpg",
-        "/images/conectividad/kingston_128exodia_side.jpg",
+   "images": ["/images/conectividad/kingston_128exodia.webp",
+        "/images/conectividad/kingston_128exodia_side.webp",
       "/images/conectividad/kingston_128exodia_side2.webp"],
   "specifications": {
     "Marca": "Kingston",
@@ -493,7 +493,7 @@
   "stock": 15,
   "sku": "98698",
   "description": "Pendrive Verbatim Slider de 64GB con interfaz USB 2.0, conector USB-A y mecanismo deslizante retráctil que protege el conector cuando no está en uso.",
-  "images": ["/images/conectividad/verbatim_64slider.jpg"],
+  "images": ["/images/conectividad/verbatim_64slider.webp"],
   "specifications": {
     "Marca": "Verbatim",
     "Modelo": "Slider",

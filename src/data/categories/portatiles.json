@@ -14,16 +14,16 @@
   "stock": 1,
   "isUsed": true,
  "images": [
-  "/images/portatiles/hp_probook_450g8/hp_probook.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_top.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_side2.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_side.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_detail.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_charger.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_board.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_back3.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_back2.jpeg",
-  "/images/portatiles/hp_probook_450g8/hp_probook_back.jpeg"
+  "/images/portatiles/hp_probook_450g8/hp_probook.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_top.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_side2.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_side.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_detail.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_charger.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_board.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_back3.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_back2.webp",
+  "/images/portatiles/hp_probook_450g8/hp_probook_back.webp"
 ],
   "description": "Notebook HP ProBook 450 G8 usada, equipada con procesador Intel Core i5 de 11va generación, 8GB de memoria RAM DDR4 y almacenamiento SSD NVMe de 500GB. Pantalla de 15.6 pulgadas. Incluye cargador original HP. Equipo usado. Consultar estado estético, funcionamiento de batería y detalles de conservación.",
   "specifications": {
