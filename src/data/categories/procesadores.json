@@ -200,33 +200,6 @@
       "ddrType": "DDR5"
     },
     
-    {
-      "id": 307,
-      "name": "AMD Ryzen 5 4500 AM4",
-      "brand": "AMD",
-      "model": "Ryzen 5 4500",
-      "category": "Procesadores",
-      "price": 125000,
-      "stock": 3,
-      "realPowerConsumption": "65W (TDP) / 72W (PPT Max Load)",
-      "manufacturerUrl": "https://www.amd.com/es/products/processors/desktops/ryzen/4000-series/amd-ryzen-5-4500.html",
-      "images": [
-        "/images/procesadores/r5_4500.webp",
-        "/images/procesadores/cooler_stock.webp"
-      ],
-      "description": "Procesador AMD Ryzen 5 4500 6 Núcleos 4.1GHz DDR4 sin integrada, con Cooler Wraith Stealth",
-      "specifications": {
-        "Marca": "AMD",
-        "Línea": "Ryzen 5",
-        "Modelo": "4500",
-        "Socket": "AM4",
-        "Núcleos": "6",
-        "hilos": "12",
-        "TDP": "65 W",
-        "graficosIntegrados": "No"
-      },
-      "ddrType": "DDR4"
-    },
     
 
 
