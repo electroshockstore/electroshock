@@ -806,18 +806,18 @@
 
 {
       "id": 430,
-      "name": "HyperX Fury 8GB DDR4 2666MHz CL16",
+      "name": "HyperX Fury BLACK 8GB DDR4 2666MHz CL16",
       "brand": "HyperX",
       "model": "Fury",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.hyperxgaming.com/latam/products/",
-      "price": 90000,
-      "stock": 2,
+      "price": 80000,
+      "stock": 3,
       "realPowerConsumption": "2.8W - 3.2W",
       "images": [
         "/images/ram/kingston_fury.webp"
       ],
-      "description": "Memoria RAM HyperX Fury 8GB DDR4 2666MHz CL16",
+      "description": "Memoria RAM HyperX Fury BLACK 8GB DDR4 2666MHz CL16",
       "specifications": {
         "tipoMemoriaRAM": "DDR4 SDRAM",
         "Voltaje": "1.2V",
@@ -897,30 +897,8 @@
   "ddrType": "DDR5",
   "capacity": "16GB",
   "formFactor": "SODIMM"
-},
-
-{
-  "id": 433,
-  "name": "HyperX Fury BLACK 8GB DDR4 2666MHz CL16",
-  "brand": "HyperX",
-  "model": "Fury",
-  "category": "Memorias RAM",
-  "manufacturerUrl": "https://www.hyperxgaming.com/latam/products/",
-  "price": 100000,
-  "stock": 3,
-  "realPowerConsumption": "2.8W - 3.2W",
-  "images": [
-    "/images/ram/kingston_fury.webp"
-  ],
-  "description": "Memoria RAM HyperX Fury BLACK 8GB DDR4 2666MHz CL16",
-  "specifications": {
-    "tipoMemoriaRAM": "DDR4 SDRAM",
-    "Voltaje": "1.2V",
-    "Velocidad": "2666 MHz",
-    "capacidadTotal": "8 GB",
-    "Latencia": "CL16"
-  },
-  "ddrType": "DDR4"
 }
+
+
   ]
 }
