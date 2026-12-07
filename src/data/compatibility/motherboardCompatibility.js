@@ -15,14 +15,6 @@ export const motherboardCompatibilityData = {
     slotsRAM: 4,
     uso_principal: ['Gaming', 'Trabajo', 'General']
   },
-  602: {
-    socket: 'AM4',
-    chipset: 'A520',
-    tipoMemoriaRAM: 'DDR4',
-    factorDeForma: 'Micro-ATX',
-    slotsRAM: 2,
-    uso_principal: ['General', 'Trabajo']
-  },
   604: {
     socket: 'AM5',
     chipset: 'B650',
