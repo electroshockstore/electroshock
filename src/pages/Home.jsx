@@ -12,6 +12,7 @@ import { HotSaleSection } from '../components/Home/FlashSale';
 import { useFilter } from '../context/FilterContext';
 import { getSlugFromCategory } from '../utils/slugify';
 import { useSEO } from '../hooks/useSEO';
+import { homeMetadata } from '../seo/metadata';
 import { useFlashSaleProducts } from '../hooks/useFlashSaleProducts';
 
 const Home = () => {
@@ -28,12 +29,7 @@ const Home = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  useSEO({
-    title: 'ElectroShock | Catálogo de Venta - Tecnología y Componentes PC',
-    description: 'Catálogo completo de productos ElectroShock. Encuentra los mejores componentes para PC, hardware gaming, periféricos y más.',
-    keywords: 'ElectroShock, componentes pc, hardware, gaming, tecnología',
-    type: 'website'
-  });
+  useSEO({ ...homeMetadata(), keywords: 'ElectroShock, componentes pc, hardware, gaming, tecnología, Florencio Varela' });
 
   useEffect(() => {
     setSelectedCategory(null);
@@ -70,6 +66,9 @@ const Home = () => {
       
 
       <main className="flex-1 w-full flex flex-col relative overflow-x-clip">
+        <h1 className="sr-only">
+          ElectroShock · Componentes de PC, periféricos y tecnología en Florencio Varela, Zona Sur
+        </h1>
         <div className="w-full flex-1 flex flex-col">
           <div className="hidden lg:block">
             <DesktopLanding

@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle } from 'lucide-react';
 import BrandLockup from './Header/shared/BrandLockup';
+import { CATALOG_CATEGORIES } from '../../constants/catalogCategories';
+import { categoryPath } from '../../seo/paths';
 
 const LOCATIONS = [
   {
@@ -120,7 +123,7 @@ const Footer = () => (
               Puntos de retiro
             </h4>
             <span className="font-landing ml-auto border border-[#c8f519]/70 bg-[#c8f519]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#c8f519]">
-              02 sucursales
+              02 puntos
             </span>
           </div>
 
@@ -180,6 +183,30 @@ const Footer = () => (
           </div>
         </div>
       </div>
+
+      <nav
+        aria-label="Categorías del catálogo"
+        className="mt-10 border-t border-white/15 pt-6"
+      >
+        <div className="flex items-center gap-3">
+          <span className="hero-square" aria-hidden="true" />
+          <h4 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+            Catálogo
+          </h4>
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          {CATALOG_CATEGORIES.map((category) => (
+            <li key={category}>
+              <Link
+                to={categoryPath(category)}
+                className="text-[13px] font-semibold text-gray-300 underline-offset-4 transition-colors hover:text-[#c8f519] hover:underline"
+              >
+                {category}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row">
         <p className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">

@@ -4,7 +4,7 @@ const HeroTitleDesktop = () => {
   const isIOS = useIOSDetection();
 
   return (
-    <h1 className="hidden lg:block font-black leading-none lg:leading-[0.95] mb-8 lg:mb-5 uppercase tracking-tight">
+    <div className="hidden lg:block font-black leading-none lg:leading-[0.95] mb-8 lg:mb-5 uppercase tracking-tight">
       <div className="block mb-2">
         <span className="inline-block relative whitespace-nowrap text-[clamp(3rem,7vw,6.25rem)]">
           <span className="absolute inset-0 transform skew-x-[-6deg] rotate-[-1.5deg] translate-x-2 translate-y-2 opacity-100 bg-[#0e0e0e]" />
@@ -41,7 +41,7 @@ const HeroTitleDesktop = () => {
           className="mt-1 block h-[6px] w-40 bg-[#c8f519]"
         />
       </div>
-    </h1>
+    </div>
   );
 };
 

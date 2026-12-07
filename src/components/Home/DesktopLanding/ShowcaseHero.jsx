@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, Zap, Globe } from 'lucide-react';
+import { categoryPath } from '../../../seo/paths';
 
 const STEPS = [
   { title: 'Hacé tu pedido', desc: 'Sin anticipos de pago' },
@@ -114,9 +115,9 @@ const ShowcaseHero = ({ onCategoryClick }) => {
           </div>
 
           <div className="relative hidden w-full items-center justify-center lg:flex">
-            <h1
+            <div
               className="hero-title hero-title-tech relative z-0 select-none whitespace-nowrap text-center lg:z-[-1]"
-              aria-label="Electro Shock"
+              aria-hidden="true"
             >
               <span
                 className="hero-word hero-word-electro"
@@ -133,7 +134,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               >
                 SHOCK
               </span>
-            </h1>
+            </div>
           </div>
 
           <div className="relative flex w-full flex-col lg:hidden">
@@ -147,9 +148,9 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             </div>
 
             <div className="relative mt-2 flex items-stretch gap-2 pl-2">
-              <h1
+              <div
                 className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 flex-1 select-none whitespace-nowrap"
-                aria-label="Electro Shock"
+                aria-hidden="true"
               >
                 <span
                   className="hero-word hero-word-electro"
@@ -165,7 +166,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 >
                   SHOCK
                 </span>
-              </h1>
+              </div>
 
               <aside className="m-sidepanel" aria-hidden="true">
                 <span className="m-sidepanel-corner left-1 top-1 border-l-2 border-t-2" />
@@ -278,29 +279,35 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 Categorías:
               </span>
 
-              <button
-                type="button"
-                onClick={() => onCategoryClick?.('Procesadores')}
+              <a
+                href={categoryPath('Procesadores')}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onCategoryClick?.('Procesadores');
+                }}
                 className="flex w-[92px] items-center justify-center border-l border-[#9e9e9e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519]"
-                aria-label="Ver todas las categorías"
+                aria-label="Ver procesadores"
               >
                 <ChevronLeft
                   className="h-5 w-5"
                   strokeWidth={2}
                 />
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onCategoryClick?.('Memorias RAM')}
+              <a
+                href={categoryPath('Memorias RAM')}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onCategoryClick?.('Memorias RAM');
+                }}
                 className="flex w-[92px] items-center justify-center border-l border-[#9e9e9e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519]"
-                aria-label="Ver más categorías"
+                aria-label="Ver memorias RAM"
               >
                 <ChevronRight
                   className="h-5 w-5"
                   strokeWidth={2}
                 />
-              </button>
+              </a>
             </div>
           </div>
         </div>

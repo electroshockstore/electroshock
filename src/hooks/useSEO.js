@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getAppScroller } from '../context/ScrollContext';
-import { getSlugFromCategory } from '../utils/slugify';
 import {
   SITE_URL,
   updateMetaTags,
@@ -10,8 +9,14 @@ import {
   generateProductSchema,
   generateBreadcrumbSchema,
   generateProductKeywords,
-  generateProductDescription
 } from '../utils/seo';
+import {
+  categoryMetadata,
+  homeMetadata,
+  productMetadata,
+  searchMetadata,
+} from '../seo/metadata';
+import { categoryPath } from '../seo/paths';
 
 export const useSEO = ({
   title,
@@ -22,23 +27,21 @@ export const useSEO = ({
   type = 'website',
   robots,
   twitterCard,
+  canonicalPath,
   product = null,
   category = null
 }) => {
   const location = useLocation();
 
   useEffect(() => {
-    const url = location.pathname;
+    const url = canonicalPath || location.pathname;
     const baseUrl = SITE_URL;
-    
-    const defaultTitle = 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur, Buenos Aires';
-    const defaultDescription = '🚀 Tu tienda de tecnología en Zona Sur, Buenos Aires. ✅ Componentes PC ⚡ Gaming 💻 Hardware 🎮 Periféricos. Catálogo actualizado, mejores precios y envíos rápidos.';
-    const defaultKeywords = 'ElectroShock, componentes pc, hardware gaming, periféricos, tecnología, Zona Sur, Buenos Aires, placas video, procesadores, memorias ram, ssd, fuentes, refrigeración';
-    
+    const fallback = homeMetadata();
+
     updateMetaTags({
-      title: title || defaultTitle,
-      description: description || defaultDescription,
-      keywords: keywords || defaultKeywords,
+      title: title || fallback.title,
+      description: description || fallback.description,
+      keywords: keywords || 'ElectroShock, componentes pc, hardware gaming, periféricos, Florencio Varela, Zona Sur',
       image: image ? `${baseUrl}${image}` : `${baseUrl}/logotipo_tiny.webp`,
       imageAlt: imageAlt || (product ? product.name : 'ElectroShock'),
       url: `${baseUrl}${url}`,
@@ -56,14 +59,14 @@ export const useSEO = ({
 
       const breadcrumbs = [
         { name: 'Inicio', url: baseUrl },
-        { name: product.category, url: `${baseUrl}/categoria/${getSlugFromCategory(product.category)}` },
+        { name: product.category, url: `${baseUrl}${categoryPath(product.category)}` },
         { name: product.name, url: canonicalProductUrl }
       ];
       insertStructuredData(generateBreadcrumbSchema(breadcrumbs), 'breadcrumb-schema');
     } else if (category) {
       const breadcrumbs = [
         { name: 'Inicio', url: baseUrl },
-        { name: category, url: `${baseUrl}${url}` }
+        { name: category, url: `${baseUrl}${relatedCategoryPath(category, url)}` }
       ];
       insertStructuredData(generateBreadcrumbSchema(breadcrumbs), 'breadcrumb-schema');
     } else {
@@ -79,55 +82,40 @@ export const useSEO = ({
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-  }, [title, description, keywords, image, imageAlt, type, robots, twitterCard, product, category, location]);
+  }, [title, description, keywords, image, imageAlt, type, robots, twitterCard, canonicalPath, product, category, location]);
 };
 
+const relatedCategoryPath = (category, url) =>
+  url.startsWith('/categoria/') ? url : categoryPath(category);
+
 export const useProductSEO = (product, { robots } = {}) => {
-  const title = product
-    ? `${product.name} - ${product.brand} | 🔥 ElectroShock`
-    : 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur,  Buenos Aires.';
-  
-  const description = product 
-    ? `🚀 ${product.name} de ${product.brand} en ElectroShock. 💰 $${product.price?.toLocaleString()} ✅ Stock disponible. ${generateProductDescription(product)}`
-    : '🚀 Catálogo completo ElectroShock. ✅ Componentes PC 🎮 Gaming 💻 Hardware 🖱️ Periféricos. Mejores precios y calidad garantizada.';
-  
-  const keywords = product 
-    ? [generateProductKeywords(product), 'ElectroShock', 'Zona Sur,  Buenos Aires.', product.brand?.toLowerCase(), product.category?.toLowerCase()].filter(Boolean).join(', ')
-    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
-  
-  const image = product?.images?.[0] || '/logotipo_tiny.webp';
+  const meta = productMetadata(product);
+
+  const keywords = product
+    ? [generateProductKeywords(product), product.brand?.toLowerCase(), product.category?.toLowerCase()].filter(Boolean).join(', ')
+    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Florencio Varela';
 
   useSEO({
-    title,
-    description,
+    ...meta,
     keywords,
-    image,
-    type: product ? 'product' : 'website',
-    robots,
-    twitterCard: product ? 'summary_large_image' : undefined,
+    robots: robots ?? meta.robots,
     product: product || null
   });
 };
 
-export const useCategorySEO = (category, productCount, { robots } = {}) => {
-  const title = category 
-    ? `${category} | 🔥 ElectroShock - ${productCount} Productos Disponibles`
-    : 'ElectroShock | 🔥 Tecnología y Componentes PC - Zona Sur,  Buenos Aires.';
-  
-  const description = category
-    ? `🚀 Explorá ${productCount} productos de ${category.toLowerCase()} en ElectroShock Zona Sur,  Buenos Aires.. ✅ Stock actualizado 💰 Mejores precios ⚡ Envío rápido 🎮 Gaming y tecnología.`
-    : '🚀 Catálogo completo ElectroShock. ✅ Componentes PC 🎮 Gaming 💻 Hardware 🖱️ Periféricos. Tu tienda de tecnología en Zona Sur,  Buenos Aires..';
-  
-  const keywords = category
-    ? `${category.toLowerCase()}, ElectroShock, componentes pc, hardware, tecnología, Zona Sur,  Buenos Aires., gaming, ${category.toLowerCase()} gaming`
-    : 'ElectroShock, componentes pc, hardware gaming, tecnología, Zona Sur,  Buenos Aires.';
+export const useCategorySEO = (
+  category,
+  productCount,
+  { robots, isKnownCategory = true, canonicalPath } = {}
+) => {
+  const meta = category
+    ? categoryMetadata(category, productCount)
+    : searchMetadata();
 
   useSEO({
-    title,
-    description,
-    keywords,
-    type: 'website',
-    robots,
-    category: category || null
+    ...meta,
+    canonicalPath: canonicalPath || meta.canonicalPath,
+    robots: robots ?? meta.robots,
+    category: category && isKnownCategory ? category : null
   });
 };

@@ -37,7 +37,7 @@
       "images": [
         "/images/ram/netac_shadow2_ram.webp"
       ],
-      "description": "Memoria RAM Netac 16gb Shadow 2 Ddr5 4800mhz Sin RGB",
+      "description": "Memoria RAM Netac Shadow 2 DDR5 de 16 GB a 4800 MHz, latencia CL40 y 1.1 V. Módulo sin RGB para armar o actualizar equipos con plataforma DDR5.",
       "specifications": {
         "tipoMemoriaRAM": "DDR5",
         "capacidadTotal": "16 GB",
@@ -102,7 +102,7 @@
         "/images/ram/adata_ddr5_8gb_side.webp",
         "/images/ram/adata_ddr5_8gb_side2.webp"
       ],
-      "description": "Memoria RAM ADATA Premier DDR5 8GB 5600MHz CL46 UDIMM",
+      "description": "Memoria RAM ADATA Premier DDR5 de 8 GB a 5600 MHz, formato UDIMM, latencia CL46 y 1.1 V. Compatible con plataformas Intel y AMD con soporte DDR5.",
       "specifications": {
         "Marca": "ADATA",
         "Línea": "Premier",
@@ -131,7 +131,7 @@
         "/images/ram/netac_ddr5_8gb_side.webp",
         "/images/ram/netac_ddr5_8gb_specs.webp"
       ],
-      "description": "Memoria RAM Netac Basic DDR5 8GB 4800MHz CL40 UDIMM",
+      "description": "Memoria RAM Netac Basic DDR5 de 8 GB a 4800 MHz, CL40, formato UDIMM y 1.1 V. Opción sin disipador RGB para equipos con placa madre DDR5.",
       "specifications": {
         "Marca": "Netac",
         "Línea": "Basic",
@@ -181,7 +181,7 @@
       "images": [
         "/images/ram/spectrix-d35g_16gb.webp"
       ],
-      "description": "Memoria Ram Xpg D35g 16gb Ddr4 Rgb 3200mhz",
+      "description": "Memoria RAM XPG Spectrix D35G DDR4 de 16 GB a 3200 MHz con RGB, latencia CL16 y 1.35 V. Perfil EXPO/XMP para configurar la velocidad desde la BIOS.",
       "specifications": {
         "tipoMemoriaRAM": "DDR4",
         "rgb": "Sí",
@@ -204,7 +204,7 @@
       "images": [
         "/images/ram/spectrix_d35_white.webp"
       ],
-      "description": "Memoria RAM XPG Spectrix D35 16GB DDR4 3200MHz RGB White",
+      "description": "Memoria RAM XPG Spectrix D35 DDR4 de 16 GB a 3200 MHz en blanco, con iluminación RGB, CL16 y 1.35 V. Perfil EXPO/XMP para plataformas DDR4.",
       "specifications": {
         "tipoMemoriaRAM": "DDR4",
         "rgb": "Sí",
@@ -355,7 +355,7 @@
       "images": [
         "/images/ram/ram_netac_shadow_ddr4.webp"
       ],
-      "description": "Memoria RAM Shadow 16GB DDR4 Disipada, sin RGB",
+      "description": "Memoria RAM Netac Shadow DDR4 de 16 GB a 3200 MHz con disipador y sin RGB. Módulo de 1.35 V para actualizar equipos de escritorio compatibles con DDR4.",
       "specifications": {
         "tipoMemoriaRAM": "DDR4",
         "Voltaje": "1.35V",
@@ -376,7 +376,7 @@
       "images": [
         "/images/ram/kingston_fury.webp"
       ],
-      "description": "Memoria RAM HyperX Fury BLACK 16GB DDR4 3200MHz CL16",
+      "description": "Memoria RAM HyperX Fury Black DDR4 de 16 GB, latencia CL16 y 1.2 V. Módulo con disipador de perfil bajo para actualizar equipos de escritorio DDR4.",
       "specifications": {
         "tipoMemoriaRAM": "DDR4 SDRAM",
         "Voltaje": "1.2V",
@@ -387,7 +387,7 @@
     },
     {
       "id": 416,
-      "name": "Lexar 16GB DDR4 3200MHz UDIMM",
+      "name": "Memoria RAM Lexar DDR4 de 16 GB a 3200 MHz, formato UDIMM y 1.2 V. Módulo estándar para actualizar o armar una PC de escritorio compatible.",
       "brand": "Lexar",
       "model": "LD4AU016G",
       "category": "Memorias RAM",
@@ -397,7 +397,7 @@
       "images": [
         "/images/ram/adata16g_ddr4.webp"
       ],
-      "description": "Lexar 16GB DDR4 3200MHz UDIMM",
+      "description": "Memoria RAM Lexar DDR4 de 16 GB a 3200 MHz, formato UDIMM de 288 pines y 1.2 V. Módulo estándar para actualizar o armar una PC de escritorio compatible.",
       "specifications": {
         "Voltaje": "1.2 V",
         "tipoMemoriaRAM": "DDR4",
@@ -417,7 +417,7 @@
       "images": [
         "/images/ram/patriot_signature_ddr416.webp"
       ],
-      "description": "Patriot Signature DDR4 16GB 3200MHz CL22",
+      "description": "Memoria RAM Patriot Signature DDR4 de 16 GB a 3200 MHz, CL22 y 1.2 V. Módulo UDIMM sin RGB para equipos de escritorio con placa madre DDR4.",
       "specifications": {
         "Voltaje": "1.2 V",
         "tipoMemoriaRAM": "DDR4",
@@ -427,7 +427,7 @@
     },
     {
       "id": 419,
-      "name": "ADATA DDR4 Premier 16GB 3200MHz",
+      "name": "Memoria RAM ADATA Premier DDR4 de 16 GB a 3200 MHz y 1.2 V. Módulo UDIMM confiable para actualizar equipos de escritorio compatibles con DDR4.",
       "brand": "ADATA",
       "model": "Premier",
       "category": "Memorias RAM",
@@ -438,7 +438,7 @@
       "images": [
         "/images/ram/adata_ddr416gb_basic.webp"
       ],
-      "description": "ADATA DDR4 Premier 16GB 3200MHz",
+      "description": "Memoria RAM ADATA Premier DDR4 de 16 GB a 3200 MHz y 1.2 V. Módulo UDIMM de 288 pines para actualizar equipos de escritorio compatibles con DDR4.",
       "specifications": {
         "Voltaje": "1.2 V",
         "tipoMemoriaRAM": "DDR4",
@@ -448,7 +448,7 @@
     },
     {
       "id": 420,
-      "name": "Adata 4GB DDR4 2666 MHz SODIMM",
+      "name": "Memoria RAM ADATA DDR4 de 4 GB a 2666 MHz en formato SODIMM y 1.2 V. Pensada para notebooks y equipos compactos con ranuras de memoria SODIMM.",
       "brand": "ADATA",
       "model": "Premier",
       "category": "Memorias RAM",
@@ -459,7 +459,7 @@
       "images": [
         "/images/ram/adata_ddr4soddim_4gb.webp"
       ],
-      "description": "Adata 4GB DDR4 2666 MHz SODIMM",
+      "description": "Memoria RAM ADATA DDR4 de 4 GB a 2666 MHz en formato SODIMM de 260 pines y 1.2 V. Pensada para notebooks y equipos compactos con ranuras de memoria SODIMM.",
       "specifications": {
         "formatoMemoriaRAM": "SODIMM",
         "Voltaje": "1.2 V",
@@ -596,7 +596,7 @@
     },
     {
       "id": 424,
-      "name": "Adata Premier 8GB U-DIMM DDR3 1600MHz",
+      "name": "Memoria RAM ADATA Premier DDR3 de 8 GB a 1600 MHz, formato U-DIMM y 1.5 V. Repuesto para equipos de escritorio más antiguos con placa madre DDR3.",
       "brand": "ADATA",
       "model": "Premier",
       "category": "Memorias RAM",
@@ -607,7 +607,7 @@
       "images": [
         "/images/ram/adata_dd38gb.webp"
       ],
-      "description": "Adata Premier 8GB U-DIMM DDR3 1600MHz",
+      "description": "Memoria RAM ADATA Premier DDR3 de 8 GB a 1600 MHz, formato U-DIMM de 240 pines y 1.5 V. Repuesto para equipos de escritorio más antiguos con placa madre DDR3.",
       "specifications": {
         "tipoMemoriaRAM": "DDR3",
         "Voltaje": "1.5 V",
@@ -817,7 +817,7 @@
       "images": [
         "/images/ram/kingston_fury.webp"
       ],
-      "description": "Memoria RAM HyperX Fury BLACK 8GB DDR4 2666MHz CL16",
+      "description": "Memoria RAM HyperX Fury Black DDR4 de 8 GB a 2666 MHz, CL16 y 1.2 V. Módulo con disipador para actualizar equipos de escritorio compatibles con DDR4.",
       "specifications": {
         "tipoMemoriaRAM": "DDR4 SDRAM",
         "Voltaje": "1.2V",

@@ -503,7 +503,7 @@
       "price": 160000,
       "stock": 6,
       "sku": "WD-2TB-ELEMENTS",
-      "description": "Disco duro externo Western Digital WD Elements 2TB USB 3.0",
+      "description": "Disco externo WD Elements de 2 TB, formato 2.5 pulgadas y conexión USB 3.0. Ideal para backup, traslado de archivos y ampliar el almacenamiento de tu PC o notebook.",
       "manufacturerUrl": "https://www.westerndigital.com/es-la/products/portable-drives/wd-elements-portable-usb-3-0-hdd",
       "images": [
         "/images/almacenamiento/wd_elements_2tb.webp",
@@ -525,7 +525,7 @@
       "price": 100000,
       "stock": 4,
       "sku": "WD-1TB-ELEMENTS",
-      "description": "Disco duro externo Western Digital WD Elements 1TB USB 3.0",
+      "description": "Disco externo WD Elements de 1 TB, formato portátil y conexión USB 3.0. Práctico para respaldos, multimedia y archivos de trabajo sin ocupar espacio interno.",
       "manufacturerUrl": "https://www.westerndigital.com/es-la/products/portable-drives/wd-elements-portable-usb-3-0-hdd",
       "images": [
         "/images/almacenamiento/wd_elements_1tb.webp",

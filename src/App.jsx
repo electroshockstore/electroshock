@@ -8,6 +8,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import ErrorNotification from "./components/ErrorNotification";
 import { useErrorHandler } from "./hooks/useErrorHandler";
 import SkipToContent from "./components/SEO/SkipToContent";
+import RouteAnalytics from "./components/SEO/RouteAnalytics";
 import ModernLoader from "./components/ui/ModernLoader";
 import {
   CatalogSkeleton,
@@ -109,6 +110,7 @@ function App() {
           <Router basename="/">
             <ScrollRestoration />
             <ScrollToTop />
+            <RouteAnalytics />
             <SkipToContent />
             <AppContent />
           </Router>

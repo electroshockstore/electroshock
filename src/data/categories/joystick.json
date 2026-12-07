@@ -50,7 +50,7 @@
         "/images/joystick/joyst_carbonblack_usb_front.webp",
         "/images/joystick/joyst_carbonblack_usb_back.webp"
       ],
-      "description": "Joystick Inalámbrico Xbox Series + Cable USB-C Carbon Black",
+      "description": "Control inalámbrico Xbox Series X|S Carbon Black con Bluetooth, USB-C y cable de 2.7 m incluido. Compatible con Xbox, PC, Android e iOS; dos pilas AA y entrada de auriculares 3.5 mm.",
       "specifications": {
         "Marca": "Microsoft/Xbox",
         "Modelo": "QAT-00001",
@@ -94,7 +94,7 @@
         "/images/joystick/joystps5_cosmicred_front.webp",
         "/images/joystick/joystps5_cosmicred_back.webp"
       ],
-      "description": "Joystick Inalámbrico Dualsense Ps5 Original Cosmic Red",
+      "description": "Control Sony DualSense para PS5 en Cosmic Red, con Bluetooth, USB-C, batería recargable de 1560 mAh, gatillos adaptativos y vibración háptica. Compatible con PS5, PC, Android e iOS.",
       "specifications": {
         "Marca": "Sony/PlayStation",
         "Modelo": "DualSense",
@@ -299,7 +299,7 @@
         "/images/joystick/joyst_robotowhite_front.webp",
         "/images/joystick/joyst_robotowhite_side.webp"
       ],
-      "description": "Joystick Xbox Microsoft Inalambrico Robot White Robot White",
+      "description": "Control inalámbrico Xbox Series X|S Robot White con Xbox Wireless y Bluetooth 5.0. Funciona con pilas AA incluidas, ofrece hasta 40 horas de autonomía y entrada de auriculares de 3.5 mm.",
       "specifications": {
         "Marca": "Microsoft/Xbox",
         "Modelo": "Wireless Controller Series X|S",
@@ -340,7 +340,7 @@
         "/images/joystick/joyst_tdager_back.webp",
         "/images/joystick/joyst_tdager_black.webp"
       ],
-      "description": "Joystick Gamer T-dagger Scorpio Inalámbrico White/black",
+      "description": "Joystick T-Dagger Scorpio T-TGP802 inalámbrico con Bluetooth y modo cableado USB. Doble motor de vibración, panel táctil, gatillos y compatibilidad con PC y PlayStation 4.",
       "specifications": {
         "Marca": "T-Dagger",
         "Modelo": "T-TGP802",

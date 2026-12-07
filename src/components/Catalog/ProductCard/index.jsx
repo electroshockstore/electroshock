@@ -1,6 +1,7 @@
 import { memo, useCallback, useRef } from 'react';
 import { trackSelectItem } from '../../../utils/analytics';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';
+import { productPath } from '../../../seo/paths';
 import StockBadge from './StockBadge';
 import StockStatus from './StockStatus';
 import ProductImage from './ProductImage';
@@ -36,16 +37,35 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
     onClick(product);
   }, [onClick, product, index, listName]);
 
+  const handleAnchorClick = useCallback((event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    handleClick();
+  }, [handleClick]);
+
+  const href = productPath(product);
+
   const imageLoading = index < 4 ? "eager" : "lazy";
   const imageFetchPriority = index < 4 ? "high" : "low";
 
   if (viewMode === 'list') {
     return (
-      <div
+      <a
         ref={revealRef}
-        onClick={handleClick}
+        href={href}
+        onClick={handleAnchorClick}
         onPointerEnter={prefetchDetail}
         onPointerDown={prefetchDetail}
+        aria-label={`Ver ${name}`}
         className={`${revealed ? 'scroll-revealed' : ''} product-card-reveal group relative bg-white rounded-lg border border-gray-200 p-3 sm:p-4
                    hover:border-blue-400 hover:shadow-lg
                    transition-all duration-200 cursor-pointer flex gap-3 sm:gap-4 items-center`}
@@ -103,16 +123,18 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
             <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5">Contado</p>
           </div>
         </div>
-      </div>
+      </a>
     );
   }
 
   return (
-    <div
+    <a
       ref={revealRef}
-      onClick={handleClick}
+      href={href}
+      onClick={handleAnchorClick}
       onPointerEnter={prefetchDetail}
       onPointerDown={prefetchDetail}
+      aria-label={`Ver ${name}`}
       className={`${revealed ? 'scroll-revealed' : ''} product-card-reveal group relative bg-white
                  ${isFeatured
                    ? 'rounded-[14px] sm:rounded-[22px] border-0'
@@ -183,7 +205,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
            <PriceDisplay price={price} category={product.category} />
         </div>
       </div>
-    </div>
+    </a>
   );
 }, (prevProps, nextProps) => {
   return (

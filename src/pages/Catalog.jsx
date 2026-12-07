@@ -7,6 +7,8 @@ import { useCatalogSync } from '../hooks/useCatalogSync';
 import { useCategorySEO } from '../hooks/useSEO';
 import { useProductListView, useCategoryTracking } from '../hooks/useAnalytics';
 import { useScrollToTop } from '../hooks/useScrollToTop';
+import { getCategoryFromSlug } from '../utils/slugify';
+import { getCategoryIntro } from '../seo/site';
 import SectionTitle from '../components/ui/SectionTitle';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import CatalogContent from '../components/Catalog/CatalogContent';
@@ -44,9 +46,20 @@ const CatalogView = () => {
   useProductListView(sortedProducts, listName);
   useCategoryTracking(selectedCategory, sortedProducts.length);
 
-  useCategorySEO(selectedCategory, filteredProducts.length, {
-    robots: categorySlug ? undefined : 'noindex, follow',
+  const knownCategory = categorySlug ? getCategoryFromSlug(categorySlug) : null;
+  const isKnownCategory = Boolean(knownCategory);
+
+  useCategorySEO(selectedCategory || knownCategory, filteredProducts.length, {
+    isKnownCategory,
+    canonicalPath: categorySlug ? `/categoria/${categorySlug}` : '/buscar',
+    robots:
+      !categorySlug || !isKnownCategory
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large',
   });
+
+  const displayCategory = selectedCategory || knownCategory;
+  const categoryIntro = displayCategory ? getCategoryIntro(displayCategory) : '';
 
   return (
     <div className="w-full catalog-bg overflow-clip relative">
@@ -57,16 +70,16 @@ const CatalogView = () => {
         />
       </div>
 
-      {(selectedCategory || searchQuery.trim()) && (
+      {(displayCategory || searchQuery.trim()) && (
         <div className="px-4 sm:px-6 pt-4 sm:pt-6">
-          {selectedCategory ? (
+          {displayCategory ? (
             <SectionTitle
               as="h1"
               tone="dark"
               eyebrow={`Catálogo · ${sortedProducts.length} ${
                 sortedProducts.length === 1 ? 'producto' : 'productos'
               }`}
-              titleTop={selectedCategory.toUpperCase()}
+              titleTop={displayCategory.toUpperCase()}
               titleAccent={`${sortedProducts.length} ${
                 sortedProducts.length === 1 ? 'PRODUCTO' : 'PRODUCTOS'
               }`}
@@ -90,6 +103,11 @@ const CatalogView = () => {
                 </button>
               }
             />
+          )}
+          {categoryIntro && (
+            <p className="mt-3 max-w-3xl text-sm font-medium leading-relaxed text-gray-600 sm:text-base">
+              {categoryIntro}
+            </p>
           )}
         </div>
       )}

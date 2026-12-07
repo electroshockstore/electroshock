@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { getCategoryImage } from '../../../constants/categoryConfig';
+import { categoryPath } from '../../../seo/paths';
 import { Check, Zap } from 'lucide-react';
 
 const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => {
@@ -35,16 +36,20 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
     isTouchMoving.current = false;
   };
 
-  const handleClick = () => {
+  const handleClick = (event) => {
+    event.preventDefault();
     onSelect(category);
   };
 
   return (
-    <button
+    <a
+      href={categoryPath(category)}
       onClick={handleClick}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      draggable={false}
+      aria-current={isSelected ? 'page' : undefined}
       style={{
         animationDelay: `${index * 55}ms`,
         WebkitTapHighlightColor: 'transparent',
@@ -171,7 +176,7 @@ const CategoryModalCard = ({ category, index, isSelected, isIOS, onSelect }) => 
           }}
         />
       )}
-    </button>
+    </a>
   );
 };
 

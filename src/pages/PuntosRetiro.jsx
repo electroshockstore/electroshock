@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
+import { useSEO } from '../hooks/useSEO';
+import { pickupMetadata } from '../seo/metadata';
 import { useFilter } from '../context/FilterContext';
 import {
   HeroSection,
@@ -14,6 +16,7 @@ const PuntosRetiro = () => {
   const { setSelectedCategory } = useFilter();
 
   useScrollToTop();
+  useSEO(pickupMetadata());
 
   useEffect(() => {
     setSelectedCategory(null);
@@ -22,6 +25,9 @@ const PuntosRetiro = () => {
   return (
     <div className="pr-light w-full bg-[#e4e4e4]">
       <main className="relative overflow-hidden">
+        <h1 className="sr-only">
+          Puntos de retiro de ElectroShock en Florencio Varela, Zona Sur
+        </h1>
         <div
           className="pointer-events-none absolute inset-0 z-0 hidden grid-cols-4 lg:grid lg:mx-[72px]"
           aria-hidden="true"

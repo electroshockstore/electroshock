@@ -26,12 +26,28 @@ const BrandLockup = ({
   label = 'ElectroShock — inicio',
 }) => {
   const s = SIZES[size] || SIZES.md;
-  const Tag = onClick ? 'button' : 'span';
+  const Tag = onClick ? 'a' : 'span';
+
+  const handleClick = onClick
+    ? (event) => {
+        if (
+          event.defaultPrevented ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+        event.preventDefault();
+        onClick();
+      }
+    : undefined;
 
   return (
     <Tag
-      type={onClick ? 'button' : undefined}
-      onClick={onClick}
+      href={onClick ? '/' : undefined}
+      onClick={handleClick}
       className={`group flex shrink-0 select-none items-center transition-transform duration-300 focus:outline-none ${className}`}
       aria-label={label}
     >

@@ -1,7 +1,7 @@
 
 const HeroTitleMobile = ({ rightSlot = null }) => {
   return (
-    <h1 className="mb-5 flex w-full flex-col font-black uppercase leading-[0.9] tracking-[-0.03em] lg:hidden">
+    <div className="mb-5 flex w-full flex-col font-black uppercase leading-[0.9] tracking-[-0.03em] lg:hidden">
       <span className="flex w-full items-start justify-between gap-3">
         <span className="flex w-fit flex-col">
           <span className="mb-3 block w-fit">
@@ -29,7 +29,7 @@ const HeroTitleMobile = ({ rightSlot = null }) => {
       </span>
       <span className="mt-2 block h-[5px] w-32 bg-[#0e0e0e]" aria-hidden="true" />
       <span className="mt-1 block h-[5px] w-20 bg-[#c8f519]" aria-hidden="true" />
-    </h1>
+    </div>
   );
 };
 

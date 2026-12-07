@@ -3,7 +3,6 @@ User-agent: *
 Allow: /
 Allow: /categoria/
 Allow: /puntos-de-retiro
-Allow: /armatupc/
 Disallow: /*.json$
 Disallow: /api/
 

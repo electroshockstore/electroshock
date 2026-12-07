@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { getCategoryIcon, getCategoryColor } from '../../../constants/categoryConfig';
+import { categoryPath } from '../../../seo/paths';
 
 const DesktopCarousel = ({
   categories,
@@ -67,9 +68,15 @@ const DesktopCarousel = ({
           const isSelected = selectedCategory === category;
 
           return (
-            <button
+            <a
               key={category}
-              onClick={() => onCategoryChange(category)}
+              href={categoryPath(category)}
+              onClick={(event) => {
+                event.preventDefault();
+                onCategoryChange(category);
+              }}
+              draggable={false}
+              aria-current={isSelected ? 'page' : undefined}
               className={`
                 liquid-pill-button flex-shrink-0 snap-start
                 ${isSelected ? 'liquid-pill-active' : ''}
@@ -96,7 +103,7 @@ const DesktopCarousel = ({
                   </span>
                 </span>
               </span>
-            </button>
+            </a>
           );
         })}
       </div>
