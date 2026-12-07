@@ -46,9 +46,18 @@ export const SHELL_STYLE = `<style id="seo-shell-style">
 #root .seo-shell footer{margin-top:20px;padding-top:12px;border-top:1px solid #9ca3af;font-size:.9rem}
 </style>`;
 
+// Keep catalog text from terminating the JSON-LD script element in HTML.
+const serializeJsonLd = (data) =>
+  JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+
 const jsonLdTag = (entry, index) => {
   const id = entry.id || `jsonld-${index}`;
-  return `<script type="application/ld+json" id="${escapeAttr(id)}">${JSON.stringify(
+  return `<script type="application/ld+json" id="${escapeAttr(id)}">${serializeJsonLd(
     entry.data
   )}</script>`;
 };

@@ -40,7 +40,7 @@ export const CATEGORY_CONTENT = {
   Almacenamiento:
     'Discos SSD, HDD y unidades externas para ampliar espacio o acelerar el arranque. Compará capacidad, interfaz y formato antes de decidir.',
   Fuentes:
-    'Fuentes ATX y certificadas para sostener tu configuración. Verificá potencia, conectores y consumo total antes de elegir.',
+    'Fuentes para PC con distintas potencias y conectores. Compará la certificación de eficiencia y el consumo requerido por tu configuración.',
   Refrigeración:
     'Coolers y kits de ventilación para mantener temperaturas estables. Revisá el socket y las medidas disponibles en tu gabinete.',
   Teclados:

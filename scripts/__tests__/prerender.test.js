@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { applyDocumentMeta } from '../../src/seo/document.js';
 import { buildRoutes, getIndexableRoutes } from '../seo-routes.js';
-import { buildMerchantFeed } from '../generate-merchant-feed.js';
+import { buildMerchantFeed, buildFeedItemXml } from '../generate-merchant-feed.js';
 
 const template = `<!doctype html>
 <html lang="es">
@@ -64,6 +64,37 @@ describe('applyDocumentMeta', () => {
   it('fails when the base HTML has no head', () => {
     expect(() => applyDocumentMeta('<html></html>', { title: 'x' })).toThrow(/<\/head>/);
   });
+
+  it('escapes JSON-LD so catalog text cannot close the script element', () => {
+    const html = applyDocumentMeta(
+      template,
+      {
+        title: 'Producto',
+        description: 'Descripción',
+        canonicalPath: '/categoria/procesadores/producto',
+        robots: 'index, follow',
+        image: '/logotipo_tiny.webp',
+        type: 'product',
+      },
+      {
+        jsonLd: [
+          {
+            id: 'product-schema',
+            data: { name: '</script><script>alert(1)</script>', note: 'a & b' },
+          },
+        ],
+      }
+    );
+
+    expect(html).not.toContain('</script><script>alert(1)');
+    expect(html).toContain('\\u003c/script\\u003e');
+    expect(html).toContain('\\u0026');
+
+    const json = html.match(
+      /<script[^>]*id="product-schema"[^>]*>([\s\S]*?)<\/script>/
+    )?.[1];
+    expect(JSON.parse(json).name).toBe('</script><script>alert(1)</script>');
+  });
 });
 
 describe('prerender routes', () => {
@@ -98,13 +129,46 @@ describe('prerender routes', () => {
 });
 
 describe('merchant feed', () => {
+  const baseProduct = {
+    id: 999,
+    name: 'Producto de prueba',
+    brand: 'Marca',
+    category: 'Mouse',
+    price: 1000,
+    stock: 1,
+    images: ['/images/test.webp'],
+  };
+
   it('includes every product with absolute link and price', () => {
-    const { xml, count } = buildMerchantFeed();
+    const { xml, count, productsWithoutVerifiedIdentifiers } = buildMerchantFeed();
 
     expect(count).toBe(188);
+    expect(productsWithoutVerifiedIdentifiers).toBe(188);
     expect(xml).toContain('<g:id>300</g:id>');
     expect(xml).toContain('https://www.electroshock.com.ar/categoria/procesadores/');
     expect(xml).toContain(' ARS</g:price>');
     expect(xml).not.toContain('undefined');
+    expect(xml).not.toContain('<g:mpn>');
+    expect(xml).not.toContain('<g:identifier_exists>');
+  });
+
+  it('publishes explicit GTIN and MPN with identifier_exists=yes', () => {
+    const xml = buildFeedItemXml({
+      ...baseProduct,
+      gtin: '0123456789012',
+      mpn: 'MPN-123',
+    });
+
+    expect(xml).toContain('<g:gtin>0123456789012</g:gtin>');
+    expect(xml).toContain('<g:mpn>MPN-123</g:mpn>');
+    expect(xml).toContain('<g:identifier_exists>yes</g:identifier_exists>');
+  });
+
+  it('only emits identifier_exists=no when the catalog confirmed it', () => {
+    const confirmed = buildFeedItemXml({ ...baseProduct, identifierExists: false });
+    const unconfirmed = buildFeedItemXml(baseProduct);
+
+    expect(confirmed).toContain('<g:identifier_exists>no</g:identifier_exists>');
+    expect(unconfirmed).not.toContain('<g:identifier_exists>');
   });
 });

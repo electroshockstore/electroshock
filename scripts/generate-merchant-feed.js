@@ -20,14 +20,18 @@ const formatPrice = (price) => {
   return Number.isFinite(value) && value > 0 ? `${value.toFixed(2)} ARS` : null;
 };
 
-const itemXml = (product) => {
+export const buildFeedItemXml = (product) => {
   const price = formatPrice(product.price);
   if (!price || !product.images?.length) return null;
 
   const link = absoluteUrl(productPath(product), SITE_URL);
   const description = `${product.description || product.name}. ${DELIVERY_NOTE}`;
   const images = product.images.filter(Boolean);
-  const mpn = product.model || product.sku;
+  const gtin = String(product.gtin || '').trim();
+  const mpn = String(product.mpn || '').trim();
+  const hasVerifiedIdentifier = Boolean(gtin || mpn);
+  const explicitlyHasNoIdentifier =
+    product.identifierExists === false && !hasVerifiedIdentifier;
 
   return `    <item>
       <g:id>${escapeXml(product.id)}</g:id>
@@ -43,14 +47,23 @@ ${images
       <g:price>${escapeXml(price)}</g:price>
       <g:condition>${product.isUsed ? 'used' : 'new'}</g:condition>
       <g:brand>${escapeXml(product.brand)}</g:brand>
+${gtin ? `      <g:gtin>${escapeXml(gtin)}</g:gtin>` : ''}
 ${mpn ? `      <g:mpn>${escapeXml(mpn)}</g:mpn>` : ''}
-      <g:identifier_exists>${mpn ? 'yes' : 'no'}</g:identifier_exists>
+${hasVerifiedIdentifier ? '      <g:identifier_exists>yes</g:identifier_exists>' : ''}
+${explicitlyHasNoIdentifier ? '      <g:identifier_exists>no</g:identifier_exists>' : ''}
       <g:product_type>${escapeXml(product.category)}</g:product_type>
     </item>`;
 };
 
 export const buildMerchantFeed = () => {
-  const items = readAllProducts().map(itemXml).filter(Boolean);
+  const products = readAllProducts();
+  const items = products.map(buildFeedItemXml).filter(Boolean);
+  const productsWithoutVerifiedIdentifiers = products.filter(
+    (product) =>
+      !String(product.gtin || '').trim() &&
+      !String(product.mpn || '').trim() &&
+      product.identifierExists !== false
+  ).length;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
@@ -62,15 +75,24 @@ ${items.join('\n')}
   </channel>
 </rss>`;
 
-  return { xml, count: items.length };
+  return {
+    xml,
+    count: items.length,
+    productsWithoutVerifiedIdentifiers,
+  };
 };
 
 const main = () => {
-  const { xml, count } = buildMerchantFeed();
+  const { xml, count, productsWithoutVerifiedIdentifiers } = buildMerchantFeed();
   const distPath = path.join(ROOT, 'dist');
   fs.mkdirSync(distPath, { recursive: true });
   fs.writeFileSync(path.join(distPath, 'merchant-feed.xml'), xml);
   console.log(`✅ Feed de Merchant Center: ${count} productos`);
+  if (productsWithoutVerifiedIdentifiers > 0) {
+    console.warn(
+      `⚠️ ${productsWithoutVerifiedIdentifiers} productos no tienen GTIN/MPN verificado; no se infiere desde model ni SKU.`
+    );
+  }
 };
 
 const entryPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
