@@ -16,6 +16,14 @@ const emptyBuild = () => ({
 
 const byName = (list, part) => list.find(p => p.name.includes(part));
 
+const fixtureMotherboard = (socket) =>
+  extendProductsWithCompatibility([{
+    id: `fixture-mb-${socket.toLowerCase()}`,
+    name: `Motherboard de prueba ${socket}`,
+    category: 'Motherboards',
+    specifications: { Socket: socket },
+  }])[0];
+
 describe('Especialista en sockets', () => {
   test('matriz completa CPU×Mother: el specification.Socket siempre manda', () => {
     const specSocket = (p) =>
@@ -43,7 +51,7 @@ describe('Especialista en sockets', () => {
     expect(rBad.status).toBe('red');
     expect(rBad.reasons.join(' ')).toMatch(/Socket incompatible/i);
 
-    const am4 = byName(mbs, 'A520M-K');
+    const am4 = fixtureMotherboard('AM4');
     const rOk = checkCompatibility(build, am4, 'Motherboards');
     expect(rOk.status).toBe('green');
   });
@@ -51,7 +59,7 @@ describe('Especialista en sockets', () => {
   test('CPU AM5 (7600) rechaza mothers AM4', () => {
     const cpu = byName(cpus, 'Ryzen 5 7600');
     const build = { ...emptyBuild(), cpu };
-    const am4 = byName(mbs, 'A520M-K');
+    const am4 = fixtureMotherboard('AM4');
     const r = checkCompatibility(build, am4, 'Motherboards');
     expect(r.status).toBe('red');
   });
