@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { applyDocumentMeta } from '../../src/seo/document.js';
 import { buildRoutes, getIndexableRoutes } from '../seo-routes.js';
 import { buildMerchantFeed, buildFeedItemXml } from '../generate-merchant-feed.js';
+import { readCategories } from '../lib/catalog.js';
+
+const catalog = readCategories();
+const catalogProducts = catalog.flatMap((category) => category.products);
 
 const template = `<!doctype html>
 <html lang="es">
@@ -106,13 +110,13 @@ describe('prerender routes', () => {
   it('includes home, pickup, every category and every product', () => {
     expect(routes.filter((route) => route.kind === 'home')).toHaveLength(1);
     expect(routes.filter((route) => route.kind === 'pickup')).toHaveLength(1);
-    expect(routes.filter((route) => route.kind === 'category')).toHaveLength(14);
-    expect(routes.filter((route) => route.kind === 'product')).toHaveLength(188);
-    expect(routes).toHaveLength(206);
+    expect(routes.filter((route) => route.kind === 'category')).toHaveLength(catalog.length);
+    expect(routes.filter((route) => route.kind === 'product')).toHaveLength(catalogProducts.length);
+    expect(routes).toHaveLength(catalog.length + catalogProducts.length + 4);
   });
 
   it('keeps search and builder out of the indexable set', () => {
-    expect(indexable).toHaveLength(204);
+    expect(indexable).toHaveLength(routes.length - 2);
     expect(indexable.some((route) => route.path === '/buscar')).toBe(false);
     expect(indexable.some((route) => route.path === '/armatupc')).toBe(false);
   });
@@ -126,7 +130,7 @@ describe('prerender routes', () => {
     const home = routes.find((route) => route.kind === 'home');
     const links = [...home.body.matchAll(/href="(\/categoria\/[^"]+)"/g)].map((m) => m[1]);
 
-    expect(new Set(links).size).toBe(14);
+    expect(new Set(links).size).toBe(catalog.length);
   });
 });
 
@@ -143,9 +147,12 @@ describe('merchant feed', () => {
 
   it('includes every product with absolute link and price', () => {
     const { xml, count, productsWithoutVerifiedIdentifiers } = buildMerchantFeed();
+    const withoutVerifiedIdentifiers = catalogProducts.filter(
+      (product) => !String(product.gtin || '').trim() && !String(product.mpn || '').trim()
+    );
 
-    expect(count).toBe(188);
-    expect(productsWithoutVerifiedIdentifiers).toBe(188);
+    expect(count).toBe(catalogProducts.length);
+    expect(productsWithoutVerifiedIdentifiers).toBe(withoutVerifiedIdentifiers.length);
     expect(xml).toContain('<g:id>300</g:id>');
     expect(xml).toContain('https://www.electroshock.com.ar/categoria/procesadores/');
     expect(xml).toContain(' ARS</g:price>');
