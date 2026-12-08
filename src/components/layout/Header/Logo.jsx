@@ -36,8 +36,12 @@ const Logo = ({ onGoHome, isMobile = false }) => {
         className="flex items-center hover:opacity-80 transition-opacity flex-shrink-0"
       >
         <img
-          src="/logotipo_tiny.webp"
+          src="/images/brand/logotipo-320.webp"
+          srcSet="/images/brand/logotipo-160.webp 160w, /images/brand/logotipo-320.webp 320w, /images/brand/logotipo-581.webp 581w"
+          sizes="84px"
           alt="ElectroShock Logo"
+          width="581"
+          height="387"
           className="h-14 w-auto object-contain"
         />
       </a>
@@ -58,8 +62,12 @@ const Logo = ({ onGoHome, isMobile = false }) => {
 
         <div className="relative p-2.5 bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-2xl border border-white/20 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
           <img
-            src="/logotipo_tiny.webp"
+            src="/images/brand/logotipo-320.webp"
+            srcSet="/images/brand/logotipo-160.webp 160w, /images/brand/logotipo-320.webp 320w, /images/brand/logotipo-581.webp 581w"
+            sizes="60px"
             alt="ElectroShock Logo"
+            width="581"
+            height="387"
             className="h-10 w-auto object-contain relative z-10 filter drop-shadow-[0_0_12px_rgba(59,130,246,0.8)]"
           />
         </div>

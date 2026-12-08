@@ -65,7 +65,6 @@
       }(window.location))
     </script>
     
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3QWBT9X9KE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -73,6 +72,27 @@
       gtag('config', 'G-3QWBT9X9KE', {
         send_page_view: false
       });
+    </script>
+    <script>
+      (function () {
+        var loaded = false;
+        function loadAnalytics() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-3QWBT9X9KE';
+          document.head.appendChild(script);
+        }
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(loadAnalytics, { timeout: 2500 });
+        } else {
+          setTimeout(loadAnalytics, 1200);
+        }
+        ['pointerdown', 'keydown', 'touchstart'].forEach(function (event) {
+          window.addEventListener(event, loadAnalytics, { once: true, passive: true });
+        });
+      })();
     </script>
   </head>
   <body>

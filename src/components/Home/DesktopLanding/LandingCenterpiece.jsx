@@ -2,9 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { getAppScroller } from '../../../context/ScrollContext';
 
-const FIST_SRC = '/herologo.webp';
-
-const FIST_ASPECT = 581 / 387;
+const FIST_ASPECT = 1264 / 843;
 
 const LandingCenterpiece = () => {
   const topMV = useMotionValue(0);
@@ -27,7 +25,9 @@ const LandingCenterpiece = () => {
     if (!scroller) return;
 
     const update = () => {
-      const sections = Array.from(scroller.querySelectorAll('main > section'));
+      const sections = Array.from(
+        scroller.querySelectorAll('[data-landing-sections] > section')
+      );
       if (!sections.length) return;
 
       const vh = scroller.clientHeight;
@@ -83,12 +83,26 @@ const LandingCenterpiece = () => {
           className="relative"
           style={{ aspectRatio: FIST_ASPECT, height: 'min(116vh, 64vw)' }}
         >
-          <img
-            src={FIST_SRC}
-            alt=""
-            draggable={false}
-            className="hero-fist-img h-full w-full object-contain"
-          />
+          <picture className="contents">
+            <source
+              type="image/avif"
+              srcSet="/images/hero/herologo-640.avif 640w, /images/hero/herologo-960.avif 960w, /images/hero/herologo-1264.avif 1264w"
+              sizes="96vw"
+            />
+            <img
+              src="/images/hero/herologo-960.webp"
+              srcSet="/images/hero/herologo-640.webp 640w, /images/hero/herologo-960.webp 960w, /images/hero/herologo-1264.webp 1264w"
+              sizes="96vw"
+              alt=""
+              draggable={false}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width="1264"
+              height="843"
+              className="hero-fist-img h-full w-full object-contain"
+            />
+          </picture>
         </div>
       </motion.div>
     </div>

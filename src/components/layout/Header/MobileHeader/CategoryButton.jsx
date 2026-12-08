@@ -7,7 +7,6 @@ const CategoryButton = ({ onClick, compact = false }) => {
         <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-[calc(3rem-3px)] z-10">
           <button
             onClick={onClick}
-            aria-label="Explorar todas las categorías"
             className={`relative w-full flex items-center justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group ${
               compact ? 'px-4 py-2.5' : 'px-5 py-4'
             }`}
@@ -29,7 +28,7 @@ const CategoryButton = ({ onClick, compact = false }) => {
               </div>
             </div>
 
-            <ChevronDown className={`text-white/80 group-hover:text-white transition-all duration-300 motion-reduce:transition-none ${compact ? 'h-5 w-5' : 'h-6 w-6'}`} strokeWidth={2.5} />
+            <ChevronDown aria-hidden="true" className={`text-white/80 group-hover:text-white transition-all duration-300 motion-reduce:transition-none ${compact ? 'h-5 w-5' : 'h-6 w-6'}`} strokeWidth={2.5} />
           </button>
         </div>
       </div>

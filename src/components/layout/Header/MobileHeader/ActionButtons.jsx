@@ -14,7 +14,7 @@ const ActionButtons = ({ onSearchClick, onNotificationsClick }) => {
       <button
         onClick={onNotificationsClick}
         className="relative p-2.5 bg-[#f6f6f6] rounded-none transition-all duration-200 border-[2px] border-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-        aria-label="Notificaciones"
+        aria-label="Notificaciones: 1"
       >
         <div className="absolute -top-1 -right-1 w-5 h-5 bg-[#c8f519] rounded-none flex items-center justify-center border-2 border-[#0e0e0e]">
           <span className="text-[9px] font-black text-[#0e0e0e]">1</span>

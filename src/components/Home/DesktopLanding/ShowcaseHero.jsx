@@ -184,17 +184,26 @@ const ShowcaseHero = ({ onCategoryClick, mobileHeroPriority = true }) => {
 
               <div className="m-hero-bolt-wrap" aria-hidden="true">
                 <div className="hero-bolt-float">
-                  <img
-                    src="/herologo.webp"
-                    alt=""
-                    draggable={false}
-                    loading={mobileHeroPriority ? 'eager' : 'lazy'}
-                    fetchPriority={mobileHeroPriority ? 'high' : 'low'}
-                    decoding="async"
-                    width="581"
-                    height="387"
-                    className="m-hero-bolt"
-                  />
+                  <picture className="contents">
+                    <source
+                      type="image/avif"
+                      srcSet="/images/hero/herologo-640.avif 640w, /images/hero/herologo-960.avif 960w, /images/hero/herologo-1264.avif 1264w"
+                      sizes="(max-width: 639px) 120vw, 62vw"
+                    />
+                    <img
+                      src="/images/hero/herologo-960.webp"
+                      srcSet="/images/hero/herologo-640.webp 640w, /images/hero/herologo-960.webp 960w, /images/hero/herologo-1264.webp 1264w"
+                      sizes="(max-width: 639px) 120vw, 62vw"
+                      alt=""
+                      draggable={false}
+                      loading={mobileHeroPriority ? 'eager' : 'lazy'}
+                      fetchPriority={mobileHeroPriority ? 'high' : 'low'}
+                      decoding="async"
+                      width="1264"
+                      height="843"
+                      className="m-hero-bolt"
+                    />
+                  </picture>
                 </div>
               </div>
 

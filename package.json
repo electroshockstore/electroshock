@@ -19,6 +19,7 @@
     "clean": "rm -rf dist node_modules/.vite",
     "analyze": "vite build --mode analyze",
     "optimize": "node scripts/optimize-all.js",
+    "optimize:brand": "node scripts/generate-brand-variants.js",
     "optimize:variants": "node scripts/generate-image-variants.js",
     "optimize:thumbnails": "node scripts/generate-category-thumbnails.js",
     "save-prices": "node scripts/save-price-history.js"

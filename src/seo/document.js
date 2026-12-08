@@ -62,10 +62,12 @@ const jsonLdTag = (entry, index) => {
   )}</script>`;
 };
 
-const imagePreloadTag = ({ href, media }) =>
-  `<link rel="preload" as="image" href="${escapeAttr(href)}" fetchpriority="high"${
-    media ? ` media="${escapeAttr(media)}"` : ''
-  } />`;
+const imagePreloadTag = ({ href, media, type, imagesrcset, imagesizes }) =>
+  `<link rel="preload" as="image" href="${escapeAttr(href)}"${
+    type ? ` type="${escapeAttr(type)}"` : ''
+  }${imagesrcset ? ` imagesrcset="${escapeAttr(imagesrcset)}"` : ''}${
+    imagesizes ? ` imagesizes="${escapeAttr(imagesizes)}"` : ''
+  } fetchpriority="high"${media ? ` media="${escapeAttr(media)}"` : ''} />`;
 
 export const applyDocumentMeta = (template, meta, options = {}) => {
   if (typeof template !== 'string' || !template.includes('</head>')) {

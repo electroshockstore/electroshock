@@ -36,7 +36,7 @@ const LandingLayout = ({
       onConditionsClick={onConditionsClick}
     />
 
-    <div className="relative">{children}</div>
+    <div className="relative" data-landing-sections>{children}</div>
   </div>
 );
 

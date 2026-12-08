@@ -69,10 +69,14 @@ const BrandLockup = ({
 
         <span className={`pointer-events-none relative z-20 shrink-0 ${s.overlap}`}>
           <img
-            src="/logotipo_tiny.webp"
+            src="/images/brand/logotipo-320.webp"
+            srcSet="/images/brand/logotipo-160.webp 160w, /images/brand/logotipo-320.webp 320w, /images/brand/logotipo-581.webp 581w"
+            sizes="(max-width: 640px) 78px, 141px"
             alt=""
             aria-hidden="true"
             draggable={false}
+            width="581"
+            height="387"
             className={`${s.mark} w-auto transition-transform duration-300 ease-out group-hover:scale-110 drop-shadow-[0_0_10px_rgba(255,200,0,0.5)]`}
           />
         </span>

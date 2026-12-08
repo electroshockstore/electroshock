@@ -11,7 +11,11 @@ const MainButton = ({ isExpanded, showButton, showHint, onClick }) => {
                    : 'opacity-0 scale-90 pointer-events-none'
                  }
                  ${isExpanded ? 'fcb-main-button--open' : ''}`}
-      aria-label={isExpanded ? 'Cerrar menú' : 'Abrir menú de ayuda'}
+      aria-label={
+        isExpanded
+          ? 'Cerrar menú. ¿Necesitás ayuda? Chateá con nosotros'
+          : '¿Necesitás ayuda? Chateá con nosotros. ¡Tocá para ayuda!'
+      }
     >
       {!isExpanded && (
         <span className="fcb-notification-badge" />

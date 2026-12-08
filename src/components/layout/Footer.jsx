@@ -90,9 +90,9 @@ const Footer = () => (
         <div className="flex flex-col gap-5 lg:col-span-3 lg:px-10">
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
-            <h4 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+            <h2 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
               Contacto
-            </h4>
+            </h2>
           </div>
           <ul className="flex flex-col">
             {CONTACT.map(({ icon: Icon, label, value }) => (
@@ -119,9 +119,9 @@ const Footer = () => (
         <div className="flex flex-col gap-5 lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-10">
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
-            <h4 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+            <h2 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
               Puntos de retiro
-            </h4>
+            </h2>
             <span className="font-landing ml-auto border border-[#c8f519]/70 bg-[#c8f519]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#c8f519]">
               02 puntos
             </span>
@@ -190,9 +190,9 @@ const Footer = () => (
       >
         <div className="flex items-center gap-3">
           <span className="hero-square" aria-hidden="true" />
-          <h4 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
+          <h2 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
             Catálogo
-          </h4>
+          </h2>
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           {CATALOG_CATEGORIES.map((category) => (
