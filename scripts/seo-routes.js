@@ -52,6 +52,14 @@ export const buildRoutes = () => {
         type: 'image/avif',
         media: '(max-width: 1023px)',
       },
+      {
+        href: '/images/hero/herologo-960.avif',
+        type: 'image/avif',
+        media: '(min-width: 1024px)',
+        imagesrcset:
+          '/images/hero/herologo-640.avif 640w, /images/hero/herologo-960.avif 960w, /images/hero/herologo-1264.avif 1264w',
+        imagesizes: '(max-width: 639px) 120vw, 62vw',
+      },
     ],
     body: renderHomeBody(categoryNames),
     jsonLd: [

@@ -72,7 +72,7 @@ const StepCard = ({ title, desc, index }) => {
   );
 };
 
-const ShowcaseHero = ({ onCategoryClick, mobileHeroPriority = true }) => {
+const ShowcaseHero = ({ onCategoryClick }) => {
   return (
     <section
       data-centerpiece="0.46"
@@ -196,8 +196,8 @@ const ShowcaseHero = ({ onCategoryClick, mobileHeroPriority = true }) => {
                       sizes="(max-width: 639px) 120vw, 62vw"
                       alt=""
                       draggable={false}
-                      loading={mobileHeroPriority ? 'eager' : 'lazy'}
-                      fetchPriority={mobileHeroPriority ? 'high' : 'low'}
+                      loading="eager"
+                      fetchPriority="high"
                       decoding="async"
                       width="1264"
                       height="843"
