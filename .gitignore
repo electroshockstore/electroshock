@@ -29,7 +29,6 @@ build
 Thumbs.db
 
 .gh-pages-deploy/
-.playwright-mcp/
 /*.png
 
 public/data/featured-products.json
