@@ -1,7 +1,6 @@
 import { usePCBuilder } from '../../../../context/PCBuilderContext';
 import SidebarHeader from './SidebarHeader';
 import SlotList from './SlotList';
-import { SIDEBAR_STYLES } from './constants';
 
 const CategorySidebar = ({ selectedCategory, onCategoryChange }) => {
   const { pcBuild, totalWattage, recommendedWattage, removeComponent } = usePCBuilder();
@@ -26,9 +25,6 @@ const CategorySidebar = ({ selectedCategory, onCategoryChange }) => {
   const wattColor = percentage < 60 ? '#22C55E' : percentage < 85 ? '#F97316' : '#EF4444';
 
   return (
-    <>
-      <style>{SIDEBAR_STYLES}</style>
-
       <aside
         className="flex flex-col h-full max-h-full relative bg-[#e4e4e4] lg:bg-[#f6f6f6] border-r border-[#9e9e9e] font-syne w-full lg:min-w-[18rem] lg:max-w-[24rem] lg:w-[20vw]"
       >
@@ -51,7 +47,6 @@ const CategorySidebar = ({ selectedCategory, onCategoryChange }) => {
           onRemove={removeComponent}
         />
       </aside>
-    </>
   );
 };
 

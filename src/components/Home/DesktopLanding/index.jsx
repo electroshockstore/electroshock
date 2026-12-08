@@ -21,7 +21,11 @@ const DesktopLanding = ({ onCategoryClick, onBuilder, flashSale }) => {
         onBuilder={onBuilder}
         onConditionsClick={openConditions}
       >
-        <ShowcaseHero motionOK={motionOK} onCategoryClick={onCategoryClick} />
+        <ShowcaseHero
+          motionOK={motionOK}
+          onCategoryClick={onCategoryClick}
+          mobileHeroPriority={false}
+        />
 
         <ComboEntregaSection />
 

@@ -2,7 +2,6 @@ import { Suspense, useEffect, useState } from 'react';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { FilterProvider } from "./context/FilterContext";
-import { PCBuilderProvider } from "./context/PCBuilderContext";
 import { ScrollProvider, ScrollRestoration } from "./context/ScrollContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ErrorNotification from "./components/ErrorNotification";
@@ -87,9 +86,9 @@ function AppContent() {
           onReload={handleReload}
         />
         
-<main id="main-content" className="relative z-10 w-full animate-page-enter motion-reduce:animate-none">
+<div className="relative z-10 w-full animate-page-enter motion-reduce:animate-none">
           <AnimatedRoutes />
-        </main>
+        </div>
       </ScrollProvider>
 
       <FloatingChatButton />
@@ -106,15 +105,13 @@ function App() {
   return (
     <ErrorBoundary>
       <FilterProvider>
-        <PCBuilderProvider>
-          <Router basename="/">
-            <ScrollRestoration />
-            <ScrollToTop />
-            <RouteAnalytics />
-            <SkipToContent />
-            <AppContent />
-          </Router>
-        </PCBuilderProvider>
+        <Router basename="/">
+          <ScrollRestoration />
+          <ScrollToTop />
+          <RouteAnalytics />
+          <SkipToContent />
+          <AppContent />
+        </Router>
       </FilterProvider>
     </ErrorBoundary>
   );

@@ -123,7 +123,7 @@ export const renderProductBody = (product, categories) => {
       </nav>
       <h1>${escapeHtml(product.name)}</h1>
       <p>${escapeHtml(product.brand)}${product.model ? ` · ${escapeHtml(product.model)}` : ''}</p>
-      ${image ? `<p><img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" loading="eager" /></p>` : ''}
+      ${image ? `<p><img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" loading="eager" fetchpriority="high" decoding="async" /></p>` : ''}
       <p>Precio: <strong>${escapeHtml(formatPrice(product.price))}</strong></p>
       <p>${Number(product.stock) > 0 ? 'Stock disponible' : 'Sin stock'} · ${product.isUsed ? 'Producto usado' : 'Producto nuevo'}</p>
       <p>${escapeHtml(product.description || '')}</p>

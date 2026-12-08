@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import { Home } from 'lucide-react';
 import BrandLockup from '../shared/BrandLockup';
 import ActionButtons from './ActionButtons';
@@ -7,26 +6,15 @@ import FeatureBadges from './FeatureBadges';
 import useCollapseOnScroll from './useCollapseOnScroll';
 
 const CollapseRow = ({ open, children }) => {
-  const reduce = useReducedMotion();
-
   return (
-    <motion.div
-      initial={false}
-      animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
-      transition={
-        reduce
-          ? { duration: 0 }
-          : {
-              height: { duration: 0.42, ease: [0.32, 0.72, 0, 1] },
-              opacity: { duration: open ? 0.3 : 0.16, ease: 'easeOut' },
-            }
-      }
-      style={{ overflow: 'hidden' }}
-      className={`-mx-2 px-2 ${open ? '' : 'pointer-events-none'}`}
+    <div
+      className={`-mx-2 overflow-hidden px-2 transition-[max-height,opacity] duration-300 ease-out motion-reduce:transition-none ${
+        open ? 'max-h-60 opacity-100' : 'pointer-events-none max-h-0 opacity-0'
+      }`}
       aria-hidden={!open}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 

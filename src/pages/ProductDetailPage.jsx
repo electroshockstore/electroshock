@@ -104,7 +104,7 @@ const ProductDetailPage = () => {
 
   return (
     <>
-      <main className="flex-1 w-full px-0 sm:px-6 py-4 sm:py-8">
+      <div className="flex-1 w-full px-0 sm:px-6 py-4 sm:py-8">
         <div className="hidden sm:block mb-4 sm:mb-6 px-4 sm:px-0">
           <CategoryFilter 
             selectedCategory={selectedCategory}
@@ -112,7 +112,7 @@ const ProductDetailPage = () => {
           />
         </div>
         <ProductDetail product={product} onClose={handleClose} isPage={true} />
-      </main>
+      </div>
     </>
   );
 };

@@ -1,9 +1,11 @@
-import { useState, useRef, useEffect } from 'react';
+import { Suspense, useState, useRef, useEffect } from 'react';
 import { CATALOG_CATEGORIES as categories } from '../../constants/catalogCategories';
 import { useIsIOS } from '../../hooks/useDevice';
-import CategoryModal from './CategoryFilter/CategoryModal';
 import MobileDropdown from './CategoryFilter/MobileDropdown';
 import DesktopCarousel from './CategoryFilter/DesktopCarousel';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
+
+const CategoryModal = lazyWithRetry(() => import('./CategoryFilter/CategoryModal'));
 
 const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -79,13 +81,17 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
 
   return (
     <>
-      <CategoryModal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        categories={categories}
-        selectedCategory={selectedCategory}
-        onCategorySelect={handleCategorySelect}
-      />
+      {isOpen && (
+        <Suspense fallback={null}>
+          <CategoryModal
+            isOpen
+            onClose={() => setIsOpen(false)}
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategorySelect={handleCategorySelect}
+          />
+        </Suspense>
+      )}
 
       <div className="relative group z-20 w-full category-filter">
         <div className="category-glow-outer absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full -z-10 opacity-30 blur-[24px]" />

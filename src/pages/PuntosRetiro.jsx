@@ -24,7 +24,7 @@ const PuntosRetiro = () => {
 
   return (
     <div className="pr-light w-full bg-[#e4e4e4]">
-      <main className="relative overflow-hidden">
+      <div className="relative overflow-hidden">
         <h1 className="sr-only">
           Puntos de retiro de ElectroShock en Florencio Varela, Zona Sur
         </h1>
@@ -46,7 +46,7 @@ const PuntosRetiro = () => {
             <AdditionalInfoSection />
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 };

@@ -55,7 +55,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
   const href = productPath(product);
 
   const imageLoading = index < 4 ? "eager" : "lazy";
-  const imageFetchPriority = index < 4 ? "high" : "low";
+  const imageFetchPriority = index === 0 ? "high" : "auto";
 
   if (viewMode === 'list') {
     return (

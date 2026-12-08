@@ -59,7 +59,7 @@ const ManualMode = () => {
 
   return (
     <div className="pcb-light h-screen w-full flex flex-col overflow-clip bg-[#e4e4e4]">
-      <main className="hidden lg:flex flex-1 w-full overflow-hidden">
+      <div className="hidden lg:flex flex-1 w-full overflow-hidden">
         <CategorySidebar 
           selectedCategory={selectedCategory}
           onCategoryChange={handleCategoryChange}
@@ -94,9 +94,9 @@ const ManualMode = () => {
             }}
           />
         )}
-      </main>
+      </div>
 
-      <main className="flex lg:hidden flex-1 w-full overflow-hidden">
+      <div className="flex lg:hidden flex-1 w-full overflow-hidden">
         {!selectedCategory ? (
           <CategorySidebar 
             selectedCategory={selectedCategory}
@@ -176,7 +176,7 @@ const ManualMode = () => {
             )}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 };

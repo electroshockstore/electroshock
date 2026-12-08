@@ -46,6 +46,9 @@ export const buildRoutes = () => {
     path: '/',
     output: 'index.html',
     meta: homeMetadata(),
+    preloadImages: [
+      { href: '/herologo.webp', media: '(max-width: 1023px)' },
+    ],
     body: renderHomeBody(categoryNames),
     jsonLd: [
       organization(),

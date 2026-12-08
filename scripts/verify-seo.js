@@ -206,6 +206,13 @@ export const verifySeo = () => {
     if (route.meta.canonicalPath !== route.path) {
       issues.push('Canonical configurado no coincide con la ruta ' + route.path);
     }
+    const homeImagePreload = '<link rel="preload" as="image" href="/herologo.webp" fetchpriority="high" media="(max-width: 1023px)" />';
+    if (route.kind === 'home' && !html.includes(homeImagePreload)) {
+      issues.push('Falta preload responsivo de la imagen hero en inicio');
+    }
+    if (route.kind !== 'home' && html.includes(homeImagePreload)) {
+      issues.push('El preload de la imagen hero debe limitarse a inicio');
+    }
 
     const schemaScripts = [
       ...html.matchAll(

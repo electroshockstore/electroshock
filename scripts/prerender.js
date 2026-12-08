@@ -12,6 +12,7 @@ export const renderRoute = (template, route) =>
   applyDocumentMeta(template, route.meta, {
     jsonLd: route.jsonLd,
     bodyHtml: route.body,
+    preloadImages: route.preloadImages,
   });
 
 export const main = () => {

@@ -72,7 +72,7 @@ const StepCard = ({ title, desc, index }) => {
   );
 };
 
-const ShowcaseHero = ({ onCategoryClick }) => {
+const ShowcaseHero = ({ onCategoryClick, mobileHeroPriority = true }) => {
   return (
     <section
       data-centerpiece="0.46"
@@ -188,7 +188,11 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                     src="/herologo.webp"
                     alt=""
                     draggable={false}
-                    fetchPriority="high"
+                    loading={mobileHeroPriority ? 'eager' : 'lazy'}
+                    fetchPriority={mobileHeroPriority ? 'high' : 'low'}
+                    decoding="async"
+                    width="581"
+                    height="387"
                     className="m-hero-bolt"
                   />
                 </div>

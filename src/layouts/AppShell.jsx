@@ -24,7 +24,7 @@ const AppShell = () => {
     <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
       <Header onGoHome={handleGoHome} className={isHome ? 'lg:hidden' : ''} />
 
-      <main className="flex-1 w-full flex flex-col relative">
+      <main id="main-content" className="flex-1 w-full flex flex-col relative">
         <Outlet />
       </main>
 

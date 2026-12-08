@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useFilter } from '../../../../context/FilterContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getSlugFromCategory } from '../../../../utils/slugify';
 import { CATALOG_CATEGORIES as categories } from '../../../../constants/catalogCategories';
-import CategoryModal from '../../../Catalog/CategoryFilter/CategoryModal';
 import SearchBar from '../SearchBar';
 import MobileHeader from './index';
+import { lazyWithRetry } from '../../../../utils/lazyWithRetry';
+
+const CategoryModal = lazyWithRetry(
+  () => import('../../../Catalog/CategoryFilter/CategoryModal')
+);
 
 const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
@@ -45,13 +49,17 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
 
   return (
     <>
-      <CategoryModal
-        isOpen={showCategoryModal}
-        onClose={() => setShowCategoryModal(false)}
-        categories={categories}
-        selectedCategory={selectedCategory}
-        onCategorySelect={handleCategoryClick}
-      />
+      {showCategoryModal && (
+        <Suspense fallback={null}>
+          <CategoryModal
+            isOpen
+            onClose={() => setShowCategoryModal(false)}
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategorySelect={handleCategoryClick}
+          />
+        </Suspense>
+      )}
 
       <div className="sm:hidden">
         {!showMobileSearch ? (

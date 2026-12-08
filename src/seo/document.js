@@ -62,6 +62,11 @@ const jsonLdTag = (entry, index) => {
   )}</script>`;
 };
 
+const imagePreloadTag = ({ href, media }) =>
+  `<link rel="preload" as="image" href="${escapeAttr(href)}" fetchpriority="high"${
+    media ? ` media="${escapeAttr(media)}"` : ''
+  } />`;
+
 export const applyDocumentMeta = (template, meta, options = {}) => {
   if (typeof template !== 'string' || !template.includes('</head>')) {
     throw new Error('El HTML base no contiene </head>');
@@ -110,10 +115,14 @@ export const applyDocumentMeta = (template, meta, options = {}) => {
     .filter((entry) => entry && entry.data)
     .map(jsonLdTag)
     .join('\n');
+  const imagePreloads = (options.preloadImages || [])
+    .filter((entry) => entry && typeof entry.href === 'string' && entry.href.startsWith('/'))
+    .map(imagePreloadTag)
+    .join('\n');
 
   html = html.replace(
     '</head>',
-    `${SHELL_STYLE}\n${jsonLd ? `    ${jsonLd}\n` : ''}  </head>`
+    `${imagePreloads ? `    ${imagePreloads}\n` : ''}${SHELL_STYLE}\n${jsonLd ? `    ${jsonLd}\n` : ''}  </head>`
   );
 
   if (options.bodyHtml) {
