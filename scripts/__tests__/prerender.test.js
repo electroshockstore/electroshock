@@ -57,7 +57,9 @@ describe('applyDocumentMeta', () => {
     );
     expect(html).toContain('content="index, follow, max-image-preview:large"');
     expect(html).toContain('id="org-schema"');
-    expect(html).toContain('<div id="root"><main><h1>Memorias RAM</h1></main></div>');
+    expect(html).toContain('<div id="root"></div><noscript id="seo-fallback">');
+    expect(html).toContain('<main><h1>Memorias RAM</h1></main>');
+    expect(html).not.toContain('<div id="root"><main');
     expect(html.match(/<title>/g)).toHaveLength(1);
   });
 
