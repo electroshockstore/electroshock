@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /categoria/
+Allow: /puntos-de-retiro
+Disallow: /*.json$
+Disallow: /api/
+
+Sitemap: https://www.electroshock.com.ar/sitemap.xml
