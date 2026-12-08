@@ -77,7 +77,7 @@ const Home = () => {
         ElectroShock · Componentes de PC, periféricos y tecnología en Florencio Varela, Zona Sur
       </h1>
 
-      <div className="fixed inset-0 -z-10 bg-[#e4e4e4] lg:bg-[#0a0a0f]" aria-hidden="true">
+      <div className="fixed inset-0 -z-10 bg-[#e4e4e4]" aria-hidden="true">
         <div className="absolute inset-0">
           <div className="hidden md:block absolute inset-0 overflow-hidden">
             <div className="absolute w-1/2 h-1/2 bg-blue-900/10 rounded-full blur-3xl top-0 left-0" />
