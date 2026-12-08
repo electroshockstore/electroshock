@@ -208,20 +208,10 @@ const Footer = () => (
         </ul>
       </nav>
 
-      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row">
+      <div className="mt-10 flex items-center justify-center border-t border-white/15 pt-6">
         <p className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
-          © 2025 ElectroShock · Buenos Aires, Argentina
+          © 2026 ElectroShock · Buenos Aires, Argentina
         </p>
-        <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3 lg:gap-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-gray-600 sm:text-sm lg:text-[15px]">
-            Desarrollado por
-          </span>
-          <div className="border border-white/20 bg-gradient-to-r from-blue-600/20 to-purple-600/20 px-4 py-2 shadow-lg sm:px-5 sm:py-2.5 rounded-xl">
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-base font-black text-transparent sm:text-lg">
-              Electroshock
-            </span>
-          </div>
-        </div>
       </div>
     </div>
   </footer>

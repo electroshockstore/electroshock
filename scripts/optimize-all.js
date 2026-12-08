@@ -44,10 +44,10 @@ async function recompressWebP(imagePath) {
     const originalKB = (originalSize / 1024).toFixed(0);
     const newKB = (newSize / 1024).toFixed(0);
     
-    console.log(`  ✓ ${path.basename(imagePath)}: ${originalKB}KB → ${newKB}KB (-${reduction}%)`);
+    console.log(`   ${path.basename(imagePath)}: ${originalKB}KB → ${newKB}KB (-${reduction}%)`);
     stats.webpRecompressed++;
   } catch (error) {
-    console.error(`  ✗ Error: ${path.basename(imagePath)} - ${error.message}`);
+    console.error(`   Error: ${path.basename(imagePath)} - ${error.message}`);
     stats.errors++;
   }
 }
@@ -74,11 +74,11 @@ async function convertToWebP(imagePath) {
     const originalKB = (originalSize / 1024).toFixed(0);
     const newKB = (info.size / 1024).toFixed(0);
     
-    console.log(`  ✓ ${path.basename(imagePath)}: ${originalKB}KB → ${newKB}KB (-${reduction}%)`);
+    console.log(`   ${path.basename(imagePath)}: ${originalKB}KB → ${newKB}KB (-${reduction}%)`);
     stats.pngJpgConverted++;
     return true;
   } catch (error) {
-    console.error(`  ✗ Error: ${path.basename(imagePath)} - ${error.message}`);
+    console.error(`   Error: ${path.basename(imagePath)} - ${error.message}`);
     stats.errors++;
     return false;
   }
@@ -103,22 +103,22 @@ async function findAndConvertImages(dir) {
 }
 
 async function optimizeAll() {
-  console.log('🚀 OPTIMIZACIÓN COMPLETA DE IMÁGENES\n');
+  console.log(' OPTIMIZACIÓN COMPLETA DE IMÁGENES\n');
   console.log('='.repeat(60));
   
-  console.log('\n📦 PASO 1: Re-comprimiendo WebP pesados (calidad 75%)...\n');
+  console.log('\n PASO 1: Re-comprimiendo WebP pesados (calidad 75%)...\n');
   for (const img of heavyWebpImages) {
     await recompressWebP(img);
   }
   
-  console.log('\n📦 PASO 2: Convirtiendo PNG/JPG a WebP (calidad 80%)...\n');
+  console.log('\n PASO 2: Convirtiendo PNG/JPG a WebP (calidad 80%)...\n');
   await findAndConvertImages('./public/images');
   
   console.log('\n' + '='.repeat(60));
-  console.log('✓ OPTIMIZACIÓN COMPLETADA');
+  console.log(' OPTIMIZACIÓN COMPLETADA');
   console.log('='.repeat(60));
   
-  console.log('\n📊 WEBP RE-COMPRIMIDOS:');
+  console.log('\n WEBP RE-COMPRIMIDOS:');
   console.log(`   Archivos: ${stats.webpRecompressed}`);
   console.log(`   Antes: ${(stats.webpOriginalSize / 1024 / 1024).toFixed(2)} MB`);
   console.log(`   Después: ${(stats.webpNewSize / 1024 / 1024).toFixed(2)} MB`);
@@ -128,7 +128,7 @@ async function optimizeAll() {
     console.log(`   Ahorro: ${saved} MB (${reduction}%)`);
   }
   
-  console.log('\n📊 PNG/JPG CONVERTIDOS:');
+  console.log('\n PNG/JPG CONVERTIDOS:');
   console.log(`   Archivos: ${stats.pngJpgConverted}`);
   console.log(`   Antes: ${(stats.pngJpgOriginalSize / 1024 / 1024).toFixed(2)} MB`);
   console.log(`   Después: ${(stats.pngJpgNewSize / 1024 / 1024).toFixed(2)} MB`);
@@ -138,7 +138,7 @@ async function optimizeAll() {
     console.log(`   Ahorro: ${saved} MB (${reduction}%)`);
   }
   
-  console.log('\n📊 TOTAL:');
+  console.log('\n TOTAL:');
   const totalOriginal = stats.webpOriginalSize + stats.pngJpgOriginalSize;
   const totalNew = stats.webpNewSize + stats.pngJpgNewSize;
   console.log(`   Antes: ${(totalOriginal / 1024 / 1024).toFixed(2)} MB`);
@@ -146,20 +146,20 @@ async function optimizeAll() {
   if (totalOriginal > 0) {
     const totalReduction = ((1 - totalNew / totalOriginal) * 100).toFixed(1);
     const totalSaved = ((totalOriginal - totalNew) / 1024 / 1024).toFixed(2);
-    console.log(`   💾 AHORRO TOTAL: ${totalSaved} MB (${totalReduction}%)`);
+    console.log(`    AHORRO TOTAL: ${totalSaved} MB (${totalReduction}%)`);
   }
   
   if (stats.errors > 0) {
-    console.log(`\n⚠️  Errores: ${stats.errors}`);
+    console.log(`\n  Errores: ${stats.errors}`);
   }
   
-  console.log('\n✅ PRÓXIMOS PASOS:');
+  console.log('\n PRÓXIMOS PASOS:');
   console.log('1. Verifica que las imágenes se vean bien: npm run dev');
   console.log('2. Si todo está bien, elimina los PNG/JPG originales');
   console.log('3. Mide el rendimiento con Lighthouse');
 }
 
 optimizeAll().catch(error => {
-  console.error('\n❌ Error fatal:', error);
+  console.error('\n Error fatal:', error);
   process.exit(1);
 });

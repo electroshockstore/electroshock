@@ -26,8 +26,6 @@ export default defineConfig({
           if (/\/node_modules\/lucide-react\//.test(path)) {
             return 'lucide-icons';
           }
-          // recharts and its private dependency tree are only reachable from the
-          // lazily imported PriceChart, so let Rollup keep them in that chunk.
           if (/\/node_modules\/(recharts|recharts-scale|react-smooth|victory-vendor|d3-[a-z0-9-]+|internmap|lodash|clsx|eventemitter3|tiny-invariant)\//.test(path)) {
             return undefined;
           }

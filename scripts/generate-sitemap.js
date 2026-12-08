@@ -41,7 +41,7 @@ const main = () => {
   fs.mkdirSync(distPath, { recursive: true });
   fs.writeFileSync(path.join(distPath, 'sitemap.xml'), xml);
 
-  console.log(`✅ Sitemap: ${urls.length} URLs indexables`);
+  console.log(` Sitemap: ${urls.length} URLs indexables`);
   console.log(`   Omitidas: ${EXCLUDED_ROUTES.join(' · ')}`);
 };
 

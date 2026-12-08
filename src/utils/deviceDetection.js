@@ -81,16 +81,4 @@ export const addDeviceClasses = () => {
 
 export const initDeviceDetection = () => {
   addDeviceClasses();
-  
-  if (import.meta.env?.DEV) {
-    console.log('🔍 Device Detection:', {
-      isMobile: isMobile(),
-      isIOS: isIOS(),
-      isAndroid: isAndroid(),
-      isLowEnd: isLowEndDevice(),
-      shouldReduceAnimations: shouldReduceAnimations(),
-      performanceLevel: getPerformanceLevel(),
-      connectionType: getConnectionType(),
-    });
-  }
 };

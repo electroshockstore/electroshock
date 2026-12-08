@@ -21,7 +21,7 @@ const featuredIds = [
 
 const missing = featuredIds.filter((id) => !byId.has(id));
 if (missing.length > 0) {
-  console.error(`❌ IDs inexistentes en flash sale / mayorista: ${missing.join(', ')}`);
+  console.error(` IDs inexistentes en flash sale / mayorista: ${missing.join(', ')}`);
   process.exit(1);
 }
 
@@ -55,4 +55,4 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'featured-products.json'), JSON.stringify(featured));
 writeFileSync(join(outDir, 'search-index.json'), JSON.stringify(searchIndex));
 
-console.log(`✅ featured-products: ${featured.length} · search-index: ${searchIndex.length}`);
+console.log(` featured-products: ${featured.length} · search-index: ${searchIndex.length}`);

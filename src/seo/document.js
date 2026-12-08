@@ -47,7 +47,6 @@ export const SHELL_STYLE = `<style id="seo-shell-style">
 #seo-fallback .seo-shell footer{margin-top:20px;padding-top:12px;border-top:1px solid #9ca3af;font-size:.9rem}
 </style>`;
 
-// Keep catalog text from terminating the JSON-LD script element in HTML.
 const serializeJsonLd = (data) =>
   JSON.stringify(data)
     .replace(/</g, '\\u003c')

@@ -1,9 +1,6 @@
 import { forwardRef, useState } from 'react';
 import { Package } from 'lucide-react';
 
-// Las tarjetas del catalogo muestran la imagen a ~250-300 px. Servir el
-// original de ~1200 px cuesta varias veces mas bytes, asi que se intenta la
-// variante `_card.webp` y, si no existe, se cae al original.
 const toCardSrc = (src) =>
   typeof src === 'string' && src.startsWith('/images/') && /\.webp$/i.test(src)
     ? src.replace(/\.webp$/i, '_card.webp')

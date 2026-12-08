@@ -1,4 +1,3 @@
-# Logs
 logs
 *.log
 npm-debug.log*
@@ -7,13 +6,12 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies
 node_modules
 dist
 dist-ssr
+build
 *.local
 
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -24,25 +22,15 @@ dist-ssr
 *.sln
 *.sw?
 
-# Build output
-dist/
-build/
-
-# Environment variables
 .env
 .env.local
 .env.production
 
-# OS
 Thumbs.db
 
-# Deploy worktree temporal
 .gh-pages-deploy/
-
-# Datos generados por predev/prebuild
-public/data/featured-products.json
-public/data/search-index.json
-
-# Screenshots y artefactos de verificación (no versionar)
 .playwright-mcp/
 /*.png
+
+public/data/featured-products.json
+public/data/search-index.json

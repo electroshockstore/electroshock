@@ -4,7 +4,6 @@ export const isSafeExternalUrl = (url) => {
   if (typeof url !== 'string' || url.trim() === '') return false;
 
   try {
-    // Sin base: solo pasan URLs absolutas con protocolo explicito.
     return ALLOWED_PROTOCOLS.has(new URL(url.trim()).protocol);
   } catch {
     return false;

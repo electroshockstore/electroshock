@@ -24,4 +24,4 @@ for (const width of [160, 320, 581]) {
   );
 }
 
-console.log('✅ Variantes de marca generadas');
+console.log(' Variantes de marca generadas');

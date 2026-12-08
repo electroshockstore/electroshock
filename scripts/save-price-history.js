@@ -31,7 +31,7 @@ async function getAllProducts() {
         allProducts.push(...data.products);
       }
     } catch (error) {
-      console.error(`${colors.red}✗ Error parseando ${file}:${colors.reset}`, error.message);
+      console.error(`${colors.red} Error parseando ${file}:${colors.reset}`, error.message);
     }
   }
 
@@ -45,7 +45,7 @@ function loadHistory() {
   try {
     return JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf-8'));
   } catch (error) {
-    console.error(`${colors.red}✗ Error leyendo histórico:${colors.reset}`, error.message);
+    console.error(`${colors.red} Error leyendo histórico:${colors.reset}`, error.message);
     return {};
   }
 }
@@ -68,12 +68,12 @@ function formatPrice(price) {
 
 async function main() {
   console.log(`\n${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`);
-  console.log(`${colors.blue}  📊 Actualizador de Histórico de Precios${colors.reset}`);
+  console.log(`${colors.blue}   Actualizador de Histórico de Precios${colors.reset}`);
   console.log(`${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}\n`);
 
-  console.log(`${colors.yellow}⏳ Leyendo productos...${colors.reset}`);
+  console.log(`${colors.yellow} Leyendo productos...${colors.reset}`);
   const products = await getAllProducts();
-  console.log(`${colors.green}✓ ${products.length} productos encontrados${colors.reset}\n`);
+  console.log(`${colors.green} ${products.length} productos encontrados${colors.reset}\n`);
 
   const history = loadHistory();
   const timestamp = Date.now();
@@ -123,16 +123,16 @@ async function main() {
     }
   }
 
-  console.log(`${colors.blue}📅 Fecha: ${date}${colors.reset}\n`);
+  console.log(`${colors.blue} Fecha: ${date}${colors.reset}\n`);
 
   if (changes.length === 0) {
-    console.log(`${colors.yellow}ℹ No se detectaron cambios de precio${colors.reset}\n`);
+    console.log(`${colors.yellow} No se detectaron cambios de precio${colors.reset}\n`);
   } else {
     if (newProductsCount > 0) {
-      console.log(`${colors.green}✓ ${newProductsCount} productos nuevos agregados${colors.reset}`);
+      console.log(`${colors.green} ${newProductsCount} productos nuevos agregados${colors.reset}`);
     }
     if (changesCount > 0) {
-      console.log(`${colors.green}✓ ${changesCount} cambios de precio detectados${colors.reset}\n`);
+      console.log(`${colors.green} ${changesCount} cambios de precio detectados${colors.reset}\n`);
       
       console.log(`${colors.blue}Cambios:${colors.reset}`);
       changes.filter(c => !c.isNew).forEach(({ id, name, oldPrice, newPrice }) => {
@@ -146,9 +146,9 @@ async function main() {
       });
     }
 
-    console.log(`\n${colors.yellow}⏳ Guardando histórico...${colors.reset}`);
+    console.log(`\n${colors.yellow} Guardando histórico...${colors.reset}`);
     saveHistory(history);
-    console.log(`${colors.green}✓ Histórico actualizado en ${HISTORY_FILE}${colors.reset}`);
+    console.log(`${colors.green} Histórico actualizado en ${HISTORY_FILE}${colors.reset}`);
   }
 
   const totalProducts = Object.keys(history).length;
@@ -156,7 +156,7 @@ async function main() {
   const avgEntriesPerProduct = (totalEntries / totalProducts).toFixed(1);
 
   console.log(`\n${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`);
-  console.log(`${colors.blue}  📈 Estadísticas del Histórico${colors.reset}`);
+  console.log(`${colors.blue}   Estadísticas del Histórico${colors.reset}`);
   console.log(`${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`);
   console.log(`  Total productos: ${totalProducts}`);
   console.log(`  Total registros: ${totalEntries}`);
@@ -172,6 +172,6 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error(`${colors.red}✗ Error:${colors.reset}`, error);
+  console.error(`${colors.red} Error:${colors.reset}`, error);
   process.exit(1);
 });

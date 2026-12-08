@@ -15,10 +15,6 @@ export const usePerformanceOptimization = () => {
       html.classList.remove('is-low-end');
     }
 
-    if (import.meta.env.DEV) {
-      console.log(`[Performance] Tier: ${performance.tier} - Optimizations applied`);
-    }
-
     return () => {
       html.classList.remove('perf-low', 'perf-medium', 'perf-high', 'is-low-end');
     };

@@ -60,18 +60,6 @@ export const detectPerformance = () => {
     result.isLowEnd = false;
   }
 
-  if (import.meta.env.DEV) {
-    console.log('[Performance Detection]', {
-      tier: result.tier,
-      factors,
-      score,
-      resolution: `${window.innerWidth}x${window.innerHeight}`,
-      dpr: window.devicePixelRatio,
-      cores: result.cores,
-      memory: result.memory
-    });
-  }
-
   return result;
 };
 

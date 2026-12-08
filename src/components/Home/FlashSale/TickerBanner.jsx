@@ -35,7 +35,6 @@ const TickerBanner = ({ items = ['TIEMPO LIMITADO', 'STOCK LIMITADO', 'PRECIOS I
       <style>{`
         @keyframes ticker {
           0% { transform: translate3d(0, 0, 0); }
-          /* Se desplaza exactamente el 50% del contenedor total (2 de los 4 grupos) para un reinicio invisible */
           100% { transform: translate3d(-50%, 0, 0); }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -43,7 +42,6 @@ const TickerBanner = ({ items = ['TIEMPO LIMITADO', 'STOCK LIMITADO', 'PRECIOS I
         }
         .animate-ticker {
           animation: ticker 30s linear infinite;
-          /* translate3d y will-change fuerzan la aceleración por hardware para evitar cortes en el scroll */
           will-change: transform; 
         }
       `}</style>

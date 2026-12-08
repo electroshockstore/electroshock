@@ -11,7 +11,6 @@ export default [
       'dist/**',
       'node_modules/**',
       '.gh-pages-deploy/**',
-      '.atl/**',
       '.playwright-mcp/**',
       '**/*.min.js',
     ],

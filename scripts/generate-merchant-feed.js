@@ -87,10 +87,10 @@ const main = () => {
   const distPath = path.join(ROOT, 'dist');
   fs.mkdirSync(distPath, { recursive: true });
   fs.writeFileSync(path.join(distPath, 'merchant-feed.xml'), xml);
-  console.log(`✅ Feed de Merchant Center: ${count} productos`);
+  console.log(` Feed de Merchant Center: ${count} productos`);
   if (productsWithoutVerifiedIdentifiers > 0) {
     console.warn(
-      `⚠️ ${productsWithoutVerifiedIdentifiers} productos no tienen GTIN/MPN verificado; no se infiere desde model ni SKU.`
+      ` ${productsWithoutVerifiedIdentifiers} productos no tienen GTIN/MPN verificado; no se infiere desde model ni SKU.`
     );
   }
 };

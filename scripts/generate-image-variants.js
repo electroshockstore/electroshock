@@ -2,16 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-// Genera variantes livianas de las imagenes de producto.
-//
-// - `_card.webp` (640 px): tarjetas del catalogo, que renderizan a ~250-300 px.
-// - `_thumb.webp` (160 px): miniaturas de la galeria de detalle, que renderizan
-//   a ~72 px. Sin esto, abrir un producto con 10 fotos descarga las 10 completas
-//   solo para mostrar las miniaturas.
-//
-// Los componentes intentan la variante y caen al original si falta, asi que un
-// producto nuevo sin correr este script sigue funcionando.
-
 const CATEGORIES_DIR = path.join(process.cwd(), 'src', 'data', 'categories');
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 

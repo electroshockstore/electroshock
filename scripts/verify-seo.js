@@ -289,14 +289,14 @@ export const verifySeo = () => {
 const main = () => {
   const result = verifySeo();
   if (!result.ok) {
-    console.error('❌ Verificación SEO falló');
+    console.error(' Verificación SEO falló');
     for (const issue of result.issues) console.error(` - ${issue}`);
     process.exit(1);
   }
   const generated = result.generatedRoutes ?? result.count;
   const noindex = Math.max(0, generated - result.count);
   console.log(
-    `✅ SEO verificado: ${generated} HTML (${result.count} indexables, ${noindex} noindex), ${result.categories} categorías enlazadas desde la home, ${result.feedItems} productos en el feed`
+    ` SEO verificado: ${generated} HTML (${result.count} indexables, ${noindex} noindex), ${result.categories} categorías enlazadas desde la home, ${result.feedItems} productos en el feed`
   );
 };
 

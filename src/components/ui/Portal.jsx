@@ -4,7 +4,7 @@ const Portal = ({ children }) => {
   const portalRoot = document.getElementById('portal-root');
   
   if (!portalRoot) {
-    console.error('[Portal] ❌ portal-root NO ENCONTRADO en el DOM');
+    console.error('Portal root not found');
     return null;
   }
 

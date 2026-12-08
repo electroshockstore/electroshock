@@ -61,8 +61,6 @@ function getAllFiles(dir, base = dir) {
   return result;
 }
 
-// execFileSync sin shell: los nombres de archivo nunca pasan por el parser
-// de comandos, asi que caracteres especiales y espacios son inertes.
 function gitAddInBatches(files, batchSize = 50) {
   for (let i = 0; i < files.length; i += batchSize) {
     const batch = files.slice(i, i + batchSize);
@@ -130,27 +128,27 @@ function assertDeployGuards() {
   }
 
   if (errors.length > 0) {
-    console.error('\n⛔ Deploy abortado: guardas de seguridad\n');
+    console.error('\n Deploy abortado: guardas de seguridad\n');
     for (const error of errors) console.error(` - ${error}\n`);
     console.error('No se modifico nada en gh-pages.\n');
     process.exit(1);
   }
 
-  console.log('🛡️  Guardas OK (rama, sincronizacion y rutas obligatorias)');
+  console.log('  Guardas OK (rama, sincronizacion y rutas obligatorias)');
 }
 
 async function main() {
-  console.log('\n🚀 Deploy a gh-pages\n');
+  console.log('\n Deploy a gh-pages\n');
 
   if (!fs.existsSync(DIST)) {
-    console.error('❌ El directorio dist/ no existe. Corre npm run build primero.');
+    console.error(' El directorio dist/ no existe. Corre npm run build primero.');
     process.exit(1);
   }
 
   assertDeployGuards();
 
   if (fs.existsSync(WORKTREE)) {
-    console.log('🧹 Limpiando worktree anterior...');
+    console.log(' Limpiando worktree anterior...');
     try {
       git(['worktree', 'remove', WORKTREE, '--force']);
     } catch {
@@ -167,7 +165,7 @@ async function main() {
     branchExists = false;
   }
 
-  console.log('📁 Preparando worktree de gh-pages...');
+  console.log(' Preparando worktree de gh-pages...');
   if (branchExists) {
     git(['worktree', 'add', WORKTREE, 'gh-pages']);
     gitInWorktree(['pull', 'origin', 'gh-pages', '--rebase', '--quiet']);
@@ -175,14 +173,14 @@ async function main() {
     git(['worktree', 'add', '--orphan', '-b', 'gh-pages', WORKTREE]);
   }
 
-  console.log('🗑️  Limpiando contenido anterior...');
+  console.log('  Limpiando contenido anterior...');
   for (const entry of fs.readdirSync(WORKTREE)) {
     if (entry === '.git' || entry === '.nojekyll') continue;
     const full = path.join(WORKTREE, entry);
     fs.rmSync(full, { recursive: true, force: true });
   }
 
-  console.log('📋 Copiando archivos del build...');
+  console.log(' Copiando archivos del build...');
   copyDirRecursive(DIST, WORKTREE);
 
   fs.writeFileSync(path.join(WORKTREE, '.nojekyll'), '');
@@ -196,14 +194,14 @@ async function main() {
     (rel) => !fs.existsSync(path.join(WORKTREE, rel))
   );
   if (missingInWorktree.length > 0) {
-    console.error('\n⛔ Deploy abortado: el worktree quedo incompleto\n');
+    console.error('\n Deploy abortado: el worktree quedo incompleto\n');
     for (const rel of missingInWorktree) console.error(` - falta ${rel}`);
     console.error('\nNo se commiteo nada. Revisa dist/ y public/.\n');
     try { git(['worktree', 'remove', WORKTREE, '--force']); } catch { }
     process.exit(1);
   }
 
-  console.log('📦 Staging archivos (en lotes)...');
+  console.log(' Staging archivos (en lotes)...');
   const files = getAllFiles(WORKTREE).filter(f => f !== '.git');
   gitAddInBatches(files);
 
@@ -221,22 +219,22 @@ async function main() {
   }
 
   if (!hasChanges) {
-    console.log('\n✅ No hay cambios para deployar. gh-pages ya está actualizado.\n');
+    console.log('\n No hay cambios para deployar. gh-pages ya está actualizado.\n');
   } else {
     const date = new Date().toISOString().slice(0, 10);
     execFileSync('git', ['commit', '-m', `deploy: ${date}`], { cwd: WORKTREE, stdio: 'pipe' });
-    console.log('✅ Commit creado');
+    console.log(' Commit creado');
 
-    console.log('📤 Haciendo push a origin/gh-pages...');
+    console.log(' Haciendo push a origin/gh-pages...');
     execFileSync('git', ['push', 'origin', 'gh-pages'], { cwd: WORKTREE, stdio: 'inherit' });
-    console.log('\n✅ Deploy completado exitosamente!\n');
+    console.log('\n Deploy completado exitosamente!\n');
   }
 
   git(['worktree', 'remove', WORKTREE, '--force']);
 }
 
 main().catch(err => {
-  console.error('\n❌ Error durante el deploy:', err.message);
+  console.error('\n Error durante el deploy:', err.message);
   try {
     execFileSync('git', ['worktree', 'remove', WORKTREE, '--force'], { cwd: ROOT, stdio: 'pipe' });
   } catch { }

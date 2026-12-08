@@ -30,4 +30,4 @@ for (const file of files) {
   }
 }
 
-console.log(`✅ Catálogo válido: ${files.length} categorías, ${total} productos`);
+console.log(` Catálogo válido: ${files.length} categorías, ${total} productos`);

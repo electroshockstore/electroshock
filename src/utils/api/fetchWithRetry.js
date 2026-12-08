@@ -136,7 +136,6 @@ export const fetchWithCache = async (url, options = {}, config = {}) => {
 
   if (cached) {
     if (Date.now() - cached.timestamp < ttl) {
-      // Refresh recency so the eviction policy behaves like an LRU.
       cache.delete(cacheKey);
       cache.set(cacheKey, cached);
       errorLogger.info('Returning cached data', { url });

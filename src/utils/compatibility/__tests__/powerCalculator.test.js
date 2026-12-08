@@ -18,7 +18,6 @@ const build = {
 
 describe('calculateTotalPowerConsumption', () => {
   it('sums component power with no safety multiplier', () => {
-    // cpu 65 + mb 50 + 2x ram 8 + gpu 250 + ssd 5 + cooling 10
     expect(calculateTotalPowerConsumption(build)).toBe(388);
   });
 

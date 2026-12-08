@@ -17,7 +17,7 @@ export const renderRoute = (template, route) =>
 
 export const main = () => {
   if (!fs.existsSync(TEMPLATE)) {
-    console.error('❌ No existe dist/index.html. Corré vite build primero.');
+    console.error(' No existe dist/index.html. Corré vite build primero.');
     process.exit(1);
   }
 
@@ -49,7 +49,7 @@ export const main = () => {
   }
 
   console.log(
-    `✅ Prerender SEO: ${routes.length} rutas (${indexable} indexables, ${routes.length - indexable} noindex)`
+    ` Prerender SEO: ${routes.length} rutas (${indexable} indexables, ${routes.length - indexable} noindex)`
   );
 };
 
@@ -60,7 +60,7 @@ if (entryPath === modulePath) {
   try {
     main();
   } catch (error) {
-    console.error(`❌ Error en prerender: ${error.message}`);
+    console.error(` Error en prerender: ${error.message}`);
     process.exit(1);
   }
 }

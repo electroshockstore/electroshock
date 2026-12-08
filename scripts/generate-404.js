@@ -22,7 +22,6 @@ export const REDIRECT_SCRIPT = `    <script type="text/javascript">
             pathname.slice(1).replace(/&/g, '~and~') + search + hash
           );
         } catch (error) {
-          // A crafted URL must never break the 404 fallback.
         }
       }(window.location));
     </script>`;
