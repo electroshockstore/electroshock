@@ -6,8 +6,8 @@
       "brand": "AMD",
       "model": "Ryzen 7 5700G",
       "category": "Procesadores",
-      "price": 325000,
-      "stock": 5,
+      "price": 330000,
+      "stock": 3,
       "powerConsumption": 88,
       "realPowerConsumption": "65W (TDP) / 88W (PPT) - Puede alcanzar 125W con iGPU activa en carga",
       "manufacturerUrl": "https://www.amd.com/es/products/processors/desktops/ryzen.html",
@@ -200,7 +200,36 @@
       "ddrType": "DDR5"
     },
     
-    
+    {
+  "id": 306,
+  "name": "AMD Ryzen 7 5700 AM4 SIN INTEGRADA",
+  "brand": "AMD",
+  "model": "Ryzen 7 5700",
+  "category": "Procesadores",
+  "price": 250000,
+  "stock": 1,
+  "powerConsumption": 88,
+  "realPowerConsumption": "65W (TDP) / 88W (PPT)",
+  "manufacturerUrl": "https://www.amd.com/es/products/processors/desktops/ryzen.html",
+  "images": [
+    "/images/procesadores/r7_5700.webp",
+    "/images/procesadores/r7_5700g_card.webp",
+    "/images/procesadores/cooler_stock.webp"
+  ],
+  "description": "Procesador AMD Ryzen 7 5700 de 8 núcleos y 4.6GHz con arquitectura Zen 3. No incluye gráfica integrada. Incluye cooler AMD Wraith Stealth.",
+  "specifications": {
+    "Marca": "AMD",
+    "Línea": "Ryzen 7",
+    "Modelo": "5700",
+    "Socket": "AM4",
+    "Núcleos": "8",
+    "Hilos": "16",
+    "Frecuencia máxima": "4.6 GHz",
+    "TDP": "65 W",
+    "Gráficos integrados": "No"
+  },
+  "ddrType": "DDR4"
+},
 
 
     {
