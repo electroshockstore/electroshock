@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useFilter } from '../context/FilterContext';
 import { useScrollToTop } from '../hooks/useScrollToTop';
@@ -7,38 +7,13 @@ import { useSEO } from '../hooks/useSEO';
 import { useFlashSaleProducts } from '../hooks/useFlashSaleProducts';
 import { homeMetadata } from '../seo/metadata';
 import { getSlugFromCategory } from '../utils/slugify';
-import { lazyWithRetry } from '../utils/lazyWithRetry';
-
-const DesktopLanding = lazyWithRetry(() => import('../components/Home/DesktopLanding'));
-const MobileHomeExperience = lazyWithRetry(
-  () => import('../components/Home/MobileHomeExperience')
-);
-
-const HomeExperienceFallback = () => (
-  <div
-    className="flex min-h-[60vh] flex-col justify-center px-6 py-10 lg:px-[72px]"
-    role="status"
-    aria-live="polite"
-  >
-    <p className="font-landing text-xs font-bold uppercase tracking-[0.16em] text-[#404040]">
-      ElectroShock · Zona Sur
-    </p>
-    <p className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight text-[#0e0e0e] sm:text-4xl">
-      Componentes de PC y tecnología
-    </p>
-    <div
-      className="mt-6 h-1.5 w-28 animate-pulse bg-[#c8f519] motion-reduce:animate-none"
-      aria-hidden="true"
-    />
-    <span className="sr-only">Cargando el catálogo...</span>
-  </div>
-);
+import DesktopLanding from '../components/Home/DesktopLanding';
+import MobileHomeExperience from '../components/Home/MobileHomeExperience';
 
 const Home = () => {
   const navigate = useNavigate();
   const isDesktop = useIsDesktop();
   const { setSearchQuery, setSelectedCategory } = useFilter();
-  const [isLoaded, setIsLoaded] = useState(false);
   const { products: flashSaleProducts, config: flashSaleConfig } = useFlashSaleProducts();
 
   useScrollToTop();
@@ -46,11 +21,6 @@ const Home = () => {
     ...homeMetadata(),
     keywords: 'ElectroShock, componentes pc, hardware, gaming, tecnología, Florencio Varela',
   });
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 50);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     setSelectedCategory(null);
@@ -87,21 +57,18 @@ const Home = () => {
         </div>
       </div>
 
-      <Suspense fallback={<HomeExperienceFallback />}>
-        {isDesktop ? (
-          <DesktopLanding
-            onCategoryClick={handleCategoryClick}
-            onBuilder={handleGoBuilder}
-            flashSale={flashSale}
-          />
-        ) : (
-          <MobileHomeExperience
-            isLoaded={isLoaded}
-            onCategoryClick={handleCategoryClick}
-            flashSale={flashSale}
-          />
-        )}
-      </Suspense>
+      {isDesktop ? (
+        <DesktopLanding
+          onCategoryClick={handleCategoryClick}
+          onBuilder={handleGoBuilder}
+          flashSale={flashSale}
+        />
+      ) : (
+        <MobileHomeExperience
+          onCategoryClick={handleCategoryClick}
+          flashSale={flashSale}
+        />
+      )}
     </div>
   );
 };

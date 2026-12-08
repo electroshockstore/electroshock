@@ -1,5 +1,4 @@
 
-import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
 import {
   Asterisk,
@@ -86,13 +85,6 @@ const SideRails = ({
       </aside>
     </>
   );
-};
-
-SideRails.propTypes = {
-  motionOK: PropTypes.bool,
-  onCategoryClick: PropTypes.func,
-  onBuilder: PropTypes.func,
-  onConditionsClick: PropTypes.func,
 };
 
 export default SideRails;

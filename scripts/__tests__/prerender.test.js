@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { applyDocumentMeta } from '../../src/seo/document.js';
 import { buildRoutes, getIndexableRoutes } from '../seo-routes.js';
+import { preloadRouteChunks } from '../prerender.js';
 import { buildMerchantFeed, buildFeedItemXml } from '../generate-merchant-feed.js';
 import { readCategories } from '../lib/catalog.js';
 
@@ -135,6 +136,43 @@ describe('prerender routes', () => {
   });
 });
 
+describe('route chunk preload', () => {
+  const manifest = {
+    'src/pages/Catalog.jsx': {
+      file: 'assets/Catalog.js',
+      imports: ['_CategoryFilter-abc.js'],
+    },
+    '_CategoryFilter-abc.js': { file: 'assets/CategoryFilter.js' },
+    'src/pages/ProductDetailPage.jsx': { file: 'assets/ProductDetail.js' },
+    'src/pages/PuntosRetiro.jsx': { file: 'assets/PuntosRetiro.js' },
+    'src/pages/PCBuilder.jsx': { file: 'assets/PCBuilder.js' },
+  };
+
+  it('preloads the page chunk and its static imports before the bundle runs', () => {
+    const html = preloadRouteChunks('<head></head>', { kind: 'category' }, manifest);
+
+    expect(html).toContain('rel="modulepreload"');
+    expect(html).toContain('/assets/Catalog.js');
+    expect(html).toContain('/assets/CategoryFilter.js');
+    expect(html).toContain('</head>');
+  });
+
+  it('preloads the product page chunk for product routes', () => {
+    const html = preloadRouteChunks('<head></head>', { kind: 'product' }, manifest);
+
+    expect(html).toContain('/assets/ProductDetail.js');
+    expect(html).not.toContain('/assets/Catalog.js');
+  });
+
+  it('leaves the home document untouched because its hero is in the entry bundle', () => {
+    expect(preloadRouteChunks('<head></head>', { kind: 'home' }, manifest)).toBe('<head></head>');
+  });
+
+  it('leaves the document untouched when the manifest is missing', () => {
+    expect(preloadRouteChunks('<head></head>', { kind: 'category' }, null)).toBe('<head></head>');
+  });
+});
+
 describe('home first paint', () => {
   it('declares a light canvas before the bundle runs', () => {
     const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
@@ -149,6 +187,28 @@ describe('home first paint', () => {
 
     expect(media).toContain('(max-width: 1023px)');
     expect(media).toContain('(min-width: 1024px)');
+  });
+
+  it('preloads the hero image with the same sizes the hero component requests', () => {
+    const home = buildRoutes().find((route) => route.kind === 'home');
+    const desktop = home.preloadImages.find((image) => image.media === '(min-width: 1024px)');
+
+    expect(desktop.imagesizes).toBe('96vw');
+    expect(desktop.imagesrcset).toContain('herologo-1264.avif 1264w');
+  });
+
+  it('serves every preloaded webfont from the same origin', () => {
+    const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    const preloads = [...template.matchAll(/rel="preload" as="font"[^>]*href="([^"]+)"/g)].map(
+      (match) => match[1]
+    );
+
+    expect(template).not.toContain('fonts.googleapis.com');
+    expect(template).not.toContain('fonts.gstatic.com');
+    expect(preloads.length).toBeGreaterThan(0);
+    for (const href of preloads) {
+      expect(existsSync(new URL(`../../public${href}`, import.meta.url))).toBe(true);
+    }
   });
 });
 

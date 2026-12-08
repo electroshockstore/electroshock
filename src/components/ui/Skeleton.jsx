@@ -71,6 +71,14 @@ export const ProductDetailSkeleton = () => (
   </div>
 );
 
+export const PageSkeleton = () => (
+  <div className="flex min-h-[70vh] w-full flex-col gap-4 px-4 py-6 sm:px-6">
+    <Block className="h-10 w-2/3 rounded-full" />
+    <Block className="h-64 w-full rounded-2xl" />
+    <Block className="h-40 w-full rounded-2xl" />
+  </div>
+);
+
 export const HomeSkeleton = () => (
   <div className="flex w-full flex-1 flex-col gap-4 px-3 pt-4 sm:px-4">
     <Block className="h-56 w-full rounded-3xl sm:h-80" />

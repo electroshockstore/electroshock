@@ -1,7 +1,9 @@
+import { Suspense } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useFilter } from '../context/FilterContext';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
+import { PageSkeleton } from '../components/ui/Skeleton';
 
 const FOOTER_HIDDEN_PREFIXES = ['/armatupc', '/pc-builder'];
 
@@ -24,8 +26,13 @@ const AppShell = () => {
     <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
       <Header onGoHome={handleGoHome} className={isHome ? 'lg:hidden' : ''} />
 
+      {/* Un único límite de Suspense para todas las rutas: al navegar, la pantalla
+          anterior permanece visible hasta que el chunk de la próxima está listo,
+          así no aparece ningún skeleton intermedio. */}
       <main id="main-content" className="flex-1 w-full flex flex-col relative">
-        <Outlet />
+        <Suspense fallback={<PageSkeleton />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {!hideFooter && <Footer />}

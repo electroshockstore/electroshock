@@ -1,30 +1,60 @@
 import { useEffect, useRef } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { getAppScroller } from '../../../context/ScrollContext';
 
 const FIST_ASPECT = 1264 / 843;
 
+const TOP_SPRING = { stiffness: 80, damping: 20, mass: 0.7 };
+const SCALE_SPRING = { stiffness: 110, damping: 22, mass: 1 };
+const FRAME_SECONDS = 1 / 60;
+
+const createSpring = (value) => ({ value, velocity: 0 });
+
+const stepSpring = (spring, target, { stiffness, damping, mass }) => {
+  const force = -stiffness * (spring.value - target) - damping * spring.velocity;
+  spring.velocity += (force / mass) * FRAME_SECONDS;
+  spring.value += spring.velocity * FRAME_SECONDS;
+};
+
+const isSettled = (spring, target) =>
+  Math.abs(spring.value - target) < 0.05 && Math.abs(spring.velocity) < 0.5;
+
 const LandingCenterpiece = () => {
-  const topMV = useMotionValue(0);
-  const scaleMV = useMotionValue(1);
-
-  const smoothTop = useSpring(topMV, {
-    stiffness: 80,
-    damping: 20,
-    mass: 0.7,
-  });
-  const smoothScale = useSpring(scaleMV, {
-    stiffness: 110,
-    damping: 22,
-  });
-
-  const raf = useRef(0);
+  const layerRef = useRef(null);
 
   useEffect(() => {
+    const layer = layerRef.current;
     const scroller = getAppScroller();
-    if (!scroller) return;
+    if (!layer || !scroller) return;
 
-    const update = () => {
+    const topSpring = createSpring(0);
+    const scaleSpring = createSpring(1);
+    let targetTop = 0;
+    let targetScale = 1;
+    let frame = 0;
+
+    const render = () => {
+      layer.style.top = `${topSpring.value}px`;
+      layer.style.transform = `translate(-50%, -50%) scale(${scaleSpring.value})`;
+    };
+
+    const animate = () => {
+      stepSpring(topSpring, targetTop, TOP_SPRING);
+      stepSpring(scaleSpring, targetScale, SCALE_SPRING);
+      render();
+
+      if (isSettled(topSpring, targetTop) && isSettled(scaleSpring, targetScale)) {
+        frame = 0;
+        return;
+      }
+      frame = requestAnimationFrame(animate);
+    };
+
+    const start = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(animate);
+    };
+
+    const readTarget = () => {
       const sections = Array.from(
         scroller.querySelectorAll('[data-landing-sections] > section')
       );
@@ -35,49 +65,60 @@ const LandingCenterpiece = () => {
 
       let best = null;
       let bestDist = Infinity;
-      sections.forEach((s, i) => {
-        const r = s.getBoundingClientRect();
-        if (r.height < 2) return;
+      sections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.height < 2) return;
 
-        const offset = parseFloat(s.dataset.centerpiece) || 0.5;
-        const center = r.top + r.height * offset;
+        const offset = parseFloat(section.dataset.centerpiece) || 0.5;
+        const center = rect.top + rect.height * offset;
         const dist = Math.abs(center - viewCenter);
 
         if (dist < bestDist) {
           bestDist = dist;
-          best = { center, index: i };
+          best = { center, index };
         }
       });
 
       if (!best) return;
 
-      topMV.set(best.center);
-      scaleMV.set(best.index === 0 ? 1 : 0.5);
+      targetTop = best.center;
+      targetScale = best.index === 0 ? 1 : 0.5;
+      start();
     };
 
+    let scrollFrame = 0;
     const onScroll = () => {
-      cancelAnimationFrame(raf.current);
-      raf.current = requestAnimationFrame(update);
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(readTarget);
     };
 
-    update();
+    const onResize = () => {
+      readTarget();
+      onScroll();
+    };
+
+    readTarget();
+    render();
     scroller.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
+
     return () => {
       scroller.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(raf.current);
+      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(scrollFrame);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, [topMV, scaleMV]);
+  }, []);
 
   return (
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
-      <motion.div
-        className="absolute left-1/2"
-        style={{ top: smoothTop, x: '-50%', y: '-50%', scale: smoothScale }}
+      <div
+        ref={layerRef}
+        className="absolute left-1/2 will-change-transform"
+        style={{ top: 0, transform: 'translate(-50%, -50%) scale(1)' }}
       >
         <div
           className="relative"
@@ -104,7 +145,7 @@ const LandingCenterpiece = () => {
             />
           </picture>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

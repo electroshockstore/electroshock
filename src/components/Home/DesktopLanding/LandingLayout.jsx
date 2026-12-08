@@ -1,5 +1,3 @@
-import PropTypes from 'prop-types';
-
 import CircuitPattern from './CircuitPattern';
 import LandingCenterpiece from './LandingCenterpiece';
 import LandingNav from './LandingNav';
@@ -10,7 +8,6 @@ const CIRCUIT_BASE_OPACITY = 0.24;
 const CIRCUIT_ENERGY_OPACITY = 0.6;
 
 const LandingLayout = ({
-  motionOK,
   onCategoryClick,
   onBuilder,
   onConditionsClick,
@@ -30,7 +27,6 @@ const LandingLayout = ({
     <LandingNav onCategoryChange={onCategoryClick} />
 
     <SideRails
-      motionOK={motionOK}
       onCategoryClick={onCategoryClick}
       onBuilder={onBuilder}
       onConditionsClick={onConditionsClick}
@@ -39,13 +35,5 @@ const LandingLayout = ({
     <div className="relative" data-landing-sections>{children}</div>
   </div>
 );
-
-LandingLayout.propTypes = {
-  motionOK: PropTypes.bool,
-  onCategoryClick: PropTypes.func,
-  onBuilder: PropTypes.func,
-  onConditionsClick: PropTypes.func,
-  children: PropTypes.node,
-};
 
 export default LandingLayout;

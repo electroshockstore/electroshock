@@ -1,4 +1,3 @@
-import { Suspense, useEffect, useState } from 'react';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { FilterProvider } from "./context/FilterContext";
@@ -8,11 +7,6 @@ import ErrorNotification from "./components/ErrorNotification";
 import { useErrorHandler } from "./hooks/useErrorHandler";
 import SkipToContent from "./components/SEO/SkipToContent";
 import RouteAnalytics from "./components/SEO/RouteAnalytics";
-import ModernLoader from "./components/ui/ModernLoader";
-import {
-  CatalogSkeleton,
-  ProductDetailSkeleton,
-} from "./components/ui/Skeleton";
 import ScrollToTop from "./components/ui/ScrollToTop";
 import FloatingChatButton from "./components/ui/FloatingChatButton";
 import ScrollButton from "./components/ui/ScrollButton";
@@ -27,32 +21,20 @@ const ProductDetailPage = lazyWithRetry(() => import("./pages/ProductDetailPage"
 const PCBuilder = lazyWithRetry(() => import("./pages/PCBuilder"));
 const PuntosRetiro = lazyWithRetry(() => import("./pages/PuntosRetiro"));
 
-const PageLoader = () => <ModernLoader />;
-
-const DelayedFallback = ({ fallback, delay = 250 }) => {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShow(true), delay);
-    return () => clearTimeout(timer);
-  }, [delay]);
-
-  if (!show) return null;
-  return fallback;
-};
+const ROUTER_FUTURE = { v7_startTransition: true };
 
 function AnimatedRoutes() {
   return (
     <Routes>
       <Route element={<AppShell />}>
         <Route path="/" element={<Home />} />
-        <Route path="/categoria/:categorySlug" element={<Suspense fallback={<DelayedFallback fallback={<CatalogSkeleton />} />}><Catalog /></Suspense>} />
-        <Route path="/buscar" element={<Suspense fallback={<DelayedFallback fallback={<CatalogSkeleton />} />}><Catalog /></Suspense>} />
-        <Route path="/categoria/:categorySlug/:productSku" element={<Suspense fallback={<DelayedFallback fallback={<ProductDetailSkeleton />} />}><ProductDetailPage /></Suspense>} />
-        <Route path="/producto/:id" element={<Suspense fallback={<DelayedFallback fallback={<ProductDetailSkeleton />} />}><ProductDetailPage /></Suspense>} />
-        <Route path="/armatupc" element={<Suspense fallback={<DelayedFallback fallback={<PageLoader />} />}><PCBuilder /></Suspense>} />
+        <Route path="/categoria/:categorySlug" element={<Catalog />} />
+        <Route path="/buscar" element={<Catalog />} />
+        <Route path="/categoria/:categorySlug/:productSku" element={<ProductDetailPage />} />
+        <Route path="/producto/:id" element={<ProductDetailPage />} />
+        <Route path="/armatupc" element={<PCBuilder />} />
         <Route path="/pc-builder" element={<Navigate to="/armatupc" replace />} />
-        <Route path="/puntos-de-retiro" element={<Suspense fallback={<DelayedFallback fallback={<PageLoader />} />}><PuntosRetiro /></Suspense>} />
+        <Route path="/puntos-de-retiro" element={<PuntosRetiro />} />
       </Route>
     </Routes>
   );
@@ -86,7 +68,7 @@ function AppContent() {
           onReload={handleReload}
         />
         
-<div className="relative z-10 w-full animate-page-enter motion-reduce:animate-none">
+<div className="relative z-10 w-full">
           <AnimatedRoutes />
         </div>
       </ScrollProvider>
@@ -105,7 +87,7 @@ function App() {
   return (
     <ErrorBoundary>
       <FilterProvider>
-        <Router basename="/">
+        <Router basename="/" future={ROUTER_FUTURE}>
           <ScrollRestoration />
           <ScrollToTop />
           <RouteAnalytics />
