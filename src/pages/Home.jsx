@@ -20,10 +20,10 @@ const HomeExperienceFallback = () => (
     role="status"
     aria-live="polite"
   >
-    <p className="font-landing text-xs font-bold uppercase tracking-[0.16em] text-[#404040] lg:text-[#c8f519]">
+    <p className="font-landing text-xs font-bold uppercase tracking-[0.16em] text-[#404040]">
       ElectroShock · Zona Sur
     </p>
-    <p className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight text-[#0e0e0e] lg:text-[#f6f6f6] sm:text-4xl">
+    <p className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight text-[#0e0e0e] sm:text-4xl">
       Componentes de PC y tecnología
     </p>
     <div
