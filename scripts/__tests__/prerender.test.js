@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { applyDocumentMeta } from '../../src/seo/document.js';
 import { buildRoutes, getIndexableRoutes } from '../seo-routes.js';
 import { buildMerchantFeed, buildFeedItemXml } from '../generate-merchant-feed.js';
@@ -131,6 +132,23 @@ describe('prerender routes', () => {
     const links = [...home.body.matchAll(/href="(\/categoria\/[^"]+)"/g)].map((m) => m[1]);
 
     expect(new Set(links).size).toBe(catalog.length);
+  });
+});
+
+describe('home first paint', () => {
+  it('declares a light canvas before the bundle runs', () => {
+    const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+
+    expect(template).toContain('<meta name="color-scheme" content="light" />');
+    expect(template).toContain('html{background-color:#e4e4e4;color-scheme:light}');
+  });
+
+  it('preloads the hero image for desktop as well as mobile', () => {
+    const home = buildRoutes().find((route) => route.kind === 'home');
+    const media = home.preloadImages.map((image) => image.media);
+
+    expect(media).toContain('(max-width: 1023px)');
+    expect(media).toContain('(min-width: 1024px)');
   });
 });
 
