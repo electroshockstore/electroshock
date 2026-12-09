@@ -120,8 +120,9 @@
       "sku": "RED-FIZZ-PRO",
       "description": "Teclado mecánico 60% compacto RGB con triple conectividad: Bluetooth 5.0 / 2.4 GHz / USB-C",
       "images": [
-        "/images/teclados/RG_fizz_pro.webp",
+   
         "/images/teclados/RG_fizz_pro_side.webp",
+             "/images/teclados/RG_fizz_pro.webp",
         "/images/teclados/RG_fizz_pro_key.webp"
       ],
       "specifications": {

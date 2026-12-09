@@ -20,7 +20,7 @@ const CUT_TAG =
 
 const LIME = 'bg-[#DFFF1F]';
 
-const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'Product List', isFeatured = false }) => {
+const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'Product List', isFeatured = false, animateIn = true }) => {
   const { images, isUsed = false, ddrType, certType, name, brand, price, stock } = product;
   const productImage = images[0];
   const isDDR5 = ddrType === 'DDR5';
@@ -38,7 +38,10 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
   const oldPrice = Math.max(Number(product.oldPrice) || 0, derivedOldPrice) || null;
   const hasDiscount = typeof oldPrice === 'number' && oldPrice > price;
 
-  const [revealRef, revealed] = useRevealOnScroll(Math.min(index * 45, 360));
+  const [revealRef, revealed] = useRevealOnScroll(Math.min(index * 45, 360), animateIn);
+  const revealClass = animateIn
+    ? `product-card-reveal ${revealed ? 'scroll-revealed' : ''}`
+    : '';
   const imageRef = useRef(null);
 
   const prefetchDetail = useCallback(() => {
@@ -95,7 +98,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
           onPointerEnter={prefetchDetail}
           onPointerDown={prefetchDetail}
           aria-label={`Ver ${name}`}
-          className={`${revealed ? 'scroll-revealed' : ''} product-card-reveal product-card group relative block p-[1.5px]
+          className={`${revealClass} product-card group relative block p-[1.5px]
                      bg-green-500 hover:bg-black ${CUT_OUTER}
                      transition-colors duration-200 cursor-pointer`}
         >
@@ -134,7 +137,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
                     </span>
                   )}
                 </div>
-                <h3 className="font-mono font-extrabold uppercase text-sm sm:text-lg leading-tight text-black line-clamp-2">
+                <h3 className="font-mono font-extrabold uppercase text-sm sm:text-lg !leading-[1.1] text-black line-clamp-2">
                   {name}
                 </h3>
               </div>
@@ -174,7 +177,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
         onPointerEnter={prefetchDetail}
         onPointerDown={prefetchDetail}
         aria-label={`Ver ${name}`}
-        className={`${revealed ? 'scroll-revealed' : ''} product-card-reveal group relative flex flex-col h-full
+        className={`${revealClass} product-card group relative flex flex-col h-full
                    p-[2px] ${CUT_OUTER}
                    ${isFeatured ? 'bg-black' : 'bg-green-500 hover:bg-black'}
                    transition-colors duration-300 cursor-pointer
@@ -237,7 +240,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
               {brand}
             </p>
 
-            <h3 className="mt-1.5 font-mono text-sm sm:text-lg lg:text-xl font-black uppercase leading-snug tracking-tight text-black line-clamp-2 min-h-[2.75rem] sm:min-h-[3.4rem]">
+            <h3 className="mt-1.5 font-mono text-sm sm:text-lg lg:text-xl font-black uppercase !leading-[1.1] tracking-tight text-black line-clamp-2 min-h-[2.2em]">
               {name}
             </h3>
 
@@ -292,7 +295,8 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
     prevProps.product.stock === nextProps.product.stock &&
     prevProps.viewMode === nextProps.viewMode &&
     prevProps.index === nextProps.index &&
-    prevProps.isFeatured === nextProps.isFeatured
+    prevProps.isFeatured === nextProps.isFeatured &&
+    prevProps.animateIn === nextProps.animateIn
   );
 });
 

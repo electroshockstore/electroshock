@@ -92,45 +92,45 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
         return (
           <div
             key={filterType}
-            className="group overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:border-blue-300 hover:shadow-md"
+            className="group overflow-hidden border-2 border-[#0e0e0e] bg-white shadow-[3px_3px_0_0_#0e0e0e]"
           >
             <button
               onClick={() => toggleSection(filterType)}
-              className="flex w-full items-center justify-between p-4 transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50"
+              className="flex w-full items-center justify-between p-4 transition-colors hover:bg-[#f6f6f6]"
             >
               <div className="flex items-center gap-3">
-                <span className="text-base font-semibold text-gray-800 transition-colors group-hover:text-blue-600">
+                <span className="font-landing text-sm font-black uppercase tracking-[0.08em] text-[#0e0e0e]">
                   {getFilterLabel(filterType)}
                 </span>
                 {activeCount > 0 && (
-                  <span className="flex h-6 min-w-[24px] items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-500 px-2 text-xs font-bold text-white shadow-md">
+                  <span className="flex h-6 min-w-[24px] items-center justify-center border border-[#0e0e0e] bg-[#0e0e0e] px-2 text-xs font-black text-[#c8f519]">
                     {activeCount}
                   </span>
                 )}
               </div>
               <div className="flex items-center gap-2">
                 {isExpanded ? (
-                  <ChevronUp className="h-5 w-5 text-gray-400 transition-all duration-300 group-hover:scale-110 group-hover:text-blue-600" />
+                  <ChevronUp className="h-5 w-5 text-[#0e0e0e]" />
                 ) : (
-                  <ChevronDown className="h-5 w-5 text-gray-400 transition-all duration-300 group-hover:scale-110 group-hover:text-blue-600" />
+                  <ChevronDown className="h-5 w-5 text-[#0e0e0e]" />
                 )}
               </div>
             </button>
 
             {isExpanded && (
-              <div className="space-y-2 bg-gradient-to-b from-gray-50/50 to-transparent px-4 pb-4">
+              <div className="space-y-2 px-4 pb-4">
                 {options.map((option) => {
                   const isSelected = (filters[filterType] || []).includes(option);
                   const isDisabled = !isSelected && optionAvailability[filterType]?.[option] === false;
                   return (
                     <label
                       key={option}
-                      className={`flex items-center gap-3 rounded-lg p-3 transition-all duration-300 ${
+                      className={`flex items-center gap-3 rounded-lg p-3 transition-all duration-150 ${
                         isDisabled
-                          ? 'cursor-not-allowed border border-gray-200 bg-white opacity-45'
+                          ? 'cursor-not-allowed border-2 border-[#bdbdbd] bg-[#ececec] text-[#9e9e9e] line-through'
                           : isSelected
-                            ? 'cursor-pointer bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg hover:scale-[1.02] hover:shadow-md'
-                            : 'cursor-pointer border border-gray-200 bg-white hover:scale-[1.02] hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:shadow-md'
+                            ? 'cursor-pointer border-2 border-[#0e0e0e] bg-[#c8f519] text-[#0e0e0e]'
+                            : 'cursor-pointer border-2 border-[#0e0e0e] bg-white text-[#0e0e0e] hover:bg-[#ececec]'
                       }`}
                     >
                       <input
@@ -138,12 +138,12 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
                         checked={isSelected}
                         disabled={isDisabled}
                         onChange={() => handleFilterToggle(filterType, option)}
-                        className={`h-5 w-5 rounded-md border-2 transition-all focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-                        style={{ accentColor: isSelected ? '#3b82f6' : undefined }}
+                        className={`h-5 w-5 rounded-none border-2 border-[#0e0e0e] transition-all focus:ring-2 focus:ring-[#0e0e0e] focus:ring-offset-2 ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                        style={{ accentColor: isSelected ? '#0e0e0e' : undefined }}
                       />
                       <span
-                        className={`text-sm font-medium transition-colors ${
-                          isDisabled ? 'text-gray-400' : isSelected ? 'text-white' : 'text-gray-700'
+                        className={`text-sm font-bold ${
+                          isDisabled ? 'text-[#9e9e9e]' : 'text-[#0e0e0e]'
                         }`}
                       >
                         {option}
@@ -296,11 +296,11 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
       )}
 
       <div className="hidden w-full lg:block lg:w-80">
-        <div className="mt-6 h-full overflow-y-auto rounded-2xl border border-gray-200/50 bg-gradient-to-br from-white to-gray-50 p-5 shadow-2xl shadow-gray-300/50 backdrop-blur-sm">
+        <div className="mt-6 h-full overflow-y-auto border-2 border-[#0e0e0e] bg-[#f6f6f6] p-5 shadow-[6px_6px_0_0_#0e0e0e]">
           {categoryImage && (
 <div className="animate-category-fade-in will-change-[opacity,transform] motion-reduce:animate-none" key={selectedCategory}>
               <div className="relative flex flex-col items-center">
-                <div className="absolute bottom-12 left-1/2 h-10 w-48 -translate-x-1/2 rounded-full bg-gray-400/20 blur-2xl" />
+                <div className="absolute bottom-12 left-1/2 h-10 w-48 -translate-x-1/2 rounded-full bg-[#0e0e0e]/15 blur-2xl" />
 
                 <div className="relative -mt-5 flex h-84 w-full max-w-[280px] items-center justify-center">
                   <img
@@ -315,26 +315,26 @@ const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilt
             </div>
           )}
 
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <h2 className="landing-pixel text-base leading-none text-[#0e0e0e]">
               Filtros
             </h2>
             {hasActiveFilters && (
               <button
                 onClick={onClearFilters}
-                className="group flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-red-500 transition-all duration-300 hover:scale-105 hover:bg-red-50 hover:text-red-600"
+                className="font-landing flex items-center gap-1.5 border-2 border-[#0e0e0e] bg-white px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e] transition-transform hover:bg-[#ececec] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
-                <X className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
+                <X className="h-3.5 w-3.5" strokeWidth={3} />
                 Limpiar
               </button>
             )}
           </div>
 
-          <div className="mb-5 flex items-center gap-2 border-b border-gray-200 pb-5 text-sm">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-500 text-xs font-bold text-white shadow-md">
+          <div className="mb-5 flex items-center gap-2 border-b-2 border-[#0e0e0e] pb-5">
+            <div className="flex h-8 w-8 items-center justify-center border-2 border-[#0e0e0e] bg-[#0e0e0e] text-xs font-black text-[#c8f519]">
               {totalProducts}
             </div>
-            <span className="font-medium text-gray-700">productos disponibles</span>
+            <span className="font-landing text-[11px] font-bold uppercase tracking-[0.08em] text-[#0e0e0e]/60">productos disponibles</span>
           </div>
 
           {filterSections}

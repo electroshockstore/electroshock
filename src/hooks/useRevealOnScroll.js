@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { observeReveal, unobserveReveal } from '../utils/revealObserver';
 
-export const useRevealOnScroll = (delay = 0) => {
+export const useRevealOnScroll = (delay = 0, animate = true) => {
   const ref = useRef(null);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(!animate);
 
   useEffect(() => {
+    if (!animate) {
+      setRevealed(true);
+      return;
+    }
     if (revealed) return;
     const element = ref.current;
     if (!element) return;
@@ -14,7 +18,7 @@ export const useRevealOnScroll = (delay = 0) => {
     observeReveal(element, () => setRevealed(true));
 
     return () => unobserveReveal(element);
-  }, [delay, revealed]);
+  }, [animate, delay, revealed]);
 
   return [ref, revealed];
 };

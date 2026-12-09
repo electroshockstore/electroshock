@@ -2,6 +2,7 @@ import { X, FileText } from 'lucide-react';
 import Portal from '../../ui/Portal';
 import OffsetGlowCTA from '../../ui/OffsetGlowCTA';
 import { useEffect } from 'react';
+import { saleConditions } from '../../../data/saleConditions';
 
 const ConditionsModal = ({ isOpen, onClose }) => {
   useEffect(() => {
@@ -44,13 +45,31 @@ className="relative bg-cyber-surface rounded-3xl shadow-2xl max-w-2xl w-full bor
           </div>
         </div>
 
-        <div className="px-4 sm:px-6 pb-6 flex items-center justify-center">
-          <div className="relative group">
-            <img
-              src="/images/condiciones_tiny.webp"
-              alt="Condiciones de Venta"
-              className="max-w-full max-h-[60vh] sm:max-h-[70vh] w-auto h-auto object-contain rounded-xl shadow-2xl border border-cyber-line"
-            />
+        <div className="px-6 pb-6">
+          <div className="max-h-[58vh] space-y-3 overflow-y-auto pr-1 sm:max-h-[62vh]">
+            <div className="border border-cyber-lime/40 bg-cyber-lime/10 px-4 py-3">
+              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-cyber-lime">
+                {saleConditions.eyebrow}
+              </p>
+              <p className="mt-1 text-sm font-medium text-gray-200">
+                {saleConditions.intro}
+              </p>
+            </div>
+
+            {saleConditions.sections.map((section) => (
+              <section
+                key={section.title}
+                className="rounded-xl border border-cyber-line bg-white/[0.03] p-4"
+              >
+                <h4 className="flex items-start gap-2 text-sm font-black uppercase tracking-wide text-cyber-lime">
+                  <span className="mt-1 h-2 w-2 shrink-0 bg-cyber-lime" aria-hidden="true" />
+                  {section.title}
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                  {section.text}
+                </p>
+              </section>
+            ))}
           </div>
         </div>
 

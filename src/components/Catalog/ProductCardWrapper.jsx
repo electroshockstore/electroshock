@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import ProductCard from './ProductCard/index';
 
-const ProductCardWrapper = memo(({ product, viewMode, onClick, index = 0, listName = 'Product List', style, isFeatured = false }) => {
+const ProductCardWrapper = memo(({ product, viewMode, onClick, index = 0, listName = 'Product List', style, isFeatured = false, animateIn = true }) => {
   return (
 <div className="animate-card-enter motion-reduce:animate-none h-full" style={style}>
       <ProductCard
@@ -11,6 +11,7 @@ const ProductCardWrapper = memo(({ product, viewMode, onClick, index = 0, listNa
         index={index}
         listName={listName}
         isFeatured={isFeatured}
+        animateIn={animateIn}
       />
     </div>
   );
@@ -19,7 +20,8 @@ const ProductCardWrapper = memo(({ product, viewMode, onClick, index = 0, listNa
     prevProps.product.id === nextProps.product.id &&
     prevProps.index === nextProps.index &&
     prevProps.viewMode === nextProps.viewMode &&
-    prevProps.isFeatured === nextProps.isFeatured
+    prevProps.isFeatured === nextProps.isFeatured &&
+    prevProps.animateIn === nextProps.animateIn
   );
 });
 

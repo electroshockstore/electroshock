@@ -23,25 +23,6 @@ const getInitialCategoryFromURL = () => {
   return null;
 };
 
-const applyViewTransition = (callback) => {
-  const reduceMotion =
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const perfLow =
-    typeof document !== 'undefined' &&
-    document.documentElement.classList.contains('perf-low');
-
-  if (!document.startViewTransition || reduceMotion || perfLow) {
-    callback();
-    return;
-  }
-
-  document.startViewTransition(() => {
-    callback();
-  });
-};
-
 export function FilterProvider({ children }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(
@@ -57,28 +38,22 @@ export function FilterProvider({ children }) {
 
   const handleSubFilterChange = useCallback(
     (filterType, values) => {
-      applyViewTransition(() => {
-        setSubFilters((prev) => ({
-          ...prev,
-          [filterType]: values,
-        }));
-      });
+      setSubFilters((prev) => ({
+        ...prev,
+        [filterType]: values,
+      }));
     },
     []
   );
 
   const clearFilters = useCallback(() => {
-    applyViewTransition(() => {
-      setSearchQuery('');
-      setSelectedCategory(null);
-      setSubFilters({});
-    });
+    setSearchQuery('');
+    setSelectedCategory(null);
+    setSubFilters({});
   }, []);
 
   const clearSubFilters = useCallback(() => {
-    applyViewTransition(() => {
-      setSubFilters({});
-    });
+    setSubFilters({});
   }, []);
 
   const value = useMemo(

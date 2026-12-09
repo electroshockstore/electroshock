@@ -16,8 +16,8 @@ const ProductInfo = ({ name, brand, isUsed = false }) => {
         {brand}
       </p>
 
-      <h3 className="mt-1 text-base sm:text-lg font-black leading-tight text-gray-900 line-clamp-2
-                    min-h-[2.6em] break-words">
+      <h3 className="mt-1 text-base sm:text-lg font-black !leading-[1.1] text-gray-900 line-clamp-2
+                    min-h-[2.2em] break-words">
         {displayName}
       </h3>
     </div>

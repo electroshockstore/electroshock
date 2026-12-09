@@ -1,5 +1,6 @@
 import { X, FileText } from 'lucide-react';
 import Portal from '../Portal';
+import { saleConditions } from '../../../data/saleConditions';
 
 const ConditionsModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
@@ -31,11 +32,29 @@ const ConditionsModal = ({ isOpen, onClose }) => {
           </div>
 
           <div className="fcb-modal-body">
-            <img
-              src="/images/condiciones_tiny.webp"
-              alt="Condiciones de Venta"
-              loading="lazy"
-            />
+            <div className="w-full max-h-[58vh] space-y-2.5 overflow-y-auto pr-1">
+              <div className="rounded-xl border border-[#ff6d00]/30 bg-[#ff6d00]/10 px-3.5 py-2.5">
+                <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#ffb37a]">
+                  {saleConditions.eyebrow}
+                </div>
+                <p className="mt-1 text-sm text-white/80">{saleConditions.intro}</p>
+              </div>
+
+              {saleConditions.sections.map((section) => (
+                <section
+                  key={section.title}
+                  className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3"
+                >
+                  <h4 className="flex items-start gap-2 text-xs font-black uppercase tracking-wide text-[#ffb37a]">
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 bg-[#ff6d00]" aria-hidden="true" />
+                    {section.title}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/75">
+                    {section.text}
+                  </p>
+                </section>
+              ))}
+            </div>
           </div>
 
           <div className="fcb-modal-footer">

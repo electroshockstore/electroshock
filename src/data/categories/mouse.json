@@ -206,8 +206,9 @@
       "price": 25000,
       "stock": 2,
       "images": [
-        "/images/mouse/RDG_COBRA.webp",
+       
         "/images/mouse/RDG_COBRA_front.webp",
+         "/images/mouse/RDG_COBRA.webp",
         "/images/mouse/RDG_COBRA_specs.webp"
       ],
       "description": "Mouse Redragon Cobra White M711-W con sensor PixArt PMW3325 de hasta 10.000 DPI, 9 botones, 5 perfiles y RGB de 16.8 millones de colores. Cable USB mallado de 1.8 m.",

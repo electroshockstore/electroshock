@@ -79,7 +79,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
       className="relative flex flex-col overflow-x-clip lg:h-[calc(100vh-104px)]"
     >
       <div
-        className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] z-0 hidden grid-cols-4 lg:grid"
+        className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] lg:z-[-2] hidden grid-cols-4 lg:grid"
         aria-hidden="true"
       >
         {[0, 1, 2, 3].map((i) => (
@@ -95,12 +95,12 @@ const ShowcaseHero = ({ onCategoryClick }) => {
         <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
 
           <div
-            className="hero-dots pointer-events-none absolute inset-0"
+            className="hero-dots pointer-events-none absolute inset-0 z-[-2]"
             aria-hidden="true"
           />
 
           <div
-            className="hero-scan pointer-events-none absolute inset-0"
+            className="hero-scan pointer-events-none absolute inset-0 z-[-2]"
             aria-hidden="true"
           />
 

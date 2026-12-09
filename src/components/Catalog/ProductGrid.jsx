@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Package, Search } from 'lucide-react';
 import ProductCardWrapper from './ProductCardWrapper';
@@ -42,7 +42,7 @@ const containerVariants = {
   }
 };
 
-const ProductGroup = memo(({ products, viewMode, openModal, gridClasses }) => {
+const ProductGroup = memo(({ products, viewMode, openModal, gridClasses, animateCards }) => {
   return (
     <motion.div
       variants={containerVariants}
@@ -65,6 +65,7 @@ const ProductGroup = memo(({ products, viewMode, openModal, gridClasses }) => {
                 onClick={openModal}
                 index={index}
                 isFeatured={isFeatured}
+                animateIn={animateCards}
               />
             </div>
           </div>
@@ -76,10 +77,21 @@ const ProductGroup = memo(({ products, viewMode, openModal, gridClasses }) => {
 
 ProductGroup.displayName = 'ProductGroup';
 
+let catalogCardsAlreadyAnimated = false;
+
 const ProductGrid = memo(({ products, viewMode, openModal }) => {
   const handleOpenModal = useCallback((product) => {
     openModal(product);
   }, [openModal]);
+
+  const firstRenderRef = useRef(!catalogCardsAlreadyAnimated);
+
+  useEffect(() => {
+    catalogCardsAlreadyAnimated = true;
+    firstRenderRef.current = false;
+  }, []);
+
+  const animateCards = firstRenderRef.current;
 
   const gridClasses = useMemo(() => {
     return viewMode === 'grid' 
@@ -98,6 +110,7 @@ const ProductGrid = memo(({ products, viewMode, openModal }) => {
         viewMode={viewMode}
         openModal={handleOpenModal}
         gridClasses={gridClasses}
+        animateCards={animateCards}
       />
     </div>
   );

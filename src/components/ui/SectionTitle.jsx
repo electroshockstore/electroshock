@@ -1,6 +1,5 @@
 const BEBAS = "'Bebas Neue','Arial Black',sans-serif";
-const ACCENT =
-  'bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent';
+const ACCENT = 'hero-title-accent';
 
 const SectionTitle = ({
   eyebrow,
@@ -26,10 +25,10 @@ const SectionTitle = ({
           className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] sm:text-[11px] ${
             light
               ? 'border-white/10 bg-white/5 text-gray-300'
-              : 'border-blue-200 bg-white text-gray-700 shadow-sm'
+              : 'border-[#0e0e0e] bg-white text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e]'
           }`}
         >
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8f519] ring-1 ring-[#0e0e0e]" />
           {eyebrow}
         </span>
         {action}

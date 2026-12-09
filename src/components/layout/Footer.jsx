@@ -208,9 +208,9 @@ const Footer = () => (
         </ul>
       </nav>
 
-      <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row">
+      <div className="mt-10 flex flex-col items-center justify-center gap-4 border-t border-white/15 pt-6 text-center sm:flex-row sm:gap-6">
         <p className="font-landing text-[11px] font-black uppercase tracking-[0.18em] text-gray-400">
-          © 2026 ElectroShock · Buenos Aires, Argentina
+          © 2024 ElectroShock · Buenos Aires, Argentina
         </p>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3 lg:gap-4">
           <span className="text-xs font-bold uppercase tracking-wider text-gray-600 sm:text-sm lg:text-[15px]">
