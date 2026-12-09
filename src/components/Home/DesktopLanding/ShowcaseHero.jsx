@@ -109,7 +109,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               ⚡ Hardware · Periféricos · Gaming
             </span>
 
-            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] hidden rotate-2 text-[15px] lg:inline-flex">
+            <span className="inline-flex items-center gap-2 border-[3px] border-[#0e0e0e] bg-[#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] hidden rotate-2 text-[15px] lg:inline-flex">
               ★ Catálogo virtual
             </span>
           </div>
@@ -142,7 +142,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">
                 ⚡ Hardware · Periféricos · Gaming
               </span>
-              <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -mr-5 rotate-1 text-[10px]">
+              <span className="inline-flex items-center gap-2 border-[3px] border-[#0e0e0e] bg-[#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -mr-5 rotate-1 text-[10px]">
                 ★ Catálogo virtual
               </span>
             </div>
@@ -225,7 +225,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
           </div>
 
           <div className="absolute bottom-3 left-3 right-3 hidden items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:flex lg:gap-3">
-            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap bg-[#c8f519] text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
+            <span className="inline-flex items-center gap-2 border-[3px] border-[#0e0e0e] bg-[#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
               Catálogo virtual · Zona Sur, Buenos Aires
             </span>
 

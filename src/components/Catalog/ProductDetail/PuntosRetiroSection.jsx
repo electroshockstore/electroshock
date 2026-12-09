@@ -19,23 +19,25 @@ const PuntosRetiroSection = () => {
             02
           </span>
 
-          <div className="relative flex items-center justify-center gap-3 mb-4 sm:mb-5">
-            <span className="hidden h-px w-10 bg-gray-300 sm:block" />
-            <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">
-              <MapPin className="h-3 w-3 text-purple-600 sm:h-4 sm:w-4" />
-              <span className="text-xs font-bold text-gray-700 sm:text-sm">Sin local físico</span>
+          <div className="relative mb-4 flex items-center justify-center gap-3 sm:mb-5">
+            <span className="hidden h-px w-10 bg-[#0e0e0e] sm:block" />
+            <span className="font-landing inline-flex items-center gap-2 border-2 border-[#0e0e0e] bg-[#c8f519] px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.14em] text-[#0e0e0e] shadow-[3px_3px_0_0_#0e0e0e] sm:px-4 sm:py-2 sm:text-xs">
+              <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3} />
+              Sin local físico
             </span>
-            <span className="hidden h-px w-10 bg-gray-300 sm:block" />
+            <span className="hidden h-px w-10 bg-[#0e0e0e] sm:block" />
           </div>
 
-          <h2 className="relative font-black uppercase leading-[0.9] tracking-tight text-gray-900 text-[clamp(2.4rem,6vw,4.5rem)]">
+          <h2 className="relative font-black uppercase leading-[0.9] tracking-tight text-[#0e0e0e] text-[clamp(2.4rem,6vw,4.5rem)]">
             Coordiná la entrega
-            <span className="block bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-              Revisás y pagás
+            <span className="mt-1 block">
+              <span className="box-decoration-clone inline bg-[#c8f519] px-2 text-[#0e0e0e]">
+                Revisás y pagás
+              </span>
             </span>
           </h2>
 
-          <p className="relative mt-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-gray-400 sm:text-[11px]">
+          <p className="font-landing relative mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#0e0e0e]/50 sm:text-[11px]">
             02 puntos · Revisás antes de pagar
           </p>
         </div>

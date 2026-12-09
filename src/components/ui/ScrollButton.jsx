@@ -57,30 +57,24 @@ const ScrollButton = () => {
         <button
           onClick={scrollToTop}
           className={`group relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl sm:rounded-2xl
-                     bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600
-                     text-white 
-                     bg-opacity-95
-                     shadow-[0_8px_32px_rgba(59,130,246,0.3)]
-                     hover:shadow-[0_12px_48px_rgba(59,130,246,0.5)]
-                     border border-white/20
+                     bg-[#DFFF1F] text-[#0e0e0e]
+                     border-2 border-[#0e0e0e]
+                     shadow-[4px_4px_0_0_#0e0e0e]
+                     hover:shadow-[6px_6px_0_0_#0e0e0e]
                      flex items-center justify-center
-                     transition-opacity duration-300 ease-out
-                     hover:scale-110 hover:-translate-y-1
-                     active:scale-95
+                     transition-all duration-300 ease-out
                      ${showButton 
                        ? 'opacity-100 pointer-events-auto' 
                        : 'opacity-0 pointer-events-none'
-                     }`}
+                     }
+                     hover:scale-105 hover:-translate-y-1
+                     active:scale-95`}
           aria-label="Ir al inicio"
         >
-          <div className="absolute inset-0 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-400 to-purple-500 opacity-0 group-hover:opacity-50 blur-xl transition-opacity duration-300" />
-          
           <ArrowUp 
             className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 relative z-10 group-hover:-translate-y-0.5 transition-transform duration-200" 
-            strokeWidth={2.5} 
+            strokeWidth={3} 
           />
-          
-          <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-blue-400/50 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
           
           <span className="hidden md:block absolute right-full mr-4 px-4 py-2.5
                            bg-gray-900/98 text-white text-sm font-bold

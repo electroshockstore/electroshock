@@ -1,20 +1,55 @@
-const StockBadge = ({ stock, stockStatus, isUsed }) => {
+import { Check } from 'lucide-react';
+
+
+const CUT_OUTER =
+  '[clip-path:polygon(7px_0,100%_0,100%_calc(100%_-_7px),calc(100%_-_7px)_100%,0_100%,0_7px)]';
+const CUT_INNER =
+  '[clip-path:polygon(6px_0,100%_0,100%_calc(100%_-_6px),calc(100%_-_6px)_100%,0_100%,0_6px)]';
+
+const StockBadge = ({ stock, isUsed }) => {
   if (isUsed) {
     return (
-      <div className="absolute top-2 right-2 sm:top-4 sm:right-4 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 
-                     shadow-lg border sm:border-2 border-white flex items-center justify-center transform rotate-3
-                     group-hover:rotate-0 group-hover:scale-110 transition-all duration-300 z-50">
-        <span className="text-white font-black text-[10px] sm:text-xs uppercase tracking-wide">Usada</span>
-      </div>
+      <span className={`inline-block bg-amber-400 p-[1.5px] ${CUT_OUTER}`}>
+        <span className={`inline-flex items-center gap-1 sm:gap-1.5 bg-black px-2 py-1 sm:px-3 sm:py-2 text-amber-400 ${CUT_INNER}`}>
+          <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-amber-400" />
+          <span className="font-mono text-[9px] sm:text-[11px] font-black uppercase tracking-[0.14em]">
+            Usada
+          </span>
+        </span>
+      </span>
+    );
+  }
+
+  if (!stock || stock <= 0) {
+    return (
+      <span className={`inline-block bg-red-500 p-[1.5px] ${CUT_OUTER}`}>
+        <span className={`inline-flex items-center gap-1 sm:gap-1.5 bg-black px-2 py-1 sm:px-3 sm:py-2 text-red-400 ${CUT_INNER}`}>
+          <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-red-500" />
+          <span className="font-mono text-[9px] sm:text-[11px] font-black uppercase tracking-[0.14em]">
+            Sin stock
+          </span>
+        </span>
+      </span>
     );
   }
 
   return (
-    <div className={`absolute top-2 right-2 sm:top-4 sm:right-4 w-10 h-10 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl bg-gradient-to-br ${stockStatus.color} 
-                   shadow-lg border sm:border-2 border-white flex items-center justify-center transform rotate-6
-                   group-hover:rotate-0 group-hover:scale-110 transition-all duration-300 z-50`}>
-      <span className="text-white font-black text-sm sm:text-lg">{stock}</span>
-    </div>
+    <span className={`inline-block bg-green-500 p-[1.5px] ${CUT_OUTER}`}>
+      <span className={`product-card-stock-inner inline-flex items-center gap-1.5 bg-black px-1.5 py-1 ${CUT_INNER}`}>
+        <span className="product-card-stock-icon hidden items-center justify-center bg-[#DFFF1F]">
+          <Check className="h-4 w-4 text-black" strokeWidth={3.5} aria-hidden="true" />
+        </span>
+
+        <span className="flex flex-col leading-none">
+          <span className="product-card-stock-value font-mono font-black tabular-nums text-[#DFFF1F]">
+            {stock}
+          </span>
+          <span className="product-card-stock-label mt-0.5 font-mono font-bold uppercase tracking-[0.14em] text-green-400">
+            Unid.
+          </span>
+        </span>
+      </span>
+    </span>
   );
 };
 
