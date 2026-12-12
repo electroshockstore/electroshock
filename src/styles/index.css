@@ -1821,6 +1821,59 @@ body {
   background: linear-gradient(315deg, rgba(139,92,246,0.1), transparent);
 }
 
+/* Textura diagonal + brillo reutilizable para superficies oscuras.
+   Solo background-image: sin blur ni filtros, pensada para mobile. */
+.pattern-hatch {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 10px),
+    linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.07) 45%, transparent 58%);
+}
+
+/* Sticker lima con borde escalonado y capa desplazada.
+   Clip-path estático + un pseudo: barato para mobile. */
+.sticker-badge {
+  --sticker-shape: polygon(
+    5px 0,
+    calc(100% - 7px) 0,
+    calc(100% - 7px) 3px,
+    100% 3px,
+    100% calc(100% - 6px),
+    calc(100% - 4px) calc(100% - 6px),
+    calc(100% - 4px) 100%,
+    10px 100%,
+    10px calc(100% - 3px),
+    0 calc(100% - 3px),
+    0 6px,
+    4px 6px,
+    4px 0
+  );
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.sticker-badge::before {
+  content: '';
+  position: absolute;
+  inset: 3px -2px -3px 2px;
+  background: #a9c40a;
+  clip-path: var(--sticker-shape);
+  z-index: -1;
+}
+
+.sticker-badge__face {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.55rem;
+  background: #dfff1f;
+  color: #0e0e0e;
+  clip-path: var(--sticker-shape);
+}
+
 @keyframes wiggle {
   0%, 100% {
     transform: rotate(0deg);

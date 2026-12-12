@@ -45,6 +45,12 @@ const FlashSaleSection = ({ targetMs, products = [] }) => {
           </div>
 
           <div className="relative z-10 flex flex-col gap-8 px-4 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+            <span
+              data-centerpiece-dock
+              className="pointer-events-none absolute left-[62%] top-1/2 hidden h-px w-px lg:block"
+              aria-hidden="true"
+            />
+
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <span className="hero-square" aria-hidden="true" />

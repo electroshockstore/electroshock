@@ -4,23 +4,23 @@ export const saleConditions = {
   sections: [
     {
       title: 'NO PERMUTO',
-      text: 'Transferencias menores a $100.000 tienen recargo.',
+      text: 'Solo venta.',
     },
     {
       title: 'Efectivo o transferencias inmediatas',
-      text: 'Ni lo intenten, estafadores: conozco todas.',
+      text: 'Ni lo intenten, estafadores: conozco todas las modalidades.',
     },
     {
       title: 'NO TENGO LOCAL, SOY PARTICULAR',
-      text: 'No hago facturas ni tengo garantía escrita. Todo sellado: si se quiere abrir, se paga antes.',
+      text: 'No hago facturas ni tengo garantía escrita. Todo sellado: si se quiere abrir producto, se paga antes.',
     },
     {
       title: 'Retiro',
-      text: 'Berazategui (Mitre y 14) 16:00 hs · Cruce Florencio Varela (puerta bingo) 16:30. Fines de semana: solo en zonas de Florencio Varela, todo el día.',
+      text: 'Coordiná el retiro con anticipación en Florencio Varela. Puntos y horarios:',
     },
     {
       title: 'No viajo a otro lado',
-      text: 'Solo tengo esos horarios por falta de tiempo.',
+      text: 'Solo en esos puntos seguros',
     },
   ],
 };

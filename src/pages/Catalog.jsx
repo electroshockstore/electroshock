@@ -9,7 +9,7 @@ import { useProductListView, useCategoryTracking } from '../hooks/useAnalytics';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { getCategoryFromSlug } from '../utils/slugify';
 import { getCategoryIntro } from '../seo/site';
-import SectionTitle from '../components/ui/SectionTitle';
+import SectionHero from '../components/ui/SectionHero';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import CatalogContent from '../components/Catalog/CatalogContent';
 
@@ -73,41 +73,36 @@ const CatalogView = () => {
       {(displayCategory || searchQuery.trim()) && (
         <div className="px-4 sm:px-6 pt-4 sm:pt-6">
           {displayCategory ? (
-            <SectionTitle
+            <SectionHero
               as="h1"
-              tone="dark"
               eyebrow={`Catálogo · ${sortedProducts.length} ${
                 sortedProducts.length === 1 ? 'producto' : 'productos'
               }`}
-              titleTop={displayCategory.toUpperCase()}
-              titleAccent={`${sortedProducts.length} ${
-                sortedProducts.length === 1 ? 'PRODUCTO' : 'PRODUCTOS'
-              }`}
+              title={displayCategory.toUpperCase()}
+              count={String(sortedProducts.length).padStart(2, '0')}
+              countLabel={sortedProducts.length === 1 ? 'PRODUCTO' : 'PRODUCTOS'}
+              description={categoryIntro}
             />
           ) : (
-            <SectionTitle
+            <SectionHero
               as="h1"
-              tone="dark"
               eyebrow={`Búsqueda · ${sortedProducts.length} ${
                 sortedProducts.length === 1 ? 'resultado' : 'resultados'
               }`}
-              titleTop="Resultados"
-              titleAccent={`“${searchQuery.trim()}”`}
+              title={`“${searchQuery.trim()}”`}
+              count={String(sortedProducts.length).padStart(2, '0')}
+              countLabel={sortedProducts.length === 1 ? 'RESULTADO' : 'RESULTADOS'}
+              description={categoryIntro}
               action={
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-sm transition-all duration-200 hover:bg-gray-50 hover:text-gray-900 active:scale-95 sm:text-sm"
+                  className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-white/20 active:scale-95 sm:text-sm"
                 >
                   Limpiar búsqueda
                 </button>
               }
             />
-          )}
-          {categoryIntro && (
-            <p className="mt-3 max-w-3xl text-sm font-medium leading-relaxed text-gray-600 sm:text-base">
-              {categoryIntro}
-            </p>
           )}
         </div>
       )}

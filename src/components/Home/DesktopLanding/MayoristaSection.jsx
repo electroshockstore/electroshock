@@ -140,6 +140,12 @@ const MayoristaSection = () => {
           </div>
 
           <div className="relative z-10 flex flex-col gap-5 px-4 py-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8 lg:py-10">
+            <span
+              data-centerpiece-dock
+              className="pointer-events-none absolute left-[62%] top-1/2 hidden h-px w-px lg:block"
+              aria-hidden="true"
+            />
+
             <div className="flex flex-col gap-4 lg:gap-5">
               <div className="flex items-center gap-3">
                 <span className="hero-square" aria-hidden="true" />

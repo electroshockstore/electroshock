@@ -4,7 +4,8 @@ const CategoryButton = ({ onClick, compact = false }) => {
   return (
     <div className="relative group z-20 w-full">
       <div className="relative rounded-[3rem] overflow-hidden p-[3px] animate-border-rotate">
-        <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-[calc(3rem-3px)] z-10">
+        <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-[calc(3rem-3px)] z-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
+          <div aria-hidden="true" className="pattern-hatch pointer-events-none absolute inset-0 rounded-[inherit]" />
           <button
             onClick={onClick}
             className={`relative w-full flex items-center justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group ${

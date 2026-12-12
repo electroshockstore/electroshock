@@ -2,8 +2,12 @@ import { useEffect, useRef } from 'react';
 import { getAppScroller } from '../../../context/ScrollContext';
 
 const FIST_ASPECT = 1264 / 843;
+const DOCK_HEIGHT_PX = 280;
+const DOCK_MIN_HEIGHT_PX = 120;
+const DOCK_GAP_PADDING_PX = 20;
+const VISIBLE_WIDTH_RATIO = 0.33;
 
-const TOP_SPRING = { stiffness: 80, damping: 20, mass: 0.7 };
+const POS_SPRING = { stiffness: 90, damping: 22, mass: 0.8 };
 const SCALE_SPRING = { stiffness: 110, damping: 22, mass: 1 };
 const FRAME_SECONDS = 1 / 60;
 
@@ -18,6 +22,39 @@ const stepSpring = (spring, target, { stiffness, damping, mass }) => {
 const isSettled = (spring, target) =>
   Math.abs(spring.value - target) < 0.05 && Math.abs(spring.velocity) < 0.5;
 
+const getViewportWidth = () => document.documentElement.clientWidth;
+
+const getBaseHeight = () =>
+  Math.min(window.innerHeight * 1.16, getViewportWidth() * 0.64);
+
+const readDockTarget = (dock, dockRect) => {
+  const blocks = dock.parentElement
+    ? Array.from(dock.parentElement.children).filter((el) => el !== dock)
+    : [];
+
+  const leftEdge = blocks.length
+    ? blocks[0].getBoundingClientRect().right
+    : dockRect.left;
+  const rightEdge = blocks.length
+    ? blocks[blocks.length - 1].getBoundingClientRect().left
+    : dockRect.left;
+
+  const gap = rightEdge - leftEdge;
+  const height = Math.min(
+    DOCK_HEIGHT_PX,
+    Math.max(
+      DOCK_MIN_HEIGHT_PX,
+      (gap - DOCK_GAP_PADDING_PX) / VISIBLE_WIDTH_RATIO
+    )
+  );
+
+  return {
+    x: gap > 0 ? leftEdge + gap / 2 : dockRect.left,
+    y: dockRect.top + dockRect.height / 2,
+    scale: height / getBaseHeight(),
+  };
+};
+
 const LandingCenterpiece = () => {
   const layerRef = useRef(null);
 
@@ -26,23 +63,33 @@ const LandingCenterpiece = () => {
     const scroller = getAppScroller();
     if (!layer || !scroller) return;
 
-    const topSpring = createSpring(0);
+    const posX = createSpring(getViewportWidth() / 2);
+    const posY = createSpring(window.innerHeight / 2);
     const scaleSpring = createSpring(1);
-    let targetTop = 0;
-    let targetScale = 1;
+    let target = {
+      x: getViewportWidth() / 2,
+      y: window.innerHeight / 2,
+      scale: 1,
+    };
     let frame = 0;
 
     const render = () => {
-      layer.style.top = `${topSpring.value}px`;
+      layer.style.left = `${posX.value}px`;
+      layer.style.top = `${posY.value}px`;
       layer.style.transform = `translate(-50%, -50%) scale(${scaleSpring.value})`;
     };
 
     const animate = () => {
-      stepSpring(topSpring, targetTop, TOP_SPRING);
-      stepSpring(scaleSpring, targetScale, SCALE_SPRING);
+      stepSpring(posX, target.x, POS_SPRING);
+      stepSpring(posY, target.y, POS_SPRING);
+      stepSpring(scaleSpring, target.scale, SCALE_SPRING);
       render();
 
-      if (isSettled(topSpring, targetTop) && isSettled(scaleSpring, targetScale)) {
+      if (
+        isSettled(posX, target.x) &&
+        isSettled(posY, target.y) &&
+        isSettled(scaleSpring, target.scale)
+      ) {
         frame = 0;
         return;
       }
@@ -75,14 +122,26 @@ const LandingCenterpiece = () => {
 
         if (dist < bestDist) {
           bestDist = dist;
-          best = { center, index };
+          best = { section, rect, index, offset };
         }
       });
 
       if (!best) return;
 
-      targetTop = best.center;
-      targetScale = best.index === 0 ? 1 : 0.5;
+      const dock = best.section.querySelector('[data-centerpiece-dock]');
+      const dockRect = dock ? dock.getBoundingClientRect() : null;
+      const hasDock = !!dockRect && dockRect.width > 0 && dockRect.height > 0;
+
+      if (hasDock) {
+        target = readDockTarget(dock, dockRect);
+      } else {
+        target = {
+          x: getViewportWidth() / 2,
+          y: best.rect.top + best.rect.height * best.offset,
+          scale: best.index === 0 ? 1 : 0.5,
+        };
+      }
+
       start();
     };
 

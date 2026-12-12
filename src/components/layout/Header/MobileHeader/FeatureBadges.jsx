@@ -1,32 +1,20 @@
-import { Truck, ShieldCheck, Award } from 'lucide-react';
+import StickerBadge from '../../../ui/StickerBadge';
+
+const BADGES = [
+  { text: 'Puntos de\nretiro', rotate: '-rotate-2' },
+  { text: 'Pago\nseguro', rotate: 'rotate-1' },
+  { text: 'Sin depósitos\nprevios', rotate: '-rotate-1' },
+];
 
 const FeatureBadges = () => {
-  const badges = [
-    {
-      icon: Truck,
-      text: 'Puntos de \nretiro'
-    },
-    {
-      icon: ShieldCheck,
-      text: 'Pago\nseguro'
-    },
-    {
-      icon: Award,
-      text: 'Sin Depositos\nPrevios'
-    }
-  ];
-
   return (
-    <div className="flex items-center justify-between gap-2">
-      {badges.map((badge, index) => (
-        <div key={index} className="flex items-center gap-2 flex-1">
-          <div className="p-1.5 bg-[#0e0e0e] border border-[#0e0e0e]">
-            <badge.icon className="h-3.5 w-3.5 text-[#c8f519]" strokeWidth={2.5} />
-          </div>
-          <span className="text-[10px] font-bold text-[#0e0e0e]/70 leading-tight whitespace-pre-line uppercase tracking-wide">
+    <div className="flex items-stretch justify-between gap-2 px-2">
+      {BADGES.map((badge) => (
+        <StickerBadge key={badge.text} className={`min-w-0 flex-1 ${badge.rotate}`}>
+          <span className="whitespace-pre-line text-center text-[10px] font-black italic uppercase leading-[1.05] tracking-tight">
             {badge.text}
           </span>
-        </div>
+        </StickerBadge>
       ))}
     </div>
   );

@@ -90,7 +90,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
 
   if (viewMode === 'list') {
     return (
-      <div className="drop-shadow-[0_2px_6px_rgba(0,0,0,0.08)] hover:drop-shadow-[0_8px_18px_rgba(34,197,94,0.30)] transition-[filter] duration-200">
+      <div className="drop-shadow-[0_2px_6px_rgba(0,0,0,0.08)] hover:drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)] transition-[filter] duration-200">
         <a
           ref={revealRef}
           href={href}
@@ -99,11 +99,11 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
           onPointerDown={prefetchDetail}
           aria-label={`Ver ${name}`}
           className={`${revealClass} product-card group relative block p-[1.5px]
-                     bg-green-500 hover:bg-black ${CUT_OUTER}
+                     bg-gray-200 hover:bg-violet-300/70 ${CUT_OUTER}
                      transition-colors duration-200 cursor-pointer`}
         >
           <div className={`bg-white ${CUT_INNER} p-3 sm:p-4 flex gap-3 sm:gap-5 items-center`}>
-            <div className="w-20 h-20 sm:w-28 sm:h-28 flex-shrink-0 bg-white border border-dashed border-green-500/50 p-2 relative overflow-hidden">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 flex-shrink-0 bg-white border border-dashed border-gray-200 p-2 relative overflow-hidden">
               <img
                 ref={imageRef}
                 src={productImage}
@@ -118,7 +118,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
             <div className="flex-1 min-w-0 flex items-center justify-between gap-3 sm:gap-6">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                  <p className="font-mono text-xs sm:text-sm font-bold text-green-700 uppercase tracking-[0.14em] flex-shrink-0">
+                  <p className="font-mono text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-[0.14em] flex-shrink-0">
                     {brand}
                   </p>
                   {isDDR5 && (
@@ -127,7 +127,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
                     </span>
                   )}
                   {isDDR4 && (
-                    <span className={`px-2 py-0.5 bg-black text-green-400 font-mono text-[10px] font-bold uppercase tracking-wide ${CUT_TAG}`}>
+                    <span className={`px-2 py-0.5 bg-black text-gray-300 font-mono text-[10px] font-bold uppercase tracking-wide ${CUT_TAG}`}>
                       DDR4
                     </span>
                   )}
@@ -155,7 +155,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
                 <p className="font-mono text-2xl sm:text-4xl font-black text-black tabular-nums tracking-tight leading-none">
                   ${price.toLocaleString('es-AR')}
                 </p>
-                <p className="mt-1 font-mono text-[10px] sm:text-xs text-green-700 font-bold uppercase tracking-[0.14em]">Precio contado</p>
+                <p className="mt-1 font-mono text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-[0.14em]">Precio contado</p>
               </div>
             </div>
           </div>
@@ -168,7 +168,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
     <div
       className="h-full transition-[filter] duration-300
                  drop-shadow-[0_3px_8px_rgba(0,0,0,0.10)]
-                 hover:drop-shadow-[0_14px_26px_rgba(34,197,94,0.35)]"
+                 hover:drop-shadow-[0_14px_26px_rgba(109,40,217,0.22)]"
     >
       <a
         ref={revealRef}
@@ -179,7 +179,9 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
         aria-label={`Ver ${name}`}
         className={`${revealClass} product-card group relative flex flex-col h-full
                    p-[2px] ${CUT_OUTER}
-                   ${isFeatured ? 'bg-black' : 'bg-green-500 hover:bg-black'}
+                   ${isFeatured
+                     ? 'bg-gradient-to-br from-violet-400/80 via-violet-400/55 to-blue-400/50'
+                     : 'bg-gray-200 hover:bg-violet-300/70'}
                    transition-colors duration-300 cursor-pointer
                    active:scale-[0.98] sm:active:scale-100`}
       >
@@ -199,7 +201,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                backgroundImage: 'radial-gradient(rgba(34,197,94,0.28) 1px, transparent 1px)',
+                backgroundImage: 'radial-gradient(rgba(17,24,39,0.10) 1px, transparent 1px)',
                 backgroundSize: '14px 14px',
               }}
             />
@@ -214,12 +216,12 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
                            px-1.5 py-1 sm:px-3 sm:py-1.5 font-mono text-[9px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wide
                            ${topBadge.variant === 'lime'
                              ? `${LIME} text-black border-2 border-black shadow-[2px_2px_0_0_#000]`
-                             : 'bg-white text-green-700 border-2 border-green-600'}`}
+                             : 'bg-white text-gray-600 border border-gray-200'}`}
               >
                 {topBadge.variant === 'lime' ? (
                   <Zap className="hidden sm:block h-3.5 w-3.5 text-black" fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 ) : (
-                  <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-green-500" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-gray-400" aria-hidden="true" />
                 )}
                 {topBadge.text}
               </span>
@@ -234,9 +236,9 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
       
           <div className="relative flex-1 px-3 pt-3 pb-3 sm:px-4 sm:pt-4 sm:pb-4 lg:px-5 flex flex-col">
         
-            <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-green-500 via-[#DFFF1F] to-green-500" />
+            <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200" />
 
-            <p className="font-mono text-[10px] sm:text-sm font-bold uppercase tracking-[0.16em] text-green-700">
+            <p className="font-mono text-[10px] sm:text-sm font-bold uppercase tracking-[0.16em] text-gray-500">
               {brand}
             </p>
 
@@ -244,7 +246,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
               {name}
             </h3>
 
-            <div className="mt-2.5 mb-2.5 sm:mt-3 sm:mb-3 border-t-2 border-dashed border-green-500" />
+            <div className="mt-2.5 mb-2.5 sm:mt-3 sm:mb-3 border-t border-dashed border-gray-200" />
 
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
               <RatingStars />
@@ -254,7 +256,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
             </div>
 
             {shippingLabel && (
-              <div className={`mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 sm:gap-2 border-2 border-green-600 bg-green-50 px-2 py-1 sm:px-3 sm:py-1.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-green-800 ${CUT_TAG}`}>
+              <div className={`mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 sm:gap-2 border border-gray-200 bg-gray-50 px-2 py-1 sm:px-3 sm:py-1.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-gray-600 ${CUT_TAG}`}>
                 <Truck className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 {shippingLabel}
               </div>
@@ -274,7 +276,7 @@ const ProductCard = memo(({ product, viewMode, onClick, index = 0, listName = 'P
                   )}
                 </div>
               )}
-              <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-green-700">
+              <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500">
                 Precio contado
               </p>
               <p className="product-card-price mt-0.5 font-mono font-black text-black tabular-nums tracking-tight leading-none">
