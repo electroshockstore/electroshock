@@ -1255,7 +1255,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/seagate_skyhawk_4tb_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/seagate_skyhawk_4tb_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>200000.00 ARS</g:price>
+      <g:price>300000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Seagate</g:brand>
 
@@ -1772,24 +1772,6 @@
       <g:image_link>https://www.electroshock.com.ar/images/teclados/RG_fizz_pro_side.webp</g:image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/teclados/RG_fizz_pro.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/teclados/RG_fizz_pro_key.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>50000.00 ARS</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Redragon</g:brand>
-
-
-
-
-      <g:product_type>Teclados</g:product_type>
-    </item>
-    <item>
-      <g:id>703</g:id>
-      <g:title>Redragon S143 -Kit Teclado+ Mouse Mecánico RGB Alámbrico</g:title>
-      <g:description>Combo gaming RGB: Teclado mecánico 60% compacto + Mouse 7 botones programables. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
-      <g:link>https://www.electroshock.com.ar/categoria/teclados/redragon-redragon-s143-kit-teclado-mouse-mecnico-rgb-almbrico</g:link>
-      <g:image_link>https://www.electroshock.com.ar/images/teclados/RG_s143_key.webp</g:image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/teclados/RG_s143_key_side.webp</g:additional_image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/teclados/RG_s143_key_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>50000.00 ARS</g:price>
       <g:condition>new</g:condition>
@@ -2692,44 +2674,6 @@
       <g:price>50000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Turtle Beach</g:brand>
-
-
-
-
-      <g:product_type>Auriculares</g:product_type>
-    </item>
-    <item>
-      <g:id>820</g:id>
-      <g:title>Xiaomi Redmi Buds 6 Play - In-ear Bluetooth 5.4 Inalámbricos</g:title>
-      <g:description>Auriculares in-ear Inalámbricos Bluetooth 5.4 con reducción de ruido IA, IPX4, hasta 36h autonomía. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
-      <g:link>https://www.electroshock.com.ar/categoria/auriculares/xiaomi-xiaomi-redmi-buds-6-play-in-ear-bluetooth-54-inalmbricos</g:link>
-      <g:image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_buds6.webp</g:image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_buds6_side.webp</g:additional_image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_buds6_side2.webp</g:additional_image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_buds6_side3.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>25000.00 ARS</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Xiaomi</g:brand>
-
-
-
-
-      <g:product_type>Auriculares</g:product_type>
-    </item>
-    <item>
-      <g:id>821</g:id>
-      <g:title>Xiaomi Redmi Buds Essential - In-ear Bluetooth 5.2 Inalámbricos</g:title>
-      <g:description>Auriculares in-ear Inalámbricos Bluetooth 5.2 con micrófono integrado, diseño cómodo. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
-      <g:link>https://www.electroshock.com.ar/categoria/auriculares/xiaomi-xiaomi-redmi-buds-essential-in-ear-bluetooth-52-inalmbricos</g:link>
-      <g:image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_escentials.webp</g:image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_escentials_side.webp</g:additional_image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_escentials_side2.webp</g:additional_image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/auriculares/xiaomi_escentials_specs.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>20000.00 ARS</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Xiaomi</g:brand>
 
 
 
