@@ -40,7 +40,7 @@
       "category": "Mouse",
       "manufacturerUrl": "https://www.logitech.com/es-roam/products/",
       "price": 25000,
-      "stock": 25,
+      "stock": 22,
       "images": [
         "/images/mouse/logitech_g203_mouse.webp",
         "/images/mouse/logitech_g203_mouse_specs1.webp",
@@ -800,7 +800,7 @@
   "model": "V103-AURORA",
   "category": "Mouse",
   "price": 10000,
-  "stock": 3,
+  "stock": 2,
   "sku": "SHOPLY-V103-AURORA",
   "description": "Mousepad gaming XL 700x300mm con diseño Aurora Boreal, superficie suave y base antideslizante ideal para escritorio completo",
   "images": [

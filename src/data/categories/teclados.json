@@ -149,46 +149,7 @@
         "Peso": "aprox. 430 g"
       }
     },
-    {
-      "id": 703,
-      "name": "Redragon S143 -Kit Teclado+ Mouse Mecánico RGB Alámbrico",
-      "brand": "Redragon",
-      "model": "S143",
-      "category": "Teclados",
-      "manufacturerUrl": "https://www.redragonzone.com/collections/",
-      "price": 50000,
-      "stock": 3,
-      "sku": "RED-S143-KIT",
-      "description": "Combo gaming RGB: Teclado mecánico 60% compacto + Mouse 7 botones programables",
-      "images": [
-        "/images/teclados/RG_s143_key.webp",
-        "/images/teclados/RG_s143_key_side.webp",
-        "/images/teclados/RG_s143_key_side2.webp"
-      ],
-      "specifications": {
-        "Marca": "Redragon",
-        "Modelo": "S143",
-        "Modelo del teclado": "K617RGB SP",
-        "Modelo del mouse": "M724",
-        "Arquitectura del teclado": "Mecánico",
-        "Tipo de switch": "Redragon Red (lineales)",
-        "Formato del teclado": "60% compacto",
-        "Iluminación del teclado": "RGB con 20 modos",
-        "tipoConectividad": "Alámbrico",
-        "Conexión del teclado": "USB-C desmontable",
-        "Keycaps": "Doble inyección",
-        "Anti-ghosting": "100% N-Key Rollover",
-        "Durabilidad del teclado": "50 millones de pulsaciones",
-        "DPI del mouse": "1000 / 2000 / 4000 / 7000",
-        "Sensor del mouse": "Óptico para gaming",
-        "Botones del mouse": "7 botones programables",
-        "Software": "Redragon Software para macros e iluminación",
-        "Tasa de sondeo del mouse": "1000 Hz",
-        "Cable del mouse": "1.8 m mallado",
-        "Compatibilidad": "Windows / macOS",
-        "Plug and Play": "Sí"
-      }
-    },
+    
     {
       "id": 704,
       "name": "HyperX Alloy Core RGB - Membrana Full Size Alámbrico",
