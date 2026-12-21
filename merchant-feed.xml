@@ -114,24 +114,6 @@
       <g:product_type>Procesadores</g:product_type>
     </item>
     <item>
-      <g:id>306</g:id>
-      <g:title>AMD Ryzen 7 5700 AM4 SIN INTEGRADA</g:title>
-      <g:description>Procesador AMD Ryzen 7 5700 de 8 núcleos y 4.6GHz con arquitectura Zen 3. No incluye gráfica integrada. Incluye cooler AMD Wraith Stealth.. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
-      <g:link>https://www.electroshock.com.ar/categoria/procesadores/amd-amd-ryzen-7-5700-am4-sin-integrada</g:link>
-      <g:image_link>https://www.electroshock.com.ar/images/procesadores/r7_5700.webp</g:image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/procesadores/r7_5700g_card.webp</g:additional_image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/procesadores/cooler_stock.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>250000.00 ARS</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>AMD</g:brand>
-
-
-
-
-      <g:product_type>Procesadores</g:product_type>
-    </item>
-    <item>
       <g:id>309</g:id>
       <g:title>AMD Athlon 3000G AM4</g:title>
       <g:description>Procesador AMD Athlon 3000G 2 núcleos, 3.5GHz con gráfica integrada Radeon Vega 3. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
@@ -913,7 +895,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/lexar_nm620_1tb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/lexar_nm620_1tb_back.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>235000.00 ARS</g:price>
+      <g:price>250000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Lexar</g:brand>
 
@@ -931,7 +913,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/adata_legend710_512_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/adata_legend710_512_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>170000.00 ARS</g:price>
+      <g:price>175000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ADATA</g:brand>
 
@@ -1417,7 +1399,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/fuentes/gigabyte_p650s_w.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/fuentes/gigabyte_p650s_wside2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>80000.00 ARS</g:price>
+      <g:price>85000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Gigabyte</g:brand>
 
