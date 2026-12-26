@@ -42,23 +42,6 @@
       <g:product_type>Procesadores</g:product_type>
     </item>
     <item>
-      <g:id>302</g:id>
-      <g:title>AMD Ryzen 5 5500 AM4</g:title>
-      <g:description>Procesador AMD Ryzen 5 5500 4.2 GHz AM4 6 Core sin integrada con Cooler Wraith Stealth. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
-      <g:link>https://www.electroshock.com.ar/categoria/procesadores/amd-amd-ryzen-5-5500-am4</g:link>
-      <g:image_link>https://www.electroshock.com.ar/images/procesadores/r5_5550.webp</g:image_link>
-      <g:additional_image_link>https://www.electroshock.com.ar/images/procesadores/r5_5500_cooler.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>160000.00 ARS</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>AMD</g:brand>
-
-
-
-
-      <g:product_type>Procesadores</g:product_type>
-    </item>
-    <item>
       <g:id>303</g:id>
       <g:title>AMD Ryzen 5 8500G AM5 DDR5</g:title>
       <g:description>Procesador AMD Ryzen 5 8500G 6 núcleos, 12 hilos, hasta 5.0GHz con gráfica integrada AMD Radeon 740M. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
@@ -335,7 +318,7 @@
       <g:image_link>https://www.electroshock.com.ar/images/ram/lancerblade_16gb_ddr5_sinrgb.webp</g:image_link>
 
       <g:availability>in_stock</g:availability>
-      <g:price>510000.00 ARS</g:price>
+      <g:price>540000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ADATA</g:brand>
 
@@ -405,7 +388,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/ram/netac_ddr5_8gb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/ram/netac_ddr5_8gb_specs.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>200000.00 ARS</g:price>
+      <g:price>230000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Netac</g:brand>
 
@@ -753,7 +736,7 @@
       <g:image_link>https://www.electroshock.com.ar/images/ram/lancerblade16_white.webp</g:image_link>
 
       <g:availability>in_stock</g:availability>
-      <g:price>510000.00 ARS</g:price>
+      <g:price>540000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ADATA XPG</g:brand>
 
@@ -841,7 +824,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_green480_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_green480_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>290000.00 ARS</g:price>
+      <g:price>380000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -858,7 +841,7 @@
       <g:image_link>https://www.electroshock.com.ar/images/almacenamiento/xpg_spectrix_s20g.webp</g:image_link>
 
       <g:availability>in_stock</g:availability>
-      <g:price>170000.00 ARS</g:price>
+      <g:price>180000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ADATA</g:brand>
 
@@ -877,7 +860,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/legend710_2tb_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/legend710_2tb_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>400000.00 ARS</g:price>
+      <g:price>580000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ADATA</g:brand>
 
@@ -913,7 +896,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/adata_legend710_512_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/adata_legend710_512_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>175000.00 ARS</g:price>
+      <g:price>185000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ADATA</g:brand>
 
@@ -931,7 +914,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/a400_960_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/a400_960_back.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>200000.00 ARS</g:price>
+      <g:price>250000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Kingston</g:brand>
 
@@ -949,7 +932,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/kingston_nv2_250gb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/kingston_nv2_250gb_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>110000.00 ARS</g:price>
+      <g:price>100000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Kingston</g:brand>
 
@@ -1002,7 +985,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/hiksemi_1tb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/hiksemi_1tb_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>180000.00 ARS</g:price>
+      <g:price>200000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Hiksemi</g:brand>
 
@@ -1038,7 +1021,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_green480_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_green480_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>140000.00 ARS</g:price>
+      <g:price>150000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -1092,7 +1075,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/a400_480gb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/a400_480gb_specs.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>140000.00 ARS</g:price>
+      <g:price>150000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Kingston</g:brand>
 
@@ -1109,7 +1092,7 @@
       <g:image_link>https://www.electroshock.com.ar/images/almacenamiento/nvme_wdgreen_240.webp</g:image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/nvme_wdgreen_240_side.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>110000.00 ARS</g:price>
+      <g:price>120000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -1126,7 +1109,7 @@
       <g:image_link>https://www.electroshock.com.ar/images/almacenamiento/nvme_wdgreen_500.webp</g:image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/nvme_wdgreen_500_side.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>170000.00 ARS</g:price>
+      <g:price>200000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -1182,7 +1165,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_elements_2tb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_elements_2tb_front.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>240000.00 ARS</g:price>
+      <g:price>280000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -1200,7 +1183,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_elements_1tb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_elements_1tb_front.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>140000.00 ARS</g:price>
+      <g:price>190000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -1218,7 +1201,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_elements_4tb_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/wd_elements_2tb_front.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>400000.00 ARS</g:price>
+      <g:price>500000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Western Digital</g:brand>
 
@@ -1237,7 +1220,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/seagate_skyhawk_4tb_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/seagate_skyhawk_4tb_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>300000.00 ARS</g:price>
+      <g:price>350000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Seagate</g:brand>
 
@@ -1255,7 +1238,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/netac_960_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/netac_960_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>180000.00 ARS</g:price>
+      <g:price>190000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Netac</g:brand>
 
@@ -1272,7 +1255,7 @@
       <g:image_link>https://www.electroshock.com.ar/images/almacenamiento/ssd_aimerican_1tb.webp</g:image_link>
 
       <g:availability>in_stock</g:availability>
-      <g:price>165000.00 ARS</g:price>
+      <g:price>180000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Aimerican</g:brand>
 
@@ -1344,7 +1327,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/spectrix_s40g_512_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/almacenamiento/spectrix_s40g_512_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>185000.00 ARS</g:price>
+      <g:price>190000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Adata</g:brand>
 
@@ -1362,7 +1345,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/fuentes/pylon_750_specs.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/fuentes/pylon_750_specs_side.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>95000.00 ARS</g:price>
+      <g:price>105000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>XPG</g:brand>
 
@@ -1472,7 +1455,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/fuentes/thermaltake_700_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/fuentes/thermaltake_700_back.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>85000.00 ARS</g:price>
+      <g:price>90000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Thermaltake</g:brand>
 
@@ -1996,7 +1979,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/logitech_g203_mouse_specs1.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/logitech_g203_mouse_specs2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>25000.00 ARS</g:price>
+      <g:price>27000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Logitech</g:brand>
 
@@ -2033,7 +2016,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/RDG_invader_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/RDG_invader_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>20000.00 ARS</g:price>
+      <g:price>25000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Redragon</g:brand>
 
@@ -2106,7 +2089,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rg_king1k_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rg_king1k_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>20000.00 ARS</g:price>
+      <g:price>25000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Redragon</g:brand>
 
@@ -2160,7 +2143,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rd_kingpro_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rd_kingpro_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>45000.00 ARS</g:price>
+      <g:price>60000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Redragon</g:brand>
 
@@ -2214,7 +2197,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rg_starpro_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rg_starpro_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>45000.00 ARS</g:price>
+      <g:price>50000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Redragon</g:brand>
 
@@ -2233,7 +2216,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rd_mousepad_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/rd_mousepad_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>30000.00 ARS</g:price>
+      <g:price>35000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Redragon</g:brand>
 
@@ -2251,7 +2234,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/logitech_m185_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/logitech_m185_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>10000.00 ARS</g:price>
+      <g:price>13000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Logitech</g:brand>
 
@@ -2287,7 +2270,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/logitech_m190_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/logitech_m190_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>10000.00 ARS</g:price>
+      <g:price>13000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Logitech</g:brand>
 
@@ -2362,7 +2345,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/shoply_aurora_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/mouse/shoply_aurora_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>10000.00 ARS</g:price>
+      <g:price>15000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Shoply</g:brand>
 
@@ -3175,15 +3158,15 @@
     </item>
     <item>
       <g:id>1001</g:id>
-      <g:title>Samsung 24&quot; LED IPS 75Hz T35F </g:title>
+      <g:title>Samsung 24&quot; LED IPS 75Hz F24T35 </g:title>
       <g:description>Monitor Samsung 24&quot; IPS Full HD 75Hz con FreeSync, bordes ultra delgados y Eye Saver Mode. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
-      <g:link>https://www.electroshock.com.ar/categoria/monitores/samsung-samsung-24-led-ips-75hz-t35f</g:link>
+      <g:link>https://www.electroshock.com.ar/categoria/monitores/samsung-samsung-24-led-ips-75hz-f24t35</g:link>
       <g:image_link>https://www.electroshock.com.ar/images/monitores/samsung_24.webp</g:image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/samsung_24_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/samsung_24_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/samsung_24_specs.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>160000.00 ARS</g:price>
+      <g:price>190000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Samsung</g:brand>
 
@@ -3202,7 +3185,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/samsung_essentials3_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/samsung_essentials3_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>170000.00 ARS</g:price>
+      <g:price>210000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Samsung</g:brand>
 
@@ -3220,7 +3203,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/philips22_side.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/philips22_side2.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>135000.00 ARS</g:price>
+      <g:price>145000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Philips</g:brand>
 
@@ -3239,7 +3222,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/lg_24ms500_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/monitores/lg_24ms500_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>165000.00 ARS</g:price>
+      <g:price>170000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>LG</g:brand>
 
@@ -3315,7 +3298,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/placas_video/rtx_3050_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/placas_video/rtx_3050_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>500000.00 ARS</g:price>
+      <g:price>520000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>ASUS</g:brand>
 
@@ -3334,7 +3317,7 @@
       <g:additional_image_link>https://www.electroshock.com.ar/images/placas_video/rx6600xt_side2.webp</g:additional_image_link>
       <g:additional_image_link>https://www.electroshock.com.ar/images/placas_video/rx6600xt_side3.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>600000.00 ARS</g:price>
+      <g:price>620000.00 ARS</g:price>
       <g:condition>new</g:condition>
       <g:brand>Sapphire</g:brand>
 
