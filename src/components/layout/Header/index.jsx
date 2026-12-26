@@ -6,6 +6,8 @@ import ConditionsModal from './ConditionsModal';
 import MobileHeaderWrapper from './MobileHeader/MobileHeaderWrapper';
 import DesktopHeader from './DesktopHeader';
 import ChamferedBar from './shared/ChamferedBar';
+import useCollapseOnScroll from './MobileHeader/useCollapseOnScroll';
+import './MobileHeader/mobileHeader.css';
 
 const Header = ({ onGoHome, className = '' }) => {
   const [showConditionsModal, setShowConditionsModal] = useState(false);
@@ -26,7 +28,9 @@ const Header = ({ onGoHome, className = '' }) => {
   
   // Keep the mobile header in normal flow. Changing sticky geometry during
   // momentum scrolling can interrupt WebKit's scroll position.
-  const headerPosition = isPCBuilderPage ? 'relative' : 'relative sm:sticky';
+  const collapsed = useCollapseOnScroll(140, 4, isPCBuilderPage);
+  const compactMobile = collapsed && !isPCBuilderPage;
+  const headerPosition = isPCBuilderPage ? 'relative' : 'sticky';
 
   return (
     <>
@@ -35,9 +39,10 @@ const Header = ({ onGoHome, className = '' }) => {
         onClose={() => setShowConditionsModal(false)}
       />
 
-      <header 
+      <header data-mobile-compact={compactMobile}
         className={`
           ${headerPosition} top-0 z-50 w-full
+          ${compactMobile ? 'max-sm:pointer-events-none' : ''}
           sm:transition-colors sm:duration-300 sm:ease-in-out
           ${useLandingShell
             ? 'sm:bg-transparent sm:border-transparent'
@@ -48,15 +53,21 @@ const Header = ({ onGoHome, className = '' }) => {
           ${className}
         `}
       >
-        <div className="pointer-events-none absolute inset-0 sm:hidden" aria-hidden="true">
+        <div className="mobile-header-backdrop pointer-events-none absolute inset-0 sm:hidden" aria-hidden="true">
           <ChamferedBar chamfer={22} className="absolute inset-0" />
         </div>
+        {!isPCBuilderPage && (
+          <div className="mobile-header-compact-backdrop pointer-events-none absolute inset-x-0 top-0 h-[76px] sm:hidden" aria-hidden="true">
+            <ChamferedBar chamfer={22} className="absolute inset-0" />
+          </div>
+        )}
 
         <div className={useLandingShell ? 'relative w-full px-4 py-3 sm:px-0 sm:py-0' : 'relative w-full px-4 sm:px-6 py-3 sm:py-4'}>
           <MobileHeaderWrapper 
             onGoHome={onGoHome}
             onConditionsClick={() => setShowConditionsModal(true)}
             forceCollapsed={isPCBuilderPage}
+            collapsed={compactMobile}
           />
 
           <DesktopHeader 

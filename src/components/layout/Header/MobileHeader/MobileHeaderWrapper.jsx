@@ -11,7 +11,7 @@ const CategoryModal = lazyWithRetry(
   () => import('../../../Catalog/CategoryFilter/CategoryModal')
 );
 
-const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false }) => {
+const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false, collapsed = false }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
   const { selectedCategory, setSelectedCategory, setSearchQuery } = useFilter();
@@ -69,6 +69,7 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
             onCategoryClick={handleCategoryModalToggle}
             onSearchClick={handleSearchToggle}
             forceCollapsed={forceCollapsed}
+            collapsed={collapsed}
           />
         ) : (
           <div className="animate-in fade-in slide-in-from-top-2 duration-200">
