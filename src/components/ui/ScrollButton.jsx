@@ -2,11 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
 import Portal from './Portal';
 import { getAppScroller } from '../../context/ScrollContext';
+import { useScrollActivity } from '../../hooks/useScrollActivity';
 
 const ScrollButton = () => {
   const [showButton, setShowButton] = useState(false);
   const buttonRef = useRef(null);
   const showButtonRef = useRef(false);
+  const scrolling = useScrollActivity();
+  const visible = showButton && !scrolling;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,6 +59,7 @@ const ScrollButton = () => {
       <div ref={buttonRef} className="floating-button-fixed-right">
         <button
           onClick={scrollToTop}
+          tabIndex={visible ? 0 : -1}
           className={`group relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl sm:rounded-2xl
                      bg-[#DFFF1F] text-[#0e0e0e]
                      border-2 border-[#0e0e0e]
@@ -63,7 +67,7 @@ const ScrollButton = () => {
                      hover:shadow-[6px_6px_0_0_#0e0e0e]
                      flex items-center justify-center
                      transition-all duration-300 ease-out
-                     ${showButton 
+                     ${visible
                        ? 'opacity-100 pointer-events-auto' 
                        : 'opacity-0 pointer-events-none'
                      }

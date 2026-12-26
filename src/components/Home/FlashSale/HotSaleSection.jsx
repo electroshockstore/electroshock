@@ -30,14 +30,14 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        <FlashSaleBrand brand={brand} />
+        <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-1/2 top-[1%] h-[38%] w-[97%] -translate-x-1/2 select-none" />
 
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-[10%] top-[10%] h-[80%] w-[90%] bg-[radial-gradient(closest-side,rgba(200,245,25,0.36),transparent)]"
         />
 
-        <h2 className="absolute left-4 top-[50%] z-20 font-black italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,8vw,42px)]">
+        <h2 className="motion-word absolute left-4 top-[50%] z-20 font-black italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,8vw,42px)]">
           <span className="block">Ofertas</span>
           <span className="relative isolate mt-1 inline-block px-1.5 pb-[0.14em] pt-[0.04em]">
             <span aria-hidden="true" className="absolute inset-0 -z-10 -skew-x-6 rounded-md bg-[#c8f51a] shadow-[0_10px_24px_-10px_rgba(101,163,13,0.7)]" />
@@ -53,8 +53,8 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
               alt={index === active ? entry.name : ''}
               aria-hidden={index !== active}
               draggable={false}
-              className={`absolute inset-0 h-full w-full rotate-[6deg] object-contain drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] transition-opacity duration-300 ${
-                index === active ? 'opacity-100' : 'pointer-events-none opacity-0'
+              className={`absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] motion-flash-crossfade ${
+                index === active ? 'is-active' : 'pointer-events-none'
               }`}
             />
           ))}

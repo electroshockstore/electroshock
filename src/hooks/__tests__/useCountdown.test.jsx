@@ -14,10 +14,14 @@ describe('useCountdown', () => {
     vi.setSystemTime(0);
     const { result } = renderHook(() => useCountdown(61000, 120000));
     expect(result.current.remainingRatio).toBeCloseTo(61000 / 120000);
+    expect(result.current.minuteRatio).toBe(1);
     act(() => vi.advanceTimersByTime(2000));
     expect(result.current.seconds).toBe(59);
     expect(result.current.remainingRatio).toBeLessThan(61000 / 120000);
-    act(() => vi.advanceTimersByTime(59000));
+    expect(result.current.minuteRatio).toBe(0.5);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(result.current.minuteRatio).toBe(0.5);
+    act(() => vi.advanceTimersByTime(58000));
     expect(result.current.remainingRatio).toBe(0);
     expect(result.current.expired).toBe(true);
   });

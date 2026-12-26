@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import MayoristaProductInfo from './MayoristaProductInfo';
-import FlashSaleBrand from '../FlashSale/FlashSaleBrand';
 import './MayoristaShowcase.css';
 
 const wrap = (index, total) => ((index % total) + total) % total;
@@ -45,6 +44,7 @@ const getNeighbors = (items, index) => {
 
 const MayoristaShowcase = ({ items, packSize }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const buttons = useRef([]);
   const list = useRef(null);
   const touchStart = useRef(null);
@@ -52,8 +52,13 @@ const MayoristaShowcase = ({ items, packSize }) => {
   const index = Math.min(activeIndex, Math.max(0, total - 1));
   const active = items[index];
 
+  const selectIndex = (next, travel = next >= index ? 1 : -1) => {
+    if (next === index) return;
+    setDirection(travel);
+    setActiveIndex(next);
+  };
   const move = (step) => {
-    if (total) setActiveIndex((current) => wrap(current + step, total));
+    if (total) selectIndex(wrap(index + step, total), step > 0 ? 1 : -1);
   };
 
   useEffect(() => {
@@ -77,7 +82,7 @@ const MayoristaShowcase = ({ items, packSize }) => {
     if (!(event.key in directions) && event.key !== 'Home' && event.key !== 'End') return;
     event.preventDefault();
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? total - 1 : wrap(itemIndex + directions[event.key], total);
-    setActiveIndex(next);
+    selectIndex(next);
     buttons.current[next]?.focus();
   };
 
@@ -114,7 +119,7 @@ const MayoristaShowcase = ({ items, packSize }) => {
         <div
           key={active.id}
           className={`mayorista-feature${active.stageLayout ? ` mayorista-feature--${active.stageLayout}` : ''}`}
-          style={{ '--feature-scale': active.scale || 1 }}
+          style={{ '--feature-scale': active.scale || 1, '--travel': direction }}
         >
           {active.detailPath ? (
             <Link to={active.detailPath} aria-label={`Ver ficha de ${active.fullName || active.name}`}>
@@ -122,13 +127,7 @@ const MayoristaShowcase = ({ items, packSize }) => {
             </Link>
           ) : feature}
         </div>
-        <h2 id="mayorista-title" className="mayorista-scene-word">Mayorista</h2>
-        <FlashSaleBrand
-          brand="MAYORISTA"
-          className="mayorista-mobile-word"
-          gradientStart="#626970"
-          gradientEnd="#a0a6aa"
-        />
+        <h2 id="mayorista-title" className="mayorista-scene-word motion-word">Mayorista</h2>
 
         <ol ref={list} className="mayorista-list" aria-label="Productos mayoristas">
           {items.map((item, itemIndex) => (
@@ -140,10 +139,10 @@ const MayoristaShowcase = ({ items, packSize }) => {
                 aria-label={item.name}
                 aria-pressed={itemIndex === index}
                 title={item.name}
-                onClick={() => setActiveIndex(itemIndex)}
-                onFocus={() => setActiveIndex(itemIndex)}
+                onClick={() => selectIndex(itemIndex)}
+                onFocus={() => selectIndex(itemIndex)}
                 onPointerMove={(event) => {
-                  if (event.pointerType === 'mouse') setActiveIndex(itemIndex);
+                  if (event.pointerType === 'mouse') selectIndex(itemIndex);
                 }}
                 onKeyDown={(event) => handleListKeyDown(event, itemIndex)}
               >

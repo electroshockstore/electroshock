@@ -8,7 +8,7 @@ import FlashCountdown from '../../FlashSale/FlashCountdown';
 const OfferHeading = ({ timeLeft }) => (
   <div className="w-full">
     <div className="flex items-center justify-between gap-2">
-      <h2 className="text-[clamp(1.75rem,min(2.4vw,5vh),2.75rem)] font-black leading-[0.98] tracking-[-0.04em] text-black">
+      <h2 className="motion-word text-[clamp(1.75rem,min(2.4vw,5vh),2.75rem)] font-black leading-[0.98] tracking-[-0.04em] text-black">
         Ofertas
         <br />
         relámpago

@@ -7,11 +7,13 @@ import ConditionsModal from './ConditionsModal';
 import FloatingParticles from './FloatingParticles';
 
 import { useVisualViewport } from '../../../hooks/useVisualViewport';
+import { useScrollActivity } from '../../../hooks/useScrollActivity';
 
 const FloatingChatButton = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [showConditionsModal, setShowConditionsModal] = useState(false);
-  const [showButton] = useState(true);
+  const scrolling = useScrollActivity();
+  const showButton = !scrolling || isExpanded || showConditionsModal;
   const [showHint, setShowHint] = useState(false);
   const location = useLocation();
   const containerRef = useRef(null);
@@ -68,7 +70,7 @@ const FloatingChatButton = () => {
           />
         )}
 
-        <div ref={containerRef} className={isPCBuilderPage ? 'floating-button-fixed-right' : 'floating-button-fixed'}>
+        <div ref={containerRef} className={`floating-button-fixed transition-opacity duration-200 motion-reduce:transition-none ${showButton ? 'opacity-100' : 'pointer-events-none opacity-0'}`} inert={!showButton ? '' : undefined}>
           <div style={{ position: 'relative' }}>
             {isExpanded && (
               <ExpandedMenu 

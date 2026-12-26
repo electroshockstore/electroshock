@@ -138,6 +138,8 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             </div>
           </div>
 
+          <div aria-hidden="true" className="hero-reduced-art pointer-events-none absolute inset-0" />
+
           <div className="relative flex w-full flex-col lg:hidden">
             <div className="flex items-start justify-between gap-2 pt-3">
               <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">

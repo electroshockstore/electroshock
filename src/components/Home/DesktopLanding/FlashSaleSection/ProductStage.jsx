@@ -11,7 +11,8 @@ const ProductStage = ({ item, brand }) => {
         aria-hidden="true"
         viewBox="0 0 1000 200"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute left-1/2 top-[2%] h-[46%] -translate-x-1/2 select-none lg:h-[54%]"
+          className="flash-brand-motion pointer-events-none absolute left-1/2 top-[2%] h-[46%] -translate-x-1/2 select-none lg:h-[54%]"
+          key={brand}
         style={{ width: `${brandWidth}%` }}
       >
         <defs>
@@ -48,10 +49,11 @@ const ProductStage = ({ item, brand }) => {
 
       <div className="pointer-events-none absolute bottom-[2%] left-1/2 top-[1%] z-10 flex w-[86%] -translate-x-1/2 items-end justify-center pb-[2%] lg:bottom-[7%] lg:w-[40%] lg:pb-0">
         <img
+          key={item.id}
           src={item.image}
           alt={item.name}
           draggable={false}
-          className="h-full w-full -rotate-[8deg] object-contain drop-shadow-[0_24px_28px_rgba(0,0,0,0.28)]"
+          className="motion-flash-product h-full w-full object-contain drop-shadow-[0_24px_28px_rgba(0,0,0,0.28)]"
         />
       </div>
     </div>

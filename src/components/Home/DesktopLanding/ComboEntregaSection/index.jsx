@@ -30,12 +30,12 @@ const ComboEntregaSection = () => (
               </span>
             </div>
 
-            <h2 className="flex flex-wrap items-baseline gap-x-3 font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.8rem)]">
+            <MotionReveal as="h2" animation="slide-up" replay className="flex flex-wrap items-baseline gap-x-3 font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.8rem)]">
               <span>Armá</span>
               <span className="inline-block bg-[#c8f519] px-2.5 py-0.5 shadow-[5px_5px_0_0_#0e0e0e]">
                 y retirá
               </span>
-            </h2>
+            </MotionReveal>
           </div>
 
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">
@@ -46,9 +46,10 @@ const ComboEntregaSection = () => (
 
       <div className="mt-8 grid flex-1 grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_clamp(240px,22vw,460px)_minmax(0,1fr)] lg:gap-0">
         <MotionReveal
-          animation="slide-up"
+          animation="slide-right"
+          replay
+          className="min-h-[520px] w-full motion-combo-card motion-combo-left"
           duration={0.7}
-          className="min-h-[520px] w-full"
         >
           <ConfiguradorCard />
         </MotionReveal>
@@ -56,10 +57,11 @@ const ComboEntregaSection = () => (
         <div className="hidden lg:block" aria-hidden="true" />
 
         <MotionReveal
-          animation="slide-up"
+          animation="slide-left"
+          replay
+          className="min-h-[520px] w-full motion-combo-card motion-combo-right"
           duration={0.7}
           delay={0.12}
-          className="min-h-[520px] w-full"
         >
           <PuntosRetiroCard />
         </MotionReveal>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import { Zap } from 'lucide-react';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -110,7 +111,7 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
     ['seg', timeLeft.seconds],
   ];
 
-  const progress = Math.max(0, Math.min(100, (timeLeft.remainingRatio ?? 0) * 100));
+  const progress = Math.max(0, Math.min(100, (timeLeft.minuteRatio ?? timeLeft.remainingRatio ?? 0) * 100));
 
   return (
     <div className={fluid ? 'w-full' : isSm ? 'w-[310px] max-w-full' : 'w-full max-w-[390px]'}>
@@ -158,11 +159,17 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
         ))}
       </div>
 
-      <div aria-hidden="true" className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-black/15 p-[1px]">
+      <div aria-hidden="true" className="mt-4 h-2 w-full rounded-full bg-black/15">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#589500] via-[#a4d900] to-[#d5ff42] shadow-[0_0_8px_rgba(151,206,0,0.55)] transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
+          className="relative h-full rounded-full bg-gradient-to-r from-[#589500] via-[#a4d900] to-[#d5ff42] shadow-[0_0_8px_rgba(151,206,0,0.55)] transition-[width] duration-700 ease-out motion-reduce:transition-none"
           style={{ width: `${progress}%` }}
-        />
+        >
+          {progress > 0 && (
+            <span className="absolute right-0 top-1/2 flex h-5 w-5 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black bg-[#d5ff42] text-black shadow-[0_0_8px_rgba(151,206,0,0.6)]">
+              <Zap size={12} fill="currentColor" strokeWidth={2.5} />
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -175,6 +182,7 @@ FlashCountdown.propTypes = {
     minutes: PropTypes.number.isRequired,
     seconds: PropTypes.number.isRequired,
     remainingRatio: PropTypes.number,
+    minuteRatio: PropTypes.number,
   }).isRequired,
   size: PropTypes.oneOf(['md', 'sm']),
   showLabel: PropTypes.bool,

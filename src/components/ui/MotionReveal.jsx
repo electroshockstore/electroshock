@@ -1,83 +1,56 @@
 import { createElement, useEffect, useRef, useState } from 'react';
+import './motion.css';
 
-// Estado inicial por variante (antes vivia en framer-motion via useMotionReveal).
-const HIDDEN_TRANSFORMS = {
-  'fade-in': 'none',
-  'slide-up': 'translateY(50px)',
-  'slide-down': 'translateY(-50px)',
-  'slide-left': 'translateX(50px)',
-  'slide-right': 'translateX(-50px)',
-  scale: 'scale(0.92)',
-  'scale-up': 'scale(0.85)',
-  'slide-scale': 'translateY(40px) scale(0.95)',
+// Share one observer for all reveals. Unobserve completed one-shot reveals.
+const listeners = new Map();
+let observer;
+const subscribe = (element, callback) => {
+  if (typeof IntersectionObserver === 'undefined') return () => {};
+  if (!observer) {
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => listeners.get(entry.target)?.(entry.isIntersecting));
+    }, { threshold: 0.08 });
+  }
+  listeners.set(element, callback);
+  observer.observe(element);
+  return () => {
+    listeners.delete(element);
+    observer?.unobserve(element);
+    if (!listeners.size) {
+      observer?.disconnect();
+      observer = undefined;
+    }
+  };
 };
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/**
- * Reveal on scroll sin dependencia de animacion: IntersectionObserver +
- * transicion CSS. Misma API publica que la version con framer-motion
- * (animation, delay/duration en segundos, `as`, className, props extra).
- */
 const MotionReveal = ({
-  animation = 'fade-in',
-  delay = 0,
-  duration = 0.6,
-  as = 'div',
-  children,
-  className = '',
-  style,
-  ...props
+  animation = 'fade-in', delay = 0, duration = 0.6, as = 'div',
+  replay = false, children, className = '', style, ...props
 }) => {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => prefersReducedMotion());
+  const [phase, setPhase] = useState('initial');
 
   useEffect(() => {
-    if (visible) return undefined;
     const element = ref.current;
-    if (!element || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return undefined;
-    }
+    if (!element || typeof IntersectionObserver === 'undefined') return undefined;
+    let unsubscribe;
+    unsubscribe = subscribe(element, (visible) => {
+      setPhase(visible ? 'enter' : 'leave');
+      if (visible && !replay) unsubscribe?.();
+    });
+    return () => unsubscribe?.();
+  }, [replay]);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -100px 0px' }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [visible]);
-
-  const hiddenTransform = HIDDEN_TRANSFORMS[animation] ?? HIDDEN_TRANSFORMS['fade-in'];
-  const reduced = prefersReducedMotion();
-
-  return createElement(
-    as,
-    {
-      ...props,
-      ref,
-      className,
-      style: {
-        ...style,
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'none' : hiddenTransform,
-        transition: reduced
-          ? undefined
-          : `opacity ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s, transform ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s`,
-        willChange: visible ? undefined : 'opacity, transform',
-      },
+  return createElement(as, {
+    ...props, ref,
+    className: `motion-reveal ${className}`,
+    'data-motion': animation,
+    'data-phase': phase,
+    style: {
+      ...style, '--motion-duration': `${duration}s`, '--motion-delay': `${delay}s`,
+      ...(phase !== 'leave' ? { opacity: 1, transform: 'none' } : {}),
     },
-    children
-  );
+  }, children);
 };
 
 export default MotionReveal;

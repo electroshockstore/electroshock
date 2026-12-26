@@ -10,14 +10,13 @@ const VISIBLE_WIDTH_RATIO = 0.33;
 
 const POS_SPRING = { stiffness: 90, damping: 22, mass: 0.8 };
 const SCALE_SPRING = { stiffness: 110, damping: 22, mass: 1 };
-const FRAME_SECONDS = 1 / 60;
 
 const createSpring = (value) => ({ value, velocity: 0 });
 
-const stepSpring = (spring, target, { stiffness, damping, mass }) => {
+const stepSpring = (spring, target, { stiffness, damping, mass }, seconds) => {
   const force = -stiffness * (spring.value - target) - damping * spring.velocity;
-  spring.velocity += (force / mass) * FRAME_SECONDS;
-  spring.value += spring.velocity * FRAME_SECONDS;
+  spring.velocity += (force / mass) * seconds;
+  spring.value += spring.velocity * seconds;
 };
 
 const isSettled = (spring, target) =>
@@ -63,6 +62,7 @@ const LandingCenterpiece = () => {
     const layer = layerRef.current;
     const scroller = getAppScroller();
     if (!layer || !scroller) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const posX = createSpring(getViewportWidth() / 2);
     const posY = createSpring(window.innerHeight / 2);
@@ -73,17 +73,18 @@ const LandingCenterpiece = () => {
       scale: 1,
     };
     let frame = 0;
+    let lastFrame = 0;
 
     const render = () => {
-      layer.style.left = `${posX.value}px`;
-      layer.style.top = `${posY.value}px`;
-      layer.style.transform = `translate(-50%, -50%) scale(${scaleSpring.value})`;
+      layer.style.transform = `translate3d(${posX.value}px, ${posY.value}px, 0) translate(-50%, -50%) scale(${scaleSpring.value})`;
     };
 
-    const animate = () => {
-      stepSpring(posX, target.x, POS_SPRING);
-      stepSpring(posY, target.y, POS_SPRING);
-      stepSpring(scaleSpring, target.scale, SCALE_SPRING);
+    const animate = (now) => {
+      const seconds = lastFrame ? Math.min((now - lastFrame) / 1000, 1 / 30) : 1 / 60;
+      lastFrame = now;
+      stepSpring(posX, target.x, POS_SPRING, seconds);
+      stepSpring(posY, target.y, POS_SPRING, seconds);
+      stepSpring(scaleSpring, target.scale, SCALE_SPRING, seconds);
       render();
 
       if (
@@ -92,6 +93,7 @@ const LandingCenterpiece = () => {
         isSettled(scaleSpring, target.scale)
       ) {
         frame = 0;
+        lastFrame = 0;
         return;
       }
       frame = requestAnimationFrame(animate);
@@ -230,14 +232,14 @@ const LandingCenterpiece = () => {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[15] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[15] overflow-hidden motion-reduce:hidden"
       style={{ transition: 'opacity 300ms ease' }}
       aria-hidden="true"
     >
       <div
         ref={layerRef}
-        className="absolute left-1/2 transition-opacity duration-200 will-change-transform motion-reduce:transition-none"
-        style={{ top: 0, transform: 'translate(-50%, -50%) scale(1)' }}
+        className="absolute left-0 top-0"
+        style={{ transform: 'translate(-50%, -50%) scale(1)' }}
       >
         <div
           className="relative"

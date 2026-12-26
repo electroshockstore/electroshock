@@ -8,6 +8,7 @@ import { useFlashSaleProducts } from '../hooks/useFlashSaleProducts';
 import { homeMetadata } from '../seo/metadata';
 import { getSlugFromCategory } from '../utils/slugify';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
+import '../components/ui/motion.css';
 
 // Una sola rama por viewport: importar ambas pagaba el arbol que no se muestra.
 const DesktopLanding = lazyWithRetry(() => import('../components/Home/DesktopLanding'));
@@ -61,7 +62,7 @@ const Home = () => {
   }), [flashSaleConfig, flashSaleProducts, handleOffers]);
 
   return (
-    <div className="relative flex-1 w-full overflow-x-clip">
+    <div className="home-motion-root relative flex-1 w-full overflow-x-clip">
       <h1 className="sr-only">
         ElectroShock · Componentes de PC, periféricos y tecnología en Florencio Varela, Zona Sur
       </h1>

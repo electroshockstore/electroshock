@@ -9,6 +9,7 @@ export const useCountdown = (targetMs, durationMs) => {
       minutes: Math.floor((diff / 60000) % 60),
       seconds: Math.floor((diff / 1000) % 60),
       remainingRatio: durationMs > 0 ? Math.min(1, diff / durationMs) : 0,
+      minuteRatio: durationMs > 0 ? Math.min(1, Math.ceil(diff / 60000) / Math.ceil(durationMs / 60000)) : 0,
       expired: diff <= 0,
     };
   }, [targetMs, durationMs]);
