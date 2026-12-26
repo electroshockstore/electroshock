@@ -22,6 +22,7 @@ const getTargetDate = () => {
 
 export const flashSaleConfig = {
   targetDate: getTargetDate(),
+  durationMs: THREE_DAYS_MS,
 
   products: [
     { id: 207, discountAmount: 10000 },

@@ -55,6 +55,7 @@ const Home = () => {
   const flashSale = useMemo(() => ({
     enabled: flashSaleConfig.enabled && flashSaleProducts.length > 0,
     targetMs: new Date(flashSaleConfig.targetDate).getTime(),
+    durationMs: flashSaleConfig.durationMs,
     products: flashSaleProducts,
     onNavigate: handleOffers,
   }), [flashSaleConfig, flashSaleProducts, handleOffers]);

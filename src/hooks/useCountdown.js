@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export const useCountdown = (targetMs) => {
+export const useCountdown = (targetMs, durationMs) => {
   const calc = useCallback(() => {
     const diff = Math.max(0, targetMs - Date.now());
     return {
@@ -8,9 +8,10 @@ export const useCountdown = (targetMs) => {
       hours: Math.floor((diff / 3600000) % 24),
       minutes: Math.floor((diff / 60000) % 60),
       seconds: Math.floor((diff / 1000) % 60),
+      remainingRatio: durationMs > 0 ? Math.min(1, diff / durationMs) : 0,
       expired: diff <= 0,
     };
-  }, [targetMs]);
+  }, [targetMs, durationMs]);
 
   const [timeLeft, setTimeLeft] = useState(calc);
 

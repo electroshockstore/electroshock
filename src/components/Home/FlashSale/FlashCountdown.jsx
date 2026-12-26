@@ -18,8 +18,8 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
   }, [formatted]);
 
   const surfaceClass = isSeconds
-    ? 'bg-[#c8f519] text-black shadow-[0_8px_22px_rgba(200,245,25,0.32)]'
-    : 'bg-[#f4f5f6] text-black shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06),0_6px_16px_rgba(0,0,0,0.05)]';
+    ? 'bg-[#171717] text-white shadow-[0_6px_16px_rgba(0,0,0,0.2)]'
+    : 'bg-[#0a0a0a] text-white shadow-[0_6px_16px_rgba(0,0,0,0.16)]';
 
   const cardHeight = isSm ? 'h-[68px]' : 'h-[86px]';
   const numSize = isSm ? 'text-[28px]' : 'text-[36px]';
@@ -40,7 +40,7 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
       {half === 'top' && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-black/15"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-white/15"
         />
       )}
     </div>
@@ -52,7 +52,7 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
         {/* Base estática: mitad superior nueva + mitad inferior anterior */}
         <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[22px]">
           {renderHalf(displayPair.curr, 'top')}
-          {renderHalf(displayPair.prev, 'bottom')}
+          {renderHalf(displayPair.curr, 'bottom')}
         </div>
 
         {/* Solapa superior que cae de 0deg a -90deg */}
@@ -110,7 +110,7 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
     ['seg', timeLeft.seconds],
   ];
 
-  const progress = Math.max(0, Math.min(100, ((59 - timeLeft.seconds) / 59) * 100));
+  const progress = Math.max(0, Math.min(100, (timeLeft.remainingRatio ?? 0) * 100));
 
   return (
     <div className={fluid ? 'w-full' : isSm ? 'w-[310px] max-w-full' : 'w-full max-w-[390px]'}>
@@ -158,9 +158,9 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
         ))}
       </div>
 
-      <div aria-hidden="true" className="mt-3.5 h-[4px] w-full overflow-hidden rounded-full bg-black/15">
+      <div aria-hidden="true" className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-black/15 p-[1px]">
         <div
-          className="h-full rounded-full bg-black transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
+          className="h-full rounded-full bg-gradient-to-r from-[#589500] via-[#a4d900] to-[#d5ff42] shadow-[0_0_8px_rgba(151,206,0,0.55)] transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -174,6 +174,7 @@ FlashCountdown.propTypes = {
     hours: PropTypes.number.isRequired,
     minutes: PropTypes.number.isRequired,
     seconds: PropTypes.number.isRequired,
+    remainingRatio: PropTypes.number,
   }).isRequired,
   size: PropTypes.oneOf(['md', 'sm']),
   showLabel: PropTypes.bool,

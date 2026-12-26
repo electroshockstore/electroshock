@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import MayoristaProductInfo from './MayoristaProductInfo';
+import FlashSaleBrand from '../FlashSale/FlashSaleBrand';
 import './MayoristaShowcase.css';
 
 const wrap = (index, total) => ((index % total) + total) % total;
@@ -122,6 +123,12 @@ const MayoristaShowcase = ({ items, packSize }) => {
           ) : feature}
         </div>
         <h2 id="mayorista-title" className="mayorista-scene-word">Mayorista</h2>
+        <FlashSaleBrand
+          brand="MAYORISTA"
+          className="mayorista-mobile-word"
+          gradientStart="#626970"
+          gradientEnd="#a0a6aa"
+        />
 
         <ol ref={list} className="mayorista-list" aria-label="Productos mayoristas">
           {items.map((item, itemIndex) => (

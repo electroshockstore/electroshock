@@ -5,7 +5,7 @@ import FlashCountdown from '../FlashCountdown';
 
 afterEach(() => cleanup());
 
-const timeLeft = { days: 1, hours: 2, minutes: 3, seconds: 42 };
+const timeLeft = { days: 1, hours: 2, minutes: 3, seconds: 42, remainingRatio: 0.4 };
 
 describe('FlashCountdown', () => {
   it('renderiza los 4 tiles con valores con cero a la izquierda', () => {
@@ -17,10 +17,12 @@ describe('FlashCountdown', () => {
     expect(screen.getByRole('timer')).toBeTruthy();
   });
 
-  it('la barra de progreso refleja el segundo transcurrido', () => {
-    const { container } = render(<FlashCountdown timeLeft={timeLeft} />);
+  it('la barra disminuye con el tiempo restante', () => {
+    const { container, rerender } = render(<FlashCountdown timeLeft={timeLeft} />);
     const bar = container.querySelector('[style*="width"]');
-    expect(parseFloat(bar.style.width)).toBeCloseTo(((59 - 42) / 59) * 100, 3);
+    expect(bar.style.width).toBe('40%');
+    rerender(<FlashCountdown timeLeft={{ ...timeLeft, seconds: 59, remainingRatio: 0.3 }} />);
+    expect(bar.style.width).toBe('30%');
   });
 
   it('soporta el tamaño compacto para mobile', () => {

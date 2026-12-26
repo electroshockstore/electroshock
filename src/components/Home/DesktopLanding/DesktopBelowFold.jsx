@@ -9,6 +9,7 @@ const DesktopBelowFold = ({ flashSale }) => (
     {flashSale?.enabled && (
       <FlashSaleSection
         targetMs={flashSale.targetMs}
+        durationMs={flashSale.durationMs}
         products={flashSale.products}
         onNavigate={flashSale.onNavigate}
       />

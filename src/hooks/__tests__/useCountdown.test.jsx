@@ -1,0 +1,24 @@
+// @vitest-environment jsdom
+import { act, cleanup, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useCountdown } from '../useCountdown';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+describe('useCountdown', () => {
+  it('reduce la proporción restante al cruzar un minuto y llega a cero', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+    const { result } = renderHook(() => useCountdown(61000, 120000));
+    expect(result.current.remainingRatio).toBeCloseTo(61000 / 120000);
+    act(() => vi.advanceTimersByTime(2000));
+    expect(result.current.seconds).toBe(59);
+    expect(result.current.remainingRatio).toBeLessThan(61000 / 120000);
+    act(() => vi.advanceTimersByTime(59000));
+    expect(result.current.remainingRatio).toBe(0);
+    expect(result.current.expired).toBe(true);
+  });
+});

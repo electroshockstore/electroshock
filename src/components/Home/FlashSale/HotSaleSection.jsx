@@ -3,11 +3,12 @@ import PropTypes from 'prop-types';
 import { useCountdown } from '../../../hooks/useCountdown';
 import TickerBanner from './TickerBanner';
 import FlashCountdown from './FlashCountdown';
+import FlashSaleBrand from './FlashSaleBrand';
 import { buildFlashShowcaseItems } from './flashShowcaseItems';
 
 
-const HotSaleSection = ({ targetMs, products = [] }) => {
-  const timeLeft = useCountdown(targetMs);
+const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
+  const timeLeft = useCountdown(targetMs, durationMs);
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (timeLeft.expired || products.length === 0) return null;
@@ -29,31 +30,7 @@ const HotSaleSection = ({ targetMs, products = [] }) => {
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1000 200"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute left-1/2 top-[1%] h-[38%] w-[97%] -translate-x-1/2 select-none"
-        >
-          <defs>
-            <linearGradient id="hotSaleBrandFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9a9a9a" />
-              <stop offset="100%" stopColor="#d8d8d8" />
-            </linearGradient>
-          </defs>
-          <text
-            x="0"
-            y="199"
-            textLength="1000"
-            lengthAdjust="spacingAndGlyphs"
-            fill="url(#hotSaleBrandFill)"
-            fontSize="274"
-            fontWeight="900"
-            fontFamily="Inter, 'Plus Jakarta Sans', Arial, sans-serif"
-          >
-            {brand}
-          </text>
-        </svg>
+        <FlashSaleBrand brand={brand} />
 
         <div
           aria-hidden="true"
@@ -84,7 +61,7 @@ const HotSaleSection = ({ targetMs, products = [] }) => {
         </div>
       </div>
 
-      <div className="relative z-20 mx-3 -mt-12 shrink-0 rounded-[24px] bg-white px-4 py-3 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.25)]">
+      <div className="relative z-20 mx-4 -mt-12 shrink-0">
         <FlashCountdown timeLeft={timeLeft} size="sm" fluid hideLabels />
       </div>
 
@@ -142,6 +119,7 @@ const HotSaleSection = ({ targetMs, products = [] }) => {
 
 HotSaleSection.propTypes = {
   targetMs: PropTypes.number.isRequired,
+  durationMs: PropTypes.number,
   products: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number.isRequired,

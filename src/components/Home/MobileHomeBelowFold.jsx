@@ -6,7 +6,7 @@ const MobileHomeBelowFold = ({ flashSale }) => (
   <>
     {flashSale.enabled && (
       <div className="relative">
-        <HotSaleSection targetMs={flashSale.targetMs} products={flashSale.products} />
+        <HotSaleSection targetMs={flashSale.targetMs} durationMs={flashSale.durationMs} products={flashSale.products} />
       </div>
     )}
 

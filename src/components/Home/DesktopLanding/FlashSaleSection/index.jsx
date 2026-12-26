@@ -20,8 +20,8 @@ const TICKER_ITEMS = [
  * countdown y miniaturas abajo-izquierda, ficha rapida abajo-derecha.
  * Orquesta estado (countdown + producto activo) y compone las piezas.
  */
-const FlashSaleSection = ({ targetMs, products = [] }) => {
-  const timeLeft = useCountdown(targetMs);
+const FlashSaleSection = ({ targetMs, durationMs, products = [] }) => {
+  const timeLeft = useCountdown(targetMs, durationMs);
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (timeLeft.expired || products.length === 0) return null;
@@ -58,6 +58,7 @@ const FlashSaleSection = ({ targetMs, products = [] }) => {
 
 FlashSaleSection.propTypes = {
   targetMs: PropTypes.number.isRequired,
+  durationMs: PropTypes.number,
   products: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number.isRequired,
