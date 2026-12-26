@@ -48,7 +48,12 @@ const buildItems = (products, packSize) => products.map((product) => {
         discountPercentage={0}
         packSize={packSize}
         fixedDiscount={product.fixedDiscount}
-        label="Consultar pack"
+        label={(
+          <>
+            <span className="mayorista-desktop-label">Consultar pack</span>
+            <span className="mayorista-mobile-label">Lo quiero</span>
+          </>
+        )}
         darkPill
       />
     ),

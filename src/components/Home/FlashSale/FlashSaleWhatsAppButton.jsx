@@ -133,7 +133,7 @@ FlashSaleWhatsAppButton.propTypes = {
   discountPercentage: PropTypes.number.isRequired,
   packSize: PropTypes.number,
   fixedDiscount: PropTypes.number,
-  label: PropTypes.string,
+  label: PropTypes.node,
   discreet: PropTypes.bool,
   darkPill: PropTypes.bool,
 };

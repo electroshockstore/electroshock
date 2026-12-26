@@ -26,7 +26,22 @@ const MayoristaProductInfo = ({ item, packSize, index, total }) => {
 
       <dl className="mayorista-product-stats">
         {stats.map(([label, value]) => (
-          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          <div key={label} className={label === 'Descuento' ? 'mayorista-discount-stat' : undefined}>
+            <dt>{label}</dt>
+            <dd>
+              {label === 'Stock' ? (
+                <>
+                  <span className="mayorista-desktop-label">{value}</span>
+                  <span className="mayorista-mobile-label">{product.stock} {product.stock === 1 ? 'unidad' : 'unidades'}</span>
+                </>
+              ) : label === 'Descuento' ? (
+                <>
+                  <span className="mayorista-desktop-label">{value}</span>
+                  <span className="mayorista-mobile-label">{formatPrice(product.fixedDiscount * packSize)}</span>
+                </>
+              ) : value}
+            </dd>
+          </div>
         ))}
       </dl>
       <div className="mayorista-product-price-row">
@@ -34,7 +49,12 @@ const MayoristaProductInfo = ({ item, packSize, index, total }) => {
         {item.priceOriginal && <del className="mayorista-original-price">{item.priceOriginal}</del>}
       </div>
       <div className="mayorista-product-actions">
-        {item.unitPrice && <p className="mayorista-unit-price">{item.unitPrice} por unidad</p>}
+        {item.unitPrice && (
+          <p className="mayorista-unit-price">
+            <span className="mayorista-desktop-label">{item.unitPrice} por unidad</span>
+            <span className="mayorista-mobile-label">{item.unitPrice} c/u</span>
+          </p>
+        )}
         <div className="mayorista-cta">{item.cta}</div>
       </div>
     </>

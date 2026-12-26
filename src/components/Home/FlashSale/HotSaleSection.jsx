@@ -23,7 +23,7 @@ const HotSaleSection = ({ targetMs, products = [] }) => {
 
   return (
     <section className="relative flex h-[calc(100dvh-96px)] min-h-[640px] w-full flex-col overflow-hidden bg-[#eef0f1]" data-solid-section>
-      <div className="relative z-30 shrink-0 px-[clamp(16px,3vw,40px)]">
+      <div className="relative z-30 shrink-0 sm:px-[clamp(16px,3vw,40px)]">
         <TickerBanner />
       </div>
 

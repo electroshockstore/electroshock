@@ -341,6 +341,35 @@
   outline-offset: 3px;
 }
 
+.mayorista-mobile-label {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mayorista-showcase {
+    background: #d9d9d9;
+  }
+
+  .mayorista-scene-floor {
+    background: linear-gradient(to top, transparent, rgba(35, 35, 35, 0.10) 45%, transparent);
+  }
+
+  .mayorista-scene-word {
+    left: 84px;
+    width: calc(100% - 84px);
+    font-size: clamp(48px, 17.5vw, 84px);
+  }
+
+  .mayorista-product-count,
+  .mayorista-desktop-label {
+    display: none;
+  }
+
+  .mayorista-mobile-label {
+    display: inline;
+  }
+}
+
 @media (min-width: 1024px) {
   .mayorista-section {
     --header-h: 112px;
@@ -355,7 +384,9 @@
   .mayorista-scene {
     position: absolute;
     inset: 0;
+    width: 100%;
     height: auto;
+    aspect-ratio: auto;
   }
 
   .mayorista-scene-floor {
@@ -432,7 +463,7 @@
 
   .mayorista-list {
     position: absolute;
-    top: 50%;
+    top: 46%;
     left: max(88px, 3vw);
     flex-direction: column;
     gap: clamp(10px, 1.4vh, 20px);
@@ -461,6 +492,7 @@
   .mayorista-scene-info {
     position: absolute;
     right: max(88px, 3vw);
+    top: auto;
     bottom: clamp(22px, 3.5vh, 48px);
     width: clamp(290px, 30vw, 460px);
     padding: 0;
