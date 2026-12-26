@@ -3,27 +3,11 @@ import BrandLockup from '../shared/BrandLockup';
 import ActionButtons from './ActionButtons';
 import CategoryButton from './CategoryButton';
 import FeatureBadges from './FeatureBadges';
-import useCollapseOnScroll from './useCollapseOnScroll';
-
-const CollapseRow = ({ open, children }) => {
-  return (
-    <div
-      className={`-mx-2 overflow-hidden px-2 transition-[max-height,opacity] duration-300 ease-out motion-reduce:transition-none ${
-        open ? 'max-h-60 opacity-100' : 'pointer-events-none max-h-0 opacity-0'
-      }`}
-      aria-hidden={!open}
-    >
-      {children}
-    </div>
-  );
-};
 
 const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchClick, forceCollapsed = false }) => {
-  const collapsed = useCollapseOnScroll(140, 4, forceCollapsed);
-
   return (
     <div className="flex flex-col">
-      <CollapseRow open={!collapsed}>
+      {!forceCollapsed && (
         <div className="flex items-center justify-between pb-3">
           <BrandLockup onClick={onGoHome} size="sm" />
           <ActionButtons
@@ -31,7 +15,7 @@ const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchCl
             onNotificationsClick={onConditionsClick}
           />
         </div>
-      </CollapseRow>
+      )}
 
       {forceCollapsed ? (
         <div className="flex items-stretch gap-2">
@@ -48,14 +32,14 @@ const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchCl
           </div>
         </div>
       ) : (
-        <CategoryButton onClick={onCategoryClick} compact={collapsed} />
+        <CategoryButton onClick={onCategoryClick} />
       )}
 
-      <CollapseRow open={!collapsed}>
+      {!forceCollapsed && (
         <div className="pt-3">
           <FeatureBadges />
         </div>
-      </CollapseRow>
+      )}
     </div>
   );
 };

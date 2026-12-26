@@ -3,7 +3,6 @@ import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import CircuitPattern from './DesktopLanding/CircuitPattern';
 import ShowcaseHero from './DesktopLanding/ShowcaseHero';
-import InViewMount from '../ui/InViewMount';
 import CategoryFilter from '../Catalog/CategoryFilter';
 
 const MobileHomeBelowFold = lazyWithRetry(() => import('./MobileHomeBelowFold'));
@@ -34,9 +33,7 @@ const MobileHomeExperience = ({ onCategoryClick, flashSale }) => {
 
       <div className="min-h-[60vh] lg:hidden">
         <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
-          <InViewMount rootMargin="700px">
-            <MobileHomeBelowFold flashSale={flashSale} />
-          </InViewMount>
+          <MobileHomeBelowFold flashSale={flashSale} />
         </Suspense>
       </div>
     </>

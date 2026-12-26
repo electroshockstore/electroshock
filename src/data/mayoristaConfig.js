@@ -6,7 +6,7 @@ export const mayoristaConfig = {
   products: [
     { id: 508, discountAmount: 5000 },
     { id: 911, discountAmount: 5000 },
-    { id: 1103, discountAmount: 5000 },
+    { id: 704, discountAmount: 5000 },
     { id: 500, discountAmount: 5000 },
     { id: 99, discountAmount: 5000 },
     { id: 708, discountAmount: 5000 },

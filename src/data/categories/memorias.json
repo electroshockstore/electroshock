@@ -9,7 +9,7 @@
       "model": "XPG Lancer Blade",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 510000,
+      "price": 540000,
       "stock": 2,
       "realPowerConsumption": "2.5W - 3.2W",
       "images": [
@@ -123,7 +123,7 @@
       "brand": "Netac",
       "model": "Basic",
       "category": "Memorias RAM",
-      "price": 200000,
+      "price": 230000,
       "stock": 11,
       "realPowerConsumption": "≈ 3W",
       "images": [
@@ -727,7 +727,7 @@
       "brand": "ADATA XPG",
       "model": "Lancer Blade",
       "category": "Memorias RAM",
-      "price": 510000,
+      "price": 540000,
       "stock": 2,
       "powerConsumption": 5,
       "realPowerConsumption": "3W-5W por módulo",

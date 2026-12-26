@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { mayoristaConfig } from '../data/mayoristaConfig';
 import { fetchWithCache } from '../utils/api/fetchWithRetry';
 
-const FEATURED_URL = '/data/featured-products.json';
+// Cambiar la selección invalida también la caché del listado generado.
+const FEATURED_URL = `/data/featured-products.json?ids=${mayoristaConfig.products.map(({ id }) => id).join('-')}`;
 const FEATURED_TTL = 5 * 60 * 1000;
 
 export const useMayoristaProducts = () => {

@@ -10,7 +10,7 @@ import MayoristaShowcase from './MayoristaShowcase';
 const PRESENTATION = {
   708: { image: 'RG_kumara_mayorista.webp', label: 'Redragon Kumara K552', model: 'Kumara K552 · Teclado mecánico', scale: 1.35, stageLayout: 'wide' },
   911: { image: 'ezvizpro_mayorista.png', label: 'Cámara Ezviz H6C Pro', model: 'H6C Pro · Cámara Wi-Fi', scale: 1.65, stageLayout: 'upright' },
-  1103: { image: 'joyst_ps4_v2_mayorista.png', label: 'Sony DualShock 4 V2', model: 'DualShock 4 V2 · Joystick PS4' },
+  704: { image: 'alloy_mayorista.webp', label: 'HyperX Alloy Core RGB', model: 'Alloy Core RGB · Teclado de membrana' },
   500: { image: 'g305_mayorista.png', label: 'Logitech G305', model: 'G305 · Mouse inalámbrico' },
   508: { image: 'v2mini_mayorista.webp', label: 'Razer DeathAdder V2 Mini', model: 'DeathAdder V2 Mini · Mouse' },
   99: { image: 'pylon 750w_mayorista.webp', label: 'XPG Pylon 750W', model: 'Pylon 750W · Fuente 80 Plus Bronze' },

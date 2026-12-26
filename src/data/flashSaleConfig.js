@@ -25,7 +25,7 @@ export const flashSaleConfig = {
   durationMs: THREE_DAYS_MS,
 
   products: [
-    { id: 207, discountAmount: 10000 },
+    { id: 207, discountAmount: 20000 },
     { id: 1103, discountPercentage: 10 },
     { id: 806, discountPercentage: 16.50, stock: 2 }
   ],

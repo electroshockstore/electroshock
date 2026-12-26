@@ -59,33 +59,6 @@
       },
       "ddrType": "DDR5"
     },
-    {
-      "id": 302,
-      "name": "AMD Ryzen 5 5500 AM4",
-      "brand": "AMD",
-      "model": "Ryzen 5 5500",
-      "category": "Procesadores",
-      "price": 160000,
-      "stock": 1,
-      "realPowerConsumption": "65W (TDP) / 76W-82W (PPT Max Load)",
-      "manufacturerUrl": "https://www.amd.com/es/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
-      "images": [
-        "/images/procesadores/r5_5550.webp",
-        "/images/procesadores/r5_5500_cooler.webp"
-      ],
-      "description": "Procesador AMD Ryzen 5 5500 4.2 GHz AM4 6 Core sin integrada con Cooler Wraith Stealth",
-      "specifications": {
-        "Marca": "AMD",
-        "Línea": "Ryzen 5",
-        "Modelo": "5500",
-        "Socket": "AM4",
-        "Núcleos": "6",
-        "hilos": "12",
-        "TDP": "65 W",
-        "graficosIntegrados": "No"
-      },
-      "ddrType": "DDR4"
-    },
    
     {
       "id": 303,

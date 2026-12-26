@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useScrollEffect } from '../../../hooks/useScrollEffect';
-import { useScrollActivity } from '../../../hooks/useScrollActivity';
 import ConditionsModal from './ConditionsModal';
 
 import MobileHeaderWrapper from './MobileHeader/MobileHeaderWrapper';
@@ -12,7 +11,6 @@ const Header = ({ onGoHome, className = '' }) => {
   const [showConditionsModal, setShowConditionsModal] = useState(false);
   const location = useLocation();
   const isScrolled = useScrollEffect(20);
-  const scrolling = useScrollActivity(100);
 
   const isCatalogPage = location.pathname.includes('/catalogo') ||
                         location.pathname.includes('/categoria') ||
@@ -26,7 +24,9 @@ const Header = ({ onGoHome, className = '' }) => {
   
   const shouldBeScrolled = isCatalogPage || isPCBuilderPage || isScrolled;
   
-  const headerPosition = isPCBuilderPage ? 'relative' : 'sticky';
+  // Keep the mobile header in normal flow. Changing sticky geometry during
+  // momentum scrolling can interrupt WebKit's scroll position.
+  const headerPosition = isPCBuilderPage ? 'relative' : 'relative sm:sticky';
 
   return (
     <>
@@ -38,8 +38,7 @@ const Header = ({ onGoHome, className = '' }) => {
       <header 
         className={`
           ${headerPosition} top-0 z-50 w-full
-          ${scrolling && !isPCBuilderPage ? 'max-sm:!-translate-y-full max-sm:!opacity-0 max-sm:!pointer-events-none max-sm:focus-within:!translate-y-0 max-sm:focus-within:!opacity-100 max-sm:focus-within:!pointer-events-auto' : ''}
-          transition-all duration-300 ease-in-out
+          sm:transition-colors sm:duration-300 sm:ease-in-out
           ${useLandingShell
             ? 'sm:bg-transparent sm:border-transparent'
             : shouldBeScrolled
