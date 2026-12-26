@@ -72,10 +72,8 @@ describe('MayoristaShowcase', () => {
   });
 
   it('muestra la marca y el modelo en la información inferior', () => {
-    const { container } = renderShowcase([{ ...items[0], brand: 'Marca', model: 'Modelo K552' }]);
-    // Jerarquía invertida: el nombre del producto es el título destacado; la marca va como eyebrow chico.
-    expect(screen.getByRole('heading', { name: 'Teclado' })).toBeTruthy();
-    expect(container.querySelector('.mayorista-product-brand')?.textContent).toBe('Marca');
+    renderShowcase([{ ...items[0], brand: 'Marca', model: 'Modelo K552' }]);
+    expect(screen.getByRole('heading', { name: 'Marca' })).toBeTruthy();
     expect(screen.getByText('Modelo K552')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Mayorista' })).toBeTruthy();
   });

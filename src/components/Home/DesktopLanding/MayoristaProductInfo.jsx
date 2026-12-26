@@ -12,14 +12,15 @@ const MayoristaProductInfo = ({ item, packSize, index, total }) => {
     ],
     product.stock != null && ['Stock', `${product.stock} u.`],
   ].filter(Boolean);
+  const title = item.brand || item.name;
+
   return (
     <>
       <p className="mayorista-product-count" aria-label={`Producto ${index + 1} de ${total}`}>
         {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
       </p>
-      {item.brand && <p className="mayorista-product-brand">{item.brand}</p>}
       <h3 className="mayorista-product-title">
-        {item.detailPath ? <Link to={item.detailPath} title={item.fullName}>{item.name}</Link> : item.name}
+        {item.detailPath ? <Link to={item.detailPath} title={item.fullName}>{title}</Link> : title}
       </h3>
       {item.model && <p className="mayorista-model">{item.model}</p>}
 
