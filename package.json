@@ -8,7 +8,7 @@
     "dev": "vite",
     "validate:catalog": "node scripts/validate-catalog.js",
     "prebuild": "node scripts/generate-home-data.js",
-    "build": "node scripts/validate-catalog.js && vite build && node scripts/prerender.js && node scripts/generate-sitemap.js && node scripts/generate-merchant-feed.js && node scripts/generate-404.js && node scripts/verify-seo.js",
+    "build": "node scripts/validate-catalog.js && vite build && node scripts/prerender.js && node scripts/generate-sitemap.js && node scripts/generate-merchant-feed.js && node scripts/generate-404.js && node scripts/verify-seo.js && node scripts/check-bundle-size.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
@@ -17,7 +17,8 @@
     "verify:seo": "node scripts/verify-seo.js",
     "deploy": "npm run verify && npm run build && node scripts/deploy-gh-pages.js",
     "clean": "rm -rf dist node_modules/.vite",
-    "analyze": "vite build --mode analyze",
+    "analyze": "vite build && node scripts/check-bundle-size.js",
+    "check:bundle": "node scripts/check-bundle-size.js",
     "optimize": "node scripts/optimize-all.js",
     "optimize:brand": "node scripts/generate-brand-variants.js",
     "optimize:variants": "node scripts/generate-image-variants.js",
@@ -25,14 +26,11 @@
     "save-prices": "node scripts/save-price-history.js"
   },
   "dependencies": {
-    "autoprefixer": "^10.4.20",
     "framer-motion": "^12.34.0",
     "lucide-react": "^0.446.0",
-    "postcss": "^8.4.47",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.2",
-    "recharts": "^2.15.4"
+    "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",
@@ -40,6 +38,7 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react-swc": "^3.5.0",
+    "autoprefixer": "^10.4.20",
     "eslint": "^9.9.0",
     "eslint-plugin-react": "^7.35.0",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
@@ -47,6 +46,8 @@
     "fast-check": "^4.4.0",
     "gh-pages": "^6.3.0",
     "globals": "^15.9.0",
+    "jsdom": "^31.3.0",
+    "postcss": "^8.4.47",
     "sharp": "^0.35.3",
     "tailwindcss": "^3.4.13",
     "vite": "^6.4.1",

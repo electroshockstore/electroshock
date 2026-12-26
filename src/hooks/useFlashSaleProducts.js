@@ -18,11 +18,16 @@ export const useFlashSaleProducts = () => {
 
         const byId = new Map(featured.map((product) => [product.id, product]));
         const flashProducts = flashSaleConfig.products
-          .map(({ id, discountPercentage, stock }) => {
+          .map(({ id, discountPercentage = 0, discountAmount = null, stock }) => {
             const product = byId.get(id);
             if (!product) return null;
 
-            return { ...product, discountPercentage, stock };
+            return {
+              ...product,
+              discountPercentage,
+              fixedDiscount: discountAmount,
+              stock: stock ?? product.stock,
+            };
           })
           .filter(Boolean);
 

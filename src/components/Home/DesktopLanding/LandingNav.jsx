@@ -1,68 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import BrandLockup from '../../layout/Header/shared/BrandLockup';
+import ChamferedBar from '../../layout/Header/shared/ChamferedBar';
 import CategoryFilter from '../../Catalog/CategoryFilter';
-
-const CHAMFER = 28;
-const BORDER_COLOR = '#9e9e9e';
 
 const LandingNav = ({ onCategoryChange }) => {
   const navigate = useNavigate();
 
   return (
     <header className="landing-root sticky top-0 z-50">
-      <div className="relative h-[104px]">
-        <div
-          className="absolute inset-0 bg-[#e4e4e4]"
-          style={{
-            clipPath: `polygon(0 0, 100% 0, 100% calc(100% - ${CHAMFER}px), calc(100% - ${CHAMFER}px) 100%, ${CHAMFER}px 100%, 0 calc(100% - ${CHAMFER}px))`,
-          }}
-          aria-hidden="true"
-        />
-
-        <div
-          className="absolute bottom-0 h-px"
-          style={{
-            left: CHAMFER,
-            right: CHAMFER,
-            backgroundColor: BORDER_COLOR,
-          }}
-          aria-hidden="true"
-        />
-
-        <svg
-          className="pointer-events-none absolute bottom-0 left-0"
-          width={CHAMFER}
-          height={CHAMFER}
-          viewBox={`0 0 ${CHAMFER} ${CHAMFER}`}
-          aria-hidden="true"
-        >
-          <line
-            x1="0"
-            y1="0"
-            x2={CHAMFER}
-            y2={CHAMFER - 0.5}
-            stroke={BORDER_COLOR}
-            strokeWidth="1"
-          />
-        </svg>
-
-        <svg
-          className="pointer-events-none absolute bottom-0 right-0"
-          width={CHAMFER}
-          height={CHAMFER}
-          viewBox={`0 0 ${CHAMFER} ${CHAMFER}`}
-          aria-hidden="true"
-        >
-          <line
-            x1={CHAMFER}
-            y1="0"
-            x2="0"
-            y2={CHAMFER - 0.5}
-            stroke={BORDER_COLOR}
-            strokeWidth="1"
-          />
-        </svg>
-
+      <ChamferedBar chamfer={28} className="relative h-[104px]">
         <div className="relative flex h-full items-center">
           <BrandLockup onClick={() => navigate('/')} className="h-full pl-6 pr-2 hover:scale-[1.03]" />
 
@@ -80,7 +26,7 @@ const LandingNav = ({ onCategoryChange }) => {
             </div>
           </div>
         </div>
-      </div>
+      </ChamferedBar>
     </header>
   );
 };

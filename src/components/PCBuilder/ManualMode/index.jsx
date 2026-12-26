@@ -4,7 +4,7 @@ import CategorySidebar from './CategorySidebar';
 import ProductGrid from './ProductGrid';
 import ProductPreviewPanel from './ProductPreviewPanel';
 import { usePCBuilder } from '../../../context/PCBuilderContext';
-import { products } from '../../../data';
+import { loadAllProducts } from '../../../data/catalogRepository';
 import { getCompatibleProducts } from '../../../utils/compatibilityEngine';
 import { PC_BUILDER_CATEGORIES, buildKeyForCategory } from '../../../constants/pcBuilderSlots';
 
@@ -12,6 +12,21 @@ const ManualMode = () => {
   const { pcBuild, selectComponent } = usePCBuilder();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [allProducts, setAllProducts] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadAllProducts()
+      .then((loaded) => {
+        if (!cancelled) setAllProducts(loaded);
+      })
+      .catch(() => {
+        if (!cancelled) setAllProducts([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   
   const mobileScrollContainerRef = useRef(null);
 
@@ -21,9 +36,10 @@ const ManualMode = () => {
     }
   }, [selectedProduct]);
 
-  const compatibleProducts = selectedCategory 
-    ? getCompatibleProducts(pcBuild, products, selectedCategory)
-    : [];
+  const compatibleProducts =
+    selectedCategory && allProducts
+      ? getCompatibleProducts(pcBuild, allProducts, selectedCategory)
+      : [];
   
   const filteredProducts = compatibleProducts;
 

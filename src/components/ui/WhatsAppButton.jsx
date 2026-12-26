@@ -1,55 +1,31 @@
-import { openExternalUrl } from '../../utils/openExternalUrl';
-import { memo, useCallback, useState } from 'react';
-import { trackWhatsAppClick } from '../../utils/analytics';
+import { memo, useCallback } from 'react';
+import { useWhatsAppConsult } from '../../hooks/useWhatsAppConsult';
 import PickupPointModal from './PickupPointModal';
 import CTAPill from './CTAPill';
 import WhatsAppIcon from './WhatsAppIcon';
 
 const WhatsAppButton = ({ productName, product, className = '' }) => {
-  const [showModal, setShowModal] = useState(false);
-  const [selectedPoint, setSelectedPoint] = useState(null);
+  const buildMessage = useCallback(
+    (point) => {
+      const price = product?.price ? `$${product.price.toLocaleString('es-AR')}` : '';
 
-  const sendWhatsAppMessage = useCallback((point) => {
-    if (product) {
-      trackWhatsAppClick(product, 'consult');
-    }
+      let message = `Hola! Vi este producto en su catalogo web:\n\n`;
+      message += `Producto: ${productName}\n`;
+      message += `Precio: ${price}\n`;
 
-    const phoneNumber = '5491125718382';
-    const price = product?.price ? `$${product.price.toLocaleString('es-AR')}` : '';
+      if (point) {
+        message += `\nPunto de retiro seleccionado:\n`;
+        message += `${point.name} - ${point.address}\n`;
+      }
 
-    let message = `Hola! Vi este producto en su catalogo web:\n\n`;
-    message += `Producto: ${productName}\n`;
-    message += `Precio: ${price}\n`;
+      message += `\nNecesitaria mas informacion. Podrian ayudarme?`;
+      return message;
+    },
+    [product, productName]
+  );
 
-    if (point) {
-      message += `\nPunto de retiro seleccionado:\n`;
-      message += `${point.name} - ${point.address}\n`;
-    }
-
-    message += `\nNecesitaria mas informacion. Podrian ayudarme?`;
-
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    openExternalUrl(whatsappUrl);
-
-    setShowModal(false);
-    setSelectedPoint(null);
-  }, [product, productName]);
-
-  const handleOpenModal = () => {
-    setShowModal(true);
-  };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setSelectedPoint(null);
-  };
-
-  const handleSelectAndSend = (point) => {
-    setSelectedPoint(point);
-    setTimeout(() => {
-      sendWhatsAppMessage(point);
-    }, 300);
-  };
+  const { showModal, selectedPoint, openModal, closeModal, handleSelectAndSend } =
+    useWhatsAppConsult({ product, eventType: 'consult', buildMessage });
 
   return (
     <>
@@ -58,14 +34,14 @@ const WhatsAppButton = ({ productName, product, className = '' }) => {
         caption="Consultar por WhatsApp"
         label="Más información"
         prefix={<WhatsAppIcon className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />}
-        onClick={handleOpenModal}
+        onClick={openModal}
         className={className}
         style={{ WebkitTapHighlightColor: 'transparent', cursor: 'pointer' }}
       />
 
       <PickupPointModal
         isOpen={showModal}
-        onClose={handleCloseModal}
+        onClose={closeModal}
         onSelectPoint={handleSelectAndSend}
         selectedPoint={selectedPoint}
         subtitle={productName}

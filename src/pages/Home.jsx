@@ -1,19 +1,37 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { Suspense, useCallback, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useFilter } from '../context/FilterContext';
+import { useFilterActions } from '../context/FilterContext';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { useSEO } from '../hooks/useSEO';
 import { useFlashSaleProducts } from '../hooks/useFlashSaleProducts';
 import { homeMetadata } from '../seo/metadata';
 import { getSlugFromCategory } from '../utils/slugify';
-import DesktopLanding from '../components/Home/DesktopLanding';
-import MobileHomeExperience from '../components/Home/MobileHomeExperience';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+
+// Una sola rama por viewport: importar ambas pagaba el arbol que no se muestra.
+const DesktopLanding = lazyWithRetry(() => import('../components/Home/DesktopLanding'));
+const MobileHomeExperience = lazyWithRetry(() => import('../components/Home/MobileHomeExperience'));
+
+const HomeFallback = () => (
+  <div className="min-h-[70vh] px-4 py-10 sm:px-8" aria-hidden="true">
+    <div className="mx-auto w-full max-w-6xl animate-pulse space-y-4">
+      <div className="h-10 w-2/3 rounded-xl bg-slate-300/70" />
+      <div className="h-64 rounded-3xl bg-slate-300/50" />
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="h-28 rounded-2xl bg-slate-300/50" />
+        <div className="h-28 rounded-2xl bg-slate-300/50" />
+        <div className="h-28 rounded-2xl bg-slate-300/50" />
+        <div className="h-28 rounded-2xl bg-slate-300/50" />
+      </div>
+    </div>
+  </div>
+);
 
 const Home = () => {
   const navigate = useNavigate();
   const isDesktop = useIsDesktop();
-  const { setSearchQuery, setSelectedCategory } = useFilter();
+  const { setSearchQuery, setSelectedCategory } = useFilterActions();
   const { products: flashSaleProducts, config: flashSaleConfig } = useFlashSaleProducts();
 
   useScrollToTop();
@@ -57,18 +75,20 @@ const Home = () => {
         </div>
       </div>
 
-      {isDesktop ? (
-        <DesktopLanding
-          onCategoryClick={handleCategoryClick}
-          onBuilder={handleGoBuilder}
-          flashSale={flashSale}
-        />
-      ) : (
-        <MobileHomeExperience
-          onCategoryClick={handleCategoryClick}
-          flashSale={flashSale}
-        />
-      )}
+      <Suspense fallback={<HomeFallback />}>
+        {isDesktop ? (
+          <DesktopLanding
+            onCategoryClick={handleCategoryClick}
+            onBuilder={handleGoBuilder}
+            flashSale={flashSale}
+          />
+        ) : (
+          <MobileHomeExperience
+            onCategoryClick={handleCategoryClick}
+            flashSale={flashSale}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

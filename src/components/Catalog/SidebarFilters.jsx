@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { ChevronDown, ChevronUp, X, SlidersHorizontal, Check } from 'lucide-react';
-import { useProducts } from '../../hooks/useProducts';
 import { useCategoryFilters } from '../../hooks/useCategoryFilters';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
 import { getFilterLabel } from '../../utils/filterConfig';
@@ -24,10 +23,10 @@ const CATEGORY_IMAGES = {
   'Mouse': '/images/category_filter/teclado_mouse.webp'
 };
 
-const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilters }) => {
+const SidebarFilters = ({ selectedCategory, filters, onFilterChange, onClearFilters, allProducts = [] }) => {
   const [expandedSections, setExpandedSections] = useState({});
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const { products } = useProducts();
+  const products = allProducts;
   const isDesktop = useIsDesktop();
 
   const categoryFilters = useCategoryFilters(selectedCategory, products);

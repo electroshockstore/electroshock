@@ -1,10 +1,12 @@
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useEffect, useCallback, useMemo } from 'react';
-import { useProducts } from '../hooks/useProducts';
+import { useEffect, useCallback, useMemo, useState } from 'react';
+import { loadCategoryProducts } from '../data/catalogRepository';
+import { fetchWithCache } from '../utils/api/fetchWithRetry';
+import { PageSkeleton } from '../components/ui/Skeleton';
 import ProductDetail from '../components/Catalog/ProductDetail/index';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import { useFilter } from '../context/FilterContext';
-import { generateSKU, getSlugFromCategory } from '../utils/slugify';
+import { generateSKU, getCategoryFromSlug, getSlugFromCategory } from '../utils/slugify';
 import { useProductSEO } from '../hooks/useSEO';
 import { useProductView } from '../hooks/useAnalytics';
 import { notifyDetailMounted } from '../utils/viewTransition';
@@ -14,8 +16,9 @@ const ProductDetailPage = () => {
   const { id, productSku, categorySlug } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const { getProductById, products } = useProducts();
   const { selectedCategory, setSelectedCategory } = useFilter();
+  const [product, setProduct] = useState(null);
+  const [status, setStatus] = useState('loading');
   
   useEffect(() => {
     const scroller = getAppScroller();
@@ -30,19 +33,71 @@ const ProductDetailPage = () => {
     notifyDetailMounted();
   }, []);
 
-  const product = useMemo(() => {
-    if (id) {
-      const parsed = parseInt(id, 10);
-      if (Number.isNaN(parsed)) return undefined;
-      return getProductById(parsed);
-    }
-    if (productSku) {
-      const productId = location.state?.productId;
-      if (productId) return getProductById(productId);
-      return products.find((p) => generateSKU(p.name, p.brand) === productSku);
-    }
-    return undefined;
-  }, [id, productSku, location.state, getProductById, products]);
+  // Resolucion por categoria: la ruta canonica ya trae el slug; el alias
+  // /producto/:id se resuelve contra el search-index liviano y despues
+  // se carga solo el chunk de esa categoria.
+  useEffect(() => {
+    let cancelled = false;
+    setStatus('loading');
+    setProduct(null);
+
+    const findByIdInCategory = async (category, productId) => {
+      if (!category) return null;
+      const categoryProducts = await loadCategoryProducts(category);
+      return categoryProducts.find((p) => p.id === productId) ?? null;
+    };
+
+    const resolve = async () => {
+      if (id) {
+        const parsed = parseInt(id, 10);
+        if (Number.isNaN(parsed)) return null;
+        const bySearchId = await findByIdInCategory(
+          (await findCategoryById(parsed))?.category,
+          parsed
+        );
+        if (bySearchId) return bySearchId;
+        return null;
+      }
+
+      if (productSku) {
+        const category = categorySlug ? getCategoryFromSlug(categorySlug) : null;
+        const categoryProducts = category ? await loadCategoryProducts(category) : [];
+        const stateProductId = location.state?.productId;
+        if (stateProductId) {
+          return categoryProducts.find((p) => p.id === stateProductId) ?? null;
+        }
+        return (
+          categoryProducts.find((p) => generateSKU(p.name, p.brand) === productSku) ??
+          null
+        );
+      }
+
+      return null;
+    };
+
+    const findCategoryById = async (productId) => {
+      const index = await fetchWithCache('/data/search-index.json', {}, {
+        ttl: 5 * 60 * 1000,
+      });
+      return Array.isArray(index) ? index.find((p) => p.id === productId) ?? null : null;
+    };
+
+    resolve()
+      .then((found) => {
+        if (cancelled) return;
+        setProduct(found);
+        setStatus(found ? 'found' : 'notfound');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setProduct(null);
+        setStatus('notfound');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id, productSku, categorySlug, location.state]);
 
   const canonicalPath = useMemo(() => {
     if (!product) return null;
@@ -55,7 +110,9 @@ const ProductDetailPage = () => {
     }
   }, [product, canonicalPath, location.pathname, navigate]);
 
-  useProductSEO(product, { robots: product ? undefined : 'noindex, follow' });
+  useProductSEO(product, {
+    robots: status === 'notfound' ? 'noindex, follow' : undefined,
+  });
   useProductView(product);
 
   useEffect(() => {
@@ -85,6 +142,14 @@ const ProductDetailPage = () => {
       }
     }
   }, [categorySlug, navigate]);
+
+  if (status === 'loading') {
+    return (
+      <div className="flex-1 w-full px-0 sm:px-6 py-4 sm:py-8" aria-busy="true">
+        <PageSkeleton />
+      </div>
+    );
+  }
 
   if (!product) {
     return (

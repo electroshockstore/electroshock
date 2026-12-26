@@ -1,15 +1,9 @@
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { Package, Search } from 'lucide-react';
 import ProductCardWrapper from './ProductCardWrapper';
 
 const EmptyState = memo(() => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5 }}
-    className="flex flex-col items-center justify-center py-16 sm:py-24"
-  >
+  <div className="animate-fade-up flex flex-col items-center justify-center py-16 sm:py-24">
     <div className="relative mb-8">
       <div className="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center">
         <Package className="w-16 h-16 text-gray-400" strokeWidth={1.5} />
@@ -29,27 +23,14 @@ const EmptyState = memo(() => (
         💡 Tip: Busca por marca o modelo
       </div>
     </div>
-  </motion.div>
+  </div>
 ));
 
 EmptyState.displayName = 'EmptyState';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
-  }
-};
-
 const ProductGroup = memo(({ products, viewMode, openModal, gridClasses, animateCards }) => {
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className={gridClasses}
-    >
+    <div className={`animate-fade-up ${gridClasses}`}>
       {products.map((product, index) => {
         const isFeatured = index === 0 && viewMode === 'grid';
 
@@ -71,7 +52,7 @@ const ProductGroup = memo(({ products, viewMode, openModal, gridClasses, animate
           </div>
         );
       })}
-    </motion.div>
+    </div>
   );
 });
 

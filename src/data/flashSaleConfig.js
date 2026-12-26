@@ -24,8 +24,8 @@ export const flashSaleConfig = {
   targetDate: getTargetDate(),
 
   products: [
-    { id: 228, discountPercentage: 5, stock: 1 },
-    { id: 704, discountPercentage: 10, stock: 10 },
+    { id: 207, discountAmount: 10000 },
+    { id: 1103, discountPercentage: 10 },
     { id: 806, discountPercentage: 16.50, stock: 2 }
   ],
 

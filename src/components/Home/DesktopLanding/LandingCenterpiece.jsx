@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { getAppScroller } from '../../../context/ScrollContext';
+import HeroPicture from './HeroPicture';
 
 const FIST_ASPECT = 1264 / 843;
 const DOCK_HEIGHT_PX = 280;
@@ -112,9 +113,18 @@ const LandingCenterpiece = () => {
 
       let best = null;
       let bestDist = Infinity;
+      let hideCenterpiece = false;
       sections.forEach((section, index) => {
         const rect = section.getBoundingClientRect();
         if (rect.height < 2) return;
+
+        if (
+          section.hasAttribute('data-hide-centerpiece') &&
+          rect.top < vh * 0.85 &&
+          rect.bottom > vh * 0.15
+        ) {
+          hideCenterpiece = true;
+        }
 
         const offset = parseFloat(section.dataset.centerpiece) || 0.5;
         const center = rect.top + rect.height * offset;
@@ -126,7 +136,56 @@ const LandingCenterpiece = () => {
         }
       });
 
+      layer.style.opacity = hideCenterpiece ? '0' : '1';
       if (!best) return;
+
+      const fistRoot = layer.parentElement;
+
+      // Dock explicito junto al titulo (ej. FlashSale): el rayo se ancla
+      // ahi y acompaña a la seccion sin vagar por el centro del viewport.
+      const boltDock = best.section.querySelector('[data-bolt-dock]');
+      if (boltDock) {
+        const boltRect = boltDock.getBoundingClientRect();
+        if (boltRect.width > 0 && boltRect.height > 0) {
+          fistRoot.style.opacity = '1';
+          target = {
+            x: boltRect.left + boltRect.width / 2,
+            y: boltRect.top + boltRect.height / 2,
+            scale: (boltRect.height * 1.7) / getBaseHeight(),
+          };
+          start();
+          return;
+        }
+      }
+
+      // En Mayorista (seccion solida sin bolt-dock) el rayo sigue viajando
+      // con el scroll y se ancla justo a la derecha del titulo de la ficha,
+      // donde sobra espacio, sin tapar el texto.
+      if (best.section.hasAttribute('data-solid-section')) {
+        const title = best.section.querySelector('.mayorista-product-title');
+        const titleRect = title?.getBoundingClientRect();
+        if (titleRect && titleRect.width > 0) {
+          const vw = getViewportWidth();
+          const fistHeight = Math.min(120, Math.max(84, vh * 0.13));
+          const fistWidth = fistHeight * FIST_ASPECT;
+          const frameMargin = Math.max(16, vw * 0.03);
+          fistRoot.style.opacity = '1';
+          layer.style.opacity = '1';
+          target = {
+            x: Math.min(
+              titleRect.right + 14 + fistWidth / 2,
+              Math.max(frameMargin + fistWidth / 2, vw - frameMargin - fistWidth / 2)
+            ),
+            y: titleRect.top + titleRect.height / 2,
+            scale: fistHeight / getBaseHeight(),
+          };
+        } else {
+          fistRoot.style.opacity = '0';
+        }
+        start();
+        return;
+      }
+      fistRoot.style.opacity = '1';
 
       const dock = best.section.querySelector('[data-centerpiece-dock]');
       const dockRect = dock ? dock.getBoundingClientRect() : null;
@@ -171,38 +230,20 @@ const LandingCenterpiece = () => {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[15] overflow-hidden"
+      style={{ transition: 'opacity 300ms ease' }}
       aria-hidden="true"
     >
       <div
         ref={layerRef}
-        className="absolute left-1/2 will-change-transform"
+        className="absolute left-1/2 transition-opacity duration-200 will-change-transform motion-reduce:transition-none"
         style={{ top: 0, transform: 'translate(-50%, -50%) scale(1)' }}
       >
         <div
           className="relative"
           style={{ aspectRatio: FIST_ASPECT, height: 'min(116vh, 64vw)' }}
         >
-          <picture className="contents">
-            <source
-              type="image/avif"
-              srcSet="/images/hero/herologo-640.avif 640w, /images/hero/herologo-960.avif 960w, /images/hero/herologo-1264.avif 1264w"
-              sizes="96vw"
-            />
-            <img
-              src="/images/hero/herologo-960.webp"
-              srcSet="/images/hero/herologo-640.webp 640w, /images/hero/herologo-960.webp 960w, /images/hero/herologo-1264.webp 1264w"
-              sizes="96vw"
-              alt=""
-              draggable={false}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              width="1264"
-              height="843"
-              className="hero-fist-img h-full w-full object-contain"
-            />
-          </picture>
+          <HeroPicture sizes="96vw" imgClassName="hero-fist-img h-full w-full object-contain" />
         </div>
       </div>
     </div>

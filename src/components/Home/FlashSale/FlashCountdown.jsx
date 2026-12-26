@@ -1,0 +1,184 @@
+import { useEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
+
+const pad = (n) => String(n).padStart(2, '0');
+
+const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = false }) => {
+  const formatted = pad(value);
+  const prevRef = useRef(formatted);
+  const [flipKey, setFlipKey] = useState(0);
+  const [displayPair, setDisplayPair] = useState({ prev: formatted, curr: formatted });
+
+  useEffect(() => {
+    if (prevRef.current === formatted) return;
+    const prev = prevRef.current;
+    prevRef.current = formatted;
+    setDisplayPair({ prev, curr: formatted });
+    setFlipKey((k) => k + 1);
+  }, [formatted]);
+
+  const surfaceClass = isSeconds
+    ? 'bg-[#c8f519] text-black shadow-[0_8px_22px_rgba(200,245,25,0.32)]'
+    : 'bg-[#f4f5f6] text-black shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06),0_6px_16px_rgba(0,0,0,0.05)]';
+
+  const cardHeight = isSm ? 'h-[68px]' : 'h-[86px]';
+  const numSize = isSm ? 'text-[28px]' : 'text-[36px]';
+
+  const renderHalf = (text, half) => (
+    <div
+      className={`relative flex h-1/2 w-full overflow-hidden ${surfaceClass} ${
+        half === 'top' ? 'items-end rounded-t-[22px]' : 'items-start rounded-b-[22px]'
+      }`}
+    >
+      <span
+        className={`w-full text-center font-black leading-none tracking-[-0.04em] tabular-nums ${numSize} ${
+          half === 'top' ? 'translate-y-1/2' : '-translate-y-1/2'
+        }`}
+      >
+        {text}
+      </span>
+      {half === 'top' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-black/15"
+        />
+      )}
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className={`relative w-full ${cardHeight} [perspective:520px]`}>
+        {/* Base estática: mitad superior nueva + mitad inferior anterior */}
+        <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[22px]">
+          {renderHalf(displayPair.curr, 'top')}
+          {renderHalf(displayPair.prev, 'bottom')}
+        </div>
+
+        {/* Solapa superior que cae de 0deg a -90deg */}
+        {flipKey > 0 && (
+          <div
+            key={`top-${flipKey}`}
+            aria-hidden="true"
+            className="flip-top-leaf pointer-events-none absolute inset-x-0 top-0 h-1/2 origin-bottom [backface-visibility:hidden]"
+          >
+            {renderHalf(displayPair.prev, 'top')}
+          </div>
+        )}
+
+        {/* Solapa inferior que se abre de 90deg a 0deg */}
+        {flipKey > 0 && (
+          <div
+            key={`bot-${flipKey}`}
+            aria-hidden="true"
+            className="flip-bottom-leaf pointer-events-none absolute inset-x-0 bottom-0 h-1/2 origin-top [backface-visibility:hidden]"
+          >
+            {renderHalf(displayPair.curr, 'bottom')}
+          </div>
+        )}
+      </div>
+
+      <span
+        className={
+          hideLabel
+            ? 'sr-only'
+            : `mt-1.5 font-semibold tracking-tight ${
+                isSm ? 'text-[11px]' : 'text-xs'
+              } ${isSeconds ? 'text-black/80' : 'text-black/55'}`
+        }
+      >
+        {label}
+      </span>
+    </div>
+  );
+};
+
+FlipTile.propTypes = {
+  value: PropTypes.number.isRequired,
+  label: PropTypes.string.isRequired,
+  isSeconds: PropTypes.bool,
+  isSm: PropTypes.bool,
+  hideLabel: PropTypes.bool,
+};
+
+const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = false, hideLabels = false }) => {
+  const isSm = size === 'sm';
+  const units = [
+    ['días', timeLeft.days],
+    ['horas', timeLeft.hours],
+    ['min', timeLeft.minutes],
+    ['seg', timeLeft.seconds],
+  ];
+
+  const progress = Math.max(0, Math.min(100, ((59 - timeLeft.seconds) / 59) * 100));
+
+  return (
+    <div className={fluid ? 'w-full' : isSm ? 'w-[310px] max-w-full' : 'w-full max-w-[390px]'}>
+      <style>{`
+        @keyframes flipTopOut {
+          0% { transform: rotateX(0deg); }
+          100% { transform: rotateX(-90deg); }
+        }
+        @keyframes flipBottomIn {
+          0% { transform: rotateX(90deg); }
+          50% { transform: rotateX(90deg); }
+          100% { transform: rotateX(0deg); }
+        }
+        .flip-top-leaf {
+          animation: flipTopOut 420ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+        }
+        .flip-bottom-leaf {
+          animation: flipBottomIn 420ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .flip-top-leaf, .flip-bottom-leaf { animation: none; }
+        }
+      `}</style>
+
+      {!hideLabels && (!isSm || showLabel) && (
+        <p className={`mb-2.5 font-semibold tracking-tight text-black/55 ${isSm ? 'text-[13px]' : 'text-sm'}`}>
+          Termina en
+        </p>
+      )}
+
+      <div
+        role="timer"
+        aria-label="Tiempo restante de la oferta"
+        className={`grid grid-cols-4 ${isSm ? 'gap-2' : 'gap-2.5'}`}
+      >
+        {units.map(([label, value]) => (
+          <FlipTile
+            key={label}
+            label={label}
+            value={value}
+            isSeconds={label === 'seg'}
+            isSm={isSm}
+            hideLabel={hideLabels}
+          />
+        ))}
+      </div>
+
+      <div aria-hidden="true" className="mt-3.5 h-[4px] w-full overflow-hidden rounded-full bg-black/15">
+        <div
+          className="h-full rounded-full bg-black transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+    </div>
+  );
+};
+
+FlashCountdown.propTypes = {
+  timeLeft: PropTypes.shape({
+    days: PropTypes.number.isRequired,
+    hours: PropTypes.number.isRequired,
+    minutes: PropTypes.number.isRequired,
+    seconds: PropTypes.number.isRequired,
+  }).isRequired,
+  size: PropTypes.oneOf(['md', 'sm']),
+  showLabel: PropTypes.bool,
+  fluid: PropTypes.bool,
+  hideLabels: PropTypes.bool,
+};
+
+export default FlashCountdown;

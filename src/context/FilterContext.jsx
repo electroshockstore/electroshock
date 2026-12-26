@@ -11,6 +11,9 @@ import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { getCategoryFromSlug } from '../utils/slugify';
 
 const FilterContext = createContext(null);
+// Acciones estables: quien solo dispara cambios no se suscribe al estado
+// (antes cada keystroke del buscador re-renderizaba a todos los consumidores).
+const FilterActionsContext = createContext(null);
 
 const getInitialCategoryFromURL = () => {
   const path = window.location.pathname;
@@ -79,10 +82,21 @@ export function FilterProvider({ children }) {
     ]
   );
 
+  const actionsValue = useMemo(
+    () => ({
+      setSearchQuery,
+      setSelectedCategory,
+      handleSubFilterChange,
+      clearFilters,
+      clearSubFilters,
+    }),
+    [setSearchQuery, setSelectedCategory, handleSubFilterChange, clearFilters, clearSubFilters]
+  );
+
   return (
-    <FilterContext.Provider value={value}>
-      {children}
-    </FilterContext.Provider>
+    <FilterActionsContext.Provider value={actionsValue}>
+      <FilterContext.Provider value={value}>{children}</FilterContext.Provider>
+    </FilterActionsContext.Provider>
   );
 }
 
@@ -92,6 +106,18 @@ export function useFilter() {
   if (context === undefined || context === null) {
     throw new Error(
       'useFilter must be used within a FilterProvider'
+    );
+  }
+
+  return context;
+}
+
+export function useFilterActions() {
+  const context = useContext(FilterActionsContext);
+
+  if (context === undefined || context === null) {
+    throw new Error(
+      'useFilterActions must be used within a FilterProvider'
     );
   }
 

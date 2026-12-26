@@ -37,3 +37,13 @@ const allProductsRaw = [
 export const products = extendProductsWithCompatibility(allProductsRaw);
 
 export const categories = CATALOG_CATEGORIES;
+
+// Indices construidos una sola vez: lookup O(1) en vez de find/filter por llamada.
+export const productById = new Map(products.map((product) => [product.id, product]));
+
+export const productsByCategory = new Map();
+for (const product of products) {
+  const bucket = productsByCategory.get(product.category) ?? [];
+  bucket.push(product);
+  productsByCategory.set(product.category, bucket);
+}

@@ -13,7 +13,8 @@ const CatalogToolbar = memo(({
   onSortChange,
   viewMode,
   onViewModeToggle,
-  hasProducts
+  hasProducts,
+  sourceProducts = []
 }) => {
   if (!hasProducts) return null;
 
@@ -26,6 +27,7 @@ const CatalogToolbar = memo(({
             filters={filters}
             onFilterChange={onFilterChange}
             onClearFilters={onClearFilters}
+            allProducts={sourceProducts}
           />
         </div>
       )}

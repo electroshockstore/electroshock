@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useSEO } from '../hooks/useSEO';
 import { pickupMetadata } from '../seo/metadata';
-import { useFilter } from '../context/FilterContext';
+import { useFilterActions } from '../context/FilterContext';
 import {
   HeroSection,
   ImportantRulesBentoGrid,
@@ -13,7 +13,7 @@ import {
 import { PICKUP_POINTS, IMPORTANT_RULES } from '../components/PuntosRetiro/constants';
 
 const PuntosRetiro = () => {
-  const { setSelectedCategory } = useFilter();
+  const { setSelectedCategory } = useFilterActions();
 
   useScrollToTop();
   useSEO(pickupMetadata());

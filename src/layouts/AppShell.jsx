@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useFilter } from '../context/FilterContext';
+import { useFilterActions } from '../context/FilterContext';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import { PageSkeleton } from '../components/ui/Skeleton';
@@ -10,7 +10,7 @@ const FOOTER_HIDDEN_PREFIXES = ['/armatupc', '/pc-builder'];
 const AppShell = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { setSearchQuery, setSelectedCategory, clearSubFilters } = useFilter();
+  const { setSearchQuery, setSelectedCategory, clearSubFilters } = useFilterActions();
 
   const isHome = pathname === '/';
   const hideFooter = FOOTER_HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix));

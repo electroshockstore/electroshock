@@ -14,8 +14,10 @@ const CatalogContent = ({
   viewMode,
   onViewModeToggle,
   products,
+  sourceProducts = [],
   onProductClick,
-  onReset
+  onReset,
+  isLoading = false
 }) => {
   const showSidebar = selectedCategory && selectedCategory !== 'Todos';
   const hasProducts = products.length > 0;
@@ -29,6 +31,7 @@ const CatalogContent = ({
             filters={filters}
             onFilterChange={onFilterChange}
             onClearFilters={onClearFilters}
+            allProducts={sourceProducts}
           />
         </aside>
       )}
@@ -45,10 +48,21 @@ const CatalogContent = ({
           viewMode={viewMode}
           onViewModeToggle={onViewModeToggle}
           hasProducts={hasProducts}
+          sourceProducts={sourceProducts}
         />
 
-        {hasProducts ? (
-          <ProductGrid 
+        {isLoading ? (
+          <div
+            className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-1.5 sm:gap-4 animate-pulse"
+            aria-busy="true"
+            aria-label="Cargando productos"
+          >
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="h-64 rounded-xl bg-slate-300/50" />
+            ))}
+          </div>
+        ) : hasProducts ? (
+          <ProductGrid
             products={products}
             viewMode={viewMode}
             openModal={onProductClick}

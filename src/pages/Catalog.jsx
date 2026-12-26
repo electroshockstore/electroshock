@@ -26,7 +26,7 @@ const CatalogView = () => {
     clearSubFilters
   } = useFilter();
 
-  const filteredProducts = useFilteredProducts();
+  const { products: filteredProducts, isLoading, sourceProducts } = useFilteredProducts();
 
   useScrollToTop();
 
@@ -117,6 +117,8 @@ const CatalogView = () => {
         viewMode={viewMode}
         onViewModeToggle={toggleViewMode}
         products={sortedProducts}
+        sourceProducts={sourceProducts}
+        isLoading={isLoading}
         onProductClick={handleProductClick}
         onReset={handleReset}
       />

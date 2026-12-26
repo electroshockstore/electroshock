@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Zap, Globe } from 'lucide-react';
 import { categoryPath } from '../../../seo/paths';
+import HeroPicture from './HeroPicture';
 
 const STEPS = [
   { title: 'Hacé tu pedido', desc: 'Sin anticipos de pago' },
@@ -184,26 +185,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
               <div className="m-hero-bolt-wrap" aria-hidden="true">
                 <div className="hero-bolt-float">
-                  <picture className="contents">
-                    <source
-                      type="image/avif"
-                      srcSet="/images/hero/herologo-640.avif 640w, /images/hero/herologo-960.avif 960w, /images/hero/herologo-1264.avif 1264w"
-                      sizes="(max-width: 639px) 120vw, 62vw"
-                    />
-                    <img
-                      src="/images/hero/herologo-960.webp"
-                      srcSet="/images/hero/herologo-640.webp 640w, /images/hero/herologo-960.webp 960w, /images/hero/herologo-1264.webp 1264w"
-                      sizes="(max-width: 639px) 120vw, 62vw"
-                      alt=""
-                      draggable={false}
-                      loading="eager"
-                      fetchPriority="high"
-                      decoding="async"
-                      width="1264"
-                      height="843"
-                      className="m-hero-bolt"
-                    />
-                  </picture>
+                  <HeroPicture sizes="(max-width: 639px) 120vw, 62vw" imgClassName="m-hero-bolt" />
                 </div>
               </div>
 

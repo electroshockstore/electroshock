@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import useScrollReveal from '../../../../hooks/useScrollReveal';
+import { useRevealOnScroll } from '../../../../hooks/useRevealOnScroll';
 
 const CardContainer = memo(({ 
   children, 
@@ -8,11 +8,7 @@ const CardContainer = memo(({
   isFeatured = false,
   className = '' 
 }) => {
-  const [revealRef, revealed] = useScrollReveal({
-    threshold: 0.1,
-    rootMargin: '50px',
-    delay: Math.min(index * 50, 300)
-  });
+  const [revealRef, revealed] = useRevealOnScroll(Math.min(index * 50, 300));
 
   return (
     <div
