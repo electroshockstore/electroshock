@@ -1,4 +1,5 @@
 import useIOSDetection from '../../../hooks/useIOSDetection';
+import TextMotion from '../../ui/TextMotion';
 
 const HeroTitleDesktop = () => {
   const isIOS = useIOSDetection();
@@ -21,7 +22,7 @@ const HeroTitleDesktop = () => {
           />
 
 <span className="[text-shadow:2px_2px_0_rgba(0,0,0,0.2)] relative text-[#0e0e0e] px-8 md:px-8 inline-block font-black uppercase tracking-tight">
-            DÓNDE RETIRO
+            <TextMotion variant="words">DÓNDE RETIRO</TextMotion>
           </span>
 
           {!isIOS && (
@@ -31,7 +32,9 @@ const HeroTitleDesktop = () => {
       </div>
 
       <div className="block">
-        <span className="text-[#0e0e0e] text-[clamp(3rem,7vw,6.25rem)]">LOS PRODUCTOS</span>
+        <span className="text-[#0e0e0e] text-[clamp(3rem,7vw,6.25rem)]">
+          <TextMotion variant="words" delay={80}>LOS PRODUCTOS</TextMotion>
+        </span>
         <span
           aria-hidden="true"
           className="mt-3 block h-[6px] w-64 bg-[#0e0e0e]"

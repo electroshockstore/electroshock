@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Package, Search } from 'lucide-react';
 import ProductCardWrapper from './ProductCardWrapper';
+import MotionReveal from '../ui/MotionReveal';
 
 const EmptyState = memo(() => (
   <div className="animate-fade-up flex flex-col items-center justify-center py-16 sm:py-24">
@@ -85,7 +86,12 @@ const ProductGrid = memo(({ products, viewMode, openModal }) => {
   }
 
   return (
-    <div className="p-0 sm:p-4 md:p-6" data-catalog-results>
+    <MotionReveal
+      animation="fade-in"
+      duration={0.5}
+      className="p-0 sm:p-4 md:p-6"
+      data-catalog-results
+    >
       <ProductGroup
         products={products}
         viewMode={viewMode}
@@ -93,7 +99,7 @@ const ProductGrid = memo(({ products, viewMode, openModal }) => {
         gridClasses={gridClasses}
         animateCards={animateCards}
       />
-    </div>
+    </MotionReveal>
   );
 });
 

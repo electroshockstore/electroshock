@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { formatPrice } from '../../../utils/formatPrice';
+import TextMotion from '../../ui/TextMotion';
 
 const MayoristaProductInfo = ({ item, packSize, index, total }) => {
   const product = item.product || {};
@@ -19,8 +20,8 @@ const MayoristaProductInfo = ({ item, packSize, index, total }) => {
       <p className="mayorista-product-count" aria-label={`Producto ${index + 1} de ${total}`}>
         {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
       </p>
-      <h3 className="mayorista-product-title motion-word">
-        {item.detailPath ? <Link to={item.detailPath} title={item.fullName}>{title}</Link> : title}
+      <h3 className="mayorista-product-title">
+        {item.detailPath ? <Link to={item.detailPath} title={item.fullName}><TextMotion>{title}</TextMotion></Link> : <TextMotion>{title}</TextMotion>}
       </h3>
       {item.model && <p className="mayorista-model">{item.model}</p>}
 

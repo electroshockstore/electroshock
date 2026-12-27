@@ -1,4 +1,6 @@
 import { Banknote, Check, Landmark, Zap } from 'lucide-react';
+import TextMotion from '../../ui/TextMotion';
+import MotionReveal from '../../ui/MotionReveal';
 
 const PAYMENT_METHODS = [
   {
@@ -21,12 +23,12 @@ const PAYMENT_METHODS = [
 
 const MetodosDePago = () => {
   return (
-    <div className="relative border-[3px] border-[#0e0e0e] bg-white p-4 sm:p-6">
+    <MotionReveal animation="slide-up" duration={0.55} className="relative border-[3px] border-[#0e0e0e] bg-white p-4 sm:p-6">
       <div className="relative">
         <div className="relative mb-6 overflow-hidden text-center sm:mb-8">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-2 top-0 select-none font-black leading-none text-[#0e0e0e]/[0.05] text-[clamp(4rem,12vw,8rem)]"
+            className="scroll-drift-soft pointer-events-none absolute -right-2 top-0 select-none font-black leading-none text-[#0e0e0e]/[0.05] text-[clamp(4rem,12vw,8rem)]"
             style={{ fontFamily: "'Bebas Neue','Arial Black',sans-serif" }}
           >
             01
@@ -42,7 +44,7 @@ const MetodosDePago = () => {
           </div>
 
           <h2 className="relative font-black uppercase leading-[0.9] tracking-tight text-[#0e0e0e] text-[clamp(2.4rem,6vw,4.5rem)]">
-            Opciones de Pago
+            <TextMotion when="view" variant="words">Opciones de Pago</TextMotion>
             <span className="mt-1 block">
               <span className="box-decoration-clone inline bg-[#c8f519] px-2 text-[#0e0e0e]">
                 Seguros y Confiables
@@ -112,7 +114,7 @@ const MetodosDePago = () => {
           })}
         </div>
       </div>
-    </div>
+    </MotionReveal>
   );
 };
 

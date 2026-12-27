@@ -77,6 +77,55 @@
   .motion-flash-crossfade { transition: none; }
   .motion-flash-crossfade, .motion-flash-crossfade.is-active { transform: none; }
 }
+
+/* Progressive scroll-linked accents. Nothing here is required to read or use the page. */
+@keyframes scroll-drift-soft {
+  from { translate: 0 7%; }
+  to { translate: 0 -7%; }
+}
+
+@keyframes scroll-drift-deep {
+  from { translate: 0 13%; }
+  to { translate: 0 -13%; }
+}
+
+@keyframes scroll-drift-reverse {
+  from { translate: 0 -9%; }
+  to { translate: 0 9%; }
+}
+
+@keyframes scroll-fade-scale {
+  from { opacity: .55; scale: .94; }
+  to { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-drift-soft {
+      animation: scroll-drift-soft linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .scroll-drift-deep {
+      animation: scroll-drift-deep linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .scroll-drift-reverse {
+      animation: scroll-drift-reverse linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .scroll-fade-scale {
+      animation: scroll-fade-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
 @media (max-width: 1023px) {
   .hero-reduced-art { display: none; }
 }

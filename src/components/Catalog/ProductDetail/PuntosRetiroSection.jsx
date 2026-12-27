@@ -3,17 +3,19 @@ import { MapPin } from 'lucide-react';
 import OffsetGlowCTA from '../../ui/OffsetGlowCTA';
 import { ImportantRulesBentoGrid } from '../../PuntosRetiro';
 import { IMPORTANT_RULES } from '../../PuntosRetiro/constants';
+import TextMotion from '../../ui/TextMotion';
+import MotionReveal from '../../ui/MotionReveal';
 
 const PuntosRetiroSection = () => {
   const navigate = useNavigate();
 
   return (
-    <div>
+    <MotionReveal animation="fade-in" duration={0.55}>
       <div className="relative">
         <div className="relative overflow-hidden text-center mb-4 sm:mb-6">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-2 top-0 select-none font-black leading-none text-gray-900/[0.05] text-[clamp(4rem,12vw,8rem)]"
+            className="scroll-drift-soft pointer-events-none absolute -right-2 top-0 select-none font-black leading-none text-gray-900/[0.05] text-[clamp(4rem,12vw,8rem)]"
             style={{ fontFamily: "'Bebas Neue','Arial Black',sans-serif" }}
           >
             02
@@ -29,7 +31,7 @@ const PuntosRetiroSection = () => {
           </div>
 
           <h2 className="relative font-black uppercase leading-[0.9] tracking-tight text-[#0e0e0e] text-[clamp(2.4rem,6vw,4.5rem)]">
-            Coordiná la entrega
+            <TextMotion when="view" variant="words">Coordiná la entrega</TextMotion>
             <span className="mt-1 block">
               <span className="box-decoration-clone inline bg-[#c8f519] px-2 text-[#0e0e0e]">
                 Revisás y pagás
@@ -55,7 +57,7 @@ const PuntosRetiroSection = () => {
           />
         </div>
       </div>
-    </div>
+    </MotionReveal>
   );
 };
 

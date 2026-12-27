@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Zap, Globe } from 'lucide-react';
 import { categoryPath } from '../../../seo/paths';
 import HeroPicture from './HeroPicture';
+import TextMotion from '../../ui/TextMotion';
 
 const STEPS = [
   { title: 'Hacé tu pedido', desc: 'Sin anticipos de pago' },
@@ -56,7 +57,7 @@ const StepCard = ({ title, desc, index }) => {
         <span
           className={`font-black uppercase leading-[0.92] tracking-[-0.03em] text-2xl ${dark ? 'text-[#f6f6f6]' : 'text-[#0e0e0e]'}`}
         >
-          {title}
+          <TextMotion variant="mark" when="view" style={{ '--text-mark': dark ? '#c8f519' : '#0e0e0e' }}>{title}</TextMotion>
         </span>
         <span
           className={`font-landing text-[11px] font-bold leading-snug ${dark ? 'text-[#c8f519]' : 'text-[#404040]'}`}
@@ -77,7 +78,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
   return (
     <section
       data-centerpiece="0.46"
-      className="relative flex flex-col overflow-x-clip lg:h-[calc(100vh-104px)]"
+      className="relative flex min-h-[calc(100svh-60px)] flex-col overflow-x-clip lg:h-[calc(100vh-104px)] lg:min-h-0"
     >
       <div
         className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] lg:z-[-2] hidden grid-cols-4 lg:grid"
@@ -93,7 +94,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
       <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
 
-        <div className="relative flex min-h-[440px] flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:flex-1 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
+        <div className="m-hero-stage relative flex min-h-[440px] flex-1 flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
 
           <div
             className="hero-dots pointer-events-none absolute inset-0 z-[-2]"
@@ -140,8 +141,8 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
           <div aria-hidden="true" className="hero-reduced-art pointer-events-none absolute inset-0" />
 
-          <div className="relative flex w-full flex-col lg:hidden">
-            <div className="flex items-start justify-between gap-2 pt-3">
+          <div className="m-hero-composition relative flex w-full flex-col lg:hidden">
+            <div className="m-hero-badges flex items-start justify-between gap-2 pt-3">
               <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">
                 ⚡ Hardware · Periféricos · Gaming
               </span>
@@ -150,7 +151,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               </span>
             </div>
 
-            <div className="relative mt-2 flex items-stretch gap-2 pl-2">
+            <div className="m-hero-art relative mt-2 flex flex-1 items-stretch gap-2 pl-2">
               <div
                 className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 flex-1 select-none whitespace-nowrap"
                 aria-hidden="true"
@@ -197,7 +198,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               </span>
             </div>
 
-            <div className="px-4 pt-3">
+            <div className="m-hero-tagline relative z-20 px-4 pt-3">
               <p className="text-[15px] font-light leading-tight text-[#0e0e0e]">
                 Catálogo virtual de
               </p>
@@ -360,7 +361,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 group-hover:text-[#c8f519]
               "
             >
-              {title}
+              <TextMotion variant="mark" when="view" delay={i * 35} style={{ '--text-mark': 'currentColor' }}>{title}</TextMotion>
             </span>
 
             <span

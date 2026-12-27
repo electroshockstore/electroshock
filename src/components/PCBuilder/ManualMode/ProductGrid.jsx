@@ -1,6 +1,8 @@
 import { usePCBuilder } from '../../../context/PCBuilderContext';
 import CompactProductCard from '../CompactProductCard';
 import CategoryReminder from './CategoryReminder';
+import TextMotion from '../../ui/TextMotion';
+import MotionReveal from '../../ui/MotionReveal';
 import armaTuPcImage from '/images/arma_tu_pc.webp';
 
 const EmptyState = ({ icon, title, description }) => (
@@ -110,7 +112,7 @@ const ProductGrid = ({
   const reminder = getReminder(selectedCategory, pcBuild);
 
   return (
-    <div className="h-full relative">
+    <MotionReveal animation="fade-in" duration={0.45} className="h-full relative">
       <div className="relative z-10">
         <div className="mb-3 lg:mb-6">
         <div className="flex items-start justify-between gap-4 mb-3">
@@ -119,7 +121,7 @@ const ProductGrid = ({
               PC Builder / Configurador
             </span>
             <h2 className="text-base sm:text-lg lg:text-2xl xl:text-3xl font-black uppercase tracking-tight text-[#0e0e0e] mb-1">
-              {selectedCategory}
+              <TextMotion key={selectedCategory}>{selectedCategory}</TextMotion>
             </h2>
             <p className="pcb-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0e0e0e]/55">
               {products.length} productos disponibles
@@ -172,7 +174,7 @@ const ProductGrid = ({
         })}
       </div>
       </div>
-    </div>
+    </MotionReveal>
   );
 };
 

@@ -1,6 +1,7 @@
 import { Cpu, Tag, ExternalLink, MapPin, Banknote, MessageCircle } from 'lucide-react';
 import WhatsAppButton from '../../ui/WhatsAppButton';
 import ShareButton from '../../ui/ShareButton';
+import TextMotion from '../../ui/TextMotion';
 import { formatPriceNumber } from '../../../utils/formatPrice';
 
 const ProductInfoCard = ({
@@ -34,7 +35,7 @@ const ProductInfoCard = ({
       </div>
 
       <div className="pic-title-zone">
-        <h1 className="pic-title">{name}</h1>
+        <h1 className="pic-title"><TextMotion key={name}>{name}</TextMotion></h1>
       </div>
 
       <div className="pic-desc-zone">

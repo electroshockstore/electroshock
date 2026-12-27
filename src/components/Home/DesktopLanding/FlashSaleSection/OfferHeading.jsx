@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import FlashCountdown from '../../FlashSale/FlashCountdown';
+import TextMotion from '../../../ui/TextMotion';
 
 /**
  * Titulo de la oferta + countdown en tiles.
@@ -8,10 +9,9 @@ import FlashCountdown from '../../FlashSale/FlashCountdown';
 const OfferHeading = ({ timeLeft }) => (
   <div className="w-full">
     <div className="flex items-center justify-between gap-2">
-      <h2 className="motion-word text-[clamp(1.75rem,min(2.4vw,5vh),2.75rem)] font-black leading-[0.98] tracking-[-0.04em] text-black">
-        Ofertas
-        <br />
-        relámpago
+      <h2 className="text-[clamp(1.75rem,min(2.4vw,5vh),2.75rem)] font-black leading-[0.98] tracking-[-0.04em] text-black">
+        <span className="block"><TextMotion when="view">Ofertas</TextMotion></span>
+        <span className="block"><TextMotion when="view" delay={70}>relámpago</TextMotion></span>
       </h2>
       <div data-bolt-dock aria-hidden="true" className="h-16 w-14 shrink-0" />
     </div>

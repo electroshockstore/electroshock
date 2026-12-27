@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import MayoristaProductInfo from './MayoristaProductInfo';
+import TextMotion from '../../ui/TextMotion';
 import './MayoristaShowcase.css';
 
 const wrap = (index, total) => ((index % total) + total) % total;
@@ -127,7 +128,9 @@ const MayoristaShowcase = ({ items, packSize }) => {
             </Link>
           ) : feature}
         </div>
-        <h2 id="mayorista-title" className="mayorista-scene-word motion-word">Mayorista</h2>
+        <h2 id="mayorista-title" className="mayorista-scene-word">
+          <TextMotion variant="mark" when="view" style={{ '--text-mark': '#c8f519' }}>Mayorista</TextMotion>
+        </h2>
 
         <ol ref={list} className="mayorista-list" aria-label="Productos mayoristas">
           {items.map((item, itemIndex) => (
@@ -138,6 +141,7 @@ const MayoristaShowcase = ({ items, packSize }) => {
                 className="mayorista-list-button"
                 aria-label={item.name}
                 aria-pressed={itemIndex === index}
+                style={{ '--thumb-index': itemIndex }}
                 title={item.name}
                 onClick={() => selectIndex(itemIndex)}
                 onFocus={() => selectIndex(itemIndex)}

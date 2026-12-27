@@ -1,4 +1,5 @@
-import { createElement, useEffect, useRef, useState } from 'react';
+import { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { canObserveTextMotion } from './textMotionObserver';
 import './motion.css';
 
 // Share one observer for all reveals. Unobserve completed one-shot reveals.
@@ -30,9 +31,16 @@ const MotionReveal = ({
   const ref = useRef(null);
   const [phase, setPhase] = useState('initial');
 
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || !canObserveTextMotion()) return;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (element.getBoundingClientRect().top >= viewportHeight * 0.92) setPhase('leave');
+  }, []);
+
   useEffect(() => {
     const element = ref.current;
-    if (!element || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!element || !canObserveTextMotion()) return undefined;
     let unsubscribe;
     unsubscribe = subscribe(element, (visible) => {
       setPhase(visible ? 'enter' : 'leave');

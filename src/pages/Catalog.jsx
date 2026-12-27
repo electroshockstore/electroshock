@@ -86,6 +86,7 @@ const CatalogView = () => {
           ) : (
             <SectionHero
               as="h1"
+              animateTitle={false}
               eyebrow={`Búsqueda · ${sortedProducts.length} ${
                 sortedProducts.length === 1 ? 'resultado' : 'resultados'
               }`}

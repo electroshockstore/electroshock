@@ -7,6 +7,7 @@ import MobileHeaderWrapper from './MobileHeader/MobileHeaderWrapper';
 import DesktopHeader from './DesktopHeader';
 import ChamferedBar from './shared/ChamferedBar';
 import useCollapseOnScroll from './MobileHeader/useCollapseOnScroll';
+import { useScrollActivity } from '../../../hooks/useScrollActivity';
 import './MobileHeader/mobileHeader.css';
 
 const Header = ({ onGoHome, className = '' }) => {
@@ -30,6 +31,8 @@ const Header = ({ onGoHome, className = '' }) => {
   // momentum scrolling can interrupt WebKit's scroll position.
   const collapsed = useCollapseOnScroll(140, 4, isPCBuilderPage);
   const compactMobile = collapsed && !isPCBuilderPage;
+  const mobileScrolling = useScrollActivity();
+  const hideCompactMobile = compactMobile && mobileScrolling;
   const headerPosition = isPCBuilderPage ? 'relative' : 'sticky';
 
   return (
@@ -40,6 +43,7 @@ const Header = ({ onGoHome, className = '' }) => {
       />
 
       <header data-mobile-compact={compactMobile}
+        data-mobile-scrolling={hideCompactMobile ? 'true' : undefined}
         className={`
           ${headerPosition} top-0 z-50 w-full
           ${compactMobile ? 'max-sm:pointer-events-none' : ''}

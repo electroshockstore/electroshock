@@ -3,6 +3,8 @@ import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle } from 'lucide-
 import BrandLockup from './Header/shared/BrandLockup';
 import { CATALOG_CATEGORIES } from '../../constants/catalogCategories';
 import { categoryPath } from '../../seo/paths';
+import TextMotion from '../ui/TextMotion';
+import MotionReveal from '../ui/MotionReveal';
 
 const LOCATIONS = [
   {
@@ -31,8 +33,8 @@ const Footer = () => (
     />
 
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#c8f519]/10 blur-[90px]" />
-      <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#c8f519]/[0.07] blur-[100px]" />
+      <div className="scroll-drift-soft absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#c8f519]/10 blur-[90px]" />
+      <div className="scroll-drift-reverse absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#c8f519]/[0.07] blur-[100px]" />
       <div
         className="absolute inset-0 opacity-[0.16]"
         style={{
@@ -60,7 +62,7 @@ const Footer = () => (
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-12 lg:gap-0">
+      <MotionReveal animation="fade-in" duration={0.55} className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-12 lg:gap-0">
         <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-10">
           <BrandLockup size="sm" />
           <p className="max-w-sm text-[15px] font-medium leading-relaxed text-gray-200">
@@ -91,7 +93,7 @@ const Footer = () => (
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
             <h2 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
-              Contacto
+              <TextMotion variant="mark" when="view" style={{ '--text-mark': 'currentColor' }}>Contacto</TextMotion>
             </h2>
           </div>
           <ul className="flex flex-col">
@@ -120,7 +122,7 @@ const Footer = () => (
           <div className="flex items-center gap-3">
             <span className="hero-square" aria-hidden="true" />
             <h2 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
-              Puntos de retiro
+              <TextMotion variant="mark" when="view" style={{ '--text-mark': 'currentColor' }}>Puntos de retiro</TextMotion>
             </h2>
             <span className="font-landing ml-auto border border-[#c8f519]/70 bg-[#c8f519]/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#c8f519]">
               02 puntos
@@ -182,7 +184,7 @@ const Footer = () => (
             </a>
           </div>
         </div>
-      </div>
+      </MotionReveal>
 
       <nav
         aria-label="Categorías del catálogo"
@@ -191,7 +193,7 @@ const Footer = () => (
         <div className="flex items-center gap-3">
           <span className="hero-square" aria-hidden="true" />
           <h2 className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#c8f519]">
-            Catálogo
+            <TextMotion variant="mark" when="view" style={{ '--text-mark': 'currentColor' }}>Catálogo</TextMotion>
           </h2>
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">

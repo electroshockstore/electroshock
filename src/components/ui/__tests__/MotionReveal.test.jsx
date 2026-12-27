@@ -6,6 +6,27 @@ import MotionReveal from '../MotionReveal';
 afterEach(() => cleanup());
 
 describe('MotionReveal', () => {
+  it('arma el estado pendiente antes de pintar si está fuera del viewport', () => {
+    class TestObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('IntersectionObserver', TestObserver);
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = () => ({
+      top: 2000, bottom: 2100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 2000,
+    });
+    try {
+      render(<MotionReveal animation="slide-up">Tarjeta</MotionReveal>);
+      expect(screen.getByText('Tarjeta').dataset.phase).toBe('leave');
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = original;
+      cleanup();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('permite salir y volver a entrar cuando replay está activo', () => {
     let notify;
     class TestObserver {

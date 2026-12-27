@@ -1,4 +1,6 @@
 import armaTuPcImage from '/images/arma_tu_pc.webp';
+import TextMotion from '../../ui/TextMotion';
+import MotionReveal from '../../ui/MotionReveal';
 
 const extractKeyFeatures = (product) => {
   const features = [];
@@ -187,7 +189,7 @@ const EmptyPreview = ({ selectedCategory }) => {
         </svg>
       </div>
       <h3 className="text-xl font-black uppercase tracking-tight text-[#0e0e0e] mb-3">
-        Seleccioná un producto
+        <TextMotion>Seleccioná un producto</TextMotion>
       </h3>
       <p className="pcb-mono text-xs font-bold uppercase tracking-[0.08em] text-[#0e0e0e]/55 leading-relaxed">
         Hacé clic en un producto para ver sus detalles
@@ -234,7 +236,7 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
         </button>
       </div>
       
-      <div className="p-4 md:p-6 lg:p-6 xl:p-8 space-y-4 md:space-y-6">
+      <MotionReveal key={selectedProduct.id ?? selectedProduct.name} animation="slide-up" duration={0.4} className="p-4 md:p-6 lg:p-6 xl:p-8 space-y-4 md:space-y-6">
         <div className="flex aspect-square items-center justify-center border-[3px] border-[#0e0e0e] bg-white p-6 shadow-[6px_6px_0_0_#0e0e0e] md:p-8 lg:p-10">
           <img 
             src={selectedProduct.images?.[0] || selectedProduct.image} 
@@ -252,7 +254,7 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
             </div>
           )}
           <h2 className="text-xl font-black uppercase leading-tight tracking-tight text-[#0e0e0e] md:text-2xl lg:text-3xl">
-            {selectedProduct.name}
+            <TextMotion key={selectedProduct.id ?? selectedProduct.name}>{selectedProduct.name}</TextMotion>
           </h2>
         </div>
         
@@ -337,7 +339,7 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           </div>
         )}
         
-      </div>
+      </MotionReveal>
     </aside>
   );
 };

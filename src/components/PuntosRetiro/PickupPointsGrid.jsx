@@ -1,5 +1,6 @@
 import { memo, useState, useRef, useEffect } from 'react';
 import MotionReveal from '../ui/MotionReveal';
+import TextMotion from '../ui/TextMotion';
 import PickupPointCard from './PickupPointCard';
 
 const PickupPointsGrid = memo(({ pickupPoints }) => {
@@ -27,9 +28,9 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
       <MotionReveal animation="fade-in" duration={0.6}>
         <div className="text-left md:text-center mb-8 md:mb-12 px-4 md:px-0">
           <h2 className="mb-6 md:hidden font-black uppercase leading-[0.95] tracking-[-0.03em] text-[#0e0e0e] text-[2rem]">
-            Elegí el que te<br />
+            <TextMotion variant="words" when="view">Elegí el que te</TextMotion><br />{' '}
             <span className="inline-block bg-[#c8f519] px-2 py-0.5 shadow-[4px_4px_0_0_#0e0e0e]">
-              quede más cómodo
+              <TextMotion variant="words" when="view" delay={70}>quede más cómodo</TextMotion>
             </span>
           </h2>
 
@@ -42,12 +43,12 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
               <span className="hero-square" aria-hidden="true" />
             </div>
 
-            <p className="font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.6rem)] px-4">
-              Elegí el que te{' '}
+            <h2 className="font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.6rem)] px-4">
+              <TextMotion variant="words" when="view">Elegí el que te</TextMotion>{' '}
               <span className="inline-block bg-[#c8f519] px-2.5 py-0.5 shadow-[5px_5px_0_0_#0e0e0e]">
-                quede más cómodo
+                <TextMotion variant="words" when="view" delay={70}>quede más cómodo</TextMotion>
               </span>
-            </p>
+            </h2>
             <p className="font-landing mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
               03 · {pickupPoints.length} ubicaciones · Sin local físico
             </p>

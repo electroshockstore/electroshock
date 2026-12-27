@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import CategorySidebar from './CategorySidebar';
 import ProductGrid from './ProductGrid';
 import ProductPreviewPanel from './ProductPreviewPanel';
+import TextMotion from '../../ui/TextMotion';
 import { usePCBuilder } from '../../../context/PCBuilderContext';
 import { loadAllProducts } from '../../../data/catalogRepository';
 import { getCompatibleProducts } from '../../../utils/compatibilityEngine';
@@ -137,7 +138,9 @@ const ManualMode = () => {
                   <p className="font-landing text-[10px] font-black text-[#0e0e0e]/55 uppercase tracking-[0.14em]">
                     Paso {PC_BUILDER_CATEGORIES.indexOf(selectedCategory) + 1} de {PC_BUILDER_CATEGORIES.length}
                   </p>
-                  <h2 className="text-lg font-black uppercase tracking-tight text-[#0e0e0e]">{selectedCategory}</h2>
+                  <h2 className="text-lg font-black uppercase tracking-tight text-[#0e0e0e]">
+                    <TextMotion key={selectedCategory}>{selectedCategory}</TextMotion>
+                  </h2>
                 </div>
               </div>
               

@@ -220,7 +220,7 @@
   border: 2px solid transparent;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.42);
-  transition: background 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, border-color 180ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
 }
 
 .mayorista-list-button:hover {
@@ -398,6 +398,26 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .mayorista-section {
+    min-height: calc(100svh - 60px);
+  }
+
+  .mayorista-showcase {
+    flex: 1;
+  }
+
+  .mayorista-scene {
+    flex: 1 1 auto;
+    min-height: 42svh;
+    aspect-ratio: auto;
+  }
+
+  .mayorista-scene-info {
+    padding-bottom: 7rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .mayorista-section {
     --header-h: 112px;
@@ -571,6 +591,227 @@
 @keyframes mayorista-info-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes mayorista-float {
+  from { translate: 0 0; }
+  to { translate: 0 -1.4%; }
+}
+
+@keyframes mayorista-scroll-word {
+  from { translate: 0 12%; }
+  to { translate: 0 -10%; }
+}
+
+@keyframes mayorista-scroll-glow {
+  from { translate: 0 7%; scale: .92; opacity: .7; }
+  to { translate: 0 -7%; scale: 1.08; opacity: 1; }
+}
+
+@keyframes mayorista-scroll-shadow {
+  from { translate: 0 8%; opacity: .65; }
+  to { translate: 0 -8%; opacity: 1; }
+}
+
+@keyframes mayorista-scroll-neighbor {
+  from { translate: 0 10%; }
+  to { translate: 0 -10%; }
+}
+
+@keyframes mayorista-scroll-feature {
+  from { translate: 0 5%; scale: .95; }
+  to { translate: 0 -3%; scale: 1.02; }
+}
+
+@keyframes mayorista-scroll-info {
+  from { translate: 0 10%; opacity: .78; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mayorista-product-image {
+    animation: mayorista-float 5.5s ease-in-out infinite alternate;
+  }
+
+  .mayorista-list-button:hover {
+    transform: translateX(3px);
+  }
+
+  .mayorista-list-button[aria-pressed="true"] {
+    transform: translateX(4px) scale(1.05);
+  }
+
+  .mayorista-list-button:active {
+    transform: scale(0.94);
+  }
+
+  @supports (animation-timeline: view()) {
+    .mayorista-scene-word {
+      animation: mayorista-scroll-word linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .mayorista-scene-glow {
+      animation: mayorista-scroll-glow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 100%;
+    }
+
+    .mayorista-contact-shadow {
+      animation: mayorista-scroll-shadow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 100%;
+    }
+
+    .mayorista-neighbor .mayorista-preview-image {
+      animation: mayorista-scroll-neighbor linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .mayorista-feature {
+      animation: mayorista-product-rise 600ms cubic-bezier(0.18, 0.75, 0.24, 1) both, mayorista-scroll-feature linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, entry 0% cover 55%;
+    }
+
+    .mayorista-scene-info {
+      animation: mayorista-info-in 260ms ease both, mayorista-scroll-info linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, entry 0% cover 50%;
+    }
+  }
+}
+
+@keyframes mayorista-thumb-in {
+  from { opacity: .35; translate: -14px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes mayorista-float-mobile {
+  from { translate: 0 0; rotate: -0.6deg; }
+  to { translate: 0 -2.4%; rotate: 0.6deg; }
+}
+
+@keyframes mayorista-scroll-word-mobile {
+  from { translate: 0 8svh; }
+  to { translate: 0 0; }
+}
+
+@keyframes mayorista-scroll-glow-mobile {
+  from { translate: 0 12%; scale: .8; opacity: .5; }
+  to { translate: 0 -10%; scale: 1.14; opacity: 1; }
+}
+
+@keyframes mayorista-scroll-feature-mobile {
+  from { translate: 0 8%; scale: .97; }
+  to { translate: 0 -3%; scale: 1.02; }
+}
+
+@keyframes mayorista-scroll-info-mobile {
+  from { translate: 0 24%; opacity: .35; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes mayorista-scroll-neighbor-mobile {
+  from { translate: 0 18%; }
+  to { translate: 0 -18%; }
+}
+
+@media (max-width: 1023px) {
+  @keyframes mayorista-product-rise {
+    from { opacity: 0; transform: translate(-50%, 16px) scale(.94); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+
+  @keyframes mayorista-info-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mayorista-showcase-reveal[data-phase='enter'] .mayorista-list-button {
+      animation: mayorista-thumb-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+      animation-delay: calc(var(--thumb-index, 0) * 45ms);
+    }
+
+    .mayorista-product-image {
+      animation: mayorista-float-mobile 4.8s ease-in-out infinite alternate;
+    }
+
+    @supports (animation-timeline: view()) {
+      .mayorista-scene-word {
+        animation-name: mayorista-scroll-word-mobile;
+        animation-range: entry 0% cover 40%;
+      }
+
+      .mayorista-scene-glow {
+        animation-name: mayorista-scroll-glow-mobile;
+      }
+
+      .mayorista-neighbor .mayorista-preview-image {
+        animation-name: mayorista-scroll-neighbor-mobile;
+      }
+
+      .mayorista-feature {
+        animation-name: mayorista-product-rise, mayorista-scroll-feature-mobile;
+      }
+
+      .mayorista-scene-info {
+        animation-name: mayorista-info-in;
+        animation-timeline: auto;
+        animation-range: normal;
+      }
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .mayorista-scene-word {
+    left: 0;
+    right: 0;
+    top: 4px;
+    width: 100%;
+    font-size: 23vw;
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    text-align: center;
+    transform: scaleY(2.8);
+    transform-origin: top center;
+    background: linear-gradient(to bottom, rgba(120, 126, 132, 0.9) 0%, rgba(162, 168, 173, 0.5) 55%, rgba(200, 205, 209, 0.08) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .mayorista-feature {
+    top: 0;
+    bottom: 0;
+    left: 61%;
+    width: 74%;
+    height: auto;
+  }
+
+  .mayorista-product-image,
+  .mayorista-feature:hover .mayorista-product-image {
+    transform: none;
+    object-position: center bottom;
+    transition: none;
+  }
+
+  .mayorista-scene-info {
+    padding: 8px 20px 14px;
+  }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .mayorista-feature {
+      animation-name: mayorista-product-rise;
+      animation-timeline: auto;
+      animation-range: normal;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

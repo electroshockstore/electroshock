@@ -3743,3 +3743,125 @@ body {
     transform: none;
   }
 }
+
+@media (max-width: 1023px) {
+  .m-hero-stage {
+    justify-content: flex-start;
+    align-items: stretch;
+    min-height: 0;
+    padding: 10px 8px 12px;
+  }
+
+  .m-hero-composition {
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .m-hero-badges {
+    align-items: center;
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .m-hero-badges > span {
+    margin: 0 !important;
+    transform: none !important;
+    padding: 5px 7px !important;
+    font-size: 8px !important;
+    letter-spacing: 0.02em !important;
+    box-shadow: 3px 3px 0 0 #0e0e0e !important;
+  }
+
+  .m-hero-badges > span:first-child {
+    box-shadow: 3px 3px 0 0 #c8f519 !important;
+  }
+
+  .m-hero-art {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 0;
+    padding-left: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .m-hero-art .hero-title.hero-title-tech.m-hero-title {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .hero-title.hero-title-tech.m-hero-title .hero-word-electro {
+    font-size: 24vw;
+  }
+
+  .m-hero-art .m-sidepanel {
+    position: relative;
+    z-index: 2;
+    width: 58px;
+    align-self: center;
+    padding: 8px 3px 6px;
+  }
+
+  .m-hero-art .m-hero-bolt-wrap {
+    z-index: 10;
+    top: 50%;
+    right: -12vw;
+    height: clamp(190px, 56vw, 250px);
+    transform: translateY(-50%) rotate(10deg);
+  }
+
+  @media (max-width: 639px) {
+    .m-hero-art .hero-title.hero-title-tech.m-hero-title {
+      transform: scaleY(1.95);
+      transform-origin: center center;
+    }
+
+    .m-hero-art .hero-title.hero-title-tech.m-hero-title .hero-word-electro {
+      font-size: 31vw;
+    }
+
+    .m-hero-art .hero-title.hero-title-tech.m-hero-title .hero-word-shock {
+      font-size: 35vw;
+    }
+  }
+
+  @media (max-width: 639px) and (max-height: 700px) {
+    .m-hero-art .hero-title.hero-title-tech.m-hero-title {
+      transform: scaleY(1.15);
+    }
+
+    .m-hero-art .hero-title.hero-title-tech.m-hero-title .hero-word-electro {
+      font-size: 27vw;
+    }
+
+    .m-hero-art .hero-title.hero-title-tech.m-hero-title .hero-word-shock {
+      font-size: 31vw;
+    }
+  }
+
+  .m-hero-bolt {
+    height: 100%;
+    width: auto;
+    max-width: none;
+  }
+
+  .m-hero-composition .m-ministicker {
+    z-index: 20;
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: 2px;
+    transform: rotate(-3deg);
+    font-size: 7px;
+    padding: 4px 6px;
+    box-shadow: 3px 3px 0 0 #0e0e0e;
+  }
+
+  .m-hero-composition .m-hero-tagline {
+    z-index: 3;
+    padding: 6px 2px 0;
+  }
+}

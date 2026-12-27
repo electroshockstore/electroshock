@@ -5,6 +5,7 @@ import ComboCard from './ComboCard';
 import CardTag from './CardTag';
 import GhostNumber from './GhostNumber';
 import InfoBand from './InfoBand';
+import TextMotion from '../../../ui/TextMotion';
 
 const ConfiguradorCard = () => {
   const navigate = useNavigate();
@@ -41,10 +42,10 @@ const ConfiguradorCard = () => {
       </div>
 
       <h3 className="relative text-[clamp(2.6rem,4.2vw,4.4rem)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0e0e0e]">
-        Armá tu
+        <TextMotion when="view" variant="words">Armá tu</TextMotion>
         <br />
         <span className="relative mt-2 inline-block bg-[#c8f519] px-3 py-1 shadow-[6px_6px_0_0_#0e0e0e] transition-transform duration-300 group-hover:-rotate-1 group-hover:scale-[1.02]">
-          Combo ideal
+          <TextMotion when="view" delay={70}>Combo ideal</TextMotion>
         </span>
       </h3>
 

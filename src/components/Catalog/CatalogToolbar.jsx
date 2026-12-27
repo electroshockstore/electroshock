@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import MotionReveal from '../ui/MotionReveal';
 import SortSelector from './SortSelector';
 import ViewToggleButton from './ViewToggleButton';
 import SidebarFilters from './SidebarFilters';
@@ -19,7 +20,7 @@ const CatalogToolbar = memo(({
   if (!hasProducts) return null;
 
   return (
-    <div className="pb-4 sm:pb-6 px-4 sm:px-0 flex justify-between lg:justify-end items-center gap-3">
+    <MotionReveal animation="fade-in" duration={0.4} className="pb-4 sm:pb-6 px-4 sm:px-0 flex justify-between lg:justify-end items-center gap-3">
       {showFilters && (
         <div className="lg:hidden">
           <SidebarFilters
@@ -42,7 +43,7 @@ const CatalogToolbar = memo(({
           toggleViewMode={onViewModeToggle}
         />
       </div>
-    </div>
+    </MotionReveal>
   );
 });
 

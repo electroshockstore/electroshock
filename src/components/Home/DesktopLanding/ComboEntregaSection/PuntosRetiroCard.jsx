@@ -6,6 +6,7 @@ import CardTag from './CardTag';
 import FloatingBadge from './FloatingBadge';
 import GhostNumber from './GhostNumber';
 import InfoBand from './InfoBand';
+import TextMotion from '../../../ui/TextMotion';
 import { FLOATING_BADGES } from './constants';
 
 const PuntosRetiroCard = () => {
@@ -60,10 +61,10 @@ const PuntosRetiroCard = () => {
       </div>
 
       <h3 className="relative text-[clamp(2.6rem,4.2vw,4.4rem)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0e0e0e]">
-        Coordiná la
+        <TextMotion when="view" variant="words">Coordiná la</TextMotion>
         <br />
         <span className="bg-gradient-brand bg-clip-text text-transparent">
-          Entrega
+          <TextMotion when="view" delay={70}>Entrega</TextMotion>
         </span>
         <span
           aria-hidden="true"

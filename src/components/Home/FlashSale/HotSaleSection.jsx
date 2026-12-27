@@ -5,6 +5,8 @@ import TickerBanner from './TickerBanner';
 import FlashCountdown from './FlashCountdown';
 import FlashSaleBrand from './FlashSaleBrand';
 import { buildFlashShowcaseItems } from './flashShowcaseItems';
+import TextMotion from '../../ui/TextMotion';
+import './hotSaleSection.css';
 
 
 const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
@@ -24,13 +26,13 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
     .replace(/\s*u\.$/, ' unidades');
 
   return (
-    <section className="relative flex min-h-[calc(100dvh-96px)] w-full flex-col overflow-hidden bg-[#eef0f1]" data-solid-section>
+    <section className="hot-sale-section relative flex min-h-[calc(100svh-60px)] w-full flex-col overflow-hidden bg-[#eef0f1]" data-solid-section>
       <div className="relative z-30 shrink-0 sm:px-[clamp(16px,3vw,40px)]">
         <TickerBanner />
       </div>
 
-      <div className="relative min-h-[46dvh] flex-1 overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-[1.5%] top-[8px] h-[11.5vw] origin-top scale-y-[3.8] sm:inset-0 sm:h-auto sm:scale-y-100">
+      <div className="relative min-h-[44dvh] flex-1 overflow-hidden">
+        <div className="hot-sale-brand pointer-events-none absolute inset-x-0 -top-[20vw] h-[11.5vw] origin-top scale-y-[9] sm:inset-0 sm:h-auto sm:scale-y-100">
           <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-0 top-0 h-full w-full select-none sm:left-1/2 sm:top-[1%] sm:h-[38%] sm:w-[97%] sm:-translate-x-1/2" />
         </div>
 
@@ -39,15 +41,15 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
           className="pointer-events-none absolute -right-[10%] top-[10%] h-[80%] w-[90%] bg-[radial-gradient(closest-side,rgba(200,245,25,0.36),transparent)]"
         />
 
-        <h2 className="motion-word absolute bottom-[60px] left-4 z-20 font-black uppercase italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,10.5vw,52px)] sm:bottom-auto sm:top-[50%] sm:normal-case sm:[font-size:42px]">
-          <span className="block">Ofertas</span>
+        <h2 className="hot-sale-heading absolute bottom-[60px] left-4 z-20 font-black uppercase italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,10.5vw,52px)] sm:bottom-auto sm:top-[50%] sm:normal-case sm:[font-size:42px]">
+          <span className="block"><TextMotion when="view">Ofertas</TextMotion></span>
           <span className="relative isolate mt-1.5 inline-block px-2 pb-[0.18em] pt-[0.12em] text-[0.72em] text-[#c8f51a] sm:mt-1 sm:px-1.5 sm:pb-[0.14em] sm:pt-[0.04em] sm:text-[1em] sm:text-black">
             <span aria-hidden="true" className="absolute inset-0 -z-10 -skew-x-12 rounded-md bg-black shadow-[5px_5px_0_#c8f51a] sm:-skew-x-6 sm:bg-[#c8f51a] sm:shadow-[0_10px_24px_-10px_rgba(101,163,13,0.7)]" />
-            relámpago
+            <TextMotion when="view" delay={70}>relámpago</TextMotion>
           </span>
         </h2>
 
-        <div className="pointer-events-none absolute bottom-[56px] left-[44%] right-1 top-[26%] z-10 sm:bottom-[60px] sm:left-[46%] sm:top-[14%]">
+        <div className="hot-sale-product pointer-events-none absolute bottom-[56px] left-[40%] right-0 top-[12%] z-10 sm:bottom-[60px] sm:left-[46%] sm:top-[14%]">
           {items.map((entry, index) => (
             <img
               key={entry.id}
@@ -76,7 +78,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
               aria-label={`Destacar ${entry.name}`}
               aria-pressed={index === active}
               onClick={() => setActiveIndex(index)}
-              className={`h-[88px] min-w-[104px] flex-1 shrink-0 rounded-2xl border-2 bg-white p-2 transition ${
+              className={`h-[clamp(88px,12svh,112px)] min-w-[104px] flex-1 shrink-0 rounded-2xl border-2 bg-white p-2 transition ${
                 index === active ? 'border-[#65a30d] shadow-lg' : 'border-black/10'
               }`}
             >

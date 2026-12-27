@@ -4,6 +4,7 @@ import { formatPrice } from '../../../utils/formatPrice';
 import { generateSKU, getSlugFromCategory } from '../../../utils/slugify';
 import FlashSaleWhatsAppButton from '../FlashSale/FlashSaleWhatsAppButton';
 import TickerBanner from '../FlashSale/TickerBanner';
+import MotionReveal from '../../ui/MotionReveal';
 import MayoristaShowcase from './MayoristaShowcase';
 
 // Las imágenes de presentación corresponden a los productos del pack mayorista.
@@ -70,10 +71,12 @@ const MayoristaSection = () => {
       <div className="mayorista-banner">
         <TickerBanner items={['VENTA MAYORISTA', `PACK X${config.packSize}`, 'PRECIOS POR CANTIDAD']} />
       </div>
-      <MayoristaShowcase
-        items={buildItems(products, config.packSize)}
-        packSize={config.packSize}
-      />
+      <MotionReveal animation="slide-up" duration={0.65} className="mayorista-showcase-reveal flex min-h-0 flex-1 flex-col">
+        <MayoristaShowcase
+          items={buildItems(products, config.packSize)}
+          packSize={config.packSize}
+        />
+      </MotionReveal>
     </section>
   );
 };

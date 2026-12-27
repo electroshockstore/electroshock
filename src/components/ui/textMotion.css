@@ -1,0 +1,81 @@
+/* Content is visible by default, including before observation and without JS. */
+.text-motion {
+  --text-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+span.text-motion {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.text-motion[data-text-pending='true'][data-text-motion='rise'],
+.text-motion[data-text-pending='true'][data-text-motion='words'] .text-motion__word {
+  opacity: .55;
+  transform: translateY(.22em);
+}
+
+.text-motion[data-text-motion='rise'][data-text-entered='true'] {
+  animation: text-motion-rise 420ms var(--text-ease) var(--text-delay, 0ms) backwards;
+}
+
+.text-motion[data-text-motion='mark'] {
+  position: relative;
+  isolation: isolate;
+}
+
+.text-motion[data-text-motion='mark']::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: -.12em;
+  height: .09em;
+  min-height: 2px;
+  background: var(--text-mark, #a8d400);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.text-motion[data-text-pending='true'][data-text-motion='mark']::after {
+  transform: scaleX(0);
+}
+
+.text-motion[data-text-motion='mark'][data-text-entered='true']::after {
+  animation: text-motion-mark 480ms var(--text-ease) var(--text-delay, 0ms) backwards;
+}
+
+.text-motion__word {
+  display: inline-block;
+}
+
+.text-motion[data-text-motion='words'][data-text-entered='true'] .text-motion__word {
+  animation: text-motion-rise 380ms var(--text-ease)
+    calc(var(--text-delay, 0ms) + var(--word-index, 0) * 35ms) backwards;
+}
+
+@keyframes text-motion-rise {
+  from { opacity: .55; transform: translateY(.22em); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes text-motion-mark {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-motion,
+  .text-motion[data-text-pending='true'][data-text-motion='rise'],
+  .text-motion[data-text-pending='true'][data-text-motion='words'] .text-motion__word,
+  .text-motion[data-text-pending='true'][data-text-motion='mark']::after {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .text-motion,
+  .text-motion__word,
+  .text-motion::after {
+    animation: none !important;
+  }
+}

@@ -1,3 +1,5 @@
+import TextMotion from './TextMotion';
+
 const DISPLAY_FONT = "'Outfit','DM Sans',sans-serif";
 const CUT_PANEL =
   '[clip-path:polygon(20px_0,calc(100%_-_20px)_0,100%_20px,100%_calc(100%_-_20px),calc(100%_-_20px)_100%,20px_100%,0_calc(100%_-_20px),0_20px)]';
@@ -9,6 +11,7 @@ const SectionHero = ({
   countLabel,
   description,
   action,
+  animateTitle = true,
   as: Tag = 'h2',
   className = '',
 }) => {
@@ -49,7 +52,7 @@ const SectionHero = ({
             className="line-clamp-2 break-words text-[clamp(1.9rem,6.4vw,4.5rem)] font-black italic uppercase leading-[0.9] tracking-[-0.03em] text-white sm:line-clamp-none"
             style={{ fontFamily: DISPLAY_FONT }}
           >
-            {title}
+            {animateTitle ? <TextMotion key={title} variant="rise">{title}</TextMotion> : title}
           </Tag>
 
           {count && (

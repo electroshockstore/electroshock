@@ -7,6 +7,7 @@ import OfferHeading from './OfferHeading';
 import ProductStage from './ProductStage';
 import ProductThumbs from './ProductThumbs';
 import ProductInfo from './ProductInfo';
+import MotionReveal from '../../../ui/MotionReveal';
 
 const TICKER_ITEMS = [
   'OFERTAS RELÁMPAGO',
@@ -38,14 +39,14 @@ const FlashSaleSection = ({ targetMs, durationMs, products = [] }) => {
       <div className="relative flex flex-col bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#eef0f1_55%,#dde0e3_100%)] lg:block lg:min-h-0 lg:flex-1">
         <ProductStage item={item} brand={item.ghost || 'OFERTA'} />
 
-        <div className="relative z-20 px-4 pt-4 lg:absolute lg:bottom-0 lg:left-[88px] lg:w-[clamp(300px,24vw,380px)] lg:px-0 lg:pb-24 lg:pt-0">
+        <MotionReveal animation="slide-up" duration={0.5} delay={0.05} className="relative z-20 px-4 pt-4 lg:absolute lg:bottom-0 lg:left-[88px] lg:w-[clamp(300px,24vw,380px)] lg:px-0 lg:pb-24 lg:pt-0">
           <OfferHeading timeLeft={timeLeft} />
           <ProductThumbs items={items} activeIndex={active} onSelect={setActiveIndex} />
-        </div>
+        </MotionReveal>
 
-        <div className="relative z-20 px-4 pb-24 pt-4 lg:absolute lg:bottom-0 lg:right-[96px] lg:w-[min(30%,460px)] lg:min-w-[340px] lg:px-0 lg:pb-[clamp(16px,3vh,40px)] lg:pt-0">
+        <MotionReveal animation="slide-up" duration={0.5} delay={0.1} className="relative z-20 px-4 pb-24 pt-4 lg:absolute lg:bottom-0 lg:right-[96px] lg:w-[min(30%,460px)] lg:min-w-[340px] lg:px-0 lg:pb-[clamp(16px,3vh,40px)] lg:pt-0">
           <ProductInfo item={item} product={product} />
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import MotionReveal from '../../../ui/MotionReveal';
+import TextMotion from '../../../ui/TextMotion';
 import ConfiguradorCard from './ConfiguradorCard';
 import PuntosRetiroCard from './PuntosRetiroCard';
 
@@ -30,12 +31,12 @@ const ComboEntregaSection = () => (
               </span>
             </div>
 
-            <MotionReveal as="h2" animation="slide-up" replay className="flex flex-wrap items-baseline gap-x-3 font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.8rem)]">
-              <span>Armá</span>
+            <h2 className="flex flex-wrap items-baseline gap-x-3 font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#0e0e0e] text-[clamp(2.3rem,4.2vw,3.8rem)]">
+              <TextMotion when="view">Armá</TextMotion>
               <span className="inline-block bg-[#c8f519] px-2.5 py-0.5 shadow-[5px_5px_0_0_#0e0e0e]">
-                y retirá
+                <TextMotion when="view" variant="words" delay={70}>y retirá</TextMotion>
               </span>
-            </MotionReveal>
+            </h2>
           </div>
 
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">

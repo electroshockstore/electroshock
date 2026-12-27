@@ -1,0 +1,41 @@
+.hot-sale-section {
+  view-timeline-name: --hot-sale;
+  view-timeline-axis: block;
+}
+
+@keyframes hot-sale-brand-parallax {
+  from { translate: 0 2svh; }
+  to { translate: 0 -6svh; }
+}
+
+@keyframes hot-sale-product-parallax {
+  from { translate: 0 4svh; }
+  to { translate: 0 -3svh; }
+}
+
+@keyframes hot-sale-heading-parallax {
+  from { translate: 0 2svh; }
+  to { translate: 0 -2svh; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hot-sale-section .hot-sale-brand {
+      animation: hot-sale-brand-parallax linear both;
+      animation-timeline: --hot-sale;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .hot-sale-section .hot-sale-product {
+      animation: hot-sale-product-parallax linear both;
+      animation-timeline: --hot-sale;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .hot-sale-section .hot-sale-heading {
+      animation: hot-sale-heading-parallax linear both;
+      animation-timeline: --hot-sale;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}

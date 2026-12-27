@@ -2,6 +2,7 @@ import { Zap } from 'lucide-react';
 import WattMeter from './WattMeter';
 import ComboWhatsAppButton from './ComboWhatsAppButton';
 import { CATEGORIES } from './constants';
+import TextMotion from '../../../ui/TextMotion';
 
 const SidebarHeader = ({ 
   selectedCount, 
@@ -33,7 +34,7 @@ className={`w-2 h-2 ${selectedCount > 0 ? 'bg-[#c8f519] animate-pulse-dot' : 'bg
             </span>
           </div>
           <h2 className="m-0 text-[26px] font-black text-white tracking-tighter leading-none uppercase">
-            Mi Combo
+            <TextMotion variant="mark" style={{ '--text-mark': '#c8f519' }}>Mi Combo</TextMotion>
           </h2>
         </div>
 

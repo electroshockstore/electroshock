@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import MotionReveal from '../../ui/MotionReveal';
 
 const SpecsSection = ({ specifications }) => {
   const [hovered, setHovered] = useState(null);
@@ -78,7 +79,7 @@ const SpecsSection = ({ specifications }) => {
   );
 
   return (
-    <div className="sp-root">
+    <MotionReveal animation="slide-up" duration={0.5} className="sp-root">
       <div className="flex items-start justify-between mb-1.5">
         <div>
           <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-blue-600 mb-1.5">
@@ -132,7 +133,7 @@ const SpecsSection = ({ specifications }) => {
           <Column specs={rightCol} side="right" />
         </div>
       </div>
-    </div>
+    </MotionReveal>
   );
 };
 
