@@ -24,12 +24,12 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
     .replace(/\s*u\.$/, ' unidades');
 
   return (
-    <section className="relative flex h-[calc(100dvh-96px)] min-h-[640px] w-full flex-col overflow-hidden bg-[#eef0f1]" data-solid-section>
+    <section className="relative flex min-h-[calc(100dvh-96px)] w-full flex-col overflow-hidden bg-[#eef0f1]" data-solid-section>
       <div className="relative z-30 shrink-0 sm:px-[clamp(16px,3vw,40px)]">
         <TickerBanner />
       </div>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden">
+      <div className="relative min-h-[46dvh] flex-1 overflow-hidden">
         <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-1/2 top-[1%] h-[38%] w-[97%] -translate-x-1/2 select-none" />
 
         <div
@@ -65,7 +65,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
         <FlashCountdown timeLeft={timeLeft} size="sm" fluid hideLabels />
       </div>
 
-      <div className="relative z-20 mx-3 mb-3 mt-3 shrink-0 px-1">
+      <div className="relative z-20 mx-3 mb-3 mt-3 shrink-0 px-1 pb-24">
         <div className="flex gap-2.5 overflow-x-auto p-0.5" role="group" aria-label="Elegir producto">
           {items.map((entry, index) => (
             <button

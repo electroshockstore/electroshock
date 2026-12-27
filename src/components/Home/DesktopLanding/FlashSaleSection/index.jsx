@@ -14,12 +14,7 @@ const TICKER_ITEMS = [
   'PRECIOS IRREPETIBLES',
 ];
 
-/**
- * Seccion de ofertas relampago (desktop): hero a pantalla completa con
- * ticker superior, producto gigante sobre nube con destellos, titulo +
- * countdown y miniaturas abajo-izquierda, ficha rapida abajo-derecha.
- * Orquesta estado (countdown + producto activo) y compone las piezas.
- */
+
 const FlashSaleSection = ({ targetMs, durationMs, products = [] }) => {
   const timeLeft = useCountdown(targetMs, durationMs);
   const [activeIndex, setActiveIndex] = useState(0);
