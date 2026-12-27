@@ -1,4 +1,5 @@
 import { Suspense, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useFilter } from '../../../../context/FilterContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getSlugFromCategory } from '../../../../utils/slugify';
@@ -13,7 +14,9 @@ const CategoryModal = lazyWithRetry(
 
 const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false, collapsed = false }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+  const [searchSwapping, setSearchSwapping] = useState(false);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const reduceMotion = useReducedMotion();
   const { selectedCategory, setSelectedCategory, setSearchQuery } = useFilter();
   const navigate = useNavigate();
   const location = useLocation();
@@ -40,7 +43,8 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
   };
 
   const handleSearchToggle = () => {
-    setShowMobileSearch(!showMobileSearch);
+    if (!reduceMotion) setSearchSwapping(true);
+    setShowMobileSearch((open) => !open);
   };
 
   const handleCategoryModalToggle = () => {
@@ -62,20 +66,40 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
       )}
 
       <div className="sm:hidden">
-        {!showMobileSearch ? (
-          <MobileHeader 
-            onGoHome={handleGoHome}
-            onConditionsClick={onConditionsClick}
-            onCategoryClick={handleCategoryModalToggle}
-            onSearchClick={handleSearchToggle}
-            forceCollapsed={forceCollapsed}
-            collapsed={collapsed}
-          />
-        ) : (
-          <div className="animate-in fade-in slide-in-from-top-2 duration-200">
-            <SearchBar isMobile tone="brutalist" onClose={handleSearchToggle} />
-          </div>
-        )}
+        <AnimatePresence initial={false} mode="wait">
+          {!showMobileSearch ? (
+            <motion.div
+              key="mobile-nav"
+              initial={reduceMotion ? false : { opacity: 0, height: 0, y: -8 }}
+              animate={{ opacity: 1, height: 'auto', y: 0 }}
+              exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0, y: -8 }}
+              transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+              style={{ overflow: searchSwapping ? 'hidden' : 'visible' }}
+              onAnimationComplete={() => setSearchSwapping(false)}
+            >
+              <MobileHeader 
+                onGoHome={handleGoHome}
+                onConditionsClick={onConditionsClick}
+                onCategoryClick={handleCategoryModalToggle}
+                onSearchClick={handleSearchToggle}
+                forceCollapsed={forceCollapsed}
+                collapsed={collapsed}
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="mobile-search"
+              initial={reduceMotion ? false : { opacity: 0, height: 0, y: -8 }}
+              animate={{ opacity: 1, height: 'auto', y: 0 }}
+              exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0, y: -8 }}
+              transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+              style={{ overflow: searchSwapping ? 'hidden' : 'visible' }}
+              onAnimationComplete={() => setSearchSwapping(false)}
+            >
+              <SearchBar isMobile tone="brutalist" onClose={handleSearchToggle} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </>
   );

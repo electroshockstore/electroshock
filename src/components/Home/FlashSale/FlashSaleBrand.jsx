@@ -1,7 +1,14 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 
-const FlashSaleBrand = ({ brand, className, gradientStart = '#9a9a9a', gradientEnd = '#d8d8d8' }) => {
+const FlashSaleBrand = ({
+  brand,
+  className,
+  gradientStart = '#9a9a9a',
+  gradientEnd = '#d8d8d8',
+  fontFamily = "Inter, 'Plus Jakarta Sans', Arial, sans-serif",
+  fontWeight = 900,
+}) => {
   const gradientId = `brand-fill-${useId().replace(/:/g, '')}`;
   const textRef = useRef(null);
   const [bounds, setBounds] = useState(null);
@@ -47,8 +54,8 @@ const FlashSaleBrand = ({ brand, className, gradientStart = '#9a9a9a', gradientE
         y="100"
         fill={`url(#${gradientId})`}
         fontSize="100"
-        fontWeight="900"
-        fontFamily="Inter, 'Plus Jakarta Sans', Arial, sans-serif"
+        fontWeight={fontWeight}
+        fontFamily={fontFamily}
       >
         {brand}
       </text>
@@ -61,6 +68,8 @@ FlashSaleBrand.propTypes = {
   className: PropTypes.string,
   gradientStart: PropTypes.string,
   gradientEnd: PropTypes.string,
+  fontFamily: PropTypes.string,
+  fontWeight: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 
 export default FlashSaleBrand;

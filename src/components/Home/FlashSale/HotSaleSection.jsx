@@ -32,7 +32,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
       </div>
 
       <div className="relative min-h-[44dvh] flex-1 overflow-hidden">
-        <div className="hot-sale-brand pointer-events-none absolute inset-x-0 -top-[20vw] h-[11.5vw] origin-top scale-y-[9] sm:inset-0 sm:h-auto sm:scale-y-100">
+        <div className="hot-sale-brand pointer-events-none absolute inset-x-0 -top-[20vw] h-[103.5vw] sm:inset-0 sm:h-auto">
           <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-0 top-0 h-full w-full select-none sm:left-1/2 sm:top-[1%] sm:h-[38%] sm:w-[97%] sm:-translate-x-1/2" />
         </div>
 

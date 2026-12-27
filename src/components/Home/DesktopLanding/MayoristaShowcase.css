@@ -768,20 +768,43 @@
 }
 
 @media (max-width: 639px) {
+  .mayorista-scene {
+    --mayorista-picker-size: clamp(22px, calc((100svh - 450px) / 6), 52px);
+    min-height: 0;
+  }
+
+  .mayorista-list {
+    max-height: calc(100% - 10px);
+    overflow: hidden;
+    gap: 4px;
+    padding: 3px 8px 3px 3px;
+    scroll-snap-type: none;
+  }
+
+  .mayorista-list-button {
+    width: var(--mayorista-picker-size);
+    height: var(--mayorista-picker-size);
+    padding: 4px;
+  }
+
   .mayorista-scene-word {
-    left: 0;
-    right: 0;
+    left: 84px;
+    right: 4px;
     top: 4px;
-    width: 100%;
-    font-size: 23vw;
+    width: auto;
+    font-size: 20vw;
     line-height: 0.78;
     letter-spacing: -0.06em;
     text-align: center;
     transform: scaleY(2.8);
     transform-origin: top center;
-    background: linear-gradient(to bottom, rgba(120, 126, 132, 0.9) 0%, rgba(162, 168, 173, 0.5) 55%, rgba(200, 205, 209, 0.08) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+    color: rgba(138, 144, 150, 0.72);
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
   }
 
   .mayorista-feature {

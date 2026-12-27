@@ -35,7 +35,7 @@ const SaleConditionsPanel = ({ onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="sale-conditions-title"
-      className="animate-modal-enter relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-[#0b0b0f] text-white shadow-2xl ring-1 ring-white/10 motion-reduce:animate-none"
+      className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-[#0b0b0f] text-white shadow-2xl ring-1 ring-white/10"
       onClick={(event) => event.stopPropagation()}
     >
       <div aria-hidden="true" className="h-1.5 shrink-0 bg-gradient-to-r from-[#DFFF1F] via-[#c8f519] to-[#8b5cf6]" />

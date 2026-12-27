@@ -153,7 +153,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
             <div className="m-hero-art relative mt-2 flex flex-1 items-stretch gap-2 pl-2">
               <div
-                className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 flex-1 select-none whitespace-nowrap"
+                className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 select-none whitespace-nowrap"
                 aria-hidden="true"
               >
                 <span

@@ -45,6 +45,7 @@ const Header = ({ onGoHome, className = '' }) => {
       <header data-mobile-compact={compactMobile}
         data-mobile-scrolling={hideCompactMobile ? 'true' : undefined}
         className={`
+          mobile-header-shell
           ${headerPosition} top-0 z-50 w-full
           ${compactMobile ? 'max-sm:pointer-events-none' : ''}
           sm:transition-colors sm:duration-300 sm:ease-in-out

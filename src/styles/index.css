@@ -3783,14 +3783,21 @@ body {
     margin-top: 0;
     padding-left: 0;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
   }
 
   .m-hero-art .hero-title.hero-title-tech.m-hero-title {
-    position: relative;
+    position: absolute;
+    inset: 0;
     z-index: 1;
-    flex: 1 1 0%;
+    flex: none;
+    width: auto;
     min-width: 0;
+    align-items: flex-start;
+    justify-content: center;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   .hero-title.hero-title-tech.m-hero-title .hero-word-electro {
@@ -3863,5 +3870,11 @@ body {
   .m-hero-composition .m-hero-tagline {
     z-index: 3;
     padding: 6px 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hero-brand-line {
+    animation: none;
   }
 }
