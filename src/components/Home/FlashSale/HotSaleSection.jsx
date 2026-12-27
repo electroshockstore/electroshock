@@ -30,22 +30,24 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
       </div>
 
       <div className="relative min-h-[46dvh] flex-1 overflow-hidden">
-        <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-1/2 top-[1%] h-[38%] w-[97%] -translate-x-1/2 select-none" />
+        <div className="pointer-events-none absolute inset-x-[1.5%] top-[8px] h-[11.5vw] origin-top scale-y-[3.8] sm:inset-0 sm:h-auto sm:scale-y-100">
+          <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-0 top-0 h-full w-full select-none sm:left-1/2 sm:top-[1%] sm:h-[38%] sm:w-[97%] sm:-translate-x-1/2" />
+        </div>
 
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-[10%] top-[10%] h-[80%] w-[90%] bg-[radial-gradient(closest-side,rgba(200,245,25,0.36),transparent)]"
         />
 
-        <h2 className="motion-word absolute left-4 top-[50%] z-20 font-black italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,8vw,42px)]">
+        <h2 className="motion-word absolute bottom-[60px] left-4 z-20 font-black uppercase italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,10.5vw,52px)] sm:bottom-auto sm:top-[50%] sm:normal-case sm:[font-size:42px]">
           <span className="block">Ofertas</span>
-          <span className="relative isolate mt-1 inline-block px-1.5 pb-[0.14em] pt-[0.04em]">
-            <span aria-hidden="true" className="absolute inset-0 -z-10 -skew-x-6 rounded-md bg-[#c8f51a] shadow-[0_10px_24px_-10px_rgba(101,163,13,0.7)]" />
+          <span className="relative isolate mt-1.5 inline-block px-2 pb-[0.18em] pt-[0.12em] text-[0.72em] text-[#c8f51a] sm:mt-1 sm:px-1.5 sm:pb-[0.14em] sm:pt-[0.04em] sm:text-[1em] sm:text-black">
+            <span aria-hidden="true" className="absolute inset-0 -z-10 -skew-x-12 rounded-md bg-black shadow-[5px_5px_0_#c8f51a] sm:-skew-x-6 sm:bg-[#c8f51a] sm:shadow-[0_10px_24px_-10px_rgba(101,163,13,0.7)]" />
             relámpago
           </span>
         </h2>
 
-        <div className="pointer-events-none absolute bottom-[60px] left-[46%] right-1 top-[14%] z-10">
+        <div className="pointer-events-none absolute bottom-[56px] left-[44%] right-1 top-[26%] z-10 sm:bottom-[60px] sm:left-[46%] sm:top-[14%]">
           {items.map((entry, index) => (
             <img
               key={entry.id}
