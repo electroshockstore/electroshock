@@ -15,8 +15,6 @@ const ProductInfoCard = ({
 }) => {
   return (
     <div className="pic-root">
-      <div className="pic-accent-bar hidden lg:block" />
-
       <div className="pic-badges">
         <span className="pic-badge-brand">
           <Cpu style={{ width: 10, height: 10 }} />
@@ -27,9 +25,15 @@ const ProductInfoCard = ({
           {model}
         </span>
         {product.manufacturerUrl && (
-          <a href={product.manufacturerUrl} target="_blank" rel="noopener noreferrer" className="pic-badge-url">
-            Web oficial
-            <ExternalLink style={{ width: 10, height: 10 }} />
+          <a
+            href={product.manufacturerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Web oficial"
+            className="pic-badge-url"
+          >
+            Web<span className="hidden sm:inline"> oficial</span>
+            <ExternalLink style={{ width: 10, height: 10 }} aria-hidden="true" />
           </a>
         )}
       </div>
@@ -63,15 +67,15 @@ const ProductInfoCard = ({
 
       <div className="pic-trust" aria-label="Información de compra">
         <div className="pic-trust-item">
-          <MapPin className="pic-trust-icon" strokeWidth={2.25} />
+          <MapPin className="pic-trust-icon" strokeWidth={2.25} aria-hidden="true" />
           <span>Puntos Retiro</span>
         </div>
         <div className="pic-trust-item">
-          <Banknote className="pic-trust-icon" strokeWidth={2.25} />
+          <Banknote className="pic-trust-icon" strokeWidth={2.25} aria-hidden="true" />
           <span>Efectivo o transferencia</span>
         </div>
         <div className="pic-trust-item">
-          <MessageCircle className="pic-trust-icon" strokeWidth={2.25} />
+          <MessageCircle className="pic-trust-icon" strokeWidth={2.25} aria-hidden="true" />
           <span>WhatsApp</span>
         </div>
       </div>

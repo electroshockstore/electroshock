@@ -4,7 +4,7 @@ import ActionButtons from './ActionButtons';
 import CategoryButton from './CategoryButton';
 import FeatureBadges from './FeatureBadges';
 
-const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchClick, forceCollapsed = false, collapsed = false }) => {
+const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchClick, forceCollapsed = false, collapsed = false, compactOnly = false }) => {
   if (forceCollapsed) {
     return (
       <div className="flex items-stretch gap-2">
@@ -12,6 +12,14 @@ const MobileHeader = ({ onGoHome, onConditionsClick, onCategoryClick, onSearchCl
           <Home className="h-5 w-5" strokeWidth={2.75} />
         </button>
         <div className="min-w-0 flex-1"><CategoryButton onClick={onCategoryClick} compact /></div>
+      </div>
+    );
+  }
+
+  if (compactOnly) {
+    return (
+      <div className="mobile-header-versions relative w-full pointer-events-auto" data-collapsed="true">
+        <CategoryButton onClick={onCategoryClick} compact />
       </div>
     );
   }

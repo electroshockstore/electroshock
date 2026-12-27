@@ -36,14 +36,27 @@
 }
 
 @media (max-width: 639px) {
+  header.mobile-header-shell.mobile-header-compact-only {
+    position: fixed;
+    left: 0;
+    right: 0;
+  }
+
+  header.mobile-header-shell[data-mobile-surface='catalog'][data-mobile-compact='false'] {
+    background-color: #f6f6f6;
+  }
+
   header.mobile-header-shell {
-    transition: transform 280ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+    transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
   }
 
   header.mobile-header-shell[data-mobile-scrolling='true'] {
     transform: translate3d(0, -110%, 0);
-    opacity: 0;
     pointer-events: none;
+  }
+
+  header.mobile-header-shell[data-mobile-scrolling='true'][data-mobile-compact='true'] {
+    transform: translate3d(0, -84px, 0);
   }
 }
 

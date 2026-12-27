@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePriceHistory } from '../hooks/usePriceHistory';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { ChartSkeleton } from './ui/Skeleton';
+import TextMotion from './ui/TextMotion';
+import './priceChart.css';
 import {
   CHART_HEIGHT,
   CHART_PADDING,
@@ -16,6 +18,8 @@ import {
 export function PriceChart({ productId }) {
   const { history, loading, error } = usePriceHistory(productId);
   const [activeIndex, setActiveIndex] = useState(null);
+  const [inView, setInView] = useState(false);
+  const cardRef = useRef(null);
 
   const chart = useMemo(() => {
     if (!history || history.data.length < 1) return null;
@@ -23,6 +27,33 @@ export function PriceChart({ productId }) {
     const domain = computePriceDomain(chartData.map((d) => d.precio));
     return { chartData, geometry: getChartGeometry(chartData, domain) };
   }, [history]);
+
+  useEffect(() => {
+    if (loading || error || !chart) return undefined;
+    const element = cardRef.current;
+    if (!element) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const fullyVisible = entries.some((entry) => {
+          if (!entry.isIntersecting) return false;
+          if (entry.intersectionRatio >= 0.99) return true;
+          const rootHeight = entry.rootBounds?.height;
+          return Boolean(rootHeight) && entry.boundingClientRect.height > rootHeight && entry.intersectionRatio >= 0.3;
+        });
+        if (fullyVisible) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: [0, 0.3, 1] }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [loading, error, chart]);
 
   if (loading) {
     return <ChartSkeleton />;
@@ -62,11 +93,15 @@ export function PriceChart({ productId }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    <div
+      ref={cardRef}
+      className="price-chart bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+      data-inview={inView ? 'true' : undefined}
+    >
       <div className="bg-gradient-to-br from-gray-50 to-white px-4 sm:px-6 py-4 border-b border-gray-200">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-base sm:text-lg font-bold text-gray-900 flex-shrink-0">
-            Histórico de Precios
+            <TextMotion when="view" variant="rise">Histórico de Precios</TextMotion>
           </h3>
 
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -155,8 +190,16 @@ export function PriceChart({ productId }) {
             Promedio
           </text>
 
-          <path d={areaPath} fill={`url(#${gradientId})`} />
-          <path d={linePath} fill="none" stroke={lineColor} strokeWidth={2.5} strokeLinejoin="round" />
+          <path className="price-chart-area" d={areaPath} fill={`url(#${gradientId})`} />
+          <path
+            className="price-chart-line"
+            d={linePath}
+            fill="none"
+            stroke={lineColor}
+            strokeWidth={2.5}
+            strokeLinejoin="round"
+            pathLength={1}
+          />
 
           {activePoint && (
             <line
@@ -172,6 +215,7 @@ export function PriceChart({ productId }) {
           {points.map((point, i) => (
             <g key={`${point.index}-${point.fecha}`}>
               <circle
+                className="price-chart-point"
                 cx={point.x}
                 cy={point.y}
                 r={i === activeIndex ? 6 : 4}
@@ -181,7 +225,7 @@ export function PriceChart({ productId }) {
                 tabIndex={0}
                 onFocus={() => setActiveIndex(i)}
                 onBlur={() => setActiveIndex(null)}
-                style={{ outline: 'none' }}
+                style={{ outline: 'none', '--point-delay': `${Math.min(i, 12) * 140}ms` }}
               >
                 <title>{`${point.fechaCompleta}: $${point.precio.toLocaleString('es-AR')}`}</title>
               </circle>

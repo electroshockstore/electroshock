@@ -5,6 +5,7 @@ import { CATALOG_CATEGORIES } from '../../constants/catalogCategories';
 import { categoryPath } from '../../seo/paths';
 import TextMotion from '../ui/TextMotion';
 import MotionReveal from '../ui/MotionReveal';
+import EnergyRule from '../ui/EnergyRule';
 
 const LOCATIONS = [
   {
@@ -61,6 +62,7 @@ const Footer = () => (
           03 / Cierre
         </span>
       </div>
+      <EnergyRule className="mt-5 w-full text-white/30" />
 
       <MotionReveal animation="fade-in" duration={0.55} className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-12 lg:gap-0">
         <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-10">

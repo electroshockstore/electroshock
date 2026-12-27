@@ -8,7 +8,7 @@ La app combina React, CSS y Framer Motion. El home ya anima el logotipo y las fi
 | --- | --- |
 | Inicio, móvil y escritorio | Subrayado de pasos y sección mayorista. Entrada escalonada de títulos de ofertas y de las tarjetas de acceso. La ficha de producto mayorista usa `TextMotion` al cambiar de ítem. Se conserva la composición del logotipo. |
 | Catálogo | Entrada breve del título de categoría mediante `SectionHero`. La búsqueda conserva el texto estático mientras se escribe (`animateTitle={false}`). Las tarjetas mantienen su comportamiento existente. |
-| Ficha de producto | Entrada del título y de encabezados de pago y retiro al aparecer. Precios, especificaciones y controles quedan estables. |
+| Ficha de producto | Entrada del título, del título de especificaciones (dos líneas con retraso de 70 ms), de los encabezados de pago y retiro y del título del histórico de precios al aparecer. Precios, descripción, filas de especificaciones y controles quedan estables. |
 | Configurador | Entrada del título al cambiar la categoría, subrayado del encabezado del resumen y entrada del título del panel de vista previa. Las listas no animan cada nombre. |
 | Retiros | Palabras escalonadas en los títulos principales (ambas líneas, escritorio y móvil) y en el título de la grilla, incluyendo la línea destacada. Las tarjetas de reglas conservan su animación Framer Motion existente para no duplicar capas. |
 | Navegación, pie y estados | Subrayado de títulos del pie. Se conservan las respuestas existentes de controles y enlaces. No se retrasan mensajes de error, resultados ni acciones. |
@@ -25,7 +25,11 @@ La app combina React, CSS y Framer Motion. El home ya anima el logotipo y las fi
 
 Usar `words` para frases cortas y fijas. El texto accesible se conserva completo y las palabras decorativas se ocultan a lectores de pantalla. Evitar aplicarlo a campos, precios, temporizadores o listas grandes. El contenido es visible antes de la observación y si el JavaScript no se ejecuta o falta soporte de `IntersectionObserver`.
 
+En la ficha de producto, `TextMotion` se limita a títulos y encabezados. El título del producto usa `rise` con `key={name}`; "Detalles Técnicos" anima cada línea con `rise` y 70 ms de retraso; los encabezados de pago y retiro usan `words`; el título del histórico usa `rise`. Precio, stock, descripción, filas de especificaciones y CTAs no se animan. Las demás reglas de uso de la ficha (galería, barra superior e histórico) están en [motion-plan.md](./motion-plan.md#reglas-de-uso-de-la-ficha-de-producto).
+
 En navegadores modernos, antes de pintar, `when="view"` marca el elemento como pendiente (`data-text-pending="true"`) para evitar el parpadeo de aparecer completo y luego retraerse al animar. La animación arranca cuando el observador compartido lo intersecta o cuando el entorno no puede observar (sin `IntersectionObserver` o con `prefers-reduced-motion: reduce`). El observador se comparte entre instancias, se desconecta cuando no quedan pendientes y tolera la ausencia de `matchMedia`.
+
+En cold start (`src/utils/firstPaint.js`), las instancias `when="mount"` y las visibles en el primer viewport con `when="view"` reciben `data-text-skip="true"`: el CSS anula su animación y pintan el estado final en el primer frame. Los revelados bajo el pliegue y las instancias montadas tras una navegación SPA sí animan.
 
 El CSS desactiva la animación y restaura opacidad/transformación con movimiento reducido. Los efectos solo animan transformaciones y opacidad; el subrayado usa `scaleX` sobre un pseudo-elemento decorativo.
 

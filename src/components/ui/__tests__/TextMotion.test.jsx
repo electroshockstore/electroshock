@@ -2,6 +2,7 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import TextMotion from '../TextMotion';
+import { resetFirstPaintForTests } from '../../../utils/firstPaint';
 
 const originalMatchMedia = window.matchMedia;
 
@@ -152,5 +153,33 @@ describe('TextMotion', () => {
     render(<TextMotion when="view">Catálogo</TextMotion>);
     expect(screen.getByText('Catálogo').dataset.textPending).toBe('true');
     expect(instances).toHaveLength(1);
+  });
+
+  it('pinta el estado final sin animación para contenido visible en la primera carga', () => {
+    resetFirstPaintForTests();
+    stubMatchMedia();
+    const { MockIntersectionObserver, instances } = createObserverMock();
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = () => ({
+      top: 40, bottom: 120, left: 0, right: 300, width: 300, height: 80, x: 0, y: 40,
+    });
+    try {
+      render(
+        <>
+          <TextMotion as="h2">Título</TextMotion>
+          <TextMotion as="h2" when="view">Visible</TextMotion>
+        </>
+      );
+      const title = screen.getByRole('heading', { name: 'Título' });
+      const visible = screen.getByRole('heading', { name: 'Visible' });
+      expect(title.dataset.textSkip).toBe('true');
+      expect(visible.dataset.textSkip).toBe('true');
+      expect(visible.dataset.textEntered).toBe('true');
+      expect(visible.dataset.textPending).toBeUndefined();
+      expect(instances).toHaveLength(0);
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = original;
+    }
   });
 });

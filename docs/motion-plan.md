@@ -77,7 +77,7 @@ Preferir `LazyMotion` + `domAnimation` + componentes `m` en las nuevas áreas pa
 | Revelado de bloque/tarjeta | `MotionReveal` | Opacidad + translate; una vez; no repetir al scrollear |
 | Cambio de categoría/producto | `TextMotion key` + `AnimatePresence`/layout | Solo el título y el contenedor; listas estables |
 | Hover/press | CSS `transform`/transición o `whileTap` | ≤ 120 ms; no mover layout |
-| Modal/drawer/menú | Motion `AnimatePresence` | Sin bloquear foco; salida ≤ 200 ms |
+| Modal/drawer/menú | Motion `AnimatePresence` | Sin bloquear foco; salida ≤ 200 ms; sin `backdrop-filter` en la capa animada ([paridad móvil](./mobile-parity.md)) |
 | Navegación entre vistas | View Transitions con fallback | Sin transición si no hay soporte o hay reducción de movimiento |
 | Progreso decorativo | CSS scroll-driven con `@supports` | Opcional, no informativo único |
 
@@ -87,15 +87,40 @@ Preferir `LazyMotion` + `domAnimation` + componentes `m` en las nuevas áreas pa
 | --- | --- | --- | --- |
 | Inicio | `TextMotion` en hero, ofertas, combo, mayorista; `MotionReveal` existente; logo y centerpiece propios | Continuidad de tabs de categoría y cambios de producto con layout/AnimatePresence; feedback de press en CTA; parallax scroll-driven solo en fondo decorativo | No tocar composición del logo; no animar precios/timers; mantener un solo CTA visible |
 | Catálogo | Título `SectionHero` animado; búsqueda estática; tarjetas con observador existente | Transición de filtros/orden con `AnimatePresence` y layout suave; skeleton/result count con presencia; feedback de selección | No animar cada tarjeta al filtrar; no retrasar resultados; respetar scroll |
-| Ficha de producto | Título, pago y retiro con `TextMotion`; especificaciones estables | View Transition desde la tarjeta del catálogo hacia imagen/título; galería con crossfade; acordeón de especificaciones con altura medida solo si se mide antes | Precio y stock siempre estables; no animar inputs ni descripciones largas |
+| Ficha de producto | Título, especificaciones, pago, retiro e histórico con `TextMotion`; galería con crossfade; barra superior única; frame estable; histórico disparado al 100% visible | View Transition desde la tarjeta del catálogo hacia imagen/título; acordeón de especificaciones con altura medida solo si se mide antes | Precio y stock siempre estables; no animar inputs ni descripciones largas |
 | Configurador | Títulos de categoría y panel con `TextMotion`; sidebar estático | Cambio de categoría con `AnimatePresence`/layout en el panel; feedback al agregar/quitar slot; resumen con transición de precio numérico solo si no afecta lectura | No animar la lista completa de productos; compatibilidad y errores inmediatos |
 | Retiros | Títulos completos con `TextMotion`; `MotionReveal` en grilla; reglas con Motion existente | Carousel móvil con indicador animado; apertura de tarjeta/regla con presencia; mapa/CTA con press | No duplicar animaciones en `ImportantRulesBentoGrid`; accesibilidad de carrusel |
 | Header, footer y overlays | Subrayados de footer, estilos existentes | Presencia de menú móvil/buscador; transición de estado sticky del header; tooltip/chat con entrada/salida corta | No animar el header en cada scroll; evitar reflow; foco y teclado primero |
 | Navegación global | Sin transiciones de ruta | View Transitions SPA con fallback directo y reducción de movimiento | Fallback obligatorio; no bloquear carga ni scroll restoration |
 
+## Contrato de primera pintura (refresh / cold load)
+
+- **Boot antes de render:** `src/boot/routeBoot.js` espera el chunk de la ruta inicial y sus datos críticos (categoría/producto, catálogo completo en `/buscar`, featured en home, rama de landing) antes de montar React. `scripts/prerender.js` inyecta `modulepreload` del chunk de página y de esos módulos para que el boot resuelva en paralelo al entry.
+- **Caché síncrona:** `catalogRepository`, `productLookup` y `featuredProducts` exponen lecturas `peek*`; las páginas/contextos inicializan su estado desde ellas en el primer render (ProductDetail, FilterResults, useFlashSaleProducts). Nada de skeleton → contenido en cold start: `Suspense` usa fallback neutro y `ProductDetailPage` no pinta `PageSkeleton`.
+- **Movimiento en primera pintura:** `src/utils/firstPaint.js` mantiene la fase de boot hasta que el contenido real de la ruta pintó. `TextMotion` marca `data-text-skip` para instancias montadas o visibles en el primer viewport durante el boot (el CSS anula la entrada) y la imagen activa inicial de la galería usa `.pis-img.initial` (sin fade). Las animaciones de entrada quedan para revelados al scrollear y navegación SPA; no se desactivan `MotionReveal` bajo el pliegue ni `TextMotion when="view"` fuera de viewport.
+
+## Firma de flujo de energía
+
+- El efecto de corriente vive en `src/components/ui/EnergyLine.jsx` + `energyLine.css`: tres capas (`tail`/`body`/`head`) sobre cualquier `d` de SVG, `pathLength=1` y un loop continuo sin costuras; colores, anchos, duración, delay y pausa son props. `prefers-reduced-motion` y `.perf-low`/`.is-low-end` lo ocultan.
+- `CircuitPattern` consume `EnergyLine` para sus trazas animadas (sin `<style>` inline por instancia). El patrón PCB queda solo como fondo del home/hero: no repetirlo en secciones, cards ni botones.
+- `EnergyRule` compone un riel fino + una pasada de flujo que se energiza una sola vez al entrar en viewport (si está visible durante el boot queda estática, respetando el contrato de primera pintura).
+- Aplicado como firma en encabezados de sección (Puntos de retiro 01–03, especificaciones/pago/retiro de la ficha, hero de catálogo, secciones del home) y cierre del footer. No se aplica a CTAs ni estados hover-only: el riel estático se ve roto cuando no está animado. Sin `filter: drop-shadow` en paths animados; máximo una firma por sección.
+
+## Reglas de uso de la ficha de producto
+
+- **Barra superior del card:** una sola `.pd-accent-bar` continua arriba del grid de dos columnas. No volver a poner barras por columna (`pis-accent-bar` / `pic-accent-bar`): cortan el flujo visual en el centro.
+- **Galería:** todas las imágenes quedan montadas y apiladas dentro de `.pis-frame`; el cambio usa crossfade por `opacity` y `transform` (`active` + `loaded`), nunca remount por `key` ni `loading` que lleve la imagen a opacidad 0. La imagen activa lleva el `view-transition-name`; las inactivas `aria-hidden`.
+- **Tamaño estable:** `.pis-frame` tiene `aspect-ratio: 1/1` en mobile y en desktop toma la altura de la columna de información (`flex: 1`, `min-height: 0`, imágenes absolutas). Distintos tamaños de imagen nunca deben cambiar la altura del card.
+- **Histórico de precios:** la animación CSS arranca solo cuando el gráfico está 100% visible (`intersectionRatio >= 0.99`, thresholds `[0, 0.3, 1]`), con fallback cuando el elemento es más alto que el viewport (`boundingClientRect.height > rootBounds.height` y ratio `>= 0.3`). Una vez iniciada no se repite.
+- **Timeline del histórico:** línea 4200 ms; área 1400 ms con 1400 ms de retraso; puntos 700 ms con 1800 ms de retraso y escalonado de 140 ms por punto (tope 12 pasos). Línea y puntos terminan juntos.
+- **Textos de la ficha:** `TextMotion` solo en títulos y encabezados (`rise`/`words`); precio, stock, descripción, filas de especificaciones y CTAs no se animan. Detalle en [text-motion.md](./text-motion.md).
+- **Apariciones:** `MotionReveal` se reutiliza en bloques bajo el pliegue (especificaciones, métodos de pago, retiros); evitar duplicar animaciones sobre el mismo nodo o en el card superior visible al cargar.
+- **Accesibilidad y gama baja:** `prefers-reduced-motion` desactiva todos estos efectos; `.perf-low` y `.is-low-end` desactivan la animación del histórico. Solo se animan `transform` y `opacity`.
+
 ## Estado de implementación actual
 
 - `TextMotion` endurecido (delay limitado, estado pendiente sin parpadeo, fallbacks, accesibilidad) y `MotionReveal` con estado pendiente antes de pintar, observador compartido, una sola pasada al entrar y respeto a `prefers-reduced-motion`.
+- Ficha de producto: barra superior única, galería con crossfade y frame de altura estable, animación del histórico más lenta y disparada al 100% de visibilidad, títulos de especificaciones e histórico con `TextMotion`.
 - Revelados de desplazamiento aplicados en Catálogo (barra de herramientas y grilla), Ficha (especificaciones, métodos de pago y retiros), Configurador (grilla y panel de vista previa), Inicio (paneles de oferta), Retiros (grilla) y Pie.
 - Acentos scroll-driven CSS (`animation-timeline: view()` detrás de `@supports`) en `motion.css` para brillos, marcas de agua y fondos decorativos; en Mayorista: parallax de la palabra gigante, glow, sombra de contacto y vecinos, escala/recorrido del producto y de la ficha, flotación ambiente del producto y microinteracciones en la lista de productos.
 - Home mobile: Hero, HotSale y Mayorista ocupan su propio viewport bajo el header; en HotSale la marca gigante queda pegada al banner promo con mayor estiramiento vertical y parallax propio (marca, producto y título) mediante timeline nombrada.
@@ -141,7 +166,7 @@ Preferir `LazyMotion` + `domAnimation` + componentes `m` en las nuevas áreas pa
 
 - Unitarias: primitivas (`TextMotion`, `textMotionObserver`, `MotionReveal`) y helpers de transición.
 - Integración: rutas críticas con providers reales; navegación con y sin View Transitions; teclado y foco.
-- Visual: capturas en 360/390/768/1440 y pruebas de interacción en Playwright; revisión manual en Safari iPhone/macOS y Chrome Android.
+- Visual: capturas en 360/390/768/1440 y pruebas de interacción en Playwright; revisión manual en Safari iPhone/macOS y Chrome Android. Todo cambio de mobile debe cumplir la [regla de paridad Android/Safari](./mobile-parity.md).
 - Performance: LCP, CLS, INP, tareas largas, memoria; trazas antes/después; no declarar mejora sin datos.
 - Accesibilidad: `prefers-reduced-motion`, nombres accesibles, `aria-hidden` en decorativos, contraste sin depender de opacidad de animación.
 - Revisión de PR: checklist de animación (una capa por efecto, solo transform/opacity, fallback, reducción de movimiento, pruebas).

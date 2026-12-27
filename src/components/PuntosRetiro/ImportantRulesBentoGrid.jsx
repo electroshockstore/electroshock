@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import EnergyRule from '../ui/EnergyRule';
 import { IMPORTANT_RULES } from './constants';
 
 const ImportantRulesBentoGrid = ({ rules = [] }) => {
@@ -53,7 +54,7 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             02 / Condiciones para retirar
           </span>
-          <span className="h-px flex-1 bg-[#0e0e0e]/15" />
+          <EnergyRule className="min-w-0 flex-1 text-[#0e0e0e]" />
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Leé antes de venir
           </span>

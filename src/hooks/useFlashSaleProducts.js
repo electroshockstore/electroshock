@@ -1,37 +1,39 @@
 import { useEffect, useState } from 'react';
 import { flashSaleConfig } from '../data/flashSaleConfig';
-import { fetchWithCache } from '../utils/api/fetchWithRetry';
+import { loadFeaturedProducts, peekFeaturedProducts } from '../data/featuredProducts';
 
-const FEATURED_URL = '/data/featured-products.json';
-const FEATURED_TTL = 5 * 60 * 1000;
+const buildFlashProducts = (featured) => {
+  if (!Array.isArray(featured)) return [];
+
+  const byId = new Map(featured.map((product) => [product.id, product]));
+  return flashSaleConfig.products
+    .map(({ id, discountPercentage = 0, discountAmount = null, stock }) => {
+      const product = byId.get(id);
+      if (!product) return null;
+
+      return {
+        ...product,
+        discountPercentage,
+        fixedDiscount: discountAmount,
+        stock: stock ?? product.stock,
+      };
+    })
+    .filter(Boolean);
+};
 
 export const useFlashSaleProducts = () => {
-  const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [products, setProducts] = useState(() => buildFlashProducts(peekFeaturedProducts()));
+  const [isLoading, setIsLoading] = useState(() => peekFeaturedProducts() === null);
 
   useEffect(() => {
+    if (peekFeaturedProducts() !== null) return undefined;
+
     let cancelled = false;
 
-    fetchWithCache(FEATURED_URL, {}, { ttl: FEATURED_TTL })
+    loadFeaturedProducts()
       .then((featured) => {
         if (cancelled) return;
-
-        const byId = new Map(featured.map((product) => [product.id, product]));
-        const flashProducts = flashSaleConfig.products
-          .map(({ id, discountPercentage = 0, discountAmount = null, stock }) => {
-            const product = byId.get(id);
-            if (!product) return null;
-
-            return {
-              ...product,
-              discountPercentage,
-              fixedDiscount: discountAmount,
-              stock: stock ?? product.stock,
-            };
-          })
-          .filter(Boolean);
-
-        setProducts(flashProducts);
+        setProducts(buildFlashProducts(featured));
         setIsLoading(false);
       })
       .catch(() => {

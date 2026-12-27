@@ -35,7 +35,7 @@ const SaleConditionsPanel = ({ onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="sale-conditions-title"
-      className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-[#0b0b0f] text-white shadow-2xl ring-1 ring-white/10"
+      className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-[#0b0b0f] text-white shadow-2xl ring-1 ring-white/10 supports-[height:100dvh]:max-h-[92dvh]"
       onClick={(event) => event.stopPropagation()}
     >
       <div aria-hidden="true" className="h-1.5 shrink-0 bg-gradient-to-r from-[#DFFF1F] via-[#c8f519] to-[#8b5cf6]" />
@@ -73,7 +73,7 @@ const SaleConditionsPanel = ({ onClose }) => {
         </button>
       </div>
 
-      <div className="relative min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 pb-4">
+      <div className="relative min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-5 pb-4">
         {saleConditions.sections.map((section, index) => (
           <article
             key={section.title}

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState } from 'react';
-import ConditionsModal from '../../layout/Header/ConditionsModal';
+import ConditionsModal from '../../ui/ConditionsModal';
 import LandingLayout from './LandingLayout';
 import ShowcaseHero from './ShowcaseHero';
 

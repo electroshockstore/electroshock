@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import MotionReveal from '../../ui/MotionReveal';
+import TextMotion from '../../ui/TextMotion';
+import EnergyRule from '../../ui/EnergyRule';
 
 const SpecsSection = ({ specifications }) => {
   const [hovered, setHovered] = useState(null);
@@ -86,7 +88,9 @@ const SpecsSection = ({ specifications }) => {
             Producto
           </div>
           <div className="sp-title">
-            Detalles<br />Técnicos
+            <TextMotion as="span" when="view" variant="rise">Detalles</TextMotion>
+            <br />
+            <TextMotion as="span" when="view" variant="rise" delay={70}>Técnicos</TextMotion>
           </div>
         </div>
         <div>
@@ -96,7 +100,7 @@ const SpecsSection = ({ specifications }) => {
           </div>
         </div>
       </div>
-      <div className="sp-bar" />
+      <EnergyRule className="sp-bar" />
 
       <div className="md:hidden flex gap-1.5 mb-4 p-1 bg-slate-100 rounded-lg">
         <button

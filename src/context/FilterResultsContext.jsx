@@ -1,7 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-import { loadAllProducts, loadCategoryProducts } from '../data/catalogRepository';
+import {
+  loadAllProducts,
+  loadCategoryProducts,
+  peekAllProducts,
+  peekCategoryProducts,
+} from '../data/catalogRepository';
 import { applyProductFilters } from '../utils/productFilter';
 import { getCategoryFromSlug } from '../utils/slugify';
 import { useFilter } from './FilterContext';
@@ -9,6 +14,9 @@ import { useFilter } from './FilterContext';
 const FilterResultsContext = createContext(null);
 
 const ALL_KEY = '__all__';
+
+const readCachedProducts = (key) =>
+  key === ALL_KEY ? peekAllProducts() : peekCategoryProducts(key);
 
 export function FilterResultsProvider({ children }) {
   const { debouncedSearchQuery, selectedCategory, subFilters } = useFilter();
@@ -21,12 +29,24 @@ export function FilterResultsProvider({ children }) {
   const neededKey =
     !effectiveCategory || effectiveCategory === 'Todos' ? ALL_KEY : effectiveCategory;
 
-  const [sourceProducts, setSourceProducts] = useState([]);
-  const [loadedKey, setLoadedKey] = useState(null);
+  const [catalogState, setCatalogState] = useState(() => {
+    const cached = readCachedProducts(neededKey);
+    return { key: neededKey, products: cached ?? [], loaded: cached !== null };
+  });
   const requestRef = useRef(0);
 
   useEffect(() => {
-    if (loadedKey === neededKey) return undefined;
+    const cached = readCachedProducts(neededKey);
+    if (cached) {
+      setCatalogState((prev) =>
+        prev.key === neededKey && prev.loaded
+          ? prev
+          : { key: neededKey, products: cached, loaded: true }
+      );
+      return undefined;
+    }
+
+    if (catalogState.key === neededKey && catalogState.loaded) return undefined;
 
     const requestId = (requestRef.current += 1);
     let cancelled = false;
@@ -37,21 +57,30 @@ export function FilterResultsProvider({ children }) {
     loader
       .then((products) => {
         if (cancelled || requestRef.current !== requestId) return;
-        setSourceProducts(products);
-        setLoadedKey(neededKey);
+        setCatalogState({ key: neededKey, products, loaded: true });
       })
       .catch(() => {
         if (cancelled || requestRef.current !== requestId) return;
-        setSourceProducts([]);
-        setLoadedKey(neededKey);
+        setCatalogState({ key: neededKey, products: [], loaded: true });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [neededKey, loadedKey]);
+  }, [neededKey, catalogState.key, catalogState.loaded]);
 
-  const isLoading = loadedKey !== neededKey;
+  const cachedForKey = readCachedProducts(neededKey);
+  const currentState =
+    catalogState.key === neededKey
+      ? catalogState
+      : {
+          key: neededKey,
+          products: cachedForKey ?? [],
+          loaded: cachedForKey !== null,
+        };
+
+  const sourceProducts = currentState.products;
+  const isLoading = !currentState.loaded;
 
   const filteredProducts = useMemo(
     () =>
@@ -75,9 +104,7 @@ export function useFilteredProducts() {
   const context = useContext(FilterResultsContext);
 
   if (context === undefined || context === null) {
-    throw new Error(
-      'useFilteredProducts must be used within FilterResultsProvider'
-    );
+    throw new Error('useFilteredProducts must be used within FilterResultsProvider');
   }
 
   return context;

@@ -75,9 +75,7 @@ const CatalogView = () => {
           {displayCategory ? (
             <SectionHero
               as="h1"
-              eyebrow={`Catálogo · ${sortedProducts.length} ${
-                sortedProducts.length === 1 ? 'producto' : 'productos'
-              }`}
+              eyebrow="Catálogo"
               title={displayCategory.toUpperCase()}
               count={String(sortedProducts.length).padStart(2, '0')}
               countLabel={sortedProducts.length === 1 ? 'PRODUCTO' : 'PRODUCTOS'}
@@ -87,9 +85,7 @@ const CatalogView = () => {
             <SectionHero
               as="h1"
               animateTitle={false}
-              eyebrow={`Búsqueda · ${sortedProducts.length} ${
-                sortedProducts.length === 1 ? 'resultado' : 'resultados'
-              }`}
+              eyebrow="Búsqueda"
               title={`“${searchQuery.trim()}”`}
               count={String(sortedProducts.length).padStart(2, '0')}
               countLabel={sortedProducts.length === 1 ? 'RESULTADO' : 'RESULTADOS'}

@@ -12,7 +12,7 @@ const CategoryModal = lazyWithRetry(
   () => import('../../../Catalog/CategoryFilter/CategoryModal')
 );
 
-const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false, collapsed = false }) => {
+const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false, collapsed = false, compactOnly = false }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [searchSwapping, setSearchSwapping] = useState(false);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
@@ -84,6 +84,7 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
                 onSearchClick={handleSearchToggle}
                 forceCollapsed={forceCollapsed}
                 collapsed={collapsed}
+                compactOnly={compactOnly}
               />
             </motion.div>
           ) : (

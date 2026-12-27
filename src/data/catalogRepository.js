@@ -1,4 +1,5 @@
 import { CATALOG_CATEGORIES } from '../constants/catalogCategories';
+import { CATEGORY_FILES } from './categoryFiles';
 import { extendProductsWithCompatibility } from './compatibility/index.js';
 
 /**
@@ -6,51 +7,53 @@ import { extendProductsWithCompatibility } from './compatibility/index.js';
  * (import.meta.glob) que se paga solo si la ruta lo necesita, en vez del
  * chunk completo de datos. Los resultados se cachean por categoria.
  */
-const FILE_BY_CATEGORY = {
-  Procesadores: 'procesadores',
-  Motherboards: 'motherboards',
-  'Memorias RAM': 'memorias',
-  Almacenamiento: 'almacenamiento',
-  Fuentes: 'fuentes',
-  Refrigeración: 'refrigeracion',
-  Teclados: 'teclados',
-  Mouse: 'mouse',
-  Auriculares: 'auriculares',
-  Joystick: 'joystick',
-  Conectividad: 'conectividad',
-  Monitores: 'monitores',
-  Portátiles: 'portatiles',
-  'Placas de Video': 'placas_video',
-};
-
 const categoryModules = import.meta.glob('./categories/*.json');
 
 const loaderByCategory = new Map(
-  Object.entries(FILE_BY_CATEGORY).map(([category, file]) => {
+  Object.entries(CATEGORY_FILES).map(([category, file]) => {
     const key = Object.keys(categoryModules).find((path) => path.endsWith(`/${file}.json`));
     return [category, key ? categoryModules[key] : null];
   })
 );
 
-const cache = new Map();
+const pendingCache = new Map();
+const resolvedCache = new Map();
+let resolvedAll = null;
 
 export const loadCategoryProducts = (category) => {
-  if (!cache.has(category)) {
+  if (!pendingCache.has(category)) {
     const loader = loaderByCategory.get(category);
-    const promise = loader
+    const promise = (loader
       ? loader().then((mod) =>
           extendProductsWithCompatibility(mod.default?.products ?? mod.products ?? [])
         )
-      : Promise.resolve([]);
-    cache.set(category, promise);
+      : Promise.resolve([])
+    ).then((products) => {
+      resolvedCache.set(category, products);
+      return products;
+    });
+    pendingCache.set(category, promise);
   }
-  return cache.get(category);
+  return pendingCache.get(category);
 };
 
 export const loadAllProducts = () =>
   Promise.all(CATALOG_CATEGORIES.map((category) => loadCategoryProducts(category))).then(
-    (groups) => groups.flat()
+    (groups) => {
+      resolvedAll = groups.flat();
+      return resolvedAll;
+    }
   );
 
+/** Synchronous read for first-paint boot/preloaded cache. */
+export const peekCategoryProducts = (category) => resolvedCache.get(category) ?? null;
+
+/** Synchronous read for first-paint boot/preloaded cache. */
+export const peekAllProducts = () => resolvedAll;
+
 /** Solo para tests: descarta el cache de categorias cargadas. */
-export const clearCatalogCache = () => cache.clear();
+export const clearCatalogCache = () => {
+  pendingCache.clear();
+  resolvedCache.clear();
+  resolvedAll = null;
+};

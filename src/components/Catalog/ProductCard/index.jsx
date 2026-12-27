@@ -3,7 +3,7 @@ import { Zap, Truck } from 'lucide-react';
 import { trackSelectItem } from '../../../utils/analytics';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';
 import { productPath } from '../../../seo/paths';
-import StockBadge from './StockBadge';
+import StockBadge from '../shared/StockBadge';
 import ProductImage from './ProductImage';
 import RatingStars from './RatingStars';
 import SpecIcons from './SpecIcons';

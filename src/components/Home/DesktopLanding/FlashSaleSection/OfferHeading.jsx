@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import FlashCountdown from '../../FlashSale/FlashCountdown';
 import TextMotion from '../../../ui/TextMotion';
+import EnergyRule from '../../../ui/EnergyRule';
 
 /**
  * Titulo de la oferta + countdown en tiles.
@@ -15,6 +16,7 @@ const OfferHeading = ({ timeLeft }) => (
       </h2>
       <div data-bolt-dock aria-hidden="true" className="h-16 w-14 shrink-0" />
     </div>
+    <EnergyRule className="mt-2 w-24 text-[#0e0e0e]" />
     <div className="mt-3">
       <FlashCountdown timeLeft={timeLeft} />
     </div>

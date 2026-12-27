@@ -9,6 +9,7 @@ import HeroIcon3D from './HeroSection/HeroIcon3D';
 import QuestionMarkIcon from './HeroSection/QuestionMarkIcon';
 import HeroCTA from './HeroSection/HeroCTA';
 import HeroFeatures from './HeroSection/HeroFeatures';
+import EnergyRule from '../ui/EnergyRule';
 
 const HERO_STRIP = [
   'Sin local · Solo retiro',
@@ -49,7 +50,7 @@ const HeroSection = () => {
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             01 / Retiros personales
           </span>
-          <span className="h-px flex-1 bg-[#0e0e0e]/15" />
+          <EnergyRule className="min-w-0 flex-1 text-[#0e0e0e]" />
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
             Zona Sur · FV
           </span>

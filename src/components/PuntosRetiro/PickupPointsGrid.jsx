@@ -1,6 +1,7 @@
 import { memo, useState, useRef, useEffect } from 'react';
 import MotionReveal from '../ui/MotionReveal';
 import TextMotion from '../ui/TextMotion';
+import EnergyRule from '../ui/EnergyRule';
 import PickupPointCard from './PickupPointCard';
 
 const PickupPointsGrid = memo(({ pickupPoints }) => {
@@ -33,6 +34,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
               <TextMotion variant="words" when="view" delay={70}>quede más cómodo</TextMotion>
             </span>
           </h2>
+          <EnergyRule className="mx-auto mb-4 w-24 text-[#0e0e0e] md:hidden" />
 
           <div className="hidden md:block">
             <div className="flex items-center justify-center gap-3 mb-5">
@@ -52,6 +54,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
             <p className="font-landing mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
               03 · {pickupPoints.length} ubicaciones · Sin local físico
             </p>
+            <EnergyRule className="mx-auto mt-4 w-32 text-[#0e0e0e]" />
           </div>
         </div>
       </MotionReveal>

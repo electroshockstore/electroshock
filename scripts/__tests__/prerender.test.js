@@ -164,7 +164,48 @@ describe('route chunk preload', () => {
     expect(html).not.toContain('/assets/Catalog.js');
   });
 
-  it('leaves the home document untouched because its hero is in the entry bundle', () => {
+  it('preloads the home landing branches so the boot resolves before first render', () => {
+    const homeManifest = {
+      ...manifest,
+      'src/components/Home/DesktopLanding/index.jsx': {
+        file: 'assets/DesktopLanding.js',
+        imports: ['_ShowcaseHero.js'],
+      },
+      'src/components/Home/MobileHomeExperience.jsx': {
+        file: 'assets/MobileHomeExperience.js',
+        imports: ['_ShowcaseHero.js'],
+      },
+      '_ShowcaseHero.js': { file: 'assets/ShowcaseHero.js' },
+    };
+    const html = preloadRouteChunks('<head></head>', { kind: 'home' }, homeManifest);
+
+    expect(html).toContain('/assets/DesktopLanding.js');
+    expect(html).toContain('/assets/MobileHomeExperience.js');
+    expect(html.match(/ShowcaseHero\.js/g)).toHaveLength(1);
+  });
+
+  it('preloads the category data chunk for category and product routes', () => {
+    const dataManifest = {
+      ...manifest,
+      'src/data/categories/teclados.json': { file: 'assets/teclados.js' },
+    };
+
+    const categoryHtml = preloadRouteChunks(
+      '<head></head>',
+      { kind: 'category', path: '/categoria/teclados' },
+      dataManifest
+    );
+    expect(categoryHtml).toContain('/assets/teclados.js');
+
+    const productHtml = preloadRouteChunks(
+      '<head></head>',
+      { kind: 'product', path: '/categoria/teclados/redragon-combo' },
+      dataManifest
+    );
+    expect(productHtml).toContain('/assets/teclados.js');
+  });
+
+  it('leaves the document untouched when boot modules are not in the manifest', () => {
     expect(preloadRouteChunks('<head></head>', { kind: 'home' }, manifest)).toBe('<head></head>');
   });
 

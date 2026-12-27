@@ -2,21 +2,53 @@ import { useRef, useState } from 'react';
 import { Package, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import Portal from '../../ui/Portal';
 import ProductThumb from './ProductThumb';
+import StockBadge from '../shared/StockBadge';
 import { useImageGallery } from '../../../hooks/useImageGallery';
 import { useLightbox } from '../../../hooks/useLightbox';
 import { resolveGalleryImage } from '../../../utils/galleryIndex';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';
 
-const ProductImageSection = ({ images = [], name, stock, stockStatus, productId }) => {
+const ProductImageSection = ({ images = [], name, stock, isUsed = false, productId }) => {
   const gallery = useImageGallery(images);
   const lightbox = useLightbox(images);
 
   const [failedUrls, setFailedUrls] = useState(() => new Set());
+  const [loadedUrls, setLoadedUrls] = useState(() => new Set());
+  const [hasNavigated, setHasNavigated] = useState(false);
+  const initialIndexRef = useRef(gallery.currentIndex);
+
   const image = resolveGalleryImage(images, gallery.currentIndex, failedUrls);
+
+  const goToImage = (index) => {
+    setHasNavigated(true);
+    gallery.goTo(index);
+  };
+
+  const showNextImage = () => {
+    setHasNavigated(true);
+    gallery.next();
+  };
+
+  const showPrevImage = () => {
+    setHasNavigated(true);
+    gallery.prev();
+  };
 
   const markImageFailed = (url) => {
     if (!url) return;
+
     setFailedUrls((prev) => {
+      if (prev.has(url)) return prev;
+      const updated = new Set(prev);
+      updated.add(url);
+      return updated;
+    });
+  };
+
+  const markImageLoaded = (url) => {
+    if (!url) return;
+
+    setLoadedUrls((prev) => {
       if (prev.has(url)) return prev;
       const updated = new Set(prev);
       updated.add(url);
@@ -35,14 +67,18 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
 
   const handleTouchEnd = (e) => {
     if (!touchStart.current || !gallery.hasMultiple) return;
+
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStart.current.x;
     const dy = t.clientY - touchStart.current.y;
+
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       swiped.current = true;
-      if (dx < 0) gallery.next();
-      else gallery.prev();
+
+      if (dx < 0) showNextImage();
+      else showPrevImage();
     }
+
     touchStart.current = null;
   };
 
@@ -51,10 +87,9 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
       swiped.current = false;
       return;
     }
+
     lightbox.open(gallery.currentIndex);
   };
-
-  const stockBg = stockStatus?.badgeColor || 'bg-emerald-500';
 
   const sharedImageName =
     canUseViewTransition() && productId
@@ -64,31 +99,38 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
   return (
     <>
       <div className="pis-root">
-        <div className="pis-accent-bar hidden lg:block" />
-
         <div
           className="pis-frame"
-          style={{ aspectRatio: gallery.hasMultiple ? undefined : '1/1', flex: 1 }}
           onClick={handleFrameClick}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          {!image.showFallback && (
-            <img
-              key={image.src}
-              src={image.src}
-              alt={`${name} — ${gallery.currentIndex + 1}`}
-              className={`pis-img ${gallery.imageLoaded ? 'loaded' : 'loading'}`}
-              style={sharedImageName ? { viewTransitionName: sharedImageName } : undefined}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              width="800"
-              height="800"
-              onLoad={gallery.onLoad}
-              onError={() => markImageFailed(image.src)}
-            />
-          )}
+          {images.map((src, i) => {
+            if (!src || failedUrls.has(src)) return null;
+
+            const isActive = i === gallery.currentIndex;
+            const isLoaded = loadedUrls.has(src);
+            const isInitial = !hasNavigated && i === initialIndexRef.current;
+
+            return (
+              <img
+                key={`${src}-${i}`}
+                src={src}
+                alt={isActive ? `${name} — ${i + 1}` : ''}
+                aria-hidden={isActive ? undefined : 'true'}
+                className={`pis-img${isLoaded ? ' loaded' : ''}${isActive ? ' active' : ''}${isInitial ? ' initial' : ''}`}
+                style={sharedImageName && isActive ? { viewTransitionName: sharedImageName } : undefined}
+                loading="eager"
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+                width="800"
+                height="800"
+                onLoad={() => markImageLoaded(src)}
+                onError={() => markImageFailed(src)}
+              />
+            );
+          })}
+
           <div className={`pis-fallback${image.showFallback ? ' visible' : ''}`}>
             <Package className="w-16 h-16 text-slate-300" />
           </div>
@@ -100,30 +142,33 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
             </div>
           </div>
 
-          <div className={`pis-stock-badge ${stockBg}`}>
-            <div className="pis-stock-dot" />
-            {stock} en stock
+          <div className="pis-stock-slot">
+            <StockBadge stock={stock} isUsed={isUsed} expanded />
           </div>
 
           {gallery.hasMultiple && (
             <>
               <button
                 className="pis-nav-btn left"
-                onClick={(e) => { e.stopPropagation(); gallery.prev(); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showPrevImage();
+                }}
                 aria-label="Imagen anterior"
               >
                 <ChevronLeft className="w-4 h-4 text-slate-700" />
               </button>
+
               <button
                 className="pis-nav-btn right"
-                onClick={(e) => { e.stopPropagation(); gallery.next(); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showNextImage();
+                }}
                 aria-label="Imagen siguiente"
               >
                 <ChevronRight className="w-4 h-4 text-slate-700" />
               </button>
-              <div className="pis-counter">
-                {gallery.currentIndex + 1} / {images.length}
-              </div>
             </>
           )}
 
@@ -137,9 +182,15 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
                   aria-selected={i === gallery.currentIndex}
                   aria-label={`Ir a imagen ${i + 1}`}
                   className={`pis-dot ${i === gallery.currentIndex ? 'active' : ''}`}
-                  onClick={(e) => { e.stopPropagation(); gallery.goTo(i); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToImage(i);
+                  }}
                 />
               ))}
+              <span className="pis-dots-count">
+                {gallery.currentIndex + 1} / {images.length}
+              </span>
             </div>
           )}
         </div>
@@ -150,10 +201,17 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
               <button
                 key={`${img}-${i}`}
                 className={`pis-thumb ${i === gallery.currentIndex ? 'active' : ''}`}
-                onClick={() => gallery.goTo(i)}
+                onClick={() => goToImage(i)}
                 aria-label={`Ver imagen ${i + 1}`}
               >
-                <ProductThumb src={img} alt={`Miniatura ${i + 1}`} loading="lazy" decoding="async" width="160" height="160" />
+                <ProductThumb
+                  src={img}
+                  alt={`Miniatura ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  width="160"
+                  height="160"
+                />
               </button>
             ))}
           </div>
@@ -169,44 +227,66 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
               WebkitTransform: 'translate3d(0,0,0)',
               transform: 'translate3d(0,0,0)',
               ...(lightbox.isIOS
-                ? { position: 'absolute', top: 0, left: 0, right: 0, height: lightbox.viewportHeight }
-                : { position: 'fixed', inset: 0 }),
+                ? {
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: lightbox.viewportHeight,
+                  }
+                : {
+                    position: 'fixed',
+                    inset: 0,
+                  }),
             }}
             onClick={lightbox.close}
             tabIndex={0}
           >
-            <button className="pis-lb-close" onClick={lightbox.close} aria-label="Cerrar">
+            <button
+              className="pis-lb-close"
+              onClick={lightbox.close}
+              aria-label="Cerrar"
+            >
               <X className="w-4.5 h-4.5 text-white" strokeWidth={2} />
             </button>
-
-            <div className="pis-lb-counter">
-              {lightbox.currentIndex + 1} &nbsp;/&nbsp; {images.length}
-            </div>
 
             <div
               className="pis-lb-img-wrap"
               onClick={(e) => e.stopPropagation()}
-              style={{ WebkitTransform: 'translate3d(0,0,0)', transform: 'translate3d(0,0,0)' }}
+              style={{
+                WebkitTransform: 'translate3d(0,0,0)',
+                transform: 'translate3d(0,0,0)',
+              }}
             >
               <img
                 src={images[lightbox.currentIndex]}
                 alt={`${name} — ${lightbox.currentIndex + 1}`}
                 className="pis-lb-img"
-                style={{ WebkitTransform: 'translate3d(0,0,0)', transform: 'translate3d(0,0,0)' }}
+                style={{
+                  WebkitTransform: 'translate3d(0,0,0)',
+                  transform: 'translate3d(0,0,0)',
+                }}
               />
 
               {gallery.hasMultiple && (
                 <>
                   <button
                     className="pis-lb-nav left"
-                    onClick={(e) => { e.stopPropagation(); lightbox.prev(); }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      lightbox.prev();
+                    }}
                     aria-label="Anterior"
                   >
                     <ChevronLeft className="w-5 h-5 text-white" />
                   </button>
+
                   <button
                     className="pis-lb-nav right"
-                    onClick={(e) => { e.stopPropagation(); lightbox.next(); }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      lightbox.next();
+                    }}
                     aria-label="Siguiente"
                   >
                     <ChevronRight className="w-5 h-5 text-white" />
@@ -221,7 +301,10 @@ const ProductImageSection = ({ images = [], name, stock, stockStatus, productId 
                   <button
                     key={i}
                     className={`pis-lb-thumb ${i === lightbox.currentIndex ? 'active' : ''}`}
-                    onClick={(e) => { e.stopPropagation(); lightbox.goTo(i); }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      lightbox.goTo(i);
+                    }}
                     aria-label={`Imagen ${i + 1}`}
                   >
                     <ProductThumb src={img} alt={`Miniatura ${i + 1}`} />

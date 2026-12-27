@@ -33,3 +33,5 @@ Thumbs.db
 
 public/data/featured-products.json
 public/data/search-index.json
+# Local AI runtime state
+.atl/

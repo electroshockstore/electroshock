@@ -1,5 +1,6 @@
 import MotionReveal from '../../../ui/MotionReveal';
 import TextMotion from '../../../ui/TextMotion';
+import EnergyRule from '../../../ui/EnergyRule';
 import ConfiguradorCard from './ConfiguradorCard';
 import PuntosRetiroCard from './PuntosRetiroCard';
 
@@ -37,6 +38,7 @@ const ComboEntregaSection = () => (
                 <TextMotion when="view" variant="words" delay={70}>y retirá</TextMotion>
               </span>
             </h2>
+            <EnergyRule className="w-40 text-[#0e0e0e]" />
           </div>
 
           <span className="font-landing text-[12px] font-black uppercase tracking-[0.18em] text-[#858585]">

@@ -1,4 +1,5 @@
 import TextMotion from './TextMotion';
+import EnergyRule from './EnergyRule';
 
 const DISPLAY_FONT = "'Outfit','DM Sans',sans-serif";
 const CUT_PANEL =
@@ -39,39 +40,47 @@ const SectionHero = ({
       </div>
 
       <div className="relative px-4 py-4 sm:px-8 sm:py-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          data-section-hero-top
+          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2"
+        >
           <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-gray-300 ring-1 ring-white/10 sm:text-[10px]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-[#3b82f6] to-[#8b5cf6]" />
             {eyebrow}
           </span>
-          {action && <div className="shrink-0">{action}</div>}
+
+          {(count || action) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {count && (
+                <span className="relative inline-block max-w-full -skew-x-6 bg-gradient-to-br from-[#3b82f6] via-[#6366f1] to-[#8b5cf6] px-3 pb-1.5 pt-1 shadow-[0_14px_34px_-10px_rgba(139,92,246,0.95)]">
+                  <span className="flex skew-x-6 items-baseline gap-2">
+                    <span
+                      className="text-[clamp(1.5rem,4.6vw,2.5rem)] font-black italic leading-none text-white"
+                      style={{ fontFamily: DISPLAY_FONT }}
+                    >
+                      {count}
+                    </span>
+                    {countLabel && (
+                      <span className="pb-0.5 font-mono text-[9px] font-bold uppercase leading-none tracking-[0.2em] text-white/80 sm:text-[10px]">
+                        {countLabel}
+                      </span>
+                    )}
+                  </span>
+                </span>
+              )}
+              {action && <div className="shrink-0">{action}</div>}
+            </div>
+          )}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-3">
+        <div className="mt-3">
           <Tag
             className="line-clamp-2 break-words text-[clamp(1.9rem,6.4vw,4.5rem)] font-black italic uppercase leading-[0.9] tracking-[-0.03em] text-white sm:line-clamp-none"
             style={{ fontFamily: DISPLAY_FONT }}
           >
             {animateTitle ? <TextMotion key={title} variant="rise">{title}</TextMotion> : title}
           </Tag>
-
-          {count && (
-            <span className="relative inline-block max-w-full -skew-x-6 bg-gradient-to-br from-[#3b82f6] via-[#6366f1] to-[#8b5cf6] px-3 pb-1.5 pt-1 shadow-[0_14px_34px_-10px_rgba(139,92,246,0.95)]">
-              <span className="flex skew-x-6 items-baseline gap-2">
-                <span
-                  className="text-[clamp(1.5rem,4.6vw,2.5rem)] font-black italic leading-none text-white"
-                  style={{ fontFamily: DISPLAY_FONT }}
-                >
-                  {count}
-                </span>
-                {countLabel && (
-                  <span className="pb-0.5 font-mono text-[9px] font-bold uppercase leading-none tracking-[0.2em] text-white/80 sm:text-[10px]">
-                    {countLabel}
-                  </span>
-                )}
-              </span>
-            </span>
-          )}
+          <EnergyRule className="mt-3 w-28 text-white/50" />
         </div>
 
         {description && (

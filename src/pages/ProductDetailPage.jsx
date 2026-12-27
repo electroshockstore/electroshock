@@ -1,12 +1,14 @@
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, useCallback, useMemo, useState } from 'react';
-import { loadCategoryProducts } from '../data/catalogRepository';
-import { fetchWithCache } from '../utils/api/fetchWithRetry';
-import { PageSkeleton } from '../components/ui/Skeleton';
+import {
+  getProductRouteKey,
+  peekRouteProduct,
+  resolveRouteProduct,
+} from '../data/productLookup';
 import ProductDetail from '../components/Catalog/ProductDetail/index';
 import CategoryFilter from '../components/Catalog/CategoryFilter';
 import { useFilter } from '../context/FilterContext';
-import { generateSKU, getCategoryFromSlug, getSlugFromCategory } from '../utils/slugify';
+import { generateSKU, getSlugFromCategory } from '../utils/slugify';
 import { useProductSEO } from '../hooks/useSEO';
 import { useProductView } from '../hooks/useAnalytics';
 import { notifyDetailMounted } from '../utils/viewTransition';
@@ -17,9 +19,25 @@ const ProductDetailPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { selectedCategory, setSelectedCategory } = useFilter();
-  const [product, setProduct] = useState(null);
-  const [status, setStatus] = useState('loading');
-  
+  const stateProductId = location.state?.productId;
+  const lookupParams = useMemo(
+    () => ({ id, productSku, categorySlug, stateProductId }),
+    [id, productSku, categorySlug, stateProductId]
+  );
+  const lookupKey = getProductRouteKey(lookupParams);
+  const [resolved, setResolved] = useState(() => {
+    const initial = peekRouteProduct(lookupParams);
+    return { key: lookupKey, product: initial, status: initial ? 'found' : 'loading' };
+  });
+  const current =
+    resolved.key === lookupKey
+      ? resolved
+      : (() => {
+          const cached = peekRouteProduct(lookupParams);
+          return { key: lookupKey, product: cached, status: cached ? 'found' : 'loading' };
+        })();
+  const { product, status } = current;
+
   useEffect(() => {
     const scroller = getAppScroller();
     if (scroller) {
@@ -33,71 +51,45 @@ const ProductDetailPage = () => {
     notifyDetailMounted();
   }, []);
 
-  // Resolucion por categoria: la ruta canonica ya trae el slug; el alias
-  // /producto/:id se resuelve contra el search-index liviano y despues
-  // se carga solo el chunk de esa categoria.
+  // La ruta canonica resuelve por cache de categoria; el alias /producto/:id
+  // usa el search-index liviano. El boot precarga el resultado para que el
+  // primer render pinte el producto sin skeleton intermedio.
   useEffect(() => {
+    const cached = peekRouteProduct(lookupParams);
+    if (cached) {
+      setResolved((prev) =>
+        prev.key === lookupKey && prev.product === cached && prev.status === 'found'
+          ? prev
+          : { key: lookupKey, product: cached, status: 'found' }
+      );
+      return undefined;
+    }
+
     let cancelled = false;
-    setStatus('loading');
-    setProduct(null);
+    setResolved((prev) =>
+      prev.key === lookupKey && prev.status === 'loading'
+        ? prev
+        : { key: lookupKey, product: null, status: 'loading' }
+    );
 
-    const findByIdInCategory = async (category, productId) => {
-      if (!category) return null;
-      const categoryProducts = await loadCategoryProducts(category);
-      return categoryProducts.find((p) => p.id === productId) ?? null;
-    };
-
-    const resolve = async () => {
-      if (id) {
-        const parsed = parseInt(id, 10);
-        if (Number.isNaN(parsed)) return null;
-        const bySearchId = await findByIdInCategory(
-          (await findCategoryById(parsed))?.category,
-          parsed
-        );
-        if (bySearchId) return bySearchId;
-        return null;
-      }
-
-      if (productSku) {
-        const category = categorySlug ? getCategoryFromSlug(categorySlug) : null;
-        const categoryProducts = category ? await loadCategoryProducts(category) : [];
-        const stateProductId = location.state?.productId;
-        if (stateProductId) {
-          return categoryProducts.find((p) => p.id === stateProductId) ?? null;
-        }
-        return (
-          categoryProducts.find((p) => generateSKU(p.name, p.brand) === productSku) ??
-          null
-        );
-      }
-
-      return null;
-    };
-
-    const findCategoryById = async (productId) => {
-      const index = await fetchWithCache('/data/search-index.json', {}, {
-        ttl: 5 * 60 * 1000,
-      });
-      return Array.isArray(index) ? index.find((p) => p.id === productId) ?? null : null;
-    };
-
-    resolve()
+    resolveRouteProduct(lookupParams)
       .then((found) => {
         if (cancelled) return;
-        setProduct(found);
-        setStatus(found ? 'found' : 'notfound');
+        setResolved({
+          key: lookupKey,
+          product: found ?? null,
+          status: found ? 'found' : 'notfound',
+        });
       })
       .catch(() => {
         if (cancelled) return;
-        setProduct(null);
-        setStatus('notfound');
+        setResolved({ key: lookupKey, product: null, status: 'notfound' });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [id, productSku, categorySlug, location.state]);
+  }, [lookupKey, lookupParams]);
 
   const canonicalPath = useMemo(() => {
     if (!product) return null;
@@ -144,11 +136,7 @@ const ProductDetailPage = () => {
   }, [categorySlug, navigate]);
 
   if (status === 'loading') {
-    return (
-      <div className="flex-1 w-full px-0 sm:px-6 py-4 sm:py-8" aria-busy="true">
-        <PageSkeleton />
-      </div>
-    );
+    return <div className="flex-1 w-full min-h-[70vh]" aria-hidden="true" />;
   }
 
   if (!product) {
@@ -169,7 +157,7 @@ const ProductDetailPage = () => {
 
   return (
     <>
-      <div className="flex-1 w-full px-0 sm:px-6 py-4 sm:py-8">
+      <div className="flex-1 w-full px-0 sm:px-6 pb-4 pt-0 sm:py-8">
         <div className="hidden sm:block mb-4 sm:mb-6 px-4 sm:px-0">
           <CategoryFilter 
             selectedCategory={selectedCategory}

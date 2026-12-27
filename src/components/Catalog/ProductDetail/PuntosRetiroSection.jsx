@@ -5,6 +5,7 @@ import { ImportantRulesBentoGrid } from '../../PuntosRetiro';
 import { IMPORTANT_RULES } from '../../PuntosRetiro/constants';
 import TextMotion from '../../ui/TextMotion';
 import MotionReveal from '../../ui/MotionReveal';
+import EnergyRule from '../../ui/EnergyRule';
 
 const PuntosRetiroSection = () => {
   const navigate = useNavigate();
@@ -42,6 +43,7 @@ const PuntosRetiroSection = () => {
           <p className="font-landing relative mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#0e0e0e]/50 sm:text-[11px]">
             02 puntos · Revisás antes de pagar
           </p>
+          <EnergyRule className="mx-auto mt-4 w-32 text-[#0e0e0e]" />
         </div>
 
         <div className="mb-4 sm:mb-6">

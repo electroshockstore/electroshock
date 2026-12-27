@@ -11,23 +11,10 @@ import { lazyWithRetry } from '../utils/lazyWithRetry';
 import '../components/ui/motion.css';
 
 // Una sola rama por viewport: importar ambas pagaba el arbol que no se muestra.
+// El boot precarga la rama activa antes del primer render; el fallback neutro
+// evita el flash de skeleton al refrescar.
 const DesktopLanding = lazyWithRetry(() => import('../components/Home/DesktopLanding'));
 const MobileHomeExperience = lazyWithRetry(() => import('../components/Home/MobileHomeExperience'));
-
-const HomeFallback = () => (
-  <div className="min-h-[70vh] px-4 py-10 sm:px-8" aria-hidden="true">
-    <div className="mx-auto w-full max-w-6xl animate-pulse space-y-4">
-      <div className="h-10 w-2/3 rounded-xl bg-slate-300/70" />
-      <div className="h-64 rounded-3xl bg-slate-300/50" />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="h-28 rounded-2xl bg-slate-300/50" />
-        <div className="h-28 rounded-2xl bg-slate-300/50" />
-        <div className="h-28 rounded-2xl bg-slate-300/50" />
-        <div className="h-28 rounded-2xl bg-slate-300/50" />
-      </div>
-    </div>
-  </div>
-);
 
 const Home = () => {
   const navigate = useNavigate();
@@ -77,7 +64,7 @@ const Home = () => {
         </div>
       </div>
 
-      <Suspense fallback={<HomeFallback />}>
+      <Suspense fallback={null}>
         {isDesktop ? (
           <DesktopLanding
             onCategoryClick={handleCategoryClick}

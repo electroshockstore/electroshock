@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { ROOT } from './lib/catalog.js';
 import { buildRoutes } from './seo-routes.js';
 import { applyDocumentMeta } from '../src/seo/document.js';
+import { CATEGORY_FILES } from '../src/data/categoryFiles.js';
+import { getCategoryFromSlug } from '../src/utils/slugify.js';
 
 const DIST = path.join(ROOT, 'dist');
 const TEMPLATE = path.join(DIST, 'index.html');
@@ -40,13 +42,47 @@ const collectChunkFiles = (manifest, moduleId) => {
   return files;
 };
 
-export const preloadRouteChunks = (html, route, manifest) => {
-  const moduleId = ROUTE_MODULES[route?.kind];
-  if (!moduleId || !html.includes('</head>')) return html;
+// Critical data/branch chunks the boot awaits before the first React render.
+const bootModulesForRoute = (route) => {
+  if (!route) return [];
 
-  const files = collectChunkFiles(manifest, moduleId).filter(
-    (file) => !html.includes(file)
-  );
+  if (route.kind === 'home') {
+    return [
+      'src/components/Home/DesktopLanding/index.jsx',
+      'src/components/Home/MobileHomeExperience.jsx',
+    ];
+  }
+
+  if (route.kind === 'category' || route.kind === 'product') {
+    const match = /^\/categoria\/([^/]+)/.exec(route.path || '');
+    if (!match) return [];
+    const category = getCategoryFromSlug(decodeURIComponent(match[1]));
+    const file = category ? CATEGORY_FILES[category] : null;
+    return file ? [`src/data/categories/${file}.json`] : [];
+  }
+
+  if (route.kind === 'search') {
+    return Object.values(CATEGORY_FILES).map((file) => `src/data/categories/${file}.json`);
+  }
+
+  return [];
+};
+
+export const preloadRouteChunks = (html, route, manifest) => {
+  if (!html.includes('</head>')) return html;
+
+  const moduleIds = [ROUTE_MODULES[route?.kind], ...bootModulesForRoute(route)].filter(Boolean);
+  if (!moduleIds.length) return html;
+
+  const seenFiles = new Set();
+  const files = [];
+  moduleIds.forEach((moduleId) => {
+    collectChunkFiles(manifest, moduleId).forEach((file) => {
+      if (seenFiles.has(file) || html.includes(file)) return;
+      seenFiles.add(file);
+      files.push(file);
+    });
+  });
   if (!files.length) return html;
 
   const links = files

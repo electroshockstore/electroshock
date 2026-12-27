@@ -54,6 +54,17 @@ span.text-motion {
     calc(var(--text-delay, 0ms) + var(--word-index, 0) * 35ms) backwards;
 }
 
+/* First paint contract: content in the initial viewport renders its final state. */
+.text-motion[data-text-skip='true'],
+.text-motion[data-text-skip='true'] .text-motion__word,
+.text-motion[data-text-skip='true']::after {
+  animation: none !important;
+}
+
+.text-motion[data-text-motion='mark'][data-text-skip='true']::after {
+  transform: scaleX(1);
+}
+
 @keyframes text-motion-rise {
   from { opacity: .55; transform: translateY(.22em); }
   to { opacity: 1; transform: none; }
