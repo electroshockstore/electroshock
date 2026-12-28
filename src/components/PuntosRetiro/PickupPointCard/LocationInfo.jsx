@@ -14,9 +14,9 @@ const LocationInfo = memo(({ name, address, index }) => (
       {name}
     </h3>
 
-    <div className="mt-2.5 inline-flex w-fit max-w-full items-center gap-2 border border-[#0e0e0e] bg-white/[0.97] px-3 py-1.5 shadow-[3px_3px_0_0_rgba(0,0,0,0.55)] backdrop-blur-md lg:rounded-none lg:shadow-[3px_3px_0_0_#0e0e0e]">
-      <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-[#0e0e0e]" strokeWidth={2.75} />
-      <p className="font-landing truncate text-[11px] font-bold leading-none text-[#0A1024]">
+    <div className="mt-2.5 inline-flex w-fit max-w-full items-start gap-2 border border-[#0e0e0e] bg-white/[0.97] px-3 py-2 shadow-[3px_3px_0_0_rgba(0,0,0,0.55)] backdrop-blur-md lg:rounded-none lg:shadow-[3px_3px_0_0_#0e0e0e]">
+      <MapPin className="mt-px h-3.5 w-3.5 flex-shrink-0 text-[#0e0e0e]" strokeWidth={2.75} aria-hidden="true" />
+      <p className="font-landing text-[11px] font-bold leading-snug text-[#0A1024]">
         {address}
       </p>
     </div>

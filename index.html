@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="light" />
     <style>html{background-color:#e4e4e4;color-scheme:light}</style>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com https://raw.githubusercontent.com https://www.google.com https://www.google.com.ar; connect-src 'self' ws://localhost:* http://localhost:* https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://analytics.google.com https://www.google.com.ar; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com https://raw.githubusercontent.com https://www.google.com https://www.google.com.ar https://tile.openstreetmap.org; connect-src 'self' ws://localhost:* http://localhost:* https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://analytics.google.com https://www.google.com.ar; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     
     <link rel="icon" type="image/webp" href="/logotipo_tiny.webp" />
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
@@ -38,12 +38,13 @@
     
     <link rel="preconnect" href="https://www.googletagmanager.com">
     
-    <!-- Solo las fuertes del primer pantallazo: cuerpo (DM Sans) y titular (Bebas/Anton).
+    <!-- Solo las fuertes del primer pantallazo: cuerpo (DM Sans) y titulares (Bebas/Anton/Orbitron).
          El resto (Silkscreen, Orbitron, Inter 900, Roboto Mono, Outfit) carga bajo demanda via CSS. -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bebas-neue-v16-latin-regular.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm-sans-v17-latin-regular.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm-sans-v17-latin-700.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/google/anton-400.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/google/orbitron-var.woff2">
     
     <script type="text/javascript">
       (function(l) {

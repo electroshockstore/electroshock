@@ -1,9 +1,9 @@
 import StickerBadge from '../../../ui/StickerBadge';
 
 const BADGES = [
-  { text: 'Puntos de\nretiro', rotate: '-rotate-2' },
-  { text: 'Pago\nseguro', rotate: 'rotate-1' },
-  { text: 'Sin depósitos\nprevios', rotate: '-rotate-1' },
+  { text: 'Retiro seguro', rotate: '-rotate-2' },
+  { text: 'Pago seguro', rotate: 'rotate-1' },
+  { text: 'Sin depósitos', rotate: '-rotate-1' },
 ];
 
 const FeatureBadges = () => {

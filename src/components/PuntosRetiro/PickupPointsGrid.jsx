@@ -52,7 +52,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
               </span>
             </h2>
             <p className="font-landing mt-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/50">
-              03 · {pickupPoints.length} ubicaciones · Sin local físico
+              {String(pickupPoints.length).padStart(2, '0')} · {pickupPoints.length} ubicaciones · Sin local físico
             </p>
             <EnergyRule className="mx-auto mt-4 w-32 text-[#0e0e0e]" />
           </div>
@@ -105,7 +105,7 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
           </div>
         </div>
 
-        <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+        <div className="hidden md:grid md:grid-cols-2 gap-6 lg:gap-8">
           {pickupPoints.map((point) => (
             <PickupPointCard key={point.id} point={point} />
           ))}

@@ -1,5 +1,6 @@
 import { DollarSign, AlertTriangle, CheckCircle, Shield, Camera, MapPinned, Truck, Percent } from 'lucide-react';
 import { PICKUP_POINTS_DATA, PICKUP_RULES_DATA } from '../../data/pickupPoints.js';
+import { buildStaticMap } from '../../utils/staticMap.js';
 
 const SECURITY = [
   { icon: Shield, text: 'Seguridad Municipal e Interna' },
@@ -16,6 +17,7 @@ const SECURITY_MALL = [
 export const PICKUP_POINTS = PICKUP_POINTS_DATA.map((point, index) => ({
   ...point,
   security: index === 0 ? SECURITY : SECURITY_MALL,
+  map: buildStaticMap(point.coordinates.lat, point.coordinates.lon),
 }));
 
 const RULE_STYLES = [

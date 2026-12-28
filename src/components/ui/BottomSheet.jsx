@@ -11,6 +11,7 @@ const BottomSheet = ({
   onClose,
   label = 'Panel',
   panelClassName = 'bg-white',
+  maxHeightClassName = 'max-h-[92dvh]',
   contentClassName = 'overflow-y-auto overscroll-contain',
   children
 }) => {
@@ -50,7 +51,7 @@ const BottomSheet = ({
             />
 
             <motion.div
-              className={`absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col overflow-hidden rounded-t-3xl shadow-[0_-20px_60px_-12px_rgba(0,0,0,0.45)] ${panelClassName}`}
+              className={`absolute inset-x-0 bottom-0 flex ${maxHeightClassName} flex-col overflow-hidden rounded-t-3xl shadow-[0_-20px_60px_-12px_rgba(0,0,0,0.45)] ${panelClassName}`}
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}

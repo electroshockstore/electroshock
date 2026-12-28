@@ -1,6 +1,6 @@
 /**
- * Imagen hero compartida (LCP): AVIF con fallback WebP, eager + fetchPriority.
- * Antes duplicada en ShowcaseHero y LandingCenterpiece.
+ * Imagen hero compartida (LCP): brazo completo con el rayo en AVIF/WebP,
+ * eager + fetchPriority.
  */
 const HeroPicture = ({ sizes, imgClassName }) => (
   <picture className="contents">
@@ -19,7 +19,7 @@ const HeroPicture = ({ sizes, imgClassName }) => (
       fetchPriority="high"
       decoding="async"
       width="1264"
-      height="843"
+      height="1264"
       className={imgClassName}
     />
   </picture>

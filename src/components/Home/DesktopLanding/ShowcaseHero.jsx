@@ -1,6 +1,11 @@
-import { ChevronLeft, ChevronRight, Zap, Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Zap } from 'lucide-react';
 import { categoryPath } from '../../../seo/paths';
-import HeroPicture from './HeroPicture';
+import { CATALOG_CATEGORIES } from '../../../constants/catalogCategories';
+import { loadAllProducts, peekAllProducts } from '../../../data/catalogRepository';
+import HeroTag from './HeroTag';
+import HeroTagCard from './HeroTagCard';
+import HeroDesignTag from './HeroDesignTag';
 import TextMotion from '../../ui/TextMotion';
 
 const STEPS = [
@@ -74,86 +79,171 @@ const StepCard = ({ title, desc, index }) => {
   );
 };
 
+const VARIANTE = 'arriba';
+
+const HERO_INDEX = [
+  { num: '01', label: 'Hardware' },
+  { num: '02', label: 'Periféricos', accent: true },
+  { num: '03', label: 'Gaming' },
+];
+
+const getCatalogStats = (list) =>
+  list?.length
+    ? {
+        products: list.length,
+        brands: new Set(
+          list.map((product) => product.brand?.trim().toLowerCase()).filter(Boolean)
+        ).size,
+      }
+    : null;
+
+const HeroIndex = () => {
+  const [stats, setStats] = useState(() => getCatalogStats(peekAllProducts()));
+
+  useEffect(() => {
+    let alive = true;
+    loadAllProducts()
+      .then((list) => {
+        if (alive) setStats(getCatalogStats(list));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  return (
+    <div
+      className="hero-index hidden min-h-0 flex-1 flex-col justify-center border-t border-[#9e9e9e] px-3 py-3 lg:flex"
+      aria-hidden="true"
+    >
+      <div className="hero-index-detect relative mx-1 border border-[#65a30d]/70 px-2.5 pb-2.5 pt-3">
+        <span className="absolute -left-1 -top-1 h-3.5 w-3.5 border-l-2 border-t-2 border-[#3f6212]" />
+        <span className="absolute -right-1 -top-1 h-3.5 w-3.5 border-r-2 border-t-2 border-[#3f6212]" />
+        <span className="absolute -bottom-1 -left-1 h-3.5 w-3.5 border-b-2 border-l-2 border-[#3f6212]" />
+        <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 border-b-2 border-r-2 border-[#3f6212]" />
+
+        <span className="hero-index-detect-label absolute -top-2.5 left-2 bg-[#c8f519] px-1.5 py-[3px] font-sans text-[8px] font-black uppercase leading-none tracking-[0.14em] text-[#0e0e0e]">
+          Categorías · Detectado
+        </span>
+
+        <div className="flex items-baseline justify-between">
+          <span className="font-sans text-[9px] font-semibold uppercase leading-none tracking-[0.22em] text-[#0e0e0e]/40">
+            Catálogo
+          </span>
+          <span className="font-sans text-[9px] font-medium leading-none tracking-[0.08em] text-[#0e0e0e]/30">
+            01—03
+          </span>
+        </div>
+
+        <ul className="flex flex-col gap-[3px]">
+          {HERO_INDEX.map(({ num, label, accent }) => (
+            <li
+              key={num}
+              className={`flex items-baseline gap-2.5 px-1.5 py-[3px] ${
+                accent ? 'bg-[#c8f519]' : ''
+              }`}
+            >
+              <span
+                className={`font-sans text-[9px] font-bold leading-none tabular-nums ${
+                  accent ? 'text-[#0e0e0e]/60' : 'text-[#0e0e0e]/35'
+                }`}
+              >
+                {num}
+              </span>
+              <span className="font-sans text-[clamp(15px,1.45vw,21px)] font-black uppercase leading-[0.95] tracking-[-0.035em] text-[#0e0e0e]">
+                {label}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <span className="hero-index-stats absolute -bottom-2.5 left-2 bg-[#0e0e0e] px-2 py-[3px] font-sans text-[8px] font-bold uppercase leading-none tracking-[0.12em] text-[#c8f519]">
+          {CATALOG_CATEGORIES.length} Categorías · {stats?.products ?? '···'} Productos ·{' '}
+          {stats?.brands ?? '···'} Marcas
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const TituloGigante = () => (
+  <svg
+    viewBox="0 0 1000 340"
+    className="block h-auto w-full lg:h-full"
+    role="img"
+    aria-label="Catálogo de tecnología"
+  >
+    <clipPath id="corte-tecnologia">
+      <rect x="0" y="0" width="1000" height="135" />
+      <rect x="0" y="229" width="1000" height="111" />
+    </clipPath>
+    <text
+      x="0"
+      y="330"
+      textLength="1000"
+      lengthAdjust="spacingAndGlyphs"
+      clipPath="url(#corte-tecnologia)"
+      className="landing-pixel"
+      fill="#c8f519"
+      stroke="#0e0e0e"
+      strokeWidth="1"
+      style={{ fontSize: 380, letterSpacing: 0 }}
+    >
+      TECNOLOGÍA
+    </text>
+    <text
+      x="500"
+      y="211"
+      textAnchor="middle"
+      textLength="960"
+      lengthAdjust="spacing"
+      fill="#0e0e0e"
+      style={{ fontFamily: "'Outfit', 'Inter', sans-serif", fontSize: 80, fontWeight: 900 }}
+    >
+      CATÁLOGO
+    </text>
+  </svg>
+);
+
 const ShowcaseHero = ({ onCategoryClick }) => {
   return (
     <section
       data-centerpiece="0.46"
-      className="relative flex min-h-[calc(100svh-60px)] flex-col overflow-x-clip lg:h-[calc(100vh-104px)] lg:min-h-0"
+      className="hero-runway relative flex min-h-[calc(100svh-60px)] flex-col overflow-x-clip lg:min-h-0"
     >
       <div
-        className="pointer-events-none absolute inset-y-0 left-[72px] right-[72px] lg:z-[-2] hidden grid-cols-4 lg:grid"
-        aria-hidden="true"
+        data-centerpiece-anchor
+        className="hero-sticky relative flex min-h-0 flex-1 flex-col"
       >
-        {[0, 1, 2, 3].map((i) => (
-          <span
-            key={i}
-            className={i > 0 ? 'border-l border-[#9e9e9e]' : ''}
-          />
-        ))}
-      </div>
+        <div
+          className="hero-frame-grid pointer-events-none absolute inset-y-0 left-2 right-2 z-[-2] grid grid-cols-4 lg:left-[72px] lg:right-[72px]"
+          aria-hidden="true"
+        >
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className={i > 0 ? 'border-l border-[#9e9e9e]' : ''}
+            />
+          ))}
+        </div>
 
-      <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
-
-        <div className="m-hero-stage relative flex min-h-[440px] flex-1 flex-col items-center justify-center gap-3 overflow-hidden border-b border-[#9e9e9e] px-2 pb-10 pt-16 lg:min-h-[220px] lg:gap-0 lg:px-0 lg:pb-8 lg:pt-0">
-
-          <div
-            className="hero-dots pointer-events-none absolute inset-0 z-[-2]"
-            aria-hidden="true"
-          />
-
-          <div
-            className="hero-scan pointer-events-none absolute inset-0 z-[-2]"
-            aria-hidden="true"
-          />
-
-          <div className="absolute left-3 right-3 top-3 hidden items-start justify-between gap-2 lg:left-[22px] lg:right-[22px] lg:top-[22px] lg:flex lg:gap-3">
-            <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -rotate-2 text-[11px] lg:text-[15px]">
-              ⚡ Hardware · Periféricos · Gaming
-            </span>
-
-            <span className="inline-flex items-center gap-2 border-[3px] border-[#0e0e0e] bg-[#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] hidden rotate-2 text-[15px] lg:inline-flex">
-              ★ Catálogo virtual
-            </span>
-          </div>
-
-          <div className="relative hidden w-full items-center justify-center lg:flex">
+        <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
+          <h2 className="sr-only">Catálogo de tecnología</h2>
+          <div className="m-hero-stage relative flex min-h-[300px] flex-1 flex-col items-center justify-center overflow-hidden border-b border-[#9e9e9e] px-2 pb-8 pt-8 lg:min-h-[220px] lg:px-0 lg:pb-8 lg:pt-0">
             <div
-              className="hero-title hero-title-tech relative z-0 select-none whitespace-nowrap text-center lg:z-[-1]"
+              className="hero-dots pointer-events-none absolute inset-0 z-[-2]"
               aria-hidden="true"
-            >
-              <span
-                className="hero-word hero-word-electro"
-                data-text="ELECTRO"
-                aria-hidden="true"
-              >
-                ELECTRO
-              </span>
+            />
 
-              <span
-                className="hero-title-accent hero-word hero-word-shock"
-                data-text="SHOCK"
-                aria-hidden="true"
-              >
-                SHOCK
-              </span>
-            </div>
-          </div>
+            <div
+              className="hero-scan pointer-events-none absolute inset-0 z-[-2]"
+              aria-hidden="true"
+            />
 
-          <div aria-hidden="true" className="hero-reduced-art pointer-events-none absolute inset-0" />
-
-          <div className="m-hero-composition relative flex w-full flex-col lg:hidden">
-            <div className="m-hero-badges flex items-start justify-between gap-2 pt-3">
-              <span className="inline-flex items-center gap-2 bg-[#0e0e0e] text-[#f6f6f6] border-[3px] border-[#0e0e0e] shadow-[5px_5px_0_0_#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap -ml-4 -rotate-1 text-[10px]">
-                ⚡ Hardware · Periféricos · Gaming
-              </span>
-              <span className="inline-flex items-center gap-2 border-[3px] border-[#0e0e0e] bg-[#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -mr-5 rotate-1 text-[10px]">
-                ★ Catálogo virtual
-              </span>
-            </div>
-
-            <div className="m-hero-art relative mt-2 flex flex-1 items-stretch gap-2 pl-2">
+            <div className="relative flex w-full items-center justify-center">
               <div
-                className="hero-title hero-title-tech m-hero-title relative z-0 min-w-0 select-none whitespace-nowrap"
+                className="hero-title hero-title-tech relative z-[-1] select-none whitespace-nowrap text-center"
                 aria-hidden="true"
               >
                 <span
@@ -163,6 +253,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                 >
                   ELECTRO
                 </span>
+
                 <span
                   className="hero-title-accent hero-word hero-word-shock"
                   data-text="SHOCK"
@@ -171,225 +262,162 @@ const ShowcaseHero = ({ onCategoryClick }) => {
                   SHOCK
                 </span>
               </div>
-
-              <aside className="m-sidepanel" aria-hidden="true">
-                <span className="m-sidepanel-corner left-1 top-1 border-l-2 border-t-2" />
-                <span className="m-sidepanel-corner right-1 top-1 border-r-2 border-t-2" />
-                <span className="m-sidepanel-corner bottom-1 left-1 border-b-2 border-l-2" />
-                <span className="m-sidepanel-corner bottom-1 right-1 border-b-2 border-r-2" />
-
-                <span className="m-barcode" />
-                <p className="m-sidepanel-list">
-                  Buenos<br />Aires<br />Zona Sur
-                </p>
-                <Globe className="m-sidepanel-globe" strokeWidth={2.25} />
-                <p className="m-sidepanel-est">Est.<br />2019</p>
-              </aside>
-
-              <div className="m-hero-bolt-wrap" aria-hidden="true">
-                <div className="hero-bolt-float">
-                  <HeroPicture sizes="(max-width: 639px) 120vw, 62vw" imgClassName="m-hero-bolt" />
-                </div>
-              </div>
-
-              <span className="m-ministicker">
-                Tecnología que te da ventaja
-                <Zap className="h-3 w-3" strokeWidth={2.75} fill="currentColor" />
-              </span>
             </div>
 
-            <div className="m-hero-tagline relative z-20 px-4 pt-3">
-              <p className="text-[15px] font-light leading-tight text-[#0e0e0e]">
-                Catálogo virtual de
-              </p>
-              <p className="landing-pixel text-[27px] leading-[1.05] text-[#0e0e0e]">
-                TECNOLOGÍA
-              </p>
-              <span className="m-tagline-bar" aria-hidden="true" />
+            <div
+              className="lg:hidden"
+              style={{ height: 'calc(12vw + 8px)' }}
+              aria-hidden="true"
+            />
+
+            <div className="hero-tag-footer relative z-20 flex w-full items-start justify-start lg:z-10 lg:mt-0 lg:h-0">
+              <HeroTag className="unmask-tag--red unmask-tag--hero lg:mt-8">Hardware · Periféricos · Gaming</HeroTag>
             </div>
+
+            <div className="hero-fist-space w-full flex-1 lg:hidden" aria-hidden="true" />
+
+            <div aria-hidden="true" className="hero-reduced-art pointer-events-none absolute inset-0" />
           </div>
 
-          <div className="absolute bottom-3 left-3 right-3 hidden items-center gap-2 lg:bottom-[22px] lg:left-[22px] lg:right-[22px] lg:flex lg:gap-3">
-            <span className="inline-flex items-center gap-2 border-[3px] border-[#0e0e0e] bg-[#c8f519] px-[0.9rem] py-[0.45rem] font-landing font-bold uppercase tracking-[0.08em] whitespace-nowrap text-[#0e0e0e] shadow-[5px_5px_0_0_#0e0e0e] -rotate-1 flex-1 justify-center text-center text-[11px] lg:flex-none lg:text-[15px]">
-              Catálogo virtual · Zona Sur, Buenos Aires
-            </span>
+          <div className="hero-info-row relative hidden lg:grid lg:h-[clamp(300px,42vh,420px)] lg:grid-cols-[3fr_1fr]">
+            <div className="hero-copy relative z-10 hidden min-h-0 min-w-0 flex-col items-center justify-center gap-4 p-2 lg:flex lg:px-5 lg:py-2">
+              {VARIANTE === 'gigante' ? (
+                <TituloGigante />
+              ) : (
+                <HeroDesignTag variante={VARIANTE} />
+              )}
+            </div>
 
-            <span className="hero-square ml-auto hidden shrink-0 lg:block" aria-hidden="true" />
+            <div className="flex min-h-0 flex-col justify-between">
+              <HeroTagCard />
+
+              <HeroIndex />
+
+              <div className="hidden h-[52px] items-stretch border-t border-[#9e9e9e] bg-[#f6f6f6] lg:flex">
+                <span className="font-landing flex flex-1 items-center justify-center text-[13px] font-black uppercase tracking-[0.04em] lg:text-[16px]">
+                  Categorías:
+                </span>
+
+                <a
+                  href={categoryPath('Procesadores')}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onCategoryClick?.('Procesadores');
+                  }}
+                  className="flex w-[72px] items-center justify-center border-l border-[#9e9e9e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519] lg:w-[92px]"
+                  aria-label="Ver procesadores"
+                >
+                  <ChevronLeft
+                    className="h-4 w-4 lg:h-5 lg:w-5"
+                    strokeWidth={2}
+                  />
+                </a>
+
+                <a
+                  href={categoryPath('Memorias RAM')}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onCategoryClick?.('Memorias RAM');
+                  }}
+                  className="flex w-[72px] items-center justify-center border-l border-[#9e9e9e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519] lg:w-[92px]"
+                  aria-label="Ver memorias RAM"
+                >
+                  <ChevronRight
+                    className="h-4 w-4 lg:h-5 lg:w-5"
+                    strokeWidth={2}
+                  />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="relative hidden lg:grid lg:h-[clamp(260px,32vh,330px)] lg:grid-cols-[1.35fr_1.65fr_1fr]">
+        <div className="hero-steps-space" aria-hidden="true" />
+      </div>
 
-        
-<div className="flex flex-col justify-center p-5 xl:p-8">
-  <p
-    aria-label="Catálogo virtual de componentes y tecnología"
-    className="leading-[0.88] tracking-[-0.055em] text-[#0e0e0e]"
-    style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
-  >
-    <span className="block whitespace-nowrap text-[clamp(2.8rem,5vw,5rem)] font-light">
-      Catálogo
-    </span>
+      <div className="hero-steps-pin">
+        <div className="m-carousel relative z-30 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pt-6 lg:hidden">
+          {STEPS.map((step, i) => (
+            <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
+          ))}
+          <span className="w-1 shrink-0" aria-hidden="true" />
+        </div>
 
-    <span className="mt-2 block whitespace-nowrap text-[clamp(2.5rem,4.4vw,4.4rem)] font-light">
-      virtual de
-    </span>
-
-    <span className="landing-pixel mt-3 block text-[clamp(3.5rem,6vw,6rem)] leading-[0.9]">
-      tecnología
-    </span>
-  </p>
-</div>
-
-          <div aria-hidden="true" />
-
-          <div className="flex flex-col justify-between">
-            <div className="hero-tile relative flex h-[190px] w-[190px] items-center justify-center">
+        <div className="hero-steps relative z-30 mx-3 hidden shrink-0 lg:mx-[72px] lg:flex lg:h-[clamp(120px,16vh,150px)]">
+          {STEPS.map(({ title, desc }, i) => (
+            <div
+              key={title}
+              style={{ flex: `${STEP_FLEX[i]} 1 0%` }}
+              className="
+                hero-step group relative flex min-h-[118px] min-w-0
+                flex-col items-center justify-center gap-1 overflow-hidden
+                border border-[#9e9e9e] bg-[#f6f6f6] px-2 py-4
+                transition-colors duration-200
+                hover:bg-[#0e0e0e]
+                lg:min-h-0 lg:gap-1.5 lg:px-5 lg:py-0
+              "
+            >
               <span
-                className="hero-tile-corner left-[21px] top-[21px]"
-                aria-hidden="true"
-              />
-
-              <span
-                className="hero-tile-corner right-[21px] top-[21px]"
-                aria-hidden="true"
-              />
-
-              <span
-                className="hero-tile-corner bottom-[21px] left-[21px]"
-                aria-hidden="true"
-              />
-
-              <span
-                className="hero-tile-corner bottom-[21px] right-[21px]"
-                aria-hidden="true"
-              />
+                className="
+                  font-landing absolute left-2 top-2
+                  text-[10px] font-black tracking-[0.12em]
+                  text-[#858585] transition-colors
+                  group-hover:text-[#c8f519]
+                  lg:left-4 lg:top-3 lg:text-[12px]
+                "
+              >
+                0{i + 1}
+              </span>
 
               <Zap
-                className="h-16 w-16 text-cyber-lime"
-                strokeWidth={1.5}
+                className="absolute right-2 top-2 h-3 w-3 text-[#9e9e9e] transition-colors duration-200 group-hover:text-[#c8f519] lg:right-4 lg:top-3 lg:h-4 lg:w-4"
+                strokeWidth={1.75}
                 fill="currentColor"
+                aria-hidden="true"
               />
-            </div>
 
-            <div className="flex h-[52px] items-stretch border-t border-[#9e9e9e] bg-[#f6f6f6]">
-              <span className="font-landing flex flex-1 items-center justify-center text-[16px] font-black uppercase tracking-[0.04em]">
-                Categorías:
+              <span
+                className="
+                  relative z-10 max-w-full text-center
+                  font-black uppercase
+                  text-[13px]
+                  leading-[0.95] tracking-[-0.04em]
+                  text-[#0e0e0e]
+                  transition-colors duration-200
+                  group-hover:text-[#c8f519]
+                  lg:text-[clamp(20px,2.2vw,34px)]
+                "
+              >
+                <TextMotion variant="mark" when="view" delay={i * 35} style={{ '--text-mark': 'currentColor' }}>{title}</TextMotion>
               </span>
 
-              <a
-                href={categoryPath('Procesadores')}
-                onClick={(event) => {
-                  event.preventDefault();
-                  onCategoryClick?.('Procesadores');
-                }}
-                className="flex w-[92px] items-center justify-center border-l border-[#9e9e9e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519]"
-                aria-label="Ver procesadores"
+              <span
+                className="
+                  font-landing relative z-10 max-w-full text-center
+                  text-[10px] font-bold leading-snug
+                  text-[#404040]
+                  transition-colors duration-200
+                  group-hover:text-[#f6f6f6]/90
+                  lg:text-[13px]
+                "
               >
-                <ChevronLeft
-                  className="h-5 w-5"
-                  strokeWidth={2}
-                />
-              </a>
+                {desc}
+              </span>
 
-              <a
-                href={categoryPath('Memorias RAM')}
-                onClick={(event) => {
-                  event.preventDefault();
-                  onCategoryClick?.('Memorias RAM');
-                }}
-                className="flex w-[92px] items-center justify-center border-l border-[#9e9e9e] transition-colors duration-150 hover:bg-[#0e0e0e] hover:text-[#c8f519]"
-                aria-label="Ver memorias RAM"
-              >
-                <ChevronRight
-                  className="h-5 w-5"
-                  strokeWidth={2}
-                />
-              </a>
+              <span
+                aria-hidden="true"
+                className="
+                  absolute bottom-0 left-0 h-[4px] w-0
+                  bg-[#c8f519]
+                  transition-all duration-300
+                  group-hover:w-full
+                  lg:h-[5px]
+                "
+              />
             </div>
-          </div>
+          ))}
         </div>
       </div>
-
-      <div className="m-carousel relative z-30 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pt-6 lg:hidden">
-        {STEPS.map((step, i) => (
-          <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
-        ))}
-        <span className="w-1 shrink-0" aria-hidden="true" />
-      </div>
-
-      <div className="relative z-30 mx-[72px] hidden h-[clamp(120px,16vh,150px)] shrink-0 lg:flex">
-        {STEPS.map(({ title, desc }, i) => (
-          <div
-            key={title}
-            style={{ flex: `${STEP_FLEX[i]} 1 0%` }}
-            className={`
-              group relative flex h-full min-w-0
-              flex-col items-center justify-center gap-1.5 overflow-hidden
-              border border-[#9e9e9e] bg-[#f6f6f6] px-5
-              transition-colors duration-200
-              hover:bg-[#0e0e0e]
-              ${i > 0 ? '-ml-px' : ''}
-            `}
-          >
-            <span
-              className="
-                font-landing absolute left-4 top-3
-                text-[12px] font-black tracking-[0.12em]
-                text-[#858585] transition-colors
-                group-hover:text-[#c8f519]
-              "
-            >
-              0{i + 1}
-            </span>
-
-            <Zap
-              className="absolute right-4 top-3 h-4 w-4 text-[#9e9e9e] transition-colors duration-200 group-hover:text-[#c8f519]"
-              strokeWidth={1.75}
-              fill="currentColor"
-              aria-hidden="true"
-            />
-
-            <span
-              className="
-                relative z-10 max-w-full text-center
-                font-black uppercase
-                text-[clamp(20px,2.2vw,34px)]
-                leading-[0.95] tracking-[-0.04em]
-                text-[#0e0e0e]
-                transition-colors duration-200
-                group-hover:text-[#c8f519]
-              "
-            >
-              <TextMotion variant="mark" when="view" delay={i * 35} style={{ '--text-mark': 'currentColor' }}>{title}</TextMotion>
-            </span>
-
-            <span
-              className="
-                font-landing relative z-10 max-w-full text-center
-                text-[13px] font-bold leading-snug
-                text-[#404040]
-                transition-colors duration-200
-                group-hover:text-[#f6f6f6]/90
-              "
-            >
-              {desc}
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="
-                absolute bottom-0 left-0 h-[5px] w-0
-                bg-[#c8f519]
-                transition-all duration-300
-                group-hover:w-full
-              "
-            />
-          </div>
-        ))}
-      </div>
-
-      <div className="hidden h-[28px] shrink-0 lg:block" aria-hidden="true" />
     </section>
   );
 };

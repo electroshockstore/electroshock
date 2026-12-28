@@ -1,6 +1,7 @@
 import { Clock, MapPin, ShieldAlert, X } from 'lucide-react';
 import { saleConditions } from '../../data/saleConditions';
 import { PICKUP_POINTS_DATA } from '../../data/pickupPoints';
+import { getWeekendNote } from '../../utils/pickupSchedule';
 
 const DISPLAY_FONT = "'Outfit','DM Sans',sans-serif";
 
@@ -20,9 +21,11 @@ const PickupPoints = () => (
             <Clock size={10} strokeWidth={2.5} aria-hidden="true" />
             {point.days} · {point.schedule}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-gray-200">
-            Fin de semana: {point.weekendSchedule}
-          </span>
+          {getWeekendNote(point.days, point.weekendSchedule) && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-gray-200">
+              Fin de semana: {getWeekendNote(point.days, point.weekendSchedule)}
+            </span>
+          )}
         </div>
       </div>
     ))}

@@ -812,6 +812,74 @@
     "Iluminación": "RGB personalizable (XPG RGB Sync App)",
     "Soporte S.M.A.R.T": "Sí"
   }
+},
+
+{
+  "id": 234,
+  "name": "SSD Hiksemi Wave 120GB SATA III 2.5\"",
+  "brand": "Hiksemi",
+  "model": "Wave HS-SSD-WAVE(S) 120G",
+  "category": "Almacenamiento",
+  "price": 40000,
+  "stock": 2,
+  "sku": "HIKSEMI-120GB-WAVE",
+  "description": "SSD SATA III 2.5\" de 120GB con memoria 3D NAND, lectura 460 MB/s, escritura 360 MB/s",
+  "manufacturerUrl": "https://www.hiksemitech.com/es/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-s.html",
+  "images": [
+    "/images/almacenamiento/hiksemi_120.webp"
+  ],
+  "specifications": {
+    "Marca": "Hiksemi",
+    "Línea": "Wave",
+    "Modelo": "HS-SSD-WAVE(S) 120G",
+    "capacidadTotal": "120 GB",
+    "formato": "2.5\"",
+    "Interfaz": "SATA III 6 Gb/s",
+    "tipoMemoriaRAM": "3D NAND",
+    "Velocidad de lectura": "hasta 460 MB/s",
+    "Velocidad de escritura": "hasta 360 MB/s",
+    "Resistencia": "40 TBW",
+    "Consumo energético": "1.3 W máx.",
+    "MTBF": "1.500.000 horas",
+    "Temperatura de operación": "0°C a 70°C",
+    "Peso": "34,4 g",
+    "Uso recomendado": "PC / Notebook / PS4"
+  }
+},
+
+{
+  "id": 235,
+  "name": "SSD Patriot P210 128GB SATA III 2.5\"",
+  "brand": "Patriot",
+  "model": "P210 P210S128G25",
+  "category": "Almacenamiento",
+  "price": 40000,
+  "stock": 3,
+  "sku": "PATRIOT-128-P210",
+  "description": "SSD SATA III 2.5\" de 128GB, lectura 450 MB/s, escritura 430 MB/s, memoria 3D TLC NAND",
+  "manufacturerUrl": "https://www.patriotmemory.com/products/p210-sata-iii-2-5-ssd",
+  "images": [
+    "/images/almacenamiento/patriot_128gb.webp"
+  ],
+  "specifications": {
+    "Marca": "Patriot",
+    "Línea": "P210",
+    "Modelo": "P210S128G25",
+    "capacidadTotal": "128 GB",
+    "formato": "2.5\" (7 mm)",
+    "Interfaz": "SATA III 6 Gb/s",
+    "tipoMemoriaRAM": "3D TLC NAND",
+    "Controlador": "Silicon Motion SM2258XT",
+    "Velocidad de lectura": "hasta 450 MB/s",
+    "Velocidad de escritura": "hasta 430 MB/s",
+    "Lectura aleatoria 4K": "30.000 IOPS",
+    "Escritura aleatoria 4K": "30.000 IOPS",
+    "Resistencia": "60 TBW",
+    "Soporte TRIM": "Sí",
+    "Soporte S.M.A.R.T": "Sí",
+    "MTBF": "1.500.000 horas",
+    "Peso": "46 g"
+  }
 }
 ]
 }

@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&display=swap');
+
+.unmask-tag {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 1.42em 2em 1.42em 4em;
+  background: #0c0e12;
+  color: #f2f2f2;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+
+  clip-path: polygon(
+    0.77em 0,
+    100% 0,
+    100% calc(100% - 0.92em),
+    calc(100% - 0.92em) 100%,
+    0 100%,
+    0 0.77em
+  );
+}
+
+
+.unmask-tag--red {
+  background: #e11d2a;
+  color: #ffffff;
+}
+
+.unmask-tag-stripes {
+  position: absolute;
+  top: 0.65em;
+  bottom: 0.45em;
+  left: 1em;
+  width: 1em;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 0.18em,
+    #f2f2f2 0.18em 0.36em
+  );
+}
+
+.unmask-tag-label {
+  display: block;
+}
+
+.unmask-tag--md {
+  font-size: 13px;
+}
+
+.unmask-tag.unmask-tag--hero {
+  font-size: 9px;
+  padding: 1.35em 1.4em 1.35em 3.2em;
+}
+
+@media (min-width: 1024px) {
+  .unmask-tag.unmask-tag--hero {
+    font-size: 13px;
+    padding: 1.42em 2em 1.42em 4em;
+  }
+}
+
+.unmask-tag--sm {
+  font-size: 11px;
+}
+
+.unmask-tag--lg {
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  padding: 1.2em 1.9em 1.2em 3.6em;
+  line-height: 1.45;
+}

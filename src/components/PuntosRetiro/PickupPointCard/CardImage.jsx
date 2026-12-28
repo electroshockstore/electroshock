@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 const CardImage = memo(({ image, name, index }) => (
-  <div className="ppc-media relative h-44 sm:h-60 lg:h-72 overflow-hidden flex-shrink-0">
+  <div className="ppc-media relative h-52 sm:h-60 lg:h-72 overflow-hidden flex-shrink-0">
     <img
       src={image}
       alt={name}

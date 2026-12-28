@@ -1,4 +1,5 @@
 import { PICKUP_POINTS_DATA, PICKUP_RULES_DATA } from '../data/pickupPoints.js';
+import { getWeekendNote } from '../utils/pickupSchedule.js';
 import { DELIVERY_NOTE, DELIVERY_SHORT, getCategoryIntro } from './site.js';
 import { categoryPath, productPath } from './paths.js';
 
@@ -155,7 +156,7 @@ ${PICKUP_POINTS_DATA.map(
   (point) => `        <li>
           <h3>${escapeHtml(point.name)}</h3>
           <p>${escapeHtml(point.address)}</p>
-          <p>${escapeHtml(point.days)} · ${escapeHtml(point.schedule)} · ${escapeHtml(point.weekendSchedule)}</p>
+          <p>${escapeHtml(point.days)} · ${escapeHtml(point.schedule)}${getWeekendNote(point.days, point.weekendSchedule) ? ` · ${escapeHtml(getWeekendNote(point.days, point.weekendSchedule))}` : ''}</p>
         </li>`
 ).join('\n')}
       </ul>

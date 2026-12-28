@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getAppScroller } from '../../../context/ScrollContext';
 import HeroPicture from './HeroPicture';
+import { computeHeroHandoff } from './centerpieceHandoff';
 
 const FIST_ASPECT = 1264 / 843;
 const DOCK_HEIGHT_PX = 280;
@@ -26,6 +27,84 @@ const getViewportWidth = () => document.documentElement.clientWidth;
 
 const getBaseHeight = () =>
   Math.min(window.innerHeight * 1.16, getViewportWidth() * 0.64);
+
+// Mobile: igual que desktop el brazo sube y se superpone a las palabras del
+// titulo, y llena todo el stage: el rayo arranca apenas arriba del titulo y el
+// humo llega hasta la tira de cards. El tag rojo queda en frente (z mayor).
+const isMobileViewport = () => window.matchMedia?.('(max-width: 1023px)').matches;
+const MOBILE_ARM_TOP_OFFSET = 0.04;
+// .centerpiece-arm-img aplica transform: scale(1.08) en CSS.
+const ARM_IMG_SCALE = 1.08;
+
+const getMobileHeroTarget = (hero) => {
+  const vw = getViewportWidth();
+  const title = hero.querySelector('.hero-title');
+  const stage = hero.querySelector('.m-hero-stage');
+  if (title && stage) {
+    const t = title.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    const span = s.bottom - t.top;
+    if (span > 1) {
+      const drawn = span / (1 - MOBILE_ARM_TOP_OFFSET);
+      return {
+        x: vw / 2,
+        y: t.top - MOBILE_ARM_TOP_OFFSET * drawn + drawn / 2,
+        scale: drawn / (ARM_IMG_SCALE * getBaseHeight()),
+      };
+    }
+  }
+  const anchor = stage ?? hero;
+  const rect = anchor.getBoundingClientRect();
+  return {
+    x: vw / 2,
+    y: rect.top + rect.height / 2,
+    scale: 1,
+  };
+};
+
+/**
+ * Una sola imagen continua: mientras el hero queda fijado el brazo esta en su
+ * centro; cuando ARMÁ Y RETIRÁ entra, el mismo brazo baja y se encoge hasta
+ * el hueco entre las dos cards en vez de dejar una copia en el limbo.
+ */
+const readHeroHandoff = (sections, vh) => {
+  // En mobile el brazo no viaja entre secciones: solo acompana al hero.
+  if (isMobileViewport()) return null;
+  const heroIndex = sections.findIndex((section) =>
+    section.querySelector('[data-centerpiece-anchor]')
+  );
+  if (heroIndex < 0) return null;
+
+  const hero = sections[heroIndex];
+  const next = sections[heroIndex + 1];
+  if (!next) return null;
+  if (
+    next.hasAttribute('data-solid-section') ||
+    next.querySelector('[data-bolt-dock]')
+  ) {
+    return null;
+  }
+
+  const nextRect = next.getBoundingClientRect();
+  const heroRect = (hero.querySelector('[data-centerpiece-anchor]') ?? hero)
+    .getBoundingClientRect();
+  const handoff = computeHeroHandoff({
+    vh,
+    heroTop: heroRect.top,
+    heroHeight: heroRect.height,
+    heroOffset: parseFloat(hero.dataset.centerpiece) || 0.5,
+    nextTop: nextRect.top,
+    nextHeight: nextRect.height,
+    nextOffset: parseFloat(next.dataset.centerpiece) || 0.5,
+  });
+  if (!handoff) return null;
+
+  return {
+    x: getViewportWidth() / 2,
+    y: handoff.y,
+    scale: handoff.scale,
+  };
+};
 
 const readDockTarget = (dock, dockRect) => {
   const blocks = dock.parentElement
@@ -57,6 +136,24 @@ const readDockTarget = (dock, dockRect) => {
 
 const LandingCenterpiece = () => {
   const layerRef = useRef(null);
+  const enterRef = useRef(null);
+
+  useEffect(() => {
+    const enter = enterRef.current;
+    if (!enter || typeof IntersectionObserver === 'undefined') return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const hero = document.querySelector('[data-landing-sections] > section');
+    if (!hero) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) enter.dataset.enter = entry.isIntersecting ? 'true' : 'false';
+      },
+      { threshold: 0 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -111,6 +208,25 @@ const LandingCenterpiece = () => {
       if (!sections.length) return;
 
       const vh = scroller.clientHeight;
+      const fistRoot = layer.parentElement;
+
+      // Mobile: el brazo solo acompana al hero (sube con su scroll); no viaja
+      // a otras secciones como en desktop.
+      if (isMobileViewport()) {
+        const heroSection = sections.find((section) =>
+          section.querySelector('[data-centerpiece-anchor]')
+        );
+        if (!heroSection) return;
+        const heroRect = heroSection.getBoundingClientRect();
+        const visible = heroRect.bottom > 0 && heroRect.top < vh;
+        layer.style.opacity = visible ? '1' : '0';
+        fistRoot.style.opacity = visible ? '1' : '0';
+        if (!visible) return;
+        target = getMobileHeroTarget(heroSection);
+        start();
+        return;
+      }
+
       const viewCenter = vh / 2;
 
       let best = null;
@@ -128,20 +244,29 @@ const LandingCenterpiece = () => {
           hideCenterpiece = true;
         }
 
+        const anchor = section.querySelector('[data-centerpiece-anchor]');
+        const anchorRect = anchor ? anchor.getBoundingClientRect() : null;
+        const centerRect = anchorRect && anchorRect.height > 1 ? anchorRect : rect;
         const offset = parseFloat(section.dataset.centerpiece) || 0.5;
-        const center = rect.top + rect.height * offset;
+        const center = centerRect.top + centerRect.height * offset;
         const dist = Math.abs(center - viewCenter);
 
         if (dist < bestDist) {
           bestDist = dist;
-          best = { section, rect, index, offset };
+          best = { section, rect, centerRect, index, offset };
         }
       });
 
       layer.style.opacity = hideCenterpiece ? '0' : '1';
       if (!best) return;
 
-      const fistRoot = layer.parentElement;
+      const handoff = readHeroHandoff(sections, vh);
+      if (handoff) {
+        fistRoot.style.opacity = '1';
+        target = handoff;
+        start();
+        return;
+      }
 
       // Dock explicito junto al titulo (ej. FlashSale): el rayo se ancla
       // ahi y acompaña a la seccion sin vagar por el centro del viewport.
@@ -198,7 +323,7 @@ const LandingCenterpiece = () => {
       } else {
         target = {
           x: getViewportWidth() / 2,
-          y: best.rect.top + best.rect.height * best.offset,
+          y: best.centerRect.top + best.centerRect.height * best.offset,
           scale: best.index === 0 ? 1 : 0.5,
         };
       }
@@ -241,11 +366,16 @@ const LandingCenterpiece = () => {
         className="absolute left-0 top-0"
         style={{ transform: 'translate(-50%, -50%) scale(1)' }}
       >
-        <div
-          className="relative"
-          style={{ aspectRatio: FIST_ASPECT, height: 'min(116vh, 64vw)' }}
-        >
-          <HeroPicture sizes="96vw" imgClassName="hero-fist-img h-full w-full object-contain" />
+        <div ref={enterRef} className="centerpiece-arm-enter" data-enter="true">
+          <div
+            className="relative"
+            style={{ aspectRatio: FIST_ASPECT, height: 'min(116vh, 64vw)' }}
+          >
+            <HeroPicture
+              sizes="96vw"
+              imgClassName="hero-fist-img centerpiece-arm-img h-full w-full object-contain"
+            />
+          </div>
         </div>
       </div>
     </div>
