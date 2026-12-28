@@ -93,6 +93,8 @@ const ProductGrid = ({
         <img 
           src={armaTuPcImage} 
           alt="Armá tu PC" 
+          loading="lazy"
+          decoding="async"
           className="w-full max-w-lg border-[3px] border-[#0e0e0e] shadow-[6px_6px_0_0_#0e0e0e]"
         />
       </div>

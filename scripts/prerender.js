@@ -47,10 +47,10 @@ const bootModulesForRoute = (route) => {
   if (!route) return [];
 
   if (route.kind === 'home') {
-    return [
-      'src/components/Home/DesktopLanding/index.jsx',
-      'src/components/Home/MobileHomeExperience.jsx',
-    ];
+    // routeBoot selects the active branch by viewport. Preloading both here
+    // downloads the unused branch before that selection can run. The hero
+    // is shared by both branches and remains critical for the first paint.
+    return ['src/components/Home/DesktopLanding/ShowcaseHero.jsx'];
   }
 
   if (route.kind === 'category' || route.kind === 'product') {

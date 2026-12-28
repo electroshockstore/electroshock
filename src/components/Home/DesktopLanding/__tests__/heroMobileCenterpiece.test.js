@@ -7,57 +7,50 @@ const read = (relative) =>
   readFileSync(fileURLToPath(new URL(relative, import.meta.url)), 'utf8');
 
 const css = read('../../../../styles/index.css');
-const mobileExperience = read('../../MobileHomeExperience.jsx');
-const mobileBelowFold = read('../../MobileHomeBelowFold.jsx');
-const centerpiece = read('../LandingCenterpiece.jsx');
+const mobile = read('../../MobileHomeExperience.jsx');
+const hero = read('../ShowcaseHero.jsx');
+const artwork = read('../MobileHeroArtwork.jsx');
+const desktop = read('../LandingCenterpiece.jsx');
 
-describe('Hero mobile: brazo con la animacion de desktop', () => {
-  it('monta la capa del brazo y expone las secciones directas para la animacion', () => {
-    expect(mobileExperience).toContain("import LandingCenterpiece from './DesktopLanding/LandingCenterpiece'");
-    expect(mobileExperience).toContain('<LandingCenterpiece />');
-    expect(mobileExperience).toContain('data-landing-sections');
-    expect(mobileBelowFold).not.toMatch(/<div/);
+describe('Brazo del hero móvil', () => {
+  it('se monta dentro del hero sin el controlador fijo de escritorio', () => {
+    expect(mobile).not.toContain('LandingCenterpiece');
+    expect(hero).toContain('{!isDesktop && <MobileHeroArtwork />}');
+    expect(artwork).toContain('absolute inset-x-0 z-[5] overflow-hidden');
+    expect(hero.indexOf('<MobileHeroArtwork />')).toBeGreaterThan(hero.indexOf('className="hero-steps-pin"'));
+    expect(desktop).toContain('fixed inset-0');
   });
 
-  it('anima la entrada del brazo tambien por debajo de desktop', () => {
+  it('mide el título al montar y al cambiar el tamaño sin escuchar scroll', () => {
+    expect(artwork).toContain("querySelector('.hero-title')");
+    expect(artwork).toContain("closest('.hero-runway')");
+    expect(artwork).toContain('ResizeObserver');
+    expect(artwork).not.toMatch(/addEventListener\(['"]scroll|requestAnimationFrame/);
+    expect(css).toMatch(/\.mobile-hero-art\s*\{[^}]*aspect-ratio:\s*1264 \/ 843/);
+  });
+
+  it('deja la base de nubes por debajo de las tarjetas móviles sin bloquear el carrusel', () => {
+    expect(artwork).toContain('window.innerWidth * 0.18');
+    expect(artwork).toContain('pointer-events-none');
+    expect(artwork).toContain('z-[5]');
+    expect(hero).toMatch(/m-carousel relative z-10/);
+    expect(hero).toContain('lg:overflow-hidden');
+  });
+
+  it('conserva la entrada y respeta movimiento reducido', () => {
     expect(css).toMatch(
-      /@media \(max-width: 1023px\) and \(prefers-reduced-motion: no-preference\)\s*\{\s*\.centerpiece-arm-enter\[data-enter='true'\]\s*\{[^}]*animation:\s*hero-arm-enter/
+      /@media \(max-width: 1023px\) and \(prefers-reduced-motion: no-preference\)\s*\{\s*\.mobile-hero-art__entrance\s*\{[^}]*animation:\s*hero-arm-enter/
     );
+    expect(hero).toMatch(/hero-tag-footer[^"]*z-\[45\][^"]*lg:z-10/);
+    expect(hero).toContain("calc(12vw - 17px)");
+    expect(read('../HeroTag.css')).toMatch(/\.unmask-tag\.unmask-tag--hero\s*\{[^}]*font-size:\s*clamp\(5\.2px, 1\.6vw, 7\.5px\)/);
   });
 
-  it('superpone el brazo a las letras como desktop y llena todo el stage', () => {
-    const hero = read('../ShowcaseHero.jsx');
-    expect(centerpiece).toContain("window.matchMedia?.('(max-width: 1023px)')");
-    expect(centerpiece).toContain('MOBILE_ARM_TOP_OFFSET');
-    expect(centerpiece).toContain("querySelector('.hero-title')");
-    expect(centerpiece).toContain("querySelector('.m-hero-stage')");
-    // Mismo frente que desktop (z-[15]) para superponerse a las palabras.
-    expect(centerpiece).toContain('pointer-events-none fixed inset-0 z-[15] overflow-hidden');
-    expect(centerpiece).not.toContain('z-[2]');
-    // Espaciador flexible debajo del tag: el brazo llena el stage.
-    expect(hero).toContain('hero-fist-space');
-    expect(hero).toMatch(/hero-fist-space[^"]*flex-1[^"]*lg:hidden/);
-    // Tag rojo chico debajo de SHOCK y por encima del brazo en mobile.
-    expect(hero).toContain('unmask-tag--hero');
-    expect(hero).toMatch(/hero-tag-footer[^"]*z-20[^"]*lg:z-10/);
-    const heroTagCss = read('../HeroTag.css');
-    expect(heroTagCss).toMatch(/\.unmask-tag\.unmask-tag--hero\s*\{[^}]*font-size:\s*9px/);
-  });
-
-  it('en mobile el brazo no viaja a otras secciones al scrollear', () => {
-    expect(centerpiece).toContain('if (isMobileViewport()) return null;');
-    expect(centerpiece).toMatch(/if \(isMobileViewport\(\)\) \{[\s\S]*heroSection[\s\S]*getMobileHeroTarget\(heroSection\)/);
-  });
-
-  it('elimina HeroDesignTag del hero mobile (solo desktop)', () => {
-    const hero = read('../ShowcaseHero.jsx');
-    expect(hero).toMatch(/hero-info-row[^"]*hidden[^"]*lg:grid/);
-    expect(hero).toMatch(/hero-copy[^"]*hidden[^"]*lg:flex/);
-  });
-
-  it('parte el titulo del hero en dos bloques centrados en mobile', () => {
+  it('mantiene la composición móvil del título y el contenido de escritorio', () => {
     expect(css).toMatch(
       /@media \(max-width: 1023px\)\s*\{[\s\S]*?\.hero-title\.hero-title-tech\s*\{[^}]*align-items:\s*center/
     );
+    expect(hero).toMatch(/hero-info-row[^"]*hidden[^"]*lg:grid/);
+    expect(hero).toMatch(/hero-copy[^"]*hidden[^"]*lg:flex/);
   });
 });

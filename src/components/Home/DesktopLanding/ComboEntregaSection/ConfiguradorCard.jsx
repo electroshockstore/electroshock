@@ -6,8 +6,9 @@ import CardTag from './CardTag';
 import GhostNumber from './GhostNumber';
 import InfoBand from './InfoBand';
 import TextMotion from '../../../ui/TextMotion';
+import MobileConfiguradorCard from './MobileConfiguradorCard';
 
-const ConfiguradorCard = () => {
+const DesktopConfiguradorCard = () => {
   const navigate = useNavigate();
 
   const media = (
@@ -85,5 +86,17 @@ const ConfiguradorCard = () => {
     />
   );
 };
+
+const ConfiguradorCard = () => (
+  <>
+    <div className="hidden h-full lg:block">
+      <DesktopConfiguradorCard />
+    </div>
+
+    <div className="h-full lg:hidden">
+      <MobileConfiguradorCard />
+    </div>
+  </>
+);
 
 export default ConfiguradorCard;

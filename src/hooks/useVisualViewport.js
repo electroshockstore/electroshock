@@ -14,10 +14,12 @@ export function useVisualViewport(
     const isAndroid = /Android/i.test(navigator.userAgent);
     if (!isAndroid || !window.visualViewport) return;
 
+    const viewport = window.visualViewport;
+    let frame = 0;
     const updatePosition = () => {
       if (!elementRef.current) return;
       
-      const vv = window.visualViewport;
+      const vv = viewport;
       
       const topPosition = vv.offsetTop + vv.height - elementHeight - bottomOffset;
       
@@ -33,19 +35,26 @@ export function useVisualViewport(
       }
     };
 
+    const schedulePosition = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updatePosition();
+      });
+    };
+
     updatePosition();
     
     const timer = setTimeout(updatePosition, 100);
 
-    window.visualViewport.addEventListener('resize', updatePosition);
-    window.visualViewport.addEventListener('scroll', updatePosition);
+    viewport.addEventListener('resize', schedulePosition, { passive: true });
+    viewport.addEventListener('scroll', schedulePosition, { passive: true });
 
     return () => {
       clearTimeout(timer);
-      if (window.visualViewport) {
-        window.visualViewport.removeEventListener('resize', updatePosition);
-        window.visualViewport.removeEventListener('scroll', updatePosition);
-      }
+      if (frame) cancelAnimationFrame(frame);
+      viewport.removeEventListener('resize', schedulePosition);
+      viewport.removeEventListener('scroll', schedulePosition);
     };
   }, [elementRef, bottomOffset, elementHeight, side, sideOffset, dependenciesKey]);
 }

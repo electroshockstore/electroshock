@@ -1,6 +1,5 @@
 import { Suspense, useState, useRef, useEffect } from 'react';
 import { CATALOG_CATEGORIES as categories } from '../../constants/catalogCategories';
-import { useIsIOS } from '../../hooks/useDevice';
 import MobileDropdown from './CategoryFilter/MobileDropdown';
 import DesktopCarousel from './CategoryFilter/DesktopCarousel';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
@@ -11,34 +10,34 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-  const [savedScrollPosition, setSavedScrollPosition] = useState(0);
-  
-  const isIOS = useIsIOS();
+
   const dropdownRef = useRef(null);
   const scrollContainerRef = useRef(null);
 
   useEffect(() => {
+    const scrollEl = scrollContainerRef.current;
+    if (!scrollEl) return undefined;
+
+    let frame = 0;
     const checkScroll = () => {
-      if (scrollContainerRef.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-        setCanScrollLeft(scrollLeft > 10);
-        setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10);
-      }
+      frame = 0;
+      const { scrollLeft, scrollWidth, clientWidth } = scrollEl;
+      setCanScrollLeft(scrollLeft > 10);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10);
+    };
+    const scheduleScrollCheck = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(checkScroll);
     };
 
     checkScroll();
-    window.addEventListener('resize', checkScroll);
-    
-    const scrollEl = scrollContainerRef.current;
-    if (scrollEl) {
-      scrollEl.addEventListener('scroll', checkScroll, { passive: true });
-    }
+    window.addEventListener('resize', scheduleScrollCheck, { passive: true });
+    scrollEl.addEventListener('scroll', scheduleScrollCheck, { passive: true });
 
     return () => {
-      window.removeEventListener('resize', checkScroll);
-      if (scrollEl) {
-        scrollEl.removeEventListener('scroll', checkScroll);
-      }
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', scheduleScrollCheck);
+      scrollEl.removeEventListener('scroll', scheduleScrollCheck);
     };
   }, []);
 
@@ -52,27 +51,6 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange }) => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  useEffect(() => {
-    if (isOpen) {
-      setSavedScrollPosition(window.scrollY);
-      
-      if (isIOS) {
-        document.body.classList.add('modal-open');
-        document.body.style.top = `-${window.scrollY}px`;
-      }
-      
-      return () => {
-        
-        if (isIOS) {
-          document.body.classList.remove('modal-open');
-          document.body.style.position = '';
-          document.body.style.top = '';
-          window.scrollTo(0, savedScrollPosition);
-        }
-      };
-    }
-  }, [isOpen, isIOS, savedScrollPosition]);
 
   const handleCategorySelect = (category) => {
     setIsOpen(false);

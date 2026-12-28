@@ -1,12 +1,23 @@
 import PropTypes from 'prop-types';
 import PedestalBase from '../../PedestalBase';
+import TechBarcode from '../TechBarcode';
 
 
-const ProductStage = ({ item, brand }) => {
+const ProductStage = ({ item, brand, activeIndex = 0, total = 1 }) => {
   const brandWidth = Math.min(88, brand.length * 12);
+  const piece = `${String(activeIndex + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`;
 
   return (
     <div className="relative h-[46dvh] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+      <span aria-hidden="true" className="hero-scan pointer-events-none absolute inset-0" />
+
+      <div className="pointer-events-none absolute right-4 top-4 z-10 hidden items-center gap-2 lg:right-[96px] lg:flex" aria-hidden="true">
+        <span className="landing-pixel bg-[#0e0e0e] px-2 py-1 text-[9px] leading-none text-[#c8f519]">
+          PIEZA {piece}
+        </span>
+        <TechBarcode className="h-3 w-10" />
+      </div>
+
       <svg
         aria-hidden="true"
         viewBox="0 0 1000 200"
@@ -53,6 +64,8 @@ const ProductStage = ({ item, brand }) => {
           src={item.image}
           alt={item.name}
           draggable={false}
+          loading="lazy"
+          decoding="async"
           className="motion-flash-product h-full w-full object-contain drop-shadow-[0_24px_28px_rgba(0,0,0,0.28)]"
         />
       </div>
@@ -67,6 +80,8 @@ ProductStage.propTypes = {
     image: PropTypes.string,
   }).isRequired,
   brand: PropTypes.string.isRequired,
+  activeIndex: PropTypes.number,
+  total: PropTypes.number,
 };
 
 export default ProductStage;

@@ -87,7 +87,7 @@ describe('Hero desktop: sin scroll extra, una sola imagen continua', () => {
 
     // La tira de cards se desvanece junto con el resto de la UI del hero.
     expect(css).toMatch(
-      /\.hero-info-row,\s*\.hero-steps\s*\{[^}]*animation-name:\s*hero-ui-exit/
+      /\.hero-info-row,\s*\.hero-hud,\s*\.hero-steps\s*\{[^}]*animation-name:\s*hero-ui-exit/
     );
   });
 

@@ -54,5 +54,10 @@ const outDir = join(process.cwd(), 'public', 'data');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'featured-products.json'), JSON.stringify(featured));
 writeFileSync(join(outDir, 'search-index.json'), JSON.stringify(searchIndex));
+const summary = {
+  products: allProducts.length,
+  brands: new Set(allProducts.map((product) => product.brand?.trim().toLowerCase()).filter(Boolean)).size,
+};
+writeFileSync(join(outDir, 'catalog-summary.json'), JSON.stringify(summary));
 
 console.log(` featured-products: ${featured.length} · search-index: ${searchIndex.length}`);

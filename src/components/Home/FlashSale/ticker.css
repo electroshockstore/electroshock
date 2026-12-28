@@ -1,0 +1,41 @@
+.ticker::before,
+.ticker::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  z-index: 10;
+  width: 64px;
+  pointer-events: none;
+}
+
+.ticker::before {
+  left: 0;
+  background: linear-gradient(90deg, #c8f519, #c8f51900);
+}
+
+.ticker::after {
+  right: 0;
+  background: linear-gradient(270deg, #c8f519, #c8f51900);
+}
+
+.ticker-track {
+  animation: ticker-scroll 18s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  to { transform: translate3d(-12.5%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+.perf-low .ticker-track,
+.is-low-end .ticker-track,
+.reduce-animations .ticker-track {
+  animation: none;
+}

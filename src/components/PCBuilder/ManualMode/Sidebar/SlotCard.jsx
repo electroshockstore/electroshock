@@ -26,6 +26,8 @@ const SlotCard = ({ category, component, isSelected, onClick, onRemove }) => {
             <img
               src={displayComponent.images?.[0] || displayComponent.image}
               alt={displayComponent.name}
+              loading="lazy"
+              decoding="async"
               className="w-9 h-9 object-contain"
               style={{ filter: isSelected ? 'brightness(1.1)' : 'none' }}
             />

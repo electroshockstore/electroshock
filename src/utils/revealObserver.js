@@ -5,10 +5,11 @@ const canAnimate =
   typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
 
 const prefersReducedMotion = () => {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ||
+    document.documentElement.classList.contains('perf-low') ||
+    document.documentElement.classList.contains('is-low-end') ||
+    document.body.classList.contains('reduce-animations');
 };
 
 const reveal = (element) => {
@@ -35,13 +36,21 @@ const reveal = (element) => {
 let observer = null;
 
 const revealCallbacks = new Map();
+const observedElements = new WeakSet();
 
 if (typeof IntersectionObserver !== 'undefined') {
   observer = new IntersectionObserver(
     (entries, obs) => {
       for (const entry of entries) {
+        const first = !observedElements.has(entry.target);
+        observedElements.add(entry.target);
         if (!entry.isIntersecting) continue;
-        reveal(entry.target);
+        // Initial viewport content should paint immediately.
+        if (first) {
+          entry.target.classList.add('scroll-revealed');
+        } else {
+          reveal(entry.target);
+        }
         const cb = revealCallbacks.get(entry.target);
         revealCallbacks.delete(entry.target);
         try {

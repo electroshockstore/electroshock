@@ -88,6 +88,44 @@ describe('PickupPointModal', () => {
     expect(list.querySelectorAll('article')).toHaveLength(2);
   });
 
+  it('actualiza el punto activo al scrollear el carrusel en rAF con listener pasivo', () => {
+    const originalRaf = window.requestAnimationFrame;
+    const originalCancelRaf = window.cancelAnimationFrame;
+    window.requestAnimationFrame = (callback) => {
+      callback(0);
+      return 1;
+    };
+    window.cancelAnimationFrame = () => {};
+    try {
+      const add = vi.spyOn(HTMLElement.prototype, 'addEventListener');
+      renderModal();
+
+      const container = document.getElementById('portal-root');
+      const track = container.querySelector('.snap-x');
+      expect([...track.children].every((card) => card.offsetLeft === 0)).toBe(true);
+
+      [...track.children].forEach((card, index) => {
+        Object.defineProperty(card, 'offsetLeft', { configurable: true, value: index * 200 });
+      });
+      Object.defineProperty(track, 'scrollLeft', { configurable: true, writable: true, value: 0 });
+
+      const scrollCall = add.mock.calls.find(
+        ([type], index) => type === 'scroll' && add.mock.contexts[index] === track
+      );
+      expect(scrollCall?.[2]).toMatchObject({ passive: true });
+
+      const dots = screen.getAllByRole('button', { name: /^ir al punto \d+$/i });
+      expect(dots[0].className).toContain('w-8');
+
+      track.scrollLeft = 200;
+      fireEvent.scroll(track);
+      expect(screen.getAllByRole('button', { name: /^ir al punto \d+$/i })[1].className).toContain('w-8');
+    } finally {
+      window.requestAnimationFrame = originalRaf;
+      window.cancelAnimationFrame = originalCancelRaf;
+    }
+  });
+
   it('al elegir una card llama a onSelectPoint con el punto elegido', () => {
     const onSelectPoint = vi.fn();
     renderModal({ onSelectPoint });

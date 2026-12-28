@@ -17,8 +17,23 @@ export const useCountdown = (targetMs, durationMs) => {
   const [timeLeft, setTimeLeft] = useState(calc);
 
   useEffect(() => {
-    const id = setInterval(() => setTimeLeft(calc()), 1000);
-    return () => clearInterval(id);
+    let id;
+    const update = () => {
+      const next = calc();
+      setTimeLeft(next);
+      if (next.expired || document.hidden) {
+        clearInterval(id);
+        id = undefined;
+      } else if (!id) {
+        id = setInterval(update, 1000);
+      }
+    };
+    update();
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', update);
+    };
   }, [calc]);
 
   return timeLeft;

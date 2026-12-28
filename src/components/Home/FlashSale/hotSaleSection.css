@@ -3,6 +3,18 @@
   view-timeline-axis: block;
 }
 
+.perf-low .hot-sale-section .hot-sale-brand,
+.perf-low .hot-sale-section .hot-sale-product,
+.perf-low .hot-sale-section .hot-sale-heading,
+.is-low-end .hot-sale-section .hot-sale-brand,
+.is-low-end .hot-sale-section .hot-sale-product,
+.is-low-end .hot-sale-section .hot-sale-heading,
+.reduce-animations .hot-sale-section .hot-sale-brand,
+.reduce-animations .hot-sale-section .hot-sale-product,
+.reduce-animations .hot-sale-section .hot-sale-heading {
+  animation: none;
+}
+
 @keyframes hot-sale-brand-parallax {
   from { translate: 0 2svh; }
   to { translate: 0 -6svh; }
@@ -37,5 +49,12 @@
       animation-timeline: --hot-sale;
       animation-range: entry 0% exit 100%;
     }
+  }
+}
+
+@media (max-width: 1023px) {
+  .hot-sale-section .hot-sale-brand,
+  .hot-sale-section .hot-sale-product {
+    animation: none;
   }
 }

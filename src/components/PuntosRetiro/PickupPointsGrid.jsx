@@ -12,16 +12,30 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
     const container = scrollContainerRef.current;
     if (!container) return;
 
+    let cardWidth = 0;
+    const measure = () => {
+      const card = container.firstElementChild;
+      cardWidth = card ? card.offsetWidth + (parseFloat(getComputedStyle(container).columnGap) || 0) : 0;
+    };
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(container);
+    window.addEventListener('resize', measure, { passive: true });
     const handleScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const containerWidth = container.offsetWidth;
-      const cardWidth = containerWidth * 0.82 + 20;
-      const index = Math.round(scrollLeft / cardWidth);
-      setActiveIndex(Math.min(index, pickupPoints.length - 1));
+      if (!cardWidth) return;
+      const index = Math.round(container.scrollLeft / cardWidth);
+      setActiveIndex((current) => {
+        const next = Math.max(0, Math.min(index, pickupPoints.length - 1));
+        return next === current ? current : next;
+      });
     };
 
-    container.addEventListener('scroll', handleScroll);
-    return () => container.removeEventListener('scroll', handleScroll);
+    container.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+      container.removeEventListener('scroll', handleScroll);
+    };
   }, [pickupPoints.length]);
 
   return (
@@ -87,10 +101,11 @@ const PickupPointsGrid = memo(({ pickupPoints }) => {
                 onClick={() => {
                   const container = scrollContainerRef.current;
                   if (container) {
-                    const cardWidth = container.offsetWidth * 0.82 + 20;
+                    const card = container.firstElementChild;
+                    const cardWidth = card ? card.offsetWidth + (parseFloat(getComputedStyle(container).columnGap) || 0) : 0;
                     container.scrollTo({
                       left: index * cardWidth,
-                      behavior: 'smooth'
+                      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'smooth'
                     });
                   }
                 }}

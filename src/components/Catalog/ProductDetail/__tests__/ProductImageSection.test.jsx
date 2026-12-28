@@ -30,6 +30,9 @@ describe('ProductImageSection gallery', () => {
     expect(initial).toHaveLength(3);
     expect(initial[0].className).toContain('active');
     expect(initial[0].className).toContain('initial');
+    expect(initial[0].getAttribute('src')).toBe(images[0]);
+    expect(initial[1].hasAttribute('src')).toBe(false);
+    expect(initial[2].hasAttribute('src')).toBe(false);
 
     fireEvent.click(getByLabelText('Ver imagen 2'));
 
@@ -54,6 +57,10 @@ describe('ProductImageSection gallery', () => {
     const imgs = [...container.querySelectorAll('.pis-img')];
     expect(imgs[1].className).toContain('active');
     expect(imgs[1].className).not.toContain('loaded');
+    expect(imgs[0].className).toContain('previous');
+    fireEvent.load(imgs[1]);
+    expect(imgs[0].className).not.toContain('previous');
+    expect(imgs[1].className).toContain('loaded');
   });
 
   it('reutiliza el StockBadge compartido del catálogo con cantidad y estado', () => {

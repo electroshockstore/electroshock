@@ -60,6 +60,25 @@
   to { opacity: 1; transform: translateX(0) scale(1); }
 }
 .hero-reduced-art { display: none; }
+
+.perf-low .mobile-hero-art__entrance,
+.is-low-end .mobile-hero-art__entrance,
+.reduce-animations .mobile-hero-art__entrance {
+  animation: none !important;
+}
+
+@media (min-width: 1024px) {
+  .perf-low .landing-centerpiece,
+  .is-low-end .landing-centerpiece,
+  .reduce-animations .landing-centerpiece { display: none; }
+
+  .perf-low .hero-reduced-art,
+  .is-low-end .hero-reduced-art,
+  .reduce-animations .hero-reduced-art {
+    display: block;
+    background: url('/images/hero/herologo-960.webp') center / min(64vw, 116vh) auto no-repeat;
+  }
+}
 @keyframes motion-word-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -129,3 +148,31 @@
 @media (max-width: 1023px) {
   .hero-reduced-art { display: none; }
 }
+
+.perf-low .motion-reveal,
+.is-low-end .motion-reveal,
+.reduce-animations .motion-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 1023px) {
+  .mobile-circuit .energy-line,
+  .scroll-drift-soft,
+  .scroll-drift-reverse,
+  .scroll-fade-scale {
+    animation: none !important;
+  }
+}
+
+.perf-low .scroll-drift-soft,
+.perf-low .scroll-drift-reverse,
+.perf-low .scroll-fade-scale,
+.is-low-end .scroll-drift-soft,
+.is-low-end .scroll-drift-reverse,
+.is-low-end .scroll-fade-scale {
+  animation: none !important;
+}
+
+.mobile-circuit .energy-line { display: none; }

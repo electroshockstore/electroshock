@@ -7,27 +7,40 @@ const SlotList = ({ selectedCategory, getComponent, onCategoryChange, onRemove }
   const [showScrollIndicator, setShowScrollIndicator] = useState(false);
 
   useEffect(() => {
-    const checkScroll = () => {
-      if (scrollRef.current) {
-        const { scrollHeight, clientHeight, scrollTop } = scrollRef.current;
-        const hasScroll = scrollHeight > clientHeight;
-        const isAtBottom = scrollHeight - scrollTop - clientHeight < 10;
-        setShowScrollIndicator(hasScroll && !isAtBottom);
-      }
+    const scrollElement = scrollRef.current;
+    if (!scrollElement) return undefined;
+
+    let frame = 0;
+    let ticking = false;
+    const measure = () => {
+      const { scrollHeight, clientHeight, scrollTop } = scrollElement;
+      const hasScroll = scrollHeight > clientHeight;
+      const isAtBottom = scrollHeight - scrollTop - clientHeight < 10;
+      setShowScrollIndicator(hasScroll && !isAtBottom);
+    };
+    const schedule = () => {
+      if (ticking) return;
+      ticking = true;
+      frame = requestAnimationFrame(() => {
+        ticking = false;
+        frame = 0;
+        measure();
+      });
     };
 
-    checkScroll();
-    const scrollElement = scrollRef.current;
-    if (scrollElement) {
-      scrollElement.addEventListener('scroll', checkScroll);
-      window.addEventListener('resize', checkScroll);
-    }
+    measure();
+    scrollElement.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    const observer = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(schedule);
+    observer?.observe(scrollElement);
 
     return () => {
-      if (scrollElement) {
-        scrollElement.removeEventListener('scroll', checkScroll);
-      }
-      window.removeEventListener('resize', checkScroll);
+      cancelAnimationFrame(frame);
+      scrollElement.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
     };
   }, []);
 

@@ -1,10 +1,31 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ShowcaseHero from '../ShowcaseHero';
 
-afterEach(cleanup);
+vi.mock('../../../../utils/api/fetchWithRetry', () => ({
+  fetchWithCache: vi.fn().mockResolvedValue({ products: 123, brands: 45 }),
+}));
+
+const originalMatchMedia = window.matchMedia;
+const setDesktopViewport = (isDesktop) => {
+  window.matchMedia = (query) => ({
+    matches: isDesktop && query.includes('min-width: 1024px'),
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  });
+};
+
+afterEach(() => {
+  cleanup();
+  window.matchMedia = originalMatchMedia;
+});
 
 const renderHero = () => render(
   <MemoryRouter>
@@ -20,10 +41,39 @@ describe('ShowcaseHero', () => {
     expect(container.querySelector('.hero-word-shock')?.textContent).toBe('SHOCK');
     expect(container.querySelectorAll('.unmask-tag').length).toBe(1);
     expect(container.textContent).not.toMatch(/[⚡★]/);
-    expect(screen.getAllByText('Hardware · Periféricos · Gaming')).toHaveLength(1);
+    expect(screen.getAllByText('Hardware · Periféricos · Gaming · Consolas')).toHaveLength(1);
     expect(screen.queryAllByText('Catálogo virtual')).toHaveLength(0);
     expect(screen.getByText('Catálogo de')).toBeTruthy();
     expect(screen.queryAllByText('Catálogo virtual · Zona Sur, Buenos Aires')).toHaveLength(0);
+  });
+
+  it('en mobile ubica la HeroTag roja en el hero alineada a la derecha y suma Catálogo de tecnología con sus accesos', () => {
+    setDesktopViewport(false);
+    const { container } = renderHero();
+
+    const stage = container.querySelector('.m-hero-stage');
+    const footer = stage.querySelector('.hero-tag-footer');
+    const tag = footer?.querySelector('.unmask-tag');
+
+    expect(tag).toBeTruthy();
+    expect(tag.textContent).toBe('Hardware · Periféricos · Gaming · Consolas');
+    expect(tag.className).toContain('unmask-tag--red');
+    expect(footer.className).toContain('justify-end');
+    expect(footer.className).toContain('lg:justify-start');
+    const label = tag.querySelector('.unmask-tag-label > span');
+    expect(label.style.maxWidth).toBe('13em');
+    expect(footer.previousElementSibling.className).toContain('lg:hidden');
+
+    const design = stage.querySelector('.hero-design-tag-mobile');
+    expect(design).toBeTruthy();
+    expect(design.textContent).toContain('Catálogo de');
+    expect(design.textContent).toContain('tecnología');
+    expect(within(design).queryByRole('link', { name: '01 / ARMÁ TU PC' })).toBeNull();
+    expect(within(design).queryByRole('link', { name: '02 / RETIRÁ' })).toBeNull();
+    const callouts = container.querySelector('.hero-arm-callouts');
+    expect(within(callouts).getByRole('link', { name: '01 / ARMÁ TU PC' }).getAttribute('href')).toBe('/armatupc');
+    expect(within(callouts).getByRole('link', { name: '02 / RETIRÁ' }).getAttribute('href')).toBe('/puntos-de-retiro');
+    expect(container.querySelector('.hero-tag-footer-mobile')).toBeNull();
   });
 
   it('ubica la HeroTag roja debajo de la E, separada como su footer', () => {
@@ -37,9 +87,20 @@ describe('ShowcaseHero', () => {
 
     expect(tag).toBeTruthy();
     expect(copy.querySelector('.unmask-tag')).toBeNull();
-    expect(tag.textContent).toBe('Hardware · Periféricos · Gaming');
+    expect(tag.textContent).toBe('Hardware · Periféricos · Gaming · Consolas');
     expect(tag.className).toContain('unmask-tag--red');
+    expect(tag.querySelector('.unmask-tag-label > span').style.maxWidth).toBe('');
     expect(title.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const callouts = container.querySelector('.hero-arm-callouts');
+    expect(callouts).toBeTruthy();
+    expect(within(callouts).getByText('03 / ZONA SUR · BS. AS.').closest('a')).toBeNull();
+    expect(within(callouts).getByText('04 / NO TENEMOS LOCAL').closest('a')).toBeNull();
+    expect(within(callouts).getByRole('link', { name: '01 / ARMÁ TU PC' }).getAttribute('href')).toBe('/armatupc');
+    expect(within(callouts).getByRole('link', { name: '02 / RETIRÁ' }).getAttribute('href')).toBe('/puntos-de-retiro');
+    expect(callouts.querySelectorAll('.hero-guide-ticks')).toHaveLength(0);
+    expect(callouts.querySelectorAll('.hero-hud-leader')).toHaveLength(4);
+    expect(callouts.querySelectorAll('.hero-hud-bracket')).toHaveLength(4);
     expect(footer.className).toMatch(/mt-/);
     // Desktop: el footer no consume altura de layout (lg:h-0) para que
     // justify-center del stage siga centrando solo el título; la

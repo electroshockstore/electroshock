@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import CircuitPattern from './DesktopLanding/CircuitPattern';
-import LandingCenterpiece from './DesktopLanding/LandingCenterpiece';
 import ShowcaseHero from './DesktopLanding/ShowcaseHero';
 import CategoryFilter from '../Catalog/CategoryFilter';
 
@@ -22,11 +21,9 @@ const MobileHomeExperience = ({ onCategoryClick, flashSale }) => {
         </div>
       )}
 
-      <LandingCenterpiece />
-
       <div className="relative lg:hidden">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100svh-60px)]"
+          className="mobile-circuit pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100svh-60px)]"
           aria-hidden="true"
         >
           <CircuitPattern

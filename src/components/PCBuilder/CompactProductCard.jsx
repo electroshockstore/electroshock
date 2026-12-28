@@ -69,6 +69,8 @@ const CompactProductCard = memo(({ product, compatibilityResult, isSelected, onC
         <img 
           src={productImage} 
           alt={product.name}
+          loading="lazy"
+          decoding="async"
           className="max-w-full max-h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
         />
       </div>

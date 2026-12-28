@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useScrollEffect } from '../../../hooks/useScrollEffect';
-import ConditionsModal from '../../ui/ConditionsModal';
+import ConditionsModal from '../../ui/LazyConditionsModal';
 
 import MobileHeaderWrapper from './MobileHeader/MobileHeaderWrapper';
 import DesktopHeader from './DesktopHeader';

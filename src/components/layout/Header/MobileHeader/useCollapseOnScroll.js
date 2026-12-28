@@ -26,7 +26,17 @@ export const useCollapseOnScroll = (threshold = 140, topZone = 4, forceCollapsed
     lastY.current = el ? el.scrollTop : window.scrollY;
 
     let ticking = false;
+    let frame = 0;
     let idleTimer = null;
+    let headerHeight = headerRef?.current?.offsetHeight || threshold + 76;
+    const measureHeader = () => {
+      headerHeight = headerRef?.current?.offsetHeight || threshold + 76;
+    };
+    const resizeObserver = typeof ResizeObserver === 'undefined' || !headerRef?.current
+      ? null
+      : new ResizeObserver(measureHeader);
+    if (headerRef?.current) resizeObserver?.observe(headerRef.current);
+    window.addEventListener('resize', measureHeader, { passive: true });
 
     const commit = (next) => {
       const previous = stateRef.current;
@@ -49,7 +59,6 @@ export const useCollapseOnScroll = (threshold = 140, topZone = 4, forceCollapsed
 
       const y = readY();
       const delta = y - lastY.current;
-      const headerHeight = headerRef?.current?.offsetHeight || threshold + 76;
       const expandedUntil = Math.max(threshold, topZone);
       let collapsed = stateRef.current.collapsed;
 
@@ -88,16 +97,19 @@ export const useCollapseOnScroll = (threshold = 140, topZone = 4, forceCollapsed
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => update(true));
+      frame = requestAnimationFrame(() => update(true));
     };
 
     update(false);
     if (el) el.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    if (!el) window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       clearTimeout(idleTimer);
+      cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', measureHeader);
       if (el) el.removeEventListener('scroll', onScroll);
-      window.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('scroll', onScroll);
     };
   }, [threshold, topZone, forceCollapsed, headerRef]);
 

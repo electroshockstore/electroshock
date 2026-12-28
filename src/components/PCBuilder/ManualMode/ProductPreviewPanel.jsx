@@ -172,6 +172,8 @@ const EmptyPreview = ({ selectedCategory }) => {
         <img 
           src={armaTuPcImage} 
           alt="Armá tu PC" 
+          loading="lazy"
+          decoding="async"
           className="w-full max-w-md object-contain border-[3px] border-[#0e0e0e] shadow-[6px_6px_0_0_#0e0e0e]"
         />
         <p className="pcb-mono mt-4 hidden lg:block text-[11px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/55">
@@ -241,6 +243,8 @@ const ProductPreviewPanel = ({ selectedProduct, selectedCategory, onBack }) => {
           <img 
             src={selectedProduct.images?.[0] || selectedProduct.image} 
             alt={selectedProduct.name}
+            loading="lazy"
+            decoding="async"
             className="max-w-full max-h-full object-contain"
           />
         </div>

@@ -90,3 +90,17 @@ span.text-motion {
     animation: none !important;
   }
 }
+
+.perf-low .text-motion,
+.is-low-end .text-motion,
+.reduce-animations .text-motion,
+.perf-low .text-motion__word,
+.is-low-end .text-motion__word,
+.reduce-animations .text-motion__word,
+.perf-low .text-motion::after,
+.is-low-end .text-motion::after,
+.reduce-animations .text-motion::after {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}

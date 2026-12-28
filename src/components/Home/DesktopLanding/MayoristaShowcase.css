@@ -193,7 +193,7 @@
   overflow-y: auto;
   margin: 0;
   padding: 8px 10px 8px 4px;
-  border-right: 2px solid #a7adb2;
+  border-right: 2px solid #9e9e9e;
   list-style: none;
   scroll-snap-type: y proximity;
   scrollbar-width: none;
@@ -217,20 +217,21 @@
   justify-content: center;
   overflow: hidden;
   padding: 5px;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.42);
+  border: 2px solid #9e9e9e;
+  border-radius: 0;
+  background: #f6f6f6;
   transition: background 180ms ease, border-color 180ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
 }
 
 .mayorista-list-button:hover {
+  border-color: #0e0e0e;
   background: #fff;
 }
 
 .mayorista-list-button[aria-pressed="true"] {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  border-color: #0e0e0e;
+  background: #c8f519;
+  box-shadow: 3px 3px 0 0 #0e0e0e;
 }
 
 .mayorista-scene-info {
@@ -241,13 +242,17 @@
 }
 
 .mayorista-product-count {
-  margin: 0 0 4px;
-  color: #52585d;
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: right;
+  display: inline-flex;
+  margin: 0;
+  padding: 4px 8px;
+  background: #0e0e0e;
+  color: #c8f519;
+  font-family: 'Silkscreen', 'Roboto Mono', monospace;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .mayorista-product-title {
@@ -269,23 +274,41 @@
 .mayorista-model,
 .mayorista-unit-price {
   margin: 3px 0 0;
-  color: #42484d;
-  font-size: 14px;
+  color: #3a3a3a;
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 800;
   line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mayorista-unit-price {
+  color: #0e0e0e;
+  font-size: 12px;
+}
+
+.mayorista-unit-price::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  background: #c8f519;
 }
 
 .mayorista-product-stats {
   display: flex;
-  margin: 14px 0 0;
-  padding: 9px 0;
-  border-block: 1px solid rgba(0, 0, 0, 0.14);
+  margin: 12px 0 0;
+  padding: 10px 0;
+  border-block: 1px solid #0e0e0e;
 }
 
 .mayorista-product-stats > div {
   min-width: 0;
   flex: 1;
   padding: 0 10px;
-  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  border-left: 1px solid rgba(14, 14, 14, 0.16);
 }
 
 .mayorista-product-stats > div:first-child {
@@ -294,15 +317,22 @@
 }
 
 .mayorista-product-stats dt {
-  color: #52585d;
-  font-size: 12px;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(14, 14, 14, 0.62);
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .mayorista-product-stats dd {
-  margin: 1px 0 0;
-  font-size: 14px;
-  font-weight: 700;
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .mayorista-product-price-row {
@@ -310,20 +340,21 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  margin-top: 8px;
+  margin-top: 2px;
 }
 
 .mayorista-product-price {
-  font-size: clamp(36px, 3.6vw, 68px);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.1;
+  font-size: clamp(44px, 4.6vw, 92px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
 }
 
 .mayorista-original-price {
   color: #666c71;
-  font-size: clamp(16px, 1.3vw, 24px);
-  font-weight: 600;
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
   text-decoration-color: #b91c1c;
   text-decoration-thickness: 2px;
 }
@@ -519,22 +550,14 @@
     overflow-x: hidden;
     overflow-y: auto;
     padding: 8px 20px 8px 4px;
-    border-right: 2px solid #a7adb2;
+    border-right: 2px solid #9e9e9e;
     scroll-snap-type: y proximity;
     transform: translateY(-50%);
   }
 
   .mayorista-list-button {
-    width: clamp(52px, 5.2vw, 92px);
-    height: clamp(48px, calc((100dvh - 230px) / 7), 108px);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.42);
-  }
-
-  .mayorista-list-button[aria-pressed="true"] {
-    border-color: #fff;
-    background: rgba(255, 255, 255, 0.72);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+    width: clamp(58px, 5.8vw, 104px);
+    height: clamp(52px, calc((100dvh - 220px) / 7), 112px);
   }
 
   .mayorista-scene-info {
@@ -844,4 +867,20 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media (max-width: 1023px) {
+  .mayorista-product-image,
+  .mayorista-scene-glow,
+  .mayorista-neighbor .mayorista-preview-image {
+    animation: none;
+  }
+}
+
+.perf-low .mayorista-showcase *,
+.is-low-end .mayorista-showcase *,
+.reduce-animations .mayorista-showcase * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

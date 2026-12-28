@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { useCountdown } from '../../../hooks/useCountdown';
 import TickerBanner from './TickerBanner';
-import FlashCountdown from './FlashCountdown';
+import SaleCountdown from './SaleCountdown';
 import FlashSaleBrand from './FlashSaleBrand';
 import { buildFlashShowcaseItems } from './flashShowcaseItems';
 import TextMotion from '../../ui/TextMotion';
@@ -10,10 +9,10 @@ import './hotSaleSection.css';
 
 
 const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
-  const timeLeft = useCountdown(targetMs, durationMs);
+  const [expiredTarget, setExpiredTarget] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  if (timeLeft.expired || products.length === 0) return null;
+  if (expiredTarget === targetMs || targetMs <= Date.now() || products.length === 0) return null;
 
   const items = buildFlashShowcaseItems(products);
   if (items.length === 0) return null;
@@ -57,6 +56,8 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
               alt={index === active ? entry.name : ''}
               aria-hidden={index !== active}
               draggable={false}
+              loading="lazy"
+              decoding="async"
               className={`absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] motion-flash-crossfade ${
                 index === active ? 'is-active' : 'pointer-events-none'
               }`}
@@ -66,7 +67,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
       </div>
 
       <div className="relative z-20 mx-4 -mt-12 shrink-0">
-        <FlashCountdown timeLeft={timeLeft} size="sm" fluid hideLabels />
+        <SaleCountdown targetMs={targetMs} durationMs={durationMs} onExpired={setExpiredTarget} size="sm" fluid hideLabels />
       </div>
 
       <div className="relative z-20 mx-3 mb-3 mt-3 shrink-0 px-1 pb-24">
@@ -78,11 +79,19 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
               aria-label={`Destacar ${entry.name}`}
               aria-pressed={index === active}
               onClick={() => setActiveIndex(index)}
-              className={`h-[clamp(88px,12svh,112px)] min-w-[104px] flex-1 shrink-0 rounded-2xl border-2 bg-white p-2 transition ${
-                index === active ? 'border-[#65a30d] shadow-lg' : 'border-black/10'
+              className={`relative h-[clamp(88px,12svh,112px)] min-w-[104px] flex-1 shrink-0 border-2 p-2 transition ${
+                index === active
+                  ? 'border-[#0e0e0e] bg-[#c8f519] shadow-[3px_3px_0_0_#0e0e0e]'
+                  : 'border-[#9e9e9e] bg-[#f6f6f6]'
               }`}
             >
-              <img src={entry.image} alt="" className="h-full w-full object-contain" />
+              <img src={entry.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+              <span
+                aria-hidden="true"
+                className="landing-pixel absolute left-1 top-1 bg-[#0e0e0e] px-1 py-0.5 text-[8px] leading-none text-[#c8f519]"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
             </button>
           ))}
         </div>
@@ -106,12 +115,15 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
         <div className="mt-3 flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-col items-start gap-1">
             {item.savingsLabel && (
-              <span className="rounded-full bg-[#d9f99d] px-3 py-1.5 text-[13px] font-bold text-[#166534]">
+              <span className="font-landing inline-flex items-center gap-1.5 border-2 border-[#0e0e0e] bg-[#c8f519] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e]">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#0e0e0e]" />
                 {item.savingsLabel}
               </span>
             )}
             {stockText && (
-              <span className="px-3 text-[12px] font-semibold text-black/55">{stockText}</span>
+              <span className="px-3 font-landing text-[10px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/60">
+                {stockText}
+              </span>
             )}
           </div>
           <div key={item.id} className="shrink-0">{item.cta}</div>

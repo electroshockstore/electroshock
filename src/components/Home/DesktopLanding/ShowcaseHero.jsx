@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Zap } from 'lucide-react';
 import { categoryPath } from '../../../seo/paths';
 import { CATALOG_CATEGORIES } from '../../../constants/catalogCategories';
-import { loadAllProducts, peekAllProducts } from '../../../data/catalogRepository';
+import { fetchWithCache } from '../../../utils/api/fetchWithRetry';
+import { useIsDesktop } from '../../../hooks/useMediaQuery';
+import MobileHeroArtwork from './MobileHeroArtwork';
 import HeroTag from './HeroTag';
 import HeroTagCard from './HeroTagCard';
-import HeroDesignTag from './HeroDesignTag';
+import HeroDesignTag, { HeroArmCallouts } from './HeroDesignTag';
 import TextMotion from '../../ui/TextMotion';
 
 const STEPS = [
@@ -87,24 +89,14 @@ const HERO_INDEX = [
   { num: '03', label: 'Gaming' },
 ];
 
-const getCatalogStats = (list) =>
-  list?.length
-    ? {
-        products: list.length,
-        brands: new Set(
-          list.map((product) => product.brand?.trim().toLowerCase()).filter(Boolean)
-        ).size,
-      }
-    : null;
-
 const HeroIndex = () => {
-  const [stats, setStats] = useState(() => getCatalogStats(peekAllProducts()));
+  const [stats, setStats] = useState(null);
 
   useEffect(() => {
     let alive = true;
-    loadAllProducts()
-      .then((list) => {
-        if (alive) setStats(getCatalogStats(list));
+    fetchWithCache('/data/catalog-summary.json')
+      .then((summary) => {
+        if (alive) setStats(summary);
       })
       .catch(() => {});
     return () => {
@@ -207,10 +199,11 @@ const TituloGigante = () => (
 );
 
 const ShowcaseHero = ({ onCategoryClick }) => {
+  const isDesktop = useIsDesktop();
   return (
     <section
       data-centerpiece="0.46"
-      className="hero-runway relative flex min-h-[calc(100svh-60px)] flex-col overflow-x-clip lg:min-h-0"
+      className="hero-runway relative flex min-h-0 flex-col lg:overflow-x-clip"
     >
       <div
         data-centerpiece-anchor
@@ -230,7 +223,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
         <div className="relative mx-2 flex min-h-0 flex-1 flex-col lg:mx-[72px]">
           <h2 className="sr-only">Catálogo de tecnología</h2>
-          <div className="m-hero-stage relative flex min-h-[300px] flex-1 flex-col items-center justify-center overflow-hidden border-b border-[#9e9e9e] px-2 pb-8 pt-8 lg:min-h-[220px] lg:px-0 lg:pb-8 lg:pt-0">
+          <div className="m-hero-stage relative flex min-h-[300px] flex-1 flex-col items-center justify-center border-b border-[#9e9e9e] px-2 pb-8 pt-8 lg:min-h-[220px] lg:overflow-hidden lg:px-0 lg:pb-8 lg:pt-0">
             <div
               className="hero-dots pointer-events-none absolute inset-0 z-[-2]"
               aria-hidden="true"
@@ -266,15 +259,28 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
             <div
               className="lg:hidden"
-              style={{ height: 'calc(12vw + 8px)' }}
+              style={{ height: 'calc(12vw - 17px)' }}
               aria-hidden="true"
             />
 
-            <div className="hero-tag-footer relative z-20 flex w-full items-start justify-start lg:z-10 lg:mt-0 lg:h-0">
-              <HeroTag className="unmask-tag--red unmask-tag--hero lg:mt-8">Hardware · Periféricos · Gaming</HeroTag>
+            <div className="hero-tag-footer relative z-[45] flex w-full items-start justify-end lg:z-10 lg:mt-0 lg:h-0 lg:justify-start">
+              <HeroTag className="unmask-tag--red unmask-tag--hero lg:mt-8">
+                <span
+                  className="block"
+                  style={isDesktop ? undefined : { maxWidth: '13em' }}
+                >
+                  {'Hardware · Periféricos · Gaming · Consolas'}
+                </span>
+              </HeroTag>
             </div>
 
             <div className="hero-fist-space w-full flex-1 lg:hidden" aria-hidden="true" />
+
+            {!isDesktop && (
+              <div className="hero-design-tag-mobile relative z-10 w-full">
+                <HeroDesignTag variante="mobile" />
+              </div>
+            )}
 
             <div aria-hidden="true" className="hero-reduced-art pointer-events-none absolute inset-0" />
           </div>
@@ -291,7 +297,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
             <div className="flex min-h-0 flex-col justify-between">
               <HeroTagCard />
 
-              <HeroIndex />
+              {isDesktop && <HeroIndex />}
 
               <div className="hidden h-[52px] items-stretch border-t border-[#9e9e9e] bg-[#f6f6f6] lg:flex">
                 <span className="font-landing flex flex-1 items-center justify-center text-[13px] font-black uppercase tracking-[0.04em] lg:text-[16px]">
@@ -330,13 +336,15 @@ const ShowcaseHero = ({ onCategoryClick }) => {
               </div>
             </div>
           </div>
+
+          {VARIANTE !== 'gigante' && <HeroArmCallouts />}
         </div>
 
         <div className="hero-steps-space" aria-hidden="true" />
       </div>
 
       <div className="hero-steps-pin">
-        <div className="m-carousel relative z-30 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 pt-6 lg:hidden">
+        <div className="m-carousel relative z-10 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 lg:hidden">
           {STEPS.map((step, i) => (
             <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
           ))}
@@ -418,6 +426,7 @@ const ShowcaseHero = ({ onCategoryClick }) => {
           ))}
         </div>
       </div>
+      {!isDesktop && <MobileHeroArtwork />}
     </section>
   );
 };

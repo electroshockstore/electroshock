@@ -1,7 +1,6 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { Package, Search } from 'lucide-react';
 import ProductCardWrapper from './ProductCardWrapper';
-import MotionReveal from '../ui/MotionReveal';
 
 const EmptyState = memo(() => (
   <div className="animate-fade-up flex flex-col items-center justify-center py-16 sm:py-24">
@@ -31,7 +30,7 @@ EmptyState.displayName = 'EmptyState';
 
 const ProductGroup = memo(({ products, viewMode, openModal, gridClasses, animateCards }) => {
   return (
-    <div className={`animate-fade-up ${gridClasses}`}>
+    <div className={gridClasses}>
       {products.map((product, index) => {
         const isFeatured = index === 0 && viewMode === 'grid';
 
@@ -59,21 +58,10 @@ const ProductGroup = memo(({ products, viewMode, openModal, gridClasses, animate
 
 ProductGroup.displayName = 'ProductGroup';
 
-let catalogCardsAlreadyAnimated = false;
-
 const ProductGrid = memo(({ products, viewMode, openModal }) => {
   const handleOpenModal = useCallback((product) => {
     openModal(product);
   }, [openModal]);
-
-  const firstRenderRef = useRef(!catalogCardsAlreadyAnimated);
-
-  useEffect(() => {
-    catalogCardsAlreadyAnimated = true;
-    firstRenderRef.current = false;
-  }, []);
-
-  const animateCards = firstRenderRef.current;
 
   const gridClasses = useMemo(() => {
     return viewMode === 'grid' 
@@ -86,20 +74,15 @@ const ProductGrid = memo(({ products, viewMode, openModal }) => {
   }
 
   return (
-    <MotionReveal
-      animation="fade-in"
-      duration={0.5}
-      className="p-0 sm:p-4 md:p-6"
-      data-catalog-results
-    >
+    <div className="p-0 sm:p-4 md:p-6" data-catalog-results>
       <ProductGroup
         products={products}
         viewMode={viewMode}
         openModal={handleOpenModal}
         gridClasses={gridClasses}
-        animateCards={animateCards}
+        animateCards
       />
-    </MotionReveal>
+    </div>
   );
 });
 

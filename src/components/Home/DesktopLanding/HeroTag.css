@@ -53,8 +53,8 @@
 }
 
 .unmask-tag.unmask-tag--hero {
-  font-size: 9px;
-  padding: 1.35em 1.4em 1.35em 3.2em;
+  font-size: clamp(5.2px, 1.6vw, 7.5px);
+  padding: 0.95em 0.9em 0.95em 2.35em;
 }
 
 @media (min-width: 1024px) {

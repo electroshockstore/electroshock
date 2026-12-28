@@ -1,43 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
 import Portal from './Portal';
 import { getAppScroller } from '../../context/ScrollContext';
-import { useScrollActivity } from '../../hooks/useScrollActivity';
+import { useScrollActivity, useScrollThreshold } from '../../hooks/useScrollActivity';
 
 const ScrollButton = () => {
-  const [showButton, setShowButton] = useState(false);
   const buttonRef = useRef(null);
-  const showButtonRef = useRef(false);
   const scrolling = useScrollActivity();
-  const visible = showButton && !scrolling;
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const el = getAppScroller();
-      const scrollTop = el
-        ? el.scrollTop
-        : window.pageYOffset || document.documentElement.scrollTop;
-      const shouldShow = scrollTop > 200;
-      
-      if (shouldShow !== showButtonRef.current) {
-        showButtonRef.current = shouldShow;
-        setShowButton(shouldShow);
-      }
-    };
-
-    const el = getAppScroller();
-    if (el) {
-      el.addEventListener('scroll', handleScroll, { passive: true });
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      if (el) {
-        el.removeEventListener('scroll', handleScroll);
-      }
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  const pastThreshold = useScrollThreshold(200);
+  const visible = pastThreshold && !scrolling;
 
   const scrollToTop = () => {
     const el = getAppScroller();

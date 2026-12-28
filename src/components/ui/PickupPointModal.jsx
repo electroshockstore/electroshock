@@ -87,14 +87,25 @@ const PickupPointList = ({ onSelectPoint, selectedPoint }) => {
     const track = trackRef.current;
     if (!track) return undefined;
 
-    const handleScroll = () => {
+    const readOffsets = () => {
       const cards = track.children;
-      if (!cards.length) return;
+      if (!cards.length) return [];
       const firstOffset = cards[0].offsetLeft;
+      const offsets = new Array(cards.length);
+      for (let i = 0; i < cards.length; i += 1) offsets[i] = cards[i].offsetLeft - firstOffset;
+      return offsets;
+    };
+
+    let frame = 0;
+    let offsets = readOffsets();
+    const update = () => {
+      frame = 0;
+      if (!offsets.length) return;
+      const x = track.scrollLeft;
       let closest = 0;
       let minDistance = Number.POSITIVE_INFINITY;
-      for (let i = 0; i < cards.length; i += 1) {
-        const distance = Math.abs(cards[i].offsetLeft - firstOffset - track.scrollLeft);
+      for (let i = 0; i < offsets.length; i += 1) {
+        const distance = Math.abs(offsets[i] - x);
         if (distance < minDistance) {
           minDistance = distance;
           closest = i;
@@ -102,9 +113,29 @@ const PickupPointList = ({ onSelectPoint, selectedPoint }) => {
       }
       setActiveIndex(Math.min(closest, PICKUP_POINTS.length - 1));
     };
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+    const observer = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(() => {
+        offsets = readOffsets();
+        schedule();
+      });
+    const handleScroll = () => {
+      // Without ResizeObserver (tests, older browsers) refresh offsets per frame.
+      if (!observer) offsets = readOffsets();
+      schedule();
+    };
 
+    observer?.observe(track);
     track.addEventListener('scroll', handleScroll, { passive: true });
-    return () => track.removeEventListener('scroll', handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      track.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const scrollToPoint = (index) => {

@@ -132,6 +132,8 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               <img 
                 src="/images/puntos_retiro.webp" 
                 alt="Condiciones" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain p-2 relative z-10 scale-110 group-hover:scale-115 transition-transform duration-500"
               />
             </motion.div>
@@ -260,6 +262,8 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             <img 
               src="/images/puntos_retiro.webp" 
               alt="Condiciones" 
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-contain p-4 relative z-20 -translate-y-2.5 scale-120 drop-shadow-[0_15px_30px_rgba(219,39,119,0.25)] group-hover:scale-125 transition-transform duration-500"
             />
           </motion.div>

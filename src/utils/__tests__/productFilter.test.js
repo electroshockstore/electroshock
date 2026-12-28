@@ -31,6 +31,16 @@ describe('matchesSearch', () => {
   test('query vacía matchea todo', () => {
     expect(matchesSearch(P(), '   ')).toBe(true);
   });
+
+  test('actualiza el texto guardado si cambian los datos del producto', () => {
+    const product = P();
+    expect(matchesSearch(product, 'ryzen')).toBe(true);
+    product.name = 'Intel Core';
+    product.model = 'Core';
+    product.sku = 'INTEL';
+    expect(matchesSearch(product, 'ryzen')).toBe(false);
+    expect(matchesSearch(product, 'intel')).toBe(true);
+  });
 });
 
 describe('applyProductFilters', () => {

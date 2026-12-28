@@ -5,7 +5,7 @@ import ProductThumb from './ProductThumb';
 import StockBadge from '../shared/StockBadge';
 import { useImageGallery } from '../../../hooks/useImageGallery';
 import { useLightbox } from '../../../hooks/useLightbox';
-import { resolveGalleryImage } from '../../../utils/galleryIndex';
+import { nextIndex, previousIndex, resolveGalleryImage } from '../../../utils/galleryIndex';
 import { canUseViewTransition, productImageTransitionName } from '../../../utils/viewTransition';
 
 const ProductImageSection = ({ images = [], name, stock, isUsed = false, productId }) => {
@@ -14,6 +14,7 @@ const ProductImageSection = ({ images = [], name, stock, isUsed = false, product
 
   const [failedUrls, setFailedUrls] = useState(() => new Set());
   const [loadedUrls, setLoadedUrls] = useState(() => new Set());
+  const [displayedUrl, setDisplayedUrl] = useState(null);
   const [hasNavigated, setHasNavigated] = useState(false);
   const initialIndexRef = useRef(gallery.currentIndex);
 
@@ -21,17 +22,16 @@ const ProductImageSection = ({ images = [], name, stock, isUsed = false, product
 
   const goToImage = (index) => {
     setHasNavigated(true);
+    if (loadedUrls.has(images[index])) setDisplayedUrl(images[index]);
     gallery.goTo(index);
   };
 
   const showNextImage = () => {
-    setHasNavigated(true);
-    gallery.next();
+    goToImage(nextIndex(gallery.currentIndex, images.length));
   };
 
   const showPrevImage = () => {
-    setHasNavigated(true);
-    gallery.prev();
+    goToImage(previousIndex(gallery.currentIndex, images.length));
   };
 
   const markImageFailed = (url) => {
@@ -45,8 +45,9 @@ const ProductImageSection = ({ images = [], name, stock, isUsed = false, product
     });
   };
 
-  const markImageLoaded = (url) => {
+  const markImageLoaded = (url, isActive) => {
     if (!url) return;
+    if (isActive) setDisplayedUrl(url);
 
     setLoadedUrls((prev) => {
       if (prev.has(url)) return prev;
@@ -115,17 +116,17 @@ const ProductImageSection = ({ images = [], name, stock, isUsed = false, product
             return (
               <img
                 key={`${src}-${i}`}
-                src={src}
+                src={isActive || loadedUrls.has(src) ? src : undefined}
                 alt={isActive ? `${name} — ${i + 1}` : ''}
                 aria-hidden={isActive ? undefined : 'true'}
-                className={`pis-img${isLoaded ? ' loaded' : ''}${isActive ? ' active' : ''}${isInitial ? ' initial' : ''}`}
+                className={`pis-img${isLoaded ? ' loaded' : ''}${isActive ? ' active' : ''}${isInitial ? ' initial' : ''}${!isActive && displayedUrl === src && !loadedUrls.has(images[gallery.currentIndex]) ? ' previous' : ''}`}
                 style={sharedImageName && isActive ? { viewTransitionName: sharedImageName } : undefined}
                 loading="eager"
                 fetchPriority={i === 0 ? 'high' : 'auto'}
                 decoding="async"
                 width="800"
                 height="800"
-                onLoad={() => markImageLoaded(src)}
+                onLoad={() => markImageLoaded(src, isActive)}
                 onError={() => markImageFailed(src)}
               />
             );

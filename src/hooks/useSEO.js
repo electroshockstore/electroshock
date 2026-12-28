@@ -76,13 +76,13 @@ export const useSEO = ({
       });
     }
 
-    const scroller = getAppScroller();
-    if (scroller) {
-      scroller.scrollTop = 0;
-    } else {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
   }, [title, description, keywords, image, imageAlt, type, robots, twitterCard, canonicalPath, product, category, location]);
+
+  useEffect(() => {
+    const scroller = getAppScroller();
+    if (scroller) scroller.scrollTop = 0;
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname]);
 };
 
 const relatedCategoryPath = (category, url) =>

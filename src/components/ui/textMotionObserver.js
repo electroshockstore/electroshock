@@ -4,7 +4,10 @@ let observer;
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+  (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true ||
+    document.documentElement.classList.contains('perf-low') ||
+    document.documentElement.classList.contains('is-low-end') ||
+    document.body.classList.contains('reduce-animations'));
 
 export const canObserveTextMotion = () =>
   typeof IntersectionObserver !== 'undefined' && !prefersReducedMotion();

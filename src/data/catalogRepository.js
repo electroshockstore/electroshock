@@ -31,6 +31,10 @@ export const loadCategoryProducts = (category) => {
     ).then((products) => {
       resolvedCache.set(category, products);
       return products;
+    }).catch((error) => {
+      // A failed dynamic import must not poison subsequent navigation.
+      pendingCache.delete(category);
+      throw error;
     });
     pendingCache.set(category, promise);
   }

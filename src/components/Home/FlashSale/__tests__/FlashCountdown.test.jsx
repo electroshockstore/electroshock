@@ -21,8 +21,17 @@ describe('FlashCountdown', () => {
     const { container, rerender } = render(<FlashCountdown timeLeft={timeLeft} />);
     const bar = container.querySelector('[style*="width"]');
     expect(bar.style.width).toBe('40%');
+    expect(screen.getByText('40%')).toBeTruthy();
+    expect(container.querySelector('[style*="repeating-linear-gradient"]')).toBeTruthy();
     rerender(<FlashCountdown timeLeft={{ ...timeLeft, seconds: 59, remainingRatio: 0.3 }} />);
     expect(bar.style.width).toBe('30%');
+    expect(screen.getByText('30%')).toBeTruthy();
+  });
+
+  it('hideLabels oculta el porcentaje de tiempo restante', () => {
+    render(<FlashCountdown timeLeft={timeLeft} hideLabels />);
+    expect(screen.queryByText('40%')).toBeNull();
+    expect(screen.queryByText('Tiempo restante')).toBeNull();
   });
 
   it('soporta el tamaño compacto para mobile', () => {

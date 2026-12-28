@@ -1,5 +1,6 @@
 import { Store, Truck, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../../ui/textMotionObserver';
 
 const PromoCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -34,16 +35,34 @@ const PromoCarousel = () => {
     if (!carousel) return;
 
     observer.observe(carousel);
-    return () => observer.unobserve(carousel);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || prefersReducedMotion()) return undefined;
 
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % centerMessages.length);
-    }, 3000);
-    return () => clearInterval(interval);
+    let interval;
+    const start = () => {
+      if (interval || document.hidden) return;
+      interval = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % centerMessages.length);
+      }, 3000);
+    };
+    const stop = () => {
+      clearInterval(interval);
+      interval = undefined;
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    start();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      stop();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, [centerMessages.length, isVisible]);
 
   return (

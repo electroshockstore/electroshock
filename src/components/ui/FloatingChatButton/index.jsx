@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Portal from '../Portal';
 import MainButton from './MainButton';
 import ExpandedMenu from './ExpandedMenu';
-import ConditionsModal from '../ConditionsModal';
+import ConditionsModal from '../LazyConditionsModal';
 import FloatingParticles from './FloatingParticles';
 
 import { useVisualViewport } from '../../../hooks/useVisualViewport';
@@ -24,11 +24,15 @@ const FloatingChatButton = () => {
                           location.pathname.includes('/pc-builder');
 
   useEffect(() => {
+    let hintEnd;
     const timer = setTimeout(() => {
       setShowHint(true);
-      setTimeout(() => setShowHint(false), 3000);
+      hintEnd = setTimeout(() => setShowHint(false), 3000);
     }, 1500);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(hintEnd);
+    };
   }, []);
 
   useEffect(() => {

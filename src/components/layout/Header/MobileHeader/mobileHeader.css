@@ -70,3 +70,18 @@
   .mobile-header-expanded, .mobile-header-compact,
   .mobile-header-backdrop, .mobile-header-compact-backdrop { transition: none; }
 }
+
+@keyframes mobile-header-swap {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-header-swap { animation: mobile-header-swap 240ms cubic-bezier(.22, 1, .36, 1); }
+}
+
+.perf-low .mobile-header-swap,
+.is-low-end .mobile-header-swap,
+.reduce-animations .mobile-header-swap {
+  animation: none;
+}

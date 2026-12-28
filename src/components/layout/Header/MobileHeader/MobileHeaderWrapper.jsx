@@ -1,5 +1,4 @@
 import { Suspense, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useFilter } from '../../../../context/FilterContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getSlugFromCategory } from '../../../../utils/slugify';
@@ -14,20 +13,14 @@ const CategoryModal = lazyWithRetry(
 
 const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = false, collapsed = false, compactOnly = false }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
-  const [searchSwapping, setSearchSwapping] = useState(false);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
-  const reduceMotion = useReducedMotion();
   const { selectedCategory, setSelectedCategory, setSearchQuery } = useFilter();
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleCategoryClick = (category) => {
     const targetPath = `/categoria/${getSlugFromCategory(category)}`;
-    
-    if (location.pathname === targetPath) {
-      return;
-    }
-    
+    if (location.pathname === targetPath) return;
     setSelectedCategory(category);
     setSearchQuery('');
     navigate(targetPath);
@@ -35,21 +28,12 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
   };
 
   const handleGoHome = () => {
-    if (location.pathname === '/') {
-      return;
-    }
+    if (location.pathname === '/') return;
     navigate('/');
     onGoHome?.();
   };
 
-  const handleSearchToggle = () => {
-    if (!reduceMotion) setSearchSwapping(true);
-    setShowMobileSearch((open) => !open);
-  };
-
-  const handleCategoryModalToggle = () => {
-    setShowCategoryModal(!showCategoryModal);
-  };
+  const handleSearchToggle = () => setShowMobileSearch((open) => !open);
 
   return (
     <>
@@ -66,41 +50,23 @@ const MobileHeaderWrapper = ({ onGoHome, onConditionsClick, forceCollapsed = fal
       )}
 
       <div className="sm:hidden">
-        <AnimatePresence initial={false} mode="wait">
-          {!showMobileSearch ? (
-            <motion.div
-              key="mobile-nav"
-              initial={reduceMotion ? false : { opacity: 0, height: 0, y: -8 }}
-              animate={{ opacity: 1, height: 'auto', y: 0 }}
-              exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0, y: -8 }}
-              transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-              style={{ overflow: searchSwapping ? 'hidden' : 'visible' }}
-              onAnimationComplete={() => setSearchSwapping(false)}
-            >
-              <MobileHeader 
-                onGoHome={handleGoHome}
-                onConditionsClick={onConditionsClick}
-                onCategoryClick={handleCategoryModalToggle}
-                onSearchClick={handleSearchToggle}
-                forceCollapsed={forceCollapsed}
-                collapsed={collapsed}
-                compactOnly={compactOnly}
-              />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="mobile-search"
-              initial={reduceMotion ? false : { opacity: 0, height: 0, y: -8 }}
-              animate={{ opacity: 1, height: 'auto', y: 0 }}
-              exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0, y: -8 }}
-              transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-              style={{ overflow: searchSwapping ? 'hidden' : 'visible' }}
-              onAnimationComplete={() => setSearchSwapping(false)}
-            >
-              <SearchBar isMobile tone="brutalist" onClose={handleSearchToggle} />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {showMobileSearch ? (
+          <div key="search" className="mobile-header-swap">
+            <SearchBar isMobile tone="brutalist" onClose={handleSearchToggle} />
+          </div>
+        ) : (
+          <div className="mobile-header-swap">
+            <MobileHeader
+              onGoHome={handleGoHome}
+              onConditionsClick={onConditionsClick}
+              onCategoryClick={() => setShowCategoryModal(true)}
+              onSearchClick={handleSearchToggle}
+              forceCollapsed={forceCollapsed}
+              collapsed={collapsed}
+              compactOnly={compactOnly}
+            />
+          </div>
+        )}
       </div>
     </>
   );

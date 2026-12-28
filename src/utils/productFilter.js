@@ -5,12 +5,30 @@ import { normalizeText } from './normalizeText';
 export { normalizeText };
 
 const SEARCH_FIELDS = ['name', 'brand', 'model', 'sku', 'category'];
+const searchTextCache = new WeakMap();
+
+const getSearchText = (product) => {
+  if (!product || typeof product !== 'object') return '';
+  const cached = searchTextCache.get(product);
+  if (cached && SEARCH_FIELDS.every((field, index) => product[field] === cached.values[index])) {
+    return cached.text;
+  }
+  const values = SEARCH_FIELDS.map((field) => product[field]);
+  const text = values.map(normalizeText).join(' ');
+  searchTextCache.set(product, { values, text });
+  return text;
+};
+
+const matchesTokens = (product, tokens) => {
+  if (!tokens.length) return true;
+  const text = getSearchText(product);
+  return tokens.every((token) => text.includes(token));
+};
 
 export function matchesSearch(product, query) {
   const tokens = normalizeText(query).split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return true;
-  const haystack = SEARCH_FIELDS.map((f) => normalizeText(product?.[f])).join(' ');
-  return tokens.every((t) => haystack.includes(t));
+  return matchesTokens(product, tokens);
 }
 
 export function matchesSubFilters(product, subFilters) {
@@ -42,9 +60,10 @@ export function matchesSubFilters(product, subFilters) {
 
 export function applyProductFilters(products, { query = '', category = null, subFilters = {} } = {}) {
   const q = (query ?? '').trim();
+  const tokens = q ? normalizeText(q).split(/\s+/).filter(Boolean) : [];
   return (products ?? []).filter((p) => {
     if (category && p.category !== category) return false;
-    if (q && !matchesSearch(p, q)) return false;
+    if (tokens.length && !matchesTokens(p, tokens)) return false;
     if (!matchesSubFilters(p, subFilters)) return false;
     return true;
   });

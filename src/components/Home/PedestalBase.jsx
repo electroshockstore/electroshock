@@ -12,6 +12,8 @@ const PedestalBase = ({ className = '' }) => (
     <img
       src="/images/ofertas_design/pedestal.avif"
       alt=""
+      loading="lazy"
+      decoding="async"
       className="relative block w-full object-contain"
       style={{
         WebkitMaskImage: PEDESTAL_MASK,

@@ -95,6 +95,14 @@ describe('MayoristaShowcase', () => {
     expect(screen.getByText('$ 100 por unidad')).toBeTruthy();
   });
 
+  it('suma datos tech: referencia, barcode, código en el picker y etiqueta de precio', () => {
+    const { container } = renderShowcase();
+    expect(screen.getByText(/REF ES-0001/)).toBeTruthy();
+    expect(screen.getByText('Precio del pack')).toBeTruthy();
+    expect(container.querySelector('[style*="repeating-linear-gradient"]')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Teclado' }).textContent).toContain('01');
+  });
+
   it('omite la navegación cuando hay un solo producto y tolera una lista vacía', () => {
     const { rerender } = renderShowcase([items[0]]);
     expect(screen.queryByRole('button', { name: 'Producto siguiente' })).toBeNull();

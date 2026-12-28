@@ -192,7 +192,10 @@ const ShareButton = ({ productName, product, className = '' }) => {
   const [dropdownPosition, setDropdownPosition] = useState(null);
   const buttonRef = useRef(null);
   const dropdownRef = useRef(null);
+  const copyTimerRef = useRef(null);
   const isDesktop = useIsDesktop();
+
+  useEffect(() => () => clearTimeout(copyTimerRef.current), []);
 
   useEffect(() => {
     if (!showOptions || !buttonRef.current) return;
@@ -270,7 +273,8 @@ const ShareButton = ({ productName, product, className = '' }) => {
       const url = getProductUrl();
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      setTimeout(() => {
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
         setCopied(false);
         setShowOptions(false);
       }, 2000);

@@ -19,20 +19,20 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
   }, [formatted]);
 
   const surfaceClass = isSeconds
-    ? 'bg-[#171717] text-white shadow-[0_6px_16px_rgba(0,0,0,0.2)]'
-    : 'bg-[#0a0a0a] text-white shadow-[0_6px_16px_rgba(0,0,0,0.16)]';
+    ? 'bg-[#c8f519] text-[#0e0e0e]'
+    : 'bg-[#0e0e0e] text-[#c8f519]';
 
-  const cardHeight = isSm ? 'h-[68px]' : 'h-[86px]';
-  const numSize = isSm ? 'text-[28px]' : 'text-[36px]';
+  const cardHeight = isSm ? 'h-[68px]' : 'h-16';
+  const numSize = isSm ? 'text-[28px]' : 'text-[30px]';
 
   const renderHalf = (text, half) => (
     <div
       className={`relative flex h-1/2 w-full overflow-hidden ${surfaceClass} ${
-        half === 'top' ? 'items-end rounded-t-[22px]' : 'items-start rounded-b-[22px]'
+        half === 'top' ? 'items-end' : 'items-start'
       }`}
     >
       <span
-        className={`w-full text-center font-black leading-none tracking-[-0.04em] tabular-nums ${numSize} ${
+        className={`w-full text-center font-landing font-black leading-none tracking-[-0.04em] tabular-nums ${numSize} ${
           half === 'top' ? 'translate-y-1/2' : '-translate-y-1/2'
         }`}
       >
@@ -41,7 +41,9 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
       {half === 'top' && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-white/15"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1px] ${
+            isSeconds ? 'bg-black/20' : 'bg-white/15'
+          }`}
         />
       )}
     </div>
@@ -51,7 +53,7 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
     <div className="flex flex-col items-center">
       <div className={`relative w-full ${cardHeight} [perspective:520px]`}>
         {/* Base estática: mitad superior nueva + mitad inferior anterior */}
-        <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[22px]">
+        <div className="relative flex h-full w-full flex-col overflow-hidden">
           {renderHalf(displayPair.curr, 'top')}
           {renderHalf(displayPair.curr, 'bottom')}
         </div>
@@ -83,9 +85,9 @@ const FlipTile = ({ value, label, isSeconds = false, isSm = false, hideLabel = f
         className={
           hideLabel
             ? 'sr-only'
-            : `mt-1.5 font-semibold tracking-tight ${
-                isSm ? 'text-[11px]' : 'text-xs'
-              } ${isSeconds ? 'text-black/80' : 'text-black/55'}`
+            : `mt-1.5 font-landing font-black uppercase tracking-[0.18em] ${
+                isSm ? 'text-[9px]' : 'text-[10px]'
+              } ${isSeconds ? 'text-[#0e0e0e]' : 'text-[#0e0e0e]/60'}`
         }
       >
         {label}
@@ -112,6 +114,7 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
   ];
 
   const progress = Math.max(0, Math.min(100, (timeLeft.minuteRatio ?? timeLeft.remainingRatio ?? 0) * 100));
+  const percent = Math.round(progress);
 
   return (
     <div className={fluid ? 'w-full' : isSm ? 'w-[310px] max-w-full' : 'w-full max-w-[390px]'}>
@@ -137,8 +140,10 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
       `}</style>
 
       {!hideLabels && (!isSm || showLabel) && (
-        <p className={`mb-2.5 font-semibold tracking-tight text-black/55 ${isSm ? 'text-[13px]' : 'text-sm'}`}>
-          Termina en
+        <p className={`mb-2 flex items-center gap-2 font-landing font-black uppercase tracking-[0.18em] text-[#0e0e0e]/70 ${isSm ? 'text-[10px]' : 'text-[11px]'}`}>
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-[#0e0e0e]" />
+          <span>Termina en</span>
+          <span aria-hidden="true" className="h-px flex-1 bg-black/20" />
         </p>
       )}
 
@@ -159,16 +164,31 @@ const FlashCountdown = ({ timeLeft, size = 'md', showLabel = false, fluid = fals
         ))}
       </div>
 
-      <div aria-hidden="true" className="mt-4 h-2 w-full rounded-full bg-black/15">
+      <div className="mt-2">
+        {!hideLabels && (
+          <div className="mb-1.5 flex items-center justify-between gap-2 font-landing text-[10px] font-black uppercase tracking-[0.18em] text-[#0e0e0e]/60">
+            <span>Tiempo restante</span>
+            <span className="tabular-nums text-[#0e0e0e]">{percent}%</span>
+          </div>
+        )}
         <div
-          className="relative h-full rounded-full bg-gradient-to-r from-[#589500] via-[#a4d900] to-[#d5ff42] shadow-[0_0_8px_rgba(151,206,0,0.55)] transition-[width] duration-700 ease-out motion-reduce:transition-none"
-          style={{ width: `${progress}%` }}
+          aria-hidden="true"
+          className="relative h-2.5 w-full border border-[#0e0e0e] bg-[#f6f6f6]"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(to right, rgba(14,14,14,0.18) 0 1px, transparent 1px 8px)',
+          }}
         >
-          {progress > 0 && (
-            <span className="absolute right-0 top-1/2 flex h-5 w-5 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black bg-[#d5ff42] text-black shadow-[0_0_8px_rgba(151,206,0,0.6)]">
-              <Zap size={12} fill="currentColor" strokeWidth={2.5} />
-            </span>
-          )}
+          <div
+            className="relative h-full bg-[#c8f519] transition-[width] duration-700 ease-out motion-reduce:transition-none"
+            style={{ width: `${progress}%` }}
+          >
+            {progress > 0 && (
+              <span className="absolute right-0 top-1/2 flex h-4 w-4 translate-x-1/2 -translate-y-1/2 items-center justify-center border border-[#0e0e0e] bg-[#0e0e0e] text-[#c8f519]">
+                <Zap size={10} fill="currentColor" strokeWidth={2.5} />
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </div>

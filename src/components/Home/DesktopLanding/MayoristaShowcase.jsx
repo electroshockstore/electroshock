@@ -93,6 +93,13 @@ const MayoristaShowcase = ({ items, packSize }) => {
 
   return (
     <div className="mayorista-showcase">
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <span className="absolute left-2 top-2 h-3 w-3 border-l-2 border-t-2 border-[#0e0e0e]" />
+        <span className="absolute right-2 top-2 h-3 w-3 border-r-2 border-t-2 border-[#0e0e0e]" />
+        <span className="absolute bottom-2 left-2 h-3 w-3 border-b-2 border-l-2 border-[#0e0e0e]" />
+        <span className="absolute bottom-2 right-2 h-3 w-3 border-b-2 border-r-2 border-[#0e0e0e]" />
+      </div>
+
       <div
         className="mayorista-scene"
         onTouchStart={(event) => {
@@ -107,6 +114,7 @@ const MayoristaShowcase = ({ items, packSize }) => {
         }}
         onTouchCancel={() => { touchStart.current = null; }}
       >
+        <span aria-hidden="true" className="hero-scan pointer-events-none absolute inset-0 z-0" />
         <div className="mayorista-scene-glow" aria-hidden="true" />
         <div className="mayorista-scene-floor" aria-hidden="true" />
         <div className="mayorista-neighbors" aria-hidden="true">
@@ -138,7 +146,7 @@ const MayoristaShowcase = ({ items, packSize }) => {
               <button
                 ref={(element) => { buttons.current[itemIndex] = element; }}
                 type="button"
-                className="mayorista-list-button"
+                className="mayorista-list-button relative"
                 aria-label={item.name}
                 aria-pressed={itemIndex === index}
                 style={{ '--thumb-index': itemIndex }}
@@ -151,6 +159,12 @@ const MayoristaShowcase = ({ items, packSize }) => {
                 onKeyDown={(event) => handleListKeyDown(event, itemIndex)}
               >
                 <ProductImage item={item} thumbnail />
+                <span
+                  aria-hidden="true"
+                  className="landing-pixel absolute left-1 top-1 bg-[#0e0e0e] px-1 py-0.5 text-[8px] leading-none text-[#c8f519]"
+                >
+                  {String(itemIndex + 1).padStart(2, '0')}
+                </span>
               </button>
             </li>
           ))}

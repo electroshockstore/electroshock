@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 
 import CategorySidebar from './CategorySidebar';
 import ProductGrid from './ProductGrid';
@@ -37,10 +37,12 @@ const ManualMode = () => {
     }
   }, [selectedProduct]);
 
-  const compatibleProducts =
-    selectedCategory && allProducts
+  const compatibleProducts = useMemo(
+    () => selectedCategory && allProducts
       ? getCompatibleProducts(pcBuild, allProducts, selectedCategory)
-      : [];
+      : [],
+    [pcBuild, allProducts, selectedCategory]
+  );
   
   const filteredProducts = compatibleProducts;
 

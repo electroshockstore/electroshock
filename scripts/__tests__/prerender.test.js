@@ -164,7 +164,7 @@ describe('route chunk preload', () => {
     expect(html).not.toContain('/assets/Catalog.js');
   });
 
-  it('preloads the home landing branches so the boot resolves before first render', () => {
+  it('preloads the shared home hero without downloading both landing branches', () => {
     const homeManifest = {
       ...manifest,
       'src/components/Home/DesktopLanding/index.jsx': {
@@ -175,12 +175,13 @@ describe('route chunk preload', () => {
         file: 'assets/MobileHomeExperience.js',
         imports: ['_ShowcaseHero.js'],
       },
+        'src/components/Home/DesktopLanding/ShowcaseHero.jsx': { file: 'assets/ShowcaseHero.js' },
       '_ShowcaseHero.js': { file: 'assets/ShowcaseHero.js' },
     };
     const html = preloadRouteChunks('<head></head>', { kind: 'home' }, homeManifest);
 
-    expect(html).toContain('/assets/DesktopLanding.js');
-    expect(html).toContain('/assets/MobileHomeExperience.js');
+    expect(html).not.toContain('/assets/DesktopLanding.js');
+    expect(html).not.toContain('/assets/MobileHomeExperience.js');
     expect(html.match(/ShowcaseHero\.js/g)).toHaveLength(1);
   });
 

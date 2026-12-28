@@ -1,64 +1,75 @@
 import PropTypes from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import './ticker.css';
 
-const TickerBanner = ({ items = ['TIEMPO LIMITADO', 'STOCK LIMITADO', 'PRECIOS IRREPETIBLES'] }) => {
-  const [paused, setPaused] = useState(false);
+const DEFAULT_ITEMS = ['TIEMPO LIMITADO', 'STOCK LIMITADO', 'PRECIOS IRREPETIBLES'];
+const TRACK_COPIES = [0, 1, 2, 3, 4, 5, 6, 7];
+const CHIP_CUT = '[clip-path:polygon(6px_0,100%_0,100%_calc(100%_-_6px),calc(100%_-_6px)_100%,0_100%,0_6px)]';
+
+const formatIndex = (index) => String(index + 1).padStart(2, '0');
+
+const TickerItem = ({ text, index }) => (
+  <span className="inline-flex items-center gap-2 whitespace-nowrap px-3.5 py-2.5 sm:gap-2.5 sm:px-5 sm:py-3">
+    <span
+      aria-hidden="true"
+      className={`landing-pixel inline-flex items-center bg-[#0e0e0e] px-1.5 py-1 text-[9px] leading-none text-[#c8f519] sm:text-[10px] ${CHIP_CUT}`}
+    >
+      {formatIndex(index)}
+    </span>
+    <span className="font-landing text-[11px] font-black uppercase leading-none tracking-[0.16em] text-[#0e0e0e] sm:text-xs">
+      {text}
+    </span>
+    <span aria-hidden="true" className="ml-1 flex items-center gap-1">
+      <span className="h-3 w-px bg-[#0e0e0e]" />
+      <span className="h-1.5 w-1.5 rotate-45 bg-[#0e0e0e]" />
+    </span>
+  </span>
+);
+
+TickerItem.propTypes = {
+  text: PropTypes.string.isRequired,
+  index: PropTypes.number.isRequired,
+};
+
+const TickerBanner = ({ items = DEFAULT_ITEMS }) => {
   const [inView, setInView] = useState(true);
   const bannerRef = useRef(null);
+
   useEffect(() => {
-    if (!bannerRef.current || typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
-    observer.observe(bannerRef.current);
+    const node = bannerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  const TickerItem = ({ text }) => (
-    <span className="flex items-center gap-4 sm:gap-6 px-4 sm:px-6">
-      <span className="font-sans text-[11px] sm:text-xs font-black tracking-[0.2em] uppercase text-[#09090d]">
-        {text}
-      </span>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#09090d" strokeWidth="2.5" className="opacity-30">
-        <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" />
-      </svg>
-    </span>
-  );
 
   return (
-    <div ref={bannerRef} className="relative bg-cyber-lime py-3 sm:py-3.5 overflow-hidden flex border-y border-[#09090d]/10">
-      <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-24 z-10 bg-gradient-to-r from-cyber-lime to-transparent pointer-events-none" />
-      <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-24 z-10 bg-gradient-to-l from-cyber-lime to-transparent pointer-events-none" />
-      
-      <div className="flex w-max animate-ticker hover:[animation-play-state:paused] cursor-default" style={{ animationPlayState: paused || !inView ? 'paused' : undefined }}>
-        <div className="flex items-center w-max">
-          {items.map((item, i) => <TickerItem key={`g1-${i}`} text={item} />)}
-        </div>
-        <div aria-hidden="true" className="flex items-center w-max">
-          {items.map((item, i) => <TickerItem key={`g2-${i}`} text={item} />)}
-        </div>
-        <div aria-hidden="true" className="flex items-center w-max">
-          {items.map((item, i) => <TickerItem key={`g3-${i}`} text={item} />)}
-        </div>
-        <div aria-hidden="true" className="flex items-center w-max">
-          {items.map((item, i) => <TickerItem key={`g4-${i}`} text={item} />)}
-        </div>
+    <div
+      ref={bannerRef}
+      className="ticker relative flex overflow-hidden border-y border-[#0e0e0e]/10 bg-[#c8f519]"
+    >
+      <span aria-hidden="true" className="hero-scan pointer-events-none absolute inset-0" />
+
+      <div
+        className="ticker-track relative flex w-max cursor-default"
+        style={{ animationPlayState: inView ? undefined : 'paused' }}
+      >
+        {TRACK_COPIES.map((copy) => (
+          <div
+            key={copy}
+            className="flex w-max items-center"
+            aria-hidden={copy > 0 || undefined}
+          >
+            {items.map((item, index) => (
+              <TickerItem key={`${copy}-${index}`} text={item} index={index} />
+            ))}
+          </div>
+        ))}
       </div>
-
-      <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Reanudar texto en movimiento' : 'Pausar texto en movimiento'} aria-pressed={paused} className="absolute right-1 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-cyber-lime text-[#09090d] focus-visible:outline focus-visible:outline-2 motion-reduce:hidden">
-        {paused ? <Play size={14} /> : <Pause size={14} />}
-      </button>
-
-      <style>{`
-        @keyframes ticker {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-ticker { animation: none; }
-        }
-        .animate-ticker {
-          animation: ticker 30s linear infinite;
-        }
-      `}</style>
     </div>
   );
 };
