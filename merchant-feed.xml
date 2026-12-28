@@ -1337,6 +1337,40 @@
       <g:product_type>Almacenamiento</g:product_type>
     </item>
     <item>
+      <g:id>234</g:id>
+      <g:title>SSD Hiksemi Wave 120GB SATA III 2.5&quot;</g:title>
+      <g:description>SSD SATA III 2.5&quot; de 120GB con memoria 3D NAND, lectura 460 MB/s, escritura 360 MB/s. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
+      <g:link>https://www.electroshock.com.ar/categoria/almacenamiento/hiksemi-ssd-hiksemi-wave-120gb-sata-iii-25</g:link>
+      <g:image_link>https://www.electroshock.com.ar/images/almacenamiento/hiksemi_120.webp</g:image_link>
+
+      <g:availability>in_stock</g:availability>
+      <g:price>40000.00 ARS</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Hiksemi</g:brand>
+
+
+
+
+      <g:product_type>Almacenamiento</g:product_type>
+    </item>
+    <item>
+      <g:id>235</g:id>
+      <g:title>SSD Patriot P210 128GB SATA III 2.5&quot;</g:title>
+      <g:description>SSD SATA III 2.5&quot; de 128GB, lectura 450 MB/s, escritura 430 MB/s, memoria 3D TLC NAND. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
+      <g:link>https://www.electroshock.com.ar/categoria/almacenamiento/patriot-ssd-patriot-p210-128gb-sata-iii-25</g:link>
+      <g:image_link>https://www.electroshock.com.ar/images/almacenamiento/patriot_128gb.webp</g:image_link>
+
+      <g:availability>in_stock</g:availability>
+      <g:price>40000.00 ARS</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Patriot</g:brand>
+
+
+
+
+      <g:product_type>Almacenamiento</g:product_type>
+    </item>
+    <item>
       <g:id>99</g:id>
       <g:title>XPG Pylon 750W - 80 Plus Bronze</g:title>
       <g:description>Fuente ATX 750W no modular con certificación 80 Plus Bronze, MTBF 100,000 horas. Solo retiro coordinado en puntos seguros. Sin local físico y sin envíos.</g:description>
