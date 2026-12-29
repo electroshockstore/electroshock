@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ShowcaseHero from '../ShowcaseHero';
 
@@ -41,7 +41,10 @@ describe('ShowcaseHero', () => {
     expect(container.querySelector('.hero-word-shock')?.textContent).toBe('SHOCK');
     expect(container.querySelectorAll('.unmask-tag').length).toBe(1);
     expect(container.textContent).not.toMatch(/[⚡★]/);
-    expect(screen.getAllByText('Hardware · Periféricos · Gaming · Consolas')).toHaveLength(1);
+    const heroTag = container.querySelector('.unmask-tag--hero');
+    expect(heroTag.textContent).toBe('Hardware · Periféricos · Gaming · Consolas');
+    expect(Array.from(heroTag.querySelectorAll('.unmask-tag-label span.whitespace-nowrap')).map((node) => node.textContent))
+      .toEqual(['Hardware · Periféricos', 'Gaming · Consolas']);
     expect(screen.queryAllByText('Catálogo virtual')).toHaveLength(0);
     expect(screen.getByText('Catálogo de')).toBeTruthy();
     expect(screen.queryAllByText('Catálogo virtual · Zona Sur, Buenos Aires')).toHaveLength(0);
@@ -61,7 +64,13 @@ describe('ShowcaseHero', () => {
     expect(footer.className).toContain('justify-end');
     expect(footer.className).toContain('lg:justify-start');
     const label = tag.querySelector('.unmask-tag-label > span');
-    expect(label.style.maxWidth).toBe('13em');
+    expect(label.style.maxWidth).toBe('');
+    const blocks = tag.querySelectorAll('.unmask-tag-label span.whitespace-nowrap');
+    expect(Array.from(blocks).map((node) => node.textContent))
+      .toEqual(['Hardware · Periféricos', 'Gaming · Consolas']);
+    expect(blocks[1].className).toContain('block');
+    expect(blocks[1].className).toContain('lg:inline');
+    expect(tag.querySelector('.unmask-tag-label > span > span.hidden')?.textContent).toBe('·');
     expect(footer.previousElementSibling.className).toContain('lg:hidden');
 
     const design = stage.querySelector('.hero-design-tag-mobile');
@@ -90,6 +99,7 @@ describe('ShowcaseHero', () => {
     expect(tag.textContent).toBe('Hardware · Periféricos · Gaming · Consolas');
     expect(tag.className).toContain('unmask-tag--red');
     expect(tag.querySelector('.unmask-tag-label > span').style.maxWidth).toBe('');
+    expect(tag.querySelector('.unmask-tag-label > span > span.hidden')?.textContent).toBe('·');
     expect(title.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
     const callouts = container.querySelector('.hero-arm-callouts');
@@ -153,10 +163,32 @@ describe('ShowcaseHero', () => {
     const carousel = container.querySelector('.m-carousel');
 
     expect(carousel).toBeTruthy();
-    expect(carousel.className).toContain('lg:hidden');
+    expect(carousel.className).toContain('overflow-x-auto');
+    expect(carousel.className).toContain('snap-mandatory');
+    expect(carousel.className).toContain('items-stretch');
+    expect(carousel.className).toContain('overscroll-x-contain');
+    expect(carousel.parentElement.className).toContain('lg:hidden');
     expect(carousel.querySelectorAll('.snap-center')).toHaveLength(4);
     expect(carousel.textContent).toContain('Hacé tu pedido');
     expect(container.querySelector('.hero-steps').className).toContain('hidden');
+    // Uniform height: every card stretches to the row height, none pins its own.
+    carousel.querySelectorAll('.m-step-card').forEach((card) => {
+      expect(card.className).toContain('self-stretch');
+      expect(card.className).not.toContain('h-full');
+    });
+  });
+
+  it('muestra en mobile un indicador de paso que sigue al carrusel', () => {
+    setDesktopViewport(false);
+    const { container } = renderHero();
+
+    const dots = container.querySelectorAll('.m-carousel-dot');
+    expect(dots).toHaveLength(4);
+    expect(dots[0].getAttribute('aria-current')).toBe('true');
+
+    fireEvent.click(dots[2]);
+    expect(dots[2].getAttribute('aria-current')).toBe('true');
+    expect(dots[0].getAttribute('aria-current')).toBe('false');
   });
 
   it('reemplaza «Cómo funciona» por un índice tipográfico moderno', async () => {

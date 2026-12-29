@@ -46,6 +46,20 @@ describe('Brazo del hero móvil', () => {
     expect(read('../HeroTag.css')).toMatch(/\.unmask-tag\.unmask-tag--hero\s*\{[^}]*font-size:\s*clamp\(5\.2px, 1\.6vw, 7\.5px\)/);
   });
 
+  it('centra la primera y última tarjeta del carrusel con peek simétrico', () => {
+    // 78vw card + 11vw inline padding on each side: the active card centres
+    // with a 43px inset at 390px and neighbours peek ~31px (minus the gap),
+    // while scroll-padding keeps the snap target reachable at both ends.
+    expect(css).toMatch(/\.m-carousel\s*\{[^}]*padding-inline:\s*11vw/);
+    expect(css).toMatch(/\.m-carousel\s*\{[^}]*scroll-padding-inline:\s*11vw/);
+    expect(css).toMatch(/\.m-carousel\s*\{[^}]*overscroll-behavior-x:\s*contain/);
+    expect(hero).toContain('w-[78vw]');
+    // Safari drops container padding-right from horizontal scroll width:
+    // a trailing flex spacer keeps the last snap centre reachable.
+    expect(hero).toContain('m-carousel-end');
+    expect(css).toMatch(/\.m-carousel-end\s*\{[^}]*width:\s*11vw/);
+  });
+
   it('mantiene la composición móvil del título y el contenido de escritorio', () => {
     expect(css).toMatch(
       /@media \(max-width: 1023px\)\s*\{[\s\S]*?\.hero-title\.hero-title-tech\s*\{[^}]*align-items:\s*center/

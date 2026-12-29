@@ -58,15 +58,14 @@ const ProductStage = ({ item, brand, activeIndex = 0, total = 1 }) => {
 
       <PedestalBase className="bottom-[1%] left-1/2 w-[82%] -translate-x-1/2 lg:bottom-0 lg:w-[50%] lg:translate-y-[38%]" />
 
-      <div className="pointer-events-none absolute bottom-[2%] left-1/2 top-[1%] z-10 flex w-[86%] -translate-x-1/2 items-end justify-center pb-[2%] lg:bottom-[7%] lg:w-[40%] lg:pb-0">
+      <div className="pointer-events-none absolute bottom-[2%] left-1/2 top-[1%] z-10 flex w-[86%] -translate-x-1/2 items-end justify-center pb-[2%] drop-shadow-[0_24px_28px_rgba(0,0,0,0.28)] lg:bottom-[7%] lg:w-[40%] lg:pb-0">
         <img
           key={item.id}
           src={item.image}
           alt={item.name}
           draggable={false}
           loading="lazy"
-          decoding="async"
-          className="motion-flash-product h-full w-full object-contain drop-shadow-[0_24px_28px_rgba(0,0,0,0.28)]"
+          className="motion-flash-product h-full w-full object-contain"
         />
       </div>
     </div>

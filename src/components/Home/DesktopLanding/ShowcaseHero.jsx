@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Zap } from 'lucide-react';
 import { categoryPath } from '../../../seo/paths';
 import { CATALOG_CATEGORIES } from '../../../constants/catalogCategories';
@@ -25,7 +25,7 @@ const StepCard = ({ title, desc, index }) => {
   return (
     <div
       className={`
-        relative flex h-full min-h-[200px] w-[78%] shrink-0 snap-center flex-col justify-between
+        m-step-card relative flex min-h-[200px] w-[78vw] shrink-0 snap-center flex-col justify-between self-stretch
         overflow-hidden border-[3px] p-4
         ${dark
           ? 'border-[#0e0e0e] bg-[#0e0e0e] shadow-[7px_7px_0_0_#c8f519]'
@@ -200,6 +200,37 @@ const TituloGigante = () => (
 
 const ShowcaseHero = ({ onCategoryClick }) => {
   const isDesktop = useIsDesktop();
+  const carouselRef = useRef(null);
+  const [activeStep, setActiveStep] = useState(0);
+
+  const syncActiveStep = () => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const center = carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    carousel.querySelectorAll('.m-step-card').forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - center);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = index;
+      }
+    });
+    setActiveStep((prev) => (prev === nearest ? prev : nearest));
+  };
+
+  const goToStep = (index) => {
+    setActiveStep(index);
+    const carousel = carouselRef.current;
+    const card = carousel?.querySelectorAll('.m-step-card')[index];
+    if (!carousel || !card || typeof carousel.scrollTo !== 'function') return;
+    const carouselRect = carousel.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const left = carousel.scrollLeft + (cardRect.left + cardRect.width / 2) - (carouselRect.left + carouselRect.width / 2);
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    carousel.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
   return (
     <section
       data-centerpiece="0.46"
@@ -265,11 +296,10 @@ const ShowcaseHero = ({ onCategoryClick }) => {
 
             <div className="hero-tag-footer relative z-[45] flex w-full items-start justify-end lg:z-10 lg:mt-0 lg:h-0 lg:justify-start">
               <HeroTag className="unmask-tag--red unmask-tag--hero lg:mt-8">
-                <span
-                  className="block"
-                  style={isDesktop ? undefined : { maxWidth: '13em' }}
-                >
-                  {'Hardware · Periféricos · Gaming · Consolas'}
+                <span className="block">
+                  <span className="whitespace-nowrap">Hardware · Periféricos</span>{' '}
+                  <span className="hidden lg:inline">·</span>{' '}
+                  <span className="block whitespace-nowrap lg:inline">Gaming · Consolas</span>
                 </span>
               </HeroTag>
             </div>
@@ -344,11 +374,30 @@ const ShowcaseHero = ({ onCategoryClick }) => {
       </div>
 
       <div className="hero-steps-pin">
-        <div className="m-carousel relative z-10 mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-5 lg:hidden">
-          {STEPS.map((step, i) => (
-            <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
-          ))}
-          <span className="w-1 shrink-0" aria-hidden="true" />
+        <div className="m-carousel-wrap lg:hidden">
+          <div
+            ref={carouselRef}
+            onScroll={syncActiveStep}
+            className="m-carousel relative z-10 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain pb-3 pt-2"
+          >
+            {STEPS.map((step, i) => (
+              <StepCard key={step.title} title={step.title} desc={step.desc} index={i} />
+            ))}
+            <span aria-hidden="true" className="m-carousel-end shrink-0" />
+          </div>
+
+          <div className="flex items-center justify-center gap-2 pb-6 pt-3" role="group" aria-label="Pasos para retirar">
+            {STEPS.map((step, i) => (
+              <button
+                key={step.title}
+                type="button"
+                className={`m-carousel-dot h-2 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === activeStep ? 'w-6 bg-[#0e0e0e]' : 'w-2 bg-[#0e0e0e]/25'}`}
+                aria-label={`Ir al paso ${i + 1}: ${step.title}`}
+                aria-current={i === activeStep ? 'true' : 'false'}
+                onClick={() => goToStep(i)}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="hero-steps relative z-30 mx-3 hidden shrink-0 lg:mx-[72px] lg:flex lg:h-[clamp(120px,16vh,150px)]">

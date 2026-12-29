@@ -29,10 +29,16 @@
 .motion-flash-product { animation: flash-product-arrive .5s cubic-bezier(.22, 1, .36, 1) both; }
 .motion-flash-crossfade {
   opacity: 0;
+  visibility: hidden;
   transform: translateX(12px) rotate(3deg) scale(.97);
-  transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s;
 }
-.motion-flash-crossfade.is-active { opacity: 1; transform: rotate(6deg) scale(1); }
+.motion-flash-crossfade.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: rotate(6deg) scale(1);
+  transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+}
 .motion-combo-left[data-phase='enter'] article img {
   animation: combo-image-zoom .7s cubic-bezier(.22, 1, .36, 1) backwards;
 }

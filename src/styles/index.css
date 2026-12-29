@@ -3676,6 +3676,18 @@ body {
 .m-carousel {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  /* 78vw card centred with an 11vw inset on each side: the first and last
+     cards can reach the snap centre, neighbours peek symmetrically, and the
+     active card never sticks to the physical screen edge. */
+  padding-inline: 11vw;
+  scroll-padding-inline: 11vw;
+  overscroll-behavior-x: contain;
+}
+
+/* Safari ignores container padding-right in a horizontal scroller, so the
+   trailing flex spacer guarantees the last card can reach its snap centre. */
+.m-carousel-end {
+  width: 11vw;
 }
 
 .m-carousel::-webkit-scrollbar {

@@ -48,7 +48,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
           </span>
         </h2>
 
-        <div className="hot-sale-product pointer-events-none absolute bottom-[56px] left-[40%] right-0 top-[12%] z-10 sm:bottom-[60px] sm:left-[46%] sm:top-[14%]">
+        <div className="hot-sale-product drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] pointer-events-none absolute bottom-[56px] left-[40%] right-0 top-[12%] z-10 sm:bottom-[60px] sm:left-[46%] sm:top-[14%]">
           {items.map((entry, index) => (
             <img
               key={entry.id}
@@ -57,8 +57,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
               aria-hidden={index !== active}
               draggable={false}
               loading="lazy"
-              decoding="async"
-              className={`absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] motion-flash-crossfade ${
+              className={`absolute inset-0 h-full w-full object-contain motion-flash-crossfade ${
                 index === active ? 'is-active' : 'pointer-events-none'
               }`}
             />
@@ -85,7 +84,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
                   : 'border-[#9e9e9e] bg-[#f6f6f6]'
               }`}
             >
-              <img src={entry.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+              <img src={entry.image} alt="" loading="lazy" className="h-full w-full object-contain" />
               <span
                 aria-hidden="true"
                 className="landing-pixel absolute left-1 top-1 bg-[#0e0e0e] px-1 py-0.5 text-[8px] leading-none text-[#c8f519]"
