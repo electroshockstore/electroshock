@@ -166,11 +166,13 @@
   inset: 0;
 }
 
-.envios-poster__fist-half--left {
+/* El clip decorativo vive en la imagen hija: el MotionReveal observado
+   conserva su caja completa y puede cumplir la entrada al viewport (90%). */
+.envios-poster__fist-half--left img {
   clip-path: inset(0 50% 0 0);
 }
 
-.envios-poster__fist-half--right {
+.envios-poster__fist-half--right img {
   clip-path: inset(0 0 0 50%);
 }
 

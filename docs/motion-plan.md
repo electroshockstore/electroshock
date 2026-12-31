@@ -41,6 +41,7 @@ Centralizar en `src/components/ui/motion.css` (y un archivo de tokens si crece):
 - `textMotionObserver.js` como único contrato de intersección para entradas de texto y bloques; expone `observeViewportEntry` y `observeTextMotion` sin duplicar observadores.
 - Entrada completa al viewport: un elemento se revela solo cuando entra completo (90% de su alto visible, o 90% del viewport cubierto si es más alto que el viewport). `replay` solo se oculta cuando el elemento salió por completo, nunca con visibilidad parcial. Thresholds en pasos de 2% en un único `IntersectionObserver`, limpieza por desmontaje y desconexión cuando la cola queda vacía.
 - Prohibido crear observadores por tarjeta o por ítem.
+- El `clip-path` decorativo va en el hijo (por ejemplo la `img`) y no en el elemento observado por `MotionReveal`: un recorte sobre el propio target achica su `intersectionRect` y puede impedir que alcance la entrada completa (caso de las mitades de puños de Envíos).
 - En mobile (`<1024px`) no se oculta una sección entera con `MotionReveal`: los wrappers de Combo, Mayorista y Footer usan `disabled` y se revela solo el contenido interno (títulos, chips, paneles, CTA).
 
 ### Capa 3 — Motion (Framer Motion) para orquestación

@@ -30,6 +30,7 @@ Las animaciones de producto se reinician al cambiar la clave del producto. `--tr
 - El hero conserva su composición y navegación. El elemento decorativo de escritorio sigue los puntos del home mediante resortes y se detiene al llegar al destino. Ahora escribe únicamente `transform` durante la animación y ajusta el paso al tiempo real entre cuadros.
 - Combo Entrega reutiliza entradas y salidas en sus tarjetas y título en desktop; en mobile la tarjeta no oculta la sección entera y anima solo chip, panel y CTA internos.
 - Flashsale conserva su selector, contador y barra. El título entra una vez. La barra avanza por minutos restantes. No reserva banda inferior (`pb-24` eliminado) para que la sección siguiente quede pegada.
+- Envíos mantiene el choque de puños en dos mitades (`MotionReveal slide-right` / `slide-left`); el `clip-path` de cada mitad va en la `img` interna para que el elemento observado conserve su caja completa y entre al viewport.
 - Mayorista conserva el diseño del escenario y anima el título y el nombre al montar cada producto; en mobile el escaparate no se oculta con `MotionReveal` y no deja padding inferior de 7rem.
 - El home mobile precarga `MobileHomeBelowFold` en el boot y usa `Suspense fallback={null}` para no dejar un hueco de 60vh entre el hero y Ofertas.
 - El ticker de ofertas y Mayorista permite pausar y reanudar el movimiento. La preferencia de movimiento reducido detiene el ticker. Fuera de pantalla también se pausa.
