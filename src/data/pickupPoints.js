@@ -46,14 +46,13 @@ export const PICKUP_RULES_DATA = [
       'Los productos se entregan sellados; para abrirlos se abona antes.',
   },
   {
-    title: 'Recargo por transferencia',
-    subtitle: 'Transferencias menores a $100.000',
-    description: 'Se aplica un recargo del 10%.',
+    title: 'Horario de retiro',
+    subtitle: 'Lun a Dom · 9 a 21 hs',
+    description: 'Coordinamos el retiro con anticipación.',
   },
   {
-    title: 'Solo retiro',
-    subtitle: 'Sin envíos ni MercadoLibre',
-    description:
-      'Coordinamos el retiro en puntos seguros de Florencio Varela.',
+    title: 'Puntos seguros',
+    subtitle: '2 ubicaciones en Florencio Varela',
+    description: 'Bingo BZ Cruce y Carrefour (Patio Comidas).',
   },
 ];

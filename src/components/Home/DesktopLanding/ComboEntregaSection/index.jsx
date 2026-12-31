@@ -7,10 +7,10 @@ import PuntosRetiroCard from './PuntosRetiroCard';
 const ComboEntregaSection = () => (
   <section
     data-centerpiece="0.58"
-    className="relative flex min-h-[calc(100vh-104px)] flex-col"
+    className="relative flex min-h-[calc(100svh-60px)] flex-col lg:min-h-[calc(100vh-104px)]"
   >
-    <div className="mx-4 flex flex-1 flex-col py-10 lg:mx-[72px]">
-      <div className="relative border-b border-[#9e9e9e] pb-6">
+    <div className="mx-4 flex flex-1 flex-col pb-4 lg:mx-[72px] lg:py-10">
+      <div className="relative hidden border-b border-[#9e9e9e] pb-6 lg:block">
         <div
           className="pointer-events-none absolute inset-0 z-0 grid grid-cols-4"
           aria-hidden="true"
@@ -47,11 +47,11 @@ const ComboEntregaSection = () => (
         </div>
       </div>
 
-      <div className="mt-8 grid flex-1 grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_clamp(240px,22vw,460px)_minmax(0,1fr)] lg:gap-0">
+      <div className="grid flex-1 grid-cols-1 items-stretch gap-4 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_clamp(240px,22vw,460px)_minmax(0,1fr)] lg:gap-0">
         <MotionReveal
           animation="slide-right"
           replay
-          className="min-h-[520px] w-full motion-combo-card motion-combo-left"
+          className="min-h-0 w-full motion-combo-card motion-combo-left lg:min-h-[520px]"
           duration={0.7}
         >
           <ConfiguradorCard />
@@ -62,7 +62,7 @@ const ComboEntregaSection = () => (
         <MotionReveal
           animation="slide-left"
           replay
-          className="min-h-[520px] w-full motion-combo-card motion-combo-right"
+          className="hidden min-h-[520px] w-full motion-combo-card motion-combo-right lg:block"
           duration={0.7}
           delay={0.12}
         >

@@ -31,7 +31,7 @@ describe('ConfiguradorCard', () => {
     expect(desktop.parentElement.className).toContain('lg:block');
   });
 
-  it('mantiene el contenido y la imagen en la tarjeta mobile', () => {
+  it('mantiene el contenido y el collage retro en la tarjeta mobile', () => {
     const { container } = renderCard();
     const mobile = container.querySelector('[data-configurador-mobile]');
 
@@ -41,8 +41,22 @@ describe('ConfiguradorCard', () => {
     expect(within(mobile).getByText('Compatibilidad')).toBeTruthy();
 
     const image = within(mobile).getByRole('img', { name: /armá tu combo ideal/i });
-    expect(image.getAttribute('src')).toBe('/images/arma_tu_pc.webp');
-    expect(image.className).toContain('object-contain');
+    expect(image.getAttribute('src')).toBe('/pc_build.webp');
+    expect(image.className).toContain('mc-mat__collage');
+  });
+
+  it('monta el tapete verde antiguo en formato horizontal', () => {
+    const { container } = renderCard();
+    const mobile = container.querySelector('[data-configurador-mobile]');
+
+    expect(mobile.className).toContain('mc-mat');
+    const mat = mobile.querySelector('.mc-mat__mat');
+    expect(mat).toBeTruthy();
+    expect(mat.querySelector('#mc-mat-grid')).toBeTruthy();
+    expect(mat.querySelector('#mc-mat-grid-major')).toBeTruthy();
+    expect(mat.querySelectorAll('circle').length).toBeGreaterThan(4);
+    expect(mobile.querySelector('.mc-mat__art')).toBeTruthy();
+    expect(mobile.querySelector('.mc-mat__copy')).toBeTruthy();
   });
 
   it('expone un CTA de ancho completo que navega al configurador', () => {

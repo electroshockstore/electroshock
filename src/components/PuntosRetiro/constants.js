@@ -1,4 +1,4 @@
-import { DollarSign, AlertTriangle, CheckCircle, Shield, Camera, MapPinned, Truck, Percent } from 'lucide-react';
+import { DollarSign, AlertTriangle, CheckCircle, Shield, Camera, MapPinned, Clock, MapPin } from 'lucide-react';
 import { PICKUP_POINTS_DATA, PICKUP_RULES_DATA } from '../../data/pickupPoints.js';
 import { buildStaticMap } from '../../utils/staticMap.js';
 
@@ -43,14 +43,14 @@ const RULE_STYLES = [
     iconBg: 'from-blue-500/20 to-cyan-500/20',
   },
   {
-    icon: Percent,
+    icon: Clock,
     gradient: 'from-red-600 via-rose-500 to-pink-500',
     bgGradient: 'from-red-600/10 via-rose-500/5 to-pink-500/10',
     borderColor: 'border-red-600/30',
     iconBg: 'from-red-600/20 to-rose-500/20',
   },
   {
-    icon: Truck,
+    icon: MapPin,
     gradient: 'from-slate-500 via-gray-500 to-zinc-500',
     bgGradient: 'from-slate-500/10 via-gray-500/5 to-zinc-500/10',
     borderColor: 'border-slate-500/30',

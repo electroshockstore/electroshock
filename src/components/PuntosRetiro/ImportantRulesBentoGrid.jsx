@@ -1,12 +1,10 @@
 import {
   Banknote,
   CreditCard,
-  Truck,
-  X,
-  Ban,
+  Clock,
+  MapPin,
   DollarSign,
   AlertTriangle,
-  Percent,
   ShieldCheck,
   Shield,
   Zap,
@@ -142,21 +140,21 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               variants={cardVariants}
               className="bg-gradient-to-br from-red-50 to-rose-100 bg-wash-pink rounded-2xl p-2.5 border-2 border-red-300 flex flex-col justify-center relative overflow-hidden group"
             >
-              <Percent className="absolute -right-1 -bottom-2 w-14 h-14 text-red-300 opacity-20 group-hover:opacity-30 transition-opacity" />
+              <Clock className="absolute -right-1 -bottom-2 w-14 h-14 text-red-300 opacity-20 group-hover:opacity-30 transition-opacity" />
               <div className="relative z-10 pr-7">
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-pink-100 border border-pink-200 text-pink-700 text-[6px] font-black rounded-full uppercase mb-1.5 shadow-sm">
-                  <Truck className="w-2.5 h-2.5 shrink-0" />
-                  Cargos extras aplicables
+                  <Clock className="w-2.5 h-2.5 shrink-0" />
+                  Horario de retiro
                 </span>
                 <p className="text-5xl font-black leading-none bg-gradient-to-r from-pink-600 to-rose-400 bg-clip-text text-transparent">
-                  10%
+                  9–21
                 </p>
-                <p className="text-sm font-black text-gray-900 uppercase tracking-wide mt-0.5">
-                  Recargo
+                <p className="text-sm font-black text-gray-900 tracking-wide mt-0.5">
+                  hs
                 </p>
                 <div className="h-px bg-red-200 my-1.5" />
                 <p className="text-[8px] font-bold text-gray-900 uppercase leading-snug">
-                  Transferencias menores a <span className="font-black">$100.000</span>
+                  Lun a Dom · <span className="font-black">Coordiná con anticipación</span>
                 </p>
               </div>
             </motion.div>
@@ -165,28 +163,27 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
               variants={cardVariants}
               className="bg-gradient-to-br from-slate-50 to-gray-100 bg-wash-pink rounded-2xl p-3 border-2 border-slate-300 flex flex-col justify-center relative overflow-hidden group"
             >
-              <Truck className="absolute -right-2 -bottom-2 w-14 h-14 text-slate-400 opacity-20 rotate-12 group-hover:opacity-30 transition-opacity" />
+              <MapPin className="absolute -right-2 -bottom-2 w-14 h-14 text-slate-400 opacity-20 rotate-12 group-hover:opacity-30 transition-opacity" />
               <div className="relative z-10">
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-red-600 text-white text-[7px] font-black rounded-full uppercase mb-1.5 shadow-sm">
                   <Shield className="w-2.5 h-2.5" />
                   Puntos seguros
                 </span>
                 <div className="flex items-center gap-1.5 mb-1.5">
-                  <span className="text-4xl font-black leading-none bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent">NO</span>
-                  <span className="text-xs font-black text-gray-900 uppercase leading-tight">Hacemos<br />Envíos</span>
+                  <span className="text-4xl font-black leading-none bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent">2</span>
+                  <span className="text-xs font-black text-gray-900 uppercase leading-tight">Puntos<br />de retiro</span>
                 </div>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-0.5 text-[7px] font-bold text-red-700 bg-red-50 px-1.5 py-0.5 rounded-full">
-                    <Ban className="w-2 h-2 shrink-0" />
-                    NO Domicilio
+                    <MapPin className="w-2 h-2 shrink-0" />
+                    Bingo BZ Cruce
                   </div>
                   <div className="flex items-center gap-0.5 text-[7px] font-bold text-red-700 bg-red-50 px-1.5 py-0.5 rounded-full">
-                    <Ban className="w-2 h-2 shrink-0" />
-                    NO Mercadolibre
+                    <MapPin className="w-2 h-2 shrink-0" />
+                    Carrefour Varela
                   </div>
                 </div>
               </div>
-              <X className="absolute top-2 right-2 w-5 h-5 text-red-600 opacity-10" />
             </motion.div>
 
             <motion.div
@@ -364,22 +361,22 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             }}
             className="rounded-[2rem] bg-gradient-to-br from-red-50 to-rose-100 bg-wash-pink p-6 border-2 border-red-300 relative overflow-hidden flex flex-col group shadow-lg hover:shadow-xl transition-shadow duration-300 lg:order-4"
           >
-            <Percent className="absolute -right-2 -bottom-2 w-24 h-24 text-red-600 opacity-5 group-hover:opacity-10 transition-opacity duration-500" />
+            <Clock className="absolute -right-2 -bottom-2 w-24 h-24 text-red-600 opacity-5 group-hover:opacity-10 transition-opacity duration-500" />
             
             <div className="relative z-10">
               <span className="px-3 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-[10px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-md">
-                <Truck className="w-3.5 h-3.5" />
-                Cargos extras aplicables
+                <Clock className="w-3.5 h-3.5" />
+                Horario de retiro
               </span>
               <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-8xl font-black tracking-tighter leading-none bg-gradient-to-r from-pink-600 to-rose-400 bg-clip-text text-transparent">10%</span>
-                <span className="text-2xl font-bold text-gray-900 uppercase leading-none">
-                  Recargo
+                <span className="text-8xl font-black tracking-tighter leading-none bg-gradient-to-r from-pink-600 to-rose-400 bg-clip-text text-transparent">9–21</span>
+                <span className="text-2xl font-bold text-gray-900 leading-none">
+                  hs
                 </span>
               </div>
               <div className="h-px bg-red-200 mb-2" />
               <p className="text-sm font-bold text-gray-900 uppercase leading-tight">
-                Transferencias menores a <span className="font-black">$100.000</span>
+                Lun a Dom · <span className="font-black">Coordiná con anticipación</span>
               </p>
             </div>
           </motion.div>
@@ -399,8 +396,7 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
             }}
             className="rounded-[2rem] bg-gradient-to-br from-slate-50 to-gray-100 bg-wash-pink p-6 border-2 border-slate-300 relative overflow-hidden flex flex-col group shadow-lg hover:shadow-xl transition-shadow duration-300 lg:order-5"
           >
-            <Truck className="absolute -right-6 -bottom-6 w-24 h-24 text-slate-500 opacity-5 rotate-12 group-hover:opacity-10 transition-opacity duration-500" />
-            <X className="absolute right-4 bottom-4 w-10 h-10 text-red-600 opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
+            <MapPin className="absolute -right-6 -bottom-6 w-24 h-24 text-slate-500 opacity-5 rotate-12 group-hover:opacity-10 transition-opacity duration-500" />
             
             <div className="relative z-10">
               <span className="px-3 py-1.5 rounded-full bg-red-600 text-white text-[10px] font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5 shadow-md">
@@ -408,19 +404,19 @@ const ImportantRulesBentoGrid = ({ rules = [] }) => {
                 Puntos seguros
               </span>
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-6xl font-black tracking-tighter leading-none bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent">NO</span>
+                <span className="text-6xl font-black tracking-tighter leading-none bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent">2</span>
                 <span className="text-2xl font-bold text-gray-900 uppercase leading-tight">
-                  Hacemos<br />Envíos
+                  Puntos<br />de retiro
                 </span>
               </div>
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-2 text-sm font-bold text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-200">
-                  <Ban className="w-4 h-4" />
-                  NO se retira en mi Domicilio
+                  <MapPin className="w-4 h-4" />
+                  Bingo BZ Cruce
                 </div>
                 <div className="flex items-center gap-2 text-sm font-bold text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-200">
-                  <Ban className="w-4 h-4" />
-                  NO vendo por Mercadolibre
+                  <MapPin className="w-4 h-4" />
+                  Carrefour Varela
                 </div>
               </div>
             </div>

@@ -1,19 +1,21 @@
 import { useNavigate } from 'react-router-dom';
 import { ChevronRight, Wrench } from 'lucide-react';
 
-import CardTag from './CardTag';
-import InfoBand from './InfoBand';
+import MotionReveal from '../../../ui/MotionReveal';
+import TextMotion from '../../../ui/TextMotion';
+import './mobileConfigurador.css';
+
+const RULER_MARKS = Array.from({ length: 22 }, (_, index) => index * 5);
+const ANGLE_TICKS = Array.from({ length: 7 }, (_, index) => index * 15);
+const MAT_RINGS = [6, 12, 18, 24, 30, 36, 42];
 
 const MobileConfiguradorCard = () => {
   const navigate = useNavigate();
 
   return (
-    <article
-      data-configurador-mobile
-      className="group relative flex h-full flex-col overflow-hidden border-[3px] border-[#0e0e0e] bg-[#f6f6f6] shadow-[6px_6px_0_0_#0e0e0e]"
-    >
+    <article data-configurador-mobile className="mc-mat">
       <div className="relative z-10 flex items-stretch justify-between border-b-[3px] border-[#0e0e0e] bg-[#0e0e0e]">
-        <span className="font-landing inline-flex items-center gap-1.5 bg-[#c8f519] px-3 py-2.5 text-[clamp(9px,2.7vw,11px)] font-black uppercase tracking-[0.1em] text-[#0e0e0e]">
+        <span className="font-landing inline-flex items-center gap-1.5 bg-[#c8f519] px-3 py-2 text-[clamp(9px,2.7vw,11px)] font-black uppercase tracking-[0.1em] text-[#0e0e0e]">
           <Wrench className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
           Elegí tus componentes
         </span>
@@ -23,104 +25,147 @@ const MobileConfiguradorCard = () => {
         </span>
       </div>
 
-      <div className="relative isolate h-[clamp(210px,58vw,300px)] overflow-hidden border-b-[3px] border-[#0e0e0e] bg-[#eeeeee]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 68% 42%, rgba(200,245,25,0.55), rgba(200,245,25,0.16) 44%, transparent 74%)',
-          }}
-        />
+      <div className="mc-mat__stage">
+        <svg className="mc-mat__mat" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="mc-mat-grid" width="11" height="11" patternUnits="userSpaceOnUse">
+              <path d="M0.5 0V11M0 0.5H11" fill="none" stroke="rgba(196,232,210,0.13)" strokeWidth="1" />
+            </pattern>
+            <pattern id="mc-mat-grid-major" width="55" height="55" patternUnits="userSpaceOnUse">
+              <path d="M0.5 0V55M0 0.5H55" fill="none" stroke="rgba(206,238,219,0.32)" strokeWidth="1" />
+            </pattern>
+            <pattern id="mc-mat-ticks-minor" width="11" height="15" patternUnits="userSpaceOnUse">
+              <path d="M0.5 0V4" stroke="rgba(220,240,228,0.26)" strokeWidth="1" />
+            </pattern>
+            <pattern id="mc-mat-ticks-major" width="55" height="15" patternUnits="userSpaceOnUse">
+              <path d="M0.5 0V7" stroke="rgba(220,240,228,0.5)" strokeWidth="1" />
+            </pattern>
+            <pattern id="mc-mat-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="5" height="12" fill="rgba(140,220,150,0.3)" />
+            </pattern>
+            <pattern id="mc-mat-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="1.5" fill="rgba(140,220,150,0.4)" />
+            </pattern>
+          </defs>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-70"
-          style={{
-            backgroundImage:
-              'linear-gradient(#0e0e0e14 1px, transparent 1px), linear-gradient(90deg, #0e0e0e14 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-          }}
-        />
+          <rect width="100%" height="100%" fill="url(#mc-mat-grid)" />
+          <rect width="100%" height="100%" fill="url(#mc-mat-grid-major)" />
 
-        <span aria-hidden="true" className="absolute left-2 top-2 h-2.5 w-2.5 border-l-2 border-t-2 border-[#0e0e0e]" />
-        <span aria-hidden="true" className="absolute right-2 top-2 h-2.5 w-2.5 border-r-2 border-t-2 border-[#0e0e0e]" />
-        <span aria-hidden="true" className="absolute bottom-2 left-2 h-2.5 w-2.5 border-b-2 border-l-2 border-[#0e0e0e]" />
-        <span aria-hidden="true" className="absolute bottom-2 right-2 h-2.5 w-2.5 border-b-2 border-r-2 border-[#0e0e0e]" />
+          <g fill="none" stroke="rgba(206,238,219,0.16)" strokeWidth="1">
+            {MAT_RINGS.map((radius) => (
+              <circle key={radius} cx="50%" cy="46%" r={`${radius}%`} />
+            ))}
+          </g>
 
-        <img
-          src="/images/arma_tu_pc.webp"
-          alt="Armá tu combo ideal"
-          loading="lazy"
-          decoding="async"
-          width="960"
-          height="576"
-          className="
-            absolute inset-0 h-full w-full
-            object-contain object-center p-3
-            contrast-110 saturate-110
-            [transform:translateZ(0)] [backface-visibility:hidden]
-          "
-        />
+          <rect x="0" y="93%" width="34%" height="7%" fill="url(#mc-mat-stripes)" />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6f6f6] to-transparent"
-        />
+          <rect width="100%" height="15" fill="url(#mc-mat-ticks-minor)" />
+          <rect width="100%" height="15" fill="url(#mc-mat-ticks-major)" />
+          <g fill="rgba(220,240,228,0.62)" fontFamily="'Roboto Mono', monospace" fontSize="7" fontWeight="700">
+            {RULER_MARKS.map((mark, index) => (
+              <text key={mark} x={5 + index * 55} y={14}>{mark}</text>
+            ))}
+          </g>
+        </svg>
 
-        <span
-          aria-hidden="true"
-          className="landing-pixel absolute bottom-1.5 right-2.5 text-4xl leading-none text-[#0e0e0e]"
-        >
-          01
-        </span>
-      </div>
+        <svg className="mc-mat__angle" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" strokeWidth="0.8">
+            <path d="M96 100 A96 96 0 0 0 0 4" />
+            <path d="M72 100 A72 72 0 0 0 0 28" opacity="0.65" />
+            <line x1="0" y1="100" x2="67.9" y2="32.1" opacity="0.5" strokeDasharray="2 3" />
+            {ANGLE_TICKS.map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              const cos = Math.cos(rad);
+              const sin = Math.sin(rad);
+              return (
+                <line
+                  key={deg}
+                  x1={cos * 82}
+                  y1={100 - sin * 82}
+                  x2={cos * 96}
+                  y2={100 - sin * 96}
+                />
+              );
+            })}
+          </g>
+        </svg>
 
-      <div className="relative flex flex-1 flex-col gap-4 p-5 pt-8">
-        <span className="font-landing absolute left-4 top-0 z-20 -translate-y-1/2 border-[3px] border-[#0e0e0e] bg-[#0e0e0e] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#c8f519] shadow-[3px_3px_0_0_#c8f519]">
-          Configurador
-        </span>
+        <div className="mc-mat__copy">
+          <MotionReveal className="mc-mat__meta" animation="fade-in" duration={0.5}>
+            <span className="mc-mat__chip">Configurador</span>
+            <span className="mc-mat__stripes" aria-hidden="true" />
+          </MotionReveal>
 
-        <h3 className="text-[clamp(2rem,10.1vw,2.75rem)] font-black uppercase leading-[0.84] tracking-[-0.05em] text-[#0e0e0e]">
-          Armá tu
-          <br />
-          <span className="relative mt-2 inline-block -rotate-1 whitespace-nowrap border-[3px] border-[#0e0e0e] bg-[#c8f519] px-2 pb-1.5 pt-1 shadow-[5px_5px_0_0_#0e0e0e]">
-            Combo ideal
-          </span>
-        </h3>
+          <h3 className="mc-mat__title">
+            <TextMotion when="view">Armá tu</TextMotion>
+            <TextMotion when="view" variant="words" delay={70} className="mc-mat__title-accent">
+              Combo ideal
+            </TextMotion>
+          </h3>
 
-        <InfoBand>
-          <p className="font-landing text-[12px] font-bold uppercase leading-relaxed tracking-[0.02em] text-white">
-            Seleccioná cada pieza por tu cuenta.{' '}
-            <span className="text-[#c8f519]">
-              Te avisamos si algún componente no es compatible.
-            </span>
-          </p>
+          <div className="mc-mat__art">
+            <span className="mc-mat__glow" aria-hidden="true" />
 
-          <div className="mt-3 flex flex-wrap gap-2">
-            <CardTag>Pieza por pieza</CardTag>
-            <CardTag variant="lime">Compatibilidad</CardTag>
+            <svg className="mc-mat__mat" aria-hidden="true" focusable="false">
+              <rect x="2%" y="22%" width="24%" height="20%" fill="url(#mc-mat-stripes)" />
+              <rect x="72%" y="58%" width="26%" height="34%" fill="url(#mc-mat-dots)" />
+              <g stroke="rgba(200,245,25,0.85)" strokeWidth="2" strokeLinecap="round">
+                <line x1="8%" y1="50%" x2="13%" y2="47%" />
+                <line x1="9%" y1="57%" x2="15%" y2="57%" />
+                <line x1="8%" y1="64%" x2="13%" y2="67%" />
+              </g>
+            </svg>
+
+            <img
+              src="/pc_build.webp"
+              alt="Armá tu combo ideal"
+              loading="lazy"
+              decoding="async"
+              width="699"
+              height="988"
+              draggable={false}
+              className="mc-mat__collage"
+            />
           </div>
-        </InfoBand>
 
-        <button
-          type="button"
-          onClick={() => navigate('/armatupc')}
-          className="
-            font-landing group/cta flex w-full touch-manipulation items-center justify-between gap-2
-            border-[3px] border-[#0e0e0e] bg-[#c8f519] px-4 py-4
-            text-[clamp(11px,3.4vw,13px)] font-black uppercase tracking-[0.1em] text-[#0e0e0e]
-            shadow-[5px_5px_0_0_#0e0e0e]
-            transition-[transform,box-shadow] duration-150
-            active:translate-x-[4px] active:translate-y-[4px] active:shadow-none
-          "
-        >
-          <span className="flex items-center gap-2 whitespace-nowrap">
-            <Wrench className="h-4 w-4 shrink-0" strokeWidth={3} />
-            Empezar a elegir
-          </span>
-          <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={3} />
-        </button>
+          <MotionReveal className="mc-mat__body" animation="slide-up" duration={0.6} delay={0.08}>
+            <p className="mc-mat__lead">
+              Seleccioná cada pieza por tu cuenta.{' '}
+              <span className="mc-mat__lead-hl">
+                Te avisamos si algún componente no es compatible.
+              </span>
+            </p>
+
+            <div className="mc-mat__tags">
+              <span className="mc-mat__tag">Pieza por pieza</span>
+              <span className="mc-mat__tag mc-mat__tag--lime">Compatibilidad</span>
+            </div>
+          </MotionReveal>
+
+          <MotionReveal animation="slide-up" duration={0.6} delay={0.14}>
+            <button
+              type="button"
+              onClick={() => navigate('/armatupc')}
+              className="
+                font-landing group/cta relative z-10 flex w-full touch-manipulation items-center justify-between gap-2
+                rounded-full border-[3px] border-[#0e0e0e] bg-[#c8f519] px-5 py-3
+                text-[clamp(11px,3.4vw,13px)] font-black uppercase tracking-[0.1em] text-[#0e0e0e]
+                shadow-[5px_5px_0_0_#0e0e0e]
+                transition-[background-color,transform,box-shadow] duration-150
+                active:translate-x-[3px] active:translate-y-[3px] active:bg-[#b6e000] active:shadow-none
+              "
+            >
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                <Wrench className="h-4 w-4 shrink-0" strokeWidth={3} />
+                Empezar a elegir
+              </span>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-active/cta:translate-x-0.5"
+                strokeWidth={3}
+              />
+            </button>
+          </MotionReveal>
+        </div>
       </div>
     </article>
   );

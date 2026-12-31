@@ -1,4 +1,5 @@
 import ComboEntregaSection from './DesktopLanding/ComboEntregaSection';
+import EnviosSection from './DesktopLanding/EnviosSection';
 import MayoristaSection from './DesktopLanding/MayoristaSection';
 import { HotSaleSection } from './FlashSale';
 
@@ -9,6 +10,8 @@ const MobileHomeBelowFold = ({ flashSale }) => (
     )}
 
     <ComboEntregaSection />
+
+    <EnviosSection />
 
     <MayoristaSection />
   </>
