@@ -1,7 +1,31 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}"
+    "./src/**/*.{js,ts,jsx,tsx}",
+    // Tests y componentes legados sin import desde el router ni el bundle:
+    // sus clases no se renderizan en producción y no deben generar utilidades.
+    // Si se re-integra alguno de estos archivos, quitar su entrada de esta lista.
+    "!./src/**/__tests__/**",
+    "!./src/**/*.test.{js,ts,jsx,tsx}",
+    "!./src/components/Catalog/ProductCard/PriceDisplay.jsx",
+    "!./src/components/Catalog/ProductCard/ProductInfo.jsx",
+    "!./src/components/Catalog/ProductCard/StockStatus.jsx",
+    "!./src/components/Catalog/ProductCard/badges/DiscountBadge.jsx",
+    "!./src/components/Catalog/ProductCard/badges/PackBadge.jsx",
+    "!./src/components/Catalog/ProductCard/shared/CardContainer.jsx",
+    "!./src/components/Catalog/ProductCard/shared/CardDecorations.jsx",
+    "!./src/components/Home/ArsenalShowcase.jsx",
+    "!./src/components/PCBuilder/ManualMode/PcbuilderCard.jsx",
+    "!./src/components/PCBuilder/ManualMode/SkipCategoryOption.jsx",
+    "!./src/components/PuntosRetiro/PickupPointCard/InfoBlock.jsx",
+    "!./src/components/layout/Header/Logo.jsx",
+    "!./src/components/layout/Header/PromoCarousel.jsx",
+    "!./src/components/ui/BentoGrid.jsx",
+    "!./src/components/ui/MainGradient.jsx",
+    "!./src/components/ui/ModernLoader.jsx",
+    "!./src/components/ui/OptimizedImage.jsx",
+    "!./src/components/ui/PlatformModal.jsx",
+    "!./src/components/ui/ViewTransitionWrapper.jsx"
   ],
   safelist: [
     'animate-pulse',

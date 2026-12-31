@@ -222,18 +222,6 @@ body {
 }
 
 
-@keyframes wiggle {
-  0%, 100% { 
-    transform: rotate(0deg); 
-  }
-  25% { 
-    transform: rotate(10deg); 
-  }
-  75% { 
-    transform: rotate(-10deg); 
-  }
-}
-
 @keyframes float {
   0%, 100% {
     transform: translateY(0px);
@@ -1009,10 +997,6 @@ body {
   grid-auto-rows: auto;
 }
 
-@media (max-width: 768px) {
-  
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1062,14 +1046,6 @@ body {
   }
 }
 
-.bento-item-featured .featured-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 200;
-  pointer-events: none;
-}
-
 .bento-item-featured .featured-card-wrapper {
   border: 0;
   border-radius: 0;
@@ -1077,15 +1053,6 @@ body {
   animation: none;
   position: relative;
   z-index: 1;
-}
-
-@keyframes border-shine-native {
-  0% {
-    background-position: 0% 0, 0% 0;
-  }
-  100% {
-    background-position: 0% 0, 200% 0;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -1612,9 +1579,6 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-}
-
 .mesh-blob-blue-subtle {
   background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
 }
@@ -1665,10 +1629,6 @@ body {
   transition: transform 0.55s cubic-bezier(.22,.68,0,1.1);
   transform: scale(1.0);
 }
-.ppc-card:hover .ppc-img {
-  transform: scale(1.06);
-}
-
 .ppc-cta::before {
   content: '';
   position: absolute;
@@ -1762,35 +1722,6 @@ body {
   background: #dfff1f;
   color: #0e0e0e;
   clip-path: var(--sticker-shape);
-}
-
-@keyframes wiggle {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-5deg);
-  }
-  75% {
-    transform: rotate(5deg);
-  }
-}
-
-.group:hover .chat-icon {
-  animation: wiggle 0.5s ease-in-out;
-}
-
-@keyframes bounce-arrow {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(4px);
-  }
-}
-
-.group:hover .chat-arrow {
-  animation: bounce-arrow 0.6s ease-in-out infinite;
 }
 
 @keyframes notification-pulse {
@@ -2541,9 +2472,6 @@ body {
   border-radius: 18px;
 }
 
-.schedule-block-premium-fluid {
-}
-
 .schedule-item-fluid {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -2820,11 +2748,6 @@ body {
   --cyber-lime: #C6F52B;
 }
 
-.perf-low .mi-glow-cyan,
-.is-low-end .mi-glow-cyan {
-  transition-duration: 0.01ms !important;
-}
-
 .ogc {
   position: relative;
   display: inline-block;
@@ -2868,15 +2791,7 @@ body {
   box-shadow: none;
 }
 
-.perf-low .animate-bolt-glow,
-.is-low-end .animate-bolt-glow,
-.perf-low .cyberpunk-glitch,
-.is-low-end .cyberpunk-glitch {
-  animation: none !important;
-}
-
 .bg-wash-pink::before,
-.bg-wash-red::before,
 .bg-wash-mint::before {
   content: "";
   position: absolute;
@@ -2996,11 +2911,6 @@ body {
 .landing-btn:hover {
   background: #b6e000;
   transform: translateY(-1px);
-}
-
-.perf-low .landing-bot-dots,
-.is-low-end .landing-bot-dots {
-  animation: none;
 }
 
 .hero-title.hero-title-tech {
@@ -3172,20 +3082,8 @@ body {
     transform: scaleX(1);
   }
 
-  .pr-light .card-bg-grid {
-    background-image: radial-gradient(circle at 1px 1px, rgba(14,14,14,0.06) 1px, transparent 0);
-  }
-
-  .pr-light .card-bg-glow {
-    background: radial-gradient(circle, rgba(200,245,25,0.16) 0%, transparent 70%);
-  }
-
   .pr-light .ppc-ghost {
     color: rgba(14, 14, 14, 0.07);
-  }
-
-  .pr-light .card-image-overlay {
-    background: linear-gradient(to top, rgba(5,5,8,0.92) 0%, rgba(5,5,8,0.55) 42%, rgba(5,5,8,0.12) 68%, transparent 85%);
   }
 
   .pr-light .ppc-title {
@@ -3481,7 +3379,7 @@ body {
 }
 
 /* Low-tier devices: continuous decorative loops stay static; default visuals unchanged. */
-:is(.perf-low,.is-low-end,.reduce-animations) :is(.floating-button-fixed,.floating-button-fixed *,.notification-badge,.pic-stock-dot,.flash-title-glow,.flash-bolt-glow,.ogc-breathe .ogc-breath-icon){animation:none!important}
+:is(.perf-low,.is-low-end,.reduce-animations) :is(.floating-button-fixed,.floating-button-fixed *,.notification-badge,.pic-stock-dot,.flash-title-glow,.ogc-breathe .ogc-breath-icon){animation:none!important}
 :is(.perf-low,.is-low-end,.reduce-animations) :is(.floating-button-fixed *,.animate-border-rotate,.notification-badge,.ppc-cta)::before{animation:none!important}
 :is(.perf-low,.is-low-end,.reduce-animations) :is(.floating-button-fixed *,.notification-badge,.flash-shine)::after{animation:none!important}
 :is(.perf-low,.is-low-end,.reduce-animations) .animate-border-rotate::before{will-change:auto}

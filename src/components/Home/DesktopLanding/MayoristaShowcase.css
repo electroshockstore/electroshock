@@ -732,11 +732,6 @@
   to { translate: 0 -3%; scale: 1.02; }
 }
 
-@keyframes mayorista-scroll-info-mobile {
-  from { translate: 0 24%; opacity: .35; }
-  to { translate: 0 0; opacity: 1; }
-}
-
 @keyframes mayorista-scroll-neighbor-mobile {
   from { translate: 0 18%; }
   to { translate: 0 -18%; }
