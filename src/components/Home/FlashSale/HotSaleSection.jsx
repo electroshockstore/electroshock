@@ -69,7 +69,7 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
         <SaleCountdown targetMs={targetMs} durationMs={durationMs} onExpired={setExpiredTarget} size="sm" fluid hideLabels />
       </div>
 
-      <div className="relative z-20 mx-3 mb-3 mt-3 shrink-0 px-1 pb-24">
+      <div className="relative z-20 mx-3 mb-3 mt-3 shrink-0 px-1 pb-2">
         <div className="flex gap-2.5 overflow-x-auto p-0.5" role="group" aria-label="Elegir producto">
           {items.map((entry, index) => (
             <button

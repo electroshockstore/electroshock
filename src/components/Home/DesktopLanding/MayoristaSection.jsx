@@ -1,3 +1,4 @@
+import { useIsDesktop } from '../../../hooks/useMediaQuery';
 import { useMayoristaProducts } from '../../../hooks/useMayoristaProducts';
 import { getPackPricing } from '../../../utils/packPricing';
 import { formatPrice } from '../../../utils/formatPrice';
@@ -62,6 +63,7 @@ const buildItems = (products, packSize) => products.map((product) => {
 });
 
 const MayoristaSection = () => {
+  const isDesktop = useIsDesktop();
   const { products, config } = useMayoristaProducts();
 
   if (!config.enabled || products.length === 0) return null;
@@ -71,7 +73,12 @@ const MayoristaSection = () => {
       <div className="mayorista-banner">
         <TickerBanner items={['VENTA MAYORISTA', `PACK X${config.packSize}`, 'PRECIOS POR CANTIDAD']} />
       </div>
-      <MotionReveal animation="slide-up" duration={0.65} className="mayorista-showcase-reveal flex min-h-0 flex-1 flex-col">
+      <MotionReveal
+        animation="slide-up"
+        duration={0.65}
+        disabled={!isDesktop}
+        className="mayorista-showcase-reveal flex min-h-0 flex-1 flex-col"
+      >
         <MayoristaShowcase
           items={buildItems(products, config.packSize)}
           packSize={config.packSize}

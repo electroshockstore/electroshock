@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle } from 'lucide-react';
+import { useIsDesktop } from '../../hooks/useMediaQuery';
 import BrandLockup from './Header/shared/BrandLockup';
 import { CATALOG_CATEGORIES } from '../../constants/catalogCategories';
 import { categoryPath } from '../../seo/paths';
@@ -26,7 +27,10 @@ const CONTACT = [
   { icon: Mail, label: 'Email', value: 'info@electroshock.com' },
 ];
 
-const Footer = () => (
+const Footer = () => {
+  const isDesktop = useIsDesktop();
+
+  return (
   <footer className="relative w-full overflow-hidden bg-[#0e0e0e] text-white">
     <div
       className="h-[5px] w-full bg-[#c8f519] shadow-[0_0_24px_rgba(200,245,25,0.55)]"
@@ -64,7 +68,7 @@ const Footer = () => (
       </div>
       <EnergyRule className="mt-5 w-full text-white/30" />
 
-      <MotionReveal animation="fade-in" duration={0.55} className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-12 lg:gap-0">
+      <MotionReveal animation="fade-in" duration={0.55} disabled={!isDesktop} className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-12 lg:gap-0">
         <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-10">
           <BrandLockup size="sm" />
           <p className="max-w-sm text-[15px] font-medium leading-relaxed text-gray-200">
@@ -229,6 +233,7 @@ const Footer = () => (
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default Footer;

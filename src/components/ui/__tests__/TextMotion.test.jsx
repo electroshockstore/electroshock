@@ -114,6 +114,30 @@ describe('TextMotion', () => {
     expect(instances[0].disconnect).toHaveBeenCalled();
   });
 
+  it('mantiene el estado pendiente hasta que el texto entra completo al viewport', () => {
+    stubMatchMedia();
+    const { MockIntersectionObserver, getCallback } = createObserverMock();
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    render(<TextMotion when="view">Retiro</TextMotion>);
+    const element = screen.getByText('Retiro');
+    const root = { top: 0, left: 0, bottom: 800, right: 390, width: 390, height: 800 };
+    const entry = (visible) => ({
+      target: element,
+      isIntersecting: true,
+      rootBounds: root,
+      boundingClientRect: { top: 0, left: 0, right: 300, bottom: 100, width: 300, height: 100 },
+      intersectionRect: { top: 0, left: 0, right: 300, bottom: visible, width: 300, height: visible },
+    });
+
+    act(() => getCallback()([entry(60)]));
+    expect(element.dataset.textPending).toBe('true');
+    expect(element.dataset.textEntered).toBeUndefined();
+
+    act(() => getCallback()([entry(95)]));
+    expect(element.dataset.textEntered).toBe('true');
+    expect(element.dataset.textPending).toBeUndefined();
+  });
+
   it('desconecta al desmontar antes de entrar en vista', () => {
     stubMatchMedia();
     const { MockIntersectionObserver, instances } = createObserverMock();

@@ -38,9 +38,10 @@ Centralizar en `src/components/ui/motion.css` (y un archivo de tokens si crece):
 
 ### Capa 2 — Observación compartida
 
-- `textMotionObserver.js` como único contrato de intersección para entradas de texto; evaluar extenderlo a un `observeInView` genérico cuando otro primitivo lo necesite, sin duplicar observadores.
-- `IntersectionObserver` con `threshold` bajo, limpieza por desmontaje y desconexión cuando la cola queda vacía.
+- `textMotionObserver.js` como único contrato de intersección para entradas de texto y bloques; expone `observeViewportEntry` y `observeTextMotion` sin duplicar observadores.
+- Entrada completa al viewport: un elemento se revela solo cuando entra completo (90% de su alto visible, o 90% del viewport cubierto si es más alto que el viewport). `replay` solo se oculta cuando el elemento salió por completo, nunca con visibilidad parcial. Thresholds en pasos de 2% en un único `IntersectionObserver`, limpieza por desmontaje y desconexión cuando la cola queda vacía.
 - Prohibido crear observadores por tarjeta o por ítem.
+- En mobile (`<1024px`) no se oculta una sección entera con `MotionReveal`: los wrappers de Combo, Mayorista y Footer usan `disabled` y se revela solo el contenido interno (títulos, chips, paneles, CTA).
 
 ### Capa 3 — Motion (Framer Motion) para orquestación
 
@@ -74,7 +75,7 @@ Preferir `LazyMotion` + `domAnimation` + componentes `m` en las nuevas áreas pa
 | --- | --- | --- |
 | Entrada de título/texto | `TextMotion` | 380–420 ms; delay ≤ 180 ms; `words` solo frases cortas |
 | Subrayado | `TextMotion variant="mark"` | `scaleX` sobre pseudo-elemento; 480 ms |
-| Revelado de bloque/tarjeta | `MotionReveal` | Opacidad + translate; una vez; no repetir al scrollear |
+| Revelado de bloque/tarjeta | `MotionReveal` | Opacidad + translate; dispara con entrada completa al viewport; una vez; no repetir al scrollear; `replay` solo sale al salir por completo |
 | Cambio de categoría/producto | `TextMotion key` + `AnimatePresence`/layout | Solo el título y el contenedor; listas estables |
 | Hover/press | CSS `transform`/transición o `whileTap` | ≤ 120 ms; no mover layout |
 | Modal/drawer/menú | Motion `AnimatePresence` | Sin bloquear foco; salida ≤ 200 ms; sin `backdrop-filter` en la capa animada ([paridad móvil](./mobile-parity.md)) |
@@ -95,7 +96,7 @@ Preferir `LazyMotion` + `domAnimation` + componentes `m` en las nuevas áreas pa
 
 ## Contrato de primera pintura (refresh / cold load)
 
-- **Boot antes de render:** `src/boot/routeBoot.js` espera el chunk de la ruta inicial y sus datos críticos (categoría/producto, catálogo completo en `/buscar`, featured en home, rama de landing) antes de montar React. `scripts/prerender.js` inyecta `modulepreload` del chunk de página y de esos módulos para que el boot resuelva en paralelo al entry.
+- **Boot antes de render:** `src/boot/routeBoot.js` espera el chunk de la ruta inicial y sus datos críticos (categoría/producto, catálogo completo en `/buscar`, featured en home, rama de landing y, en mobile, también `MobileHomeBelowFold`) antes de montar React. `scripts/prerender.js` inyecta `modulepreload` del chunk de página y de esos módulos para que el boot resuelva en paralelo al entry.
 - **Caché síncrona:** `catalogRepository`, `productLookup` y `featuredProducts` exponen lecturas `peek*`; las páginas/contextos inicializan su estado desde ellas en el primer render (ProductDetail, FilterResults, useFlashSaleProducts). Nada de skeleton → contenido en cold start: `Suspense` usa fallback neutro y `ProductDetailPage` no pinta `PageSkeleton`.
 - **Movimiento en primera pintura:** `src/utils/firstPaint.js` mantiene la fase de boot hasta que el contenido real de la ruta pintó. `TextMotion` marca `data-text-skip` para instancias montadas o visibles en el primer viewport durante el boot (el CSS anula la entrada) y la imagen activa inicial de la galería usa `.pis-img.initial` (sin fade). Las animaciones de entrada quedan para revelados al scrollear y navegación SPA; no se desactivan `MotionReveal` bajo el pliegue ni `TextMotion when="view"` fuera de viewport.
 
@@ -119,11 +120,11 @@ Preferir `LazyMotion` + `domAnimation` + componentes `m` en las nuevas áreas pa
 
 ## Estado de implementación actual
 
-- `TextMotion` endurecido (delay limitado, estado pendiente sin parpadeo, fallbacks, accesibilidad) y `MotionReveal` con estado pendiente antes de pintar, observador compartido, una sola pasada al entrar y respeto a `prefers-reduced-motion`.
+- `TextMotion` endurecido (delay limitado, estado pendiente sin parpadeo, fallbacks, accesibilidad) y `MotionReveal` con estado pendiente antes de pintar, observador compartido, una sola pasada al entrar con entrada completa al viewport (90% visible o 90% del viewport cubierto si es más alto), salida `replay` solo al desaparecer por completo, `disabled` para desactivar el revelado de bloque y respeto a `prefers-reduced-motion`.
 - Ficha de producto: barra superior única, galería con crossfade y frame de altura estable, animación del histórico más lenta y disparada al 100% de visibilidad, títulos de especificaciones e histórico con `TextMotion`.
 - Revelados de desplazamiento aplicados en Catálogo (barra de herramientas y grilla), Ficha (especificaciones, métodos de pago y retiros), Configurador (grilla y panel de vista previa), Inicio (paneles de oferta), Retiros (grilla) y Pie.
 - Acentos scroll-driven CSS (`animation-timeline: view()` detrás de `@supports`) en `motion.css` para brillos, marcas de agua y fondos decorativos; en Mayorista: parallax de la palabra gigante, glow, sombra de contacto y vecinos, escala/recorrido del producto y de la ficha, flotación ambiente del producto y microinteracciones en la lista de productos.
-- Home mobile: Hero, HotSale y Mayorista ocupan su propio viewport bajo el header; en HotSale la marca gigante queda pegada al banner promo con mayor estiramiento vertical y parallax propio (marca, producto y título) mediante timeline nombrada.
+- Home mobile: Hero, HotSale y Mayorista ocupan su propio viewport bajo el header; en HotSale la marca gigante queda pegada al banner promo con mayor estiramiento vertical y parallax propio (marca, producto y título) mediante timeline nombrada. Las secciones apilan sin bandas vacías (HotSale sin `pb-24`, below-fold precargado y sin fallback con alto, Mayorista sin padding inferior de 7rem) y los wrappers de sección en `<1024px` no se ocultan con `MotionReveal`.
 - Pendiente de fases siguientes: View Transitions globales, presencia con Motion en overlays y acentos scroll-driven adicionales medidos en dispositivos reales.
 
 ## Plan de ejecución

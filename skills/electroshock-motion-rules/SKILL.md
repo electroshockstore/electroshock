@@ -15,7 +15,7 @@ Load before adding or changing animations, reveals, text entrances, gallery tran
 
 ## Hard Rules
 
-- Reuse existing primitives only: `TextMotion` (`rise`, `mark`, `words`; `when="mount"|"view"`; `delay` ms capped at 180) and `MotionReveal` (`animation`, `duration`/`delay` seconds, one-shot; `replay` only when needed). No new animation library.
+- Reuse existing primitives only: `TextMotion` (`rise`, `mark`, `words`; `when="mount"|"view"`; `delay` ms capped at 180) and `MotionReveal` (`animation`, `duration`/`delay` seconds, one-shot; `replay` only when needed; `disabled` to keep a block visible). No new animation library. Reveals trigger only on full viewport entry (`observeViewportEntry`: >=90% visible, or >=90% of the viewport covered when taller) and `replay` hides only after leaving completely; on mobile (<1024px) never hide a whole section behind `MotionReveal`.
 - Animate only `transform` and `opacity`. Never animate `width`, `height`, `top`, `left`, `margin`, `background-position`, or permanent `will-change`. No per-frame timers or scroll listeners.
 - One source of truth per effect: never combine `TextMotion` with `motion-word` or stack `MotionReveal` on the same node. `MotionReveal` above the fold does not animate by design (it starts visible to avoid flicker).
 - Respect `prefers-reduced-motion`; low-end tiers `.perf-low`/`.is-low-end` must disable or keep animations static. Content stays visible without JS or `IntersectionObserver`.

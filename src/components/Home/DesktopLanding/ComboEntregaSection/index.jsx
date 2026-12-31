@@ -1,12 +1,16 @@
+import { useIsDesktop } from '../../../../hooks/useMediaQuery';
 import MotionReveal from '../../../ui/MotionReveal';
 import TextMotion from '../../../ui/TextMotion';
 import EnergyRule from '../../../ui/EnergyRule';
 import ConfiguradorCard from './ConfiguradorCard';
 import PuntosRetiroCard from './PuntosRetiroCard';
 
-const ComboEntregaSection = () => (
-  <section
-    data-centerpiece="0.58"
+const ComboEntregaSection = () => {
+  const isDesktop = useIsDesktop();
+
+  return (
+    <section
+      data-centerpiece="0.58"
     className="relative flex min-h-[calc(100svh-60px)] flex-col lg:min-h-[calc(100vh-104px)]"
   >
     <div className="mx-4 flex flex-1 flex-col pb-4 lg:mx-[72px] lg:py-10">
@@ -51,6 +55,7 @@ const ComboEntregaSection = () => (
         <MotionReveal
           animation="slide-right"
           replay
+          disabled={!isDesktop}
           className="min-h-0 w-full motion-combo-card motion-combo-left lg:min-h-[520px]"
           duration={0.7}
         >
@@ -69,8 +74,9 @@ const ComboEntregaSection = () => (
           <PuntosRetiroCard />
         </MotionReveal>
       </div>
-    </div>
-  </section>
-);
+      </div>
+    </section>
+  );
+};
 
 export default ComboEntregaSection;

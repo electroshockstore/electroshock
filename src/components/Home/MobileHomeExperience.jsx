@@ -35,7 +35,7 @@ const MobileHomeExperience = ({ onCategoryClick, flashSale }) => {
         <div className="relative" data-landing-sections>
           <ShowcaseHero onCategoryClick={onCategoryClick} />
 
-          <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
+          <Suspense fallback={null}>
             <MobileHomeBelowFold flashSale={flashSale} />
           </Suspense>
         </div>

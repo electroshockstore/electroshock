@@ -6,7 +6,7 @@ El home combina entradas breves, desplazamientos de palabras y cambios de produc
 
 ## Reutilización
 
-`src/components/ui/MotionReveal.jsx` comparte un observador entre instancias. Usar `animation="slide-up"`, `slide-down`, `slide-left`, `slide-right`, `scale`, `slide-scale` o `fade-in`. `duration` y `delay` se expresan en segundos. `as` conserva la semántica del elemento.
+`src/components/ui/MotionReveal.jsx` comparte un observador entre instancias. Usar `animation="slide-up"`, `slide-down`, `slide-left`, `slide-right`, `scale`, `slide-scale` o `fade-in`. `duration` y `delay` se expresan en segundos. `as` conserva la semántica del elemento. El revelado y `TextMotion when="view"` se disparan solo cuando el elemento entra completo al viewport (90% visible; si es más alto que el viewport, cubre el 90%); con `replay` la salida ocurre recién al desaparecer por completo. `disabled` pinta el bloque visible sin observar (usado en mobile para no ocultar secciones enteras).
 
 ```jsx
 <MotionReveal as="h2" animation="slide-up" replay>Cómo funciona</MotionReveal>
@@ -28,9 +28,10 @@ Por defecto la entrada ocurre una vez. `replay` habilita la salida al abandonar 
 Las animaciones de producto se reinician al cambiar la clave del producto. `--travel` indica la dirección en Mayorista. Los efectos de imagen de Combo usan `backwards` para dejar disponibles las interacciones de hover al terminar.
 
 - El hero conserva su composición y navegación. El elemento decorativo de escritorio sigue los puntos del home mediante resortes y se detiene al llegar al destino. Ahora escribe únicamente `transform` durante la animación y ajusta el paso al tiempo real entre cuadros.
-- Combo Entrega reutiliza entradas y salidas en sus tarjetas y título.
-- Flashsale conserva su selector, contador y barra. El título entra una vez. La barra avanza por minutos restantes.
-- Mayorista conserva el diseño del escenario y anima el título y el nombre al montar cada producto.
+- Combo Entrega reutiliza entradas y salidas en sus tarjetas y título en desktop; en mobile la tarjeta no oculta la sección entera y anima solo chip, panel y CTA internos.
+- Flashsale conserva su selector, contador y barra. El título entra una vez. La barra avanza por minutos restantes. No reserva banda inferior (`pb-24` eliminado) para que la sección siguiente quede pegada.
+- Mayorista conserva el diseño del escenario y anima el título y el nombre al montar cada producto; en mobile el escaparate no se oculta con `MotionReveal` y no deja padding inferior de 7rem.
+- El home mobile precarga `MobileHomeBelowFold` en el boot y usa `Suspense fallback={null}` para no dejar un hueco de 60vh entre el hero y Ofertas.
 - El ticker de ofertas y Mayorista permite pausar y reanudar el movimiento. La preferencia de movimiento reducido detiene el ticker. Fuera de pantalla también se pausa.
 - La carga diferida del home se mantiene. Evitar animar dimensiones, filtros o sombras de forma continua y evitar `will-change` permanente. Los efectos existentes del resto del sitio requieren una auditoría independiente.
 

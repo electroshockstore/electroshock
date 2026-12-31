@@ -1,62 +1,47 @@
 import { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { canObserveTextMotion } from './textMotionObserver';
+import { canObserveTextMotion, observeViewportEntry } from './textMotionObserver';
 import './motion.css';
-
-// Share one observer for all reveals. Unobserve completed one-shot reveals.
-const listeners = new Map();
-let observer;
-const subscribe = (element, callback) => {
-  if (typeof IntersectionObserver === 'undefined') return () => {};
-  if (!observer) {
-    observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => listeners.get(entry.target)?.(entry.isIntersecting));
-    }, { threshold: 0.08 });
-  }
-  listeners.set(element, callback);
-  observer.observe(element);
-  return () => {
-    listeners.delete(element);
-    observer?.unobserve(element);
-    if (!listeners.size) {
-      observer?.disconnect();
-      observer = undefined;
-    }
-  };
-};
 
 const MotionReveal = ({
   animation = 'fade-in', delay = 0, duration = 0.6, as = 'div',
-  replay = false, children, className = '', style, ...props
+  replay = false, disabled = false, children, className = '', style, ...props
 }) => {
   const ref = useRef(null);
   const [phase, setPhase] = useState('initial');
 
   useLayoutEffect(() => {
+    if (disabled) return;
     const element = ref.current;
     if (!element || !canObserveTextMotion()) return;
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
     if (element.getBoundingClientRect().top >= viewportHeight * 0.92) setPhase('leave');
-  }, []);
+  }, [disabled]);
 
   useEffect(() => {
+    if (disabled) return undefined;
     const element = ref.current;
     if (!element || !canObserveTextMotion()) return undefined;
     let unsubscribe;
-    unsubscribe = subscribe(element, (visible) => {
-      setPhase(visible ? 'enter' : 'leave');
-      if (visible && !replay) unsubscribe?.();
+    unsubscribe = observeViewportEntry(element, {
+      onEnter: () => {
+        setPhase('enter');
+        if (!replay) unsubscribe?.();
+      },
+      onLeave: replay ? () => setPhase('leave') : undefined,
     });
     return () => unsubscribe?.();
-  }, [replay]);
+  }, [replay, disabled]);
+
+  const effectivePhase = disabled ? 'enter' : phase;
 
   return createElement(as, {
     ...props, ref,
     className: `motion-reveal ${className}`,
     'data-motion': animation,
-    'data-phase': phase,
+    'data-phase': effectivePhase,
     style: {
       ...style, '--motion-duration': `${duration}s`, '--motion-delay': `${delay}s`,
-      ...(phase !== 'leave' ? { opacity: 1, transform: 'none' } : {}),
+      ...(effectivePhase !== 'leave' ? { opacity: 1, transform: 'none' } : {}),
     },
   }, children);
 };

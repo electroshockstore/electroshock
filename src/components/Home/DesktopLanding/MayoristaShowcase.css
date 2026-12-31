@@ -443,10 +443,6 @@
     min-height: 42svh;
     aspect-ratio: auto;
   }
-
-  .mayorista-scene-info {
-    padding-bottom: 7rem;
-  }
 }
 
 @media (min-width: 1024px) {

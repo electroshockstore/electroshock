@@ -13,9 +13,14 @@ const preloadHomeExperience = () => {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(min-width: 1024px)').matches;
 
-  return isDesktop
-    ? preloadModule(() => import('../components/Home/DesktopLanding'))
-    : preloadModule(() => import('../components/Home/MobileHomeExperience'));
+  if (isDesktop) return preloadModule(() => import('../components/Home/DesktopLanding'));
+
+  // Mobile home renders the below-fold sections directly after the hero:
+  // preload both chunks so the first paint never leaves an empty gap.
+  return Promise.all([
+    preloadModule(() => import('../components/Home/MobileHomeExperience')),
+    preloadModule(() => import('../components/Home/MobileHomeBelowFold')),
+  ]);
 };
 
 const stateProductIdOf = () =>
