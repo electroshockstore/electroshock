@@ -166,16 +166,8 @@
   inset: 0;
 }
 
-/* El clip decorativo vive en la imagen hija: el MotionReveal observado
-   conserva su caja completa y puede cumplir la entrada al viewport (90%). */
-.envios-poster__fist-half--left img {
-  clip-path: inset(0 50% 0 0);
-}
-
-.envios-poster__fist-half--right img {
-  clip-path: inset(0 0 0 50%);
-}
-
+/* Cada brazo es un asset propio con la misma caja 1152x864: al estar en
+   translate 0 reconstruyen la imagen original y no necesitan clip-path. */
 .envios-poster__fist-half img {
   position: absolute;
   inset: 0;

@@ -146,17 +146,15 @@ describe('EnviosSection', () => {
     expect(halves[1].classList.contains('envios-poster__fist-half--right')).toBe(true);
     expect(halves[1].getAttribute('data-motion')).toBe('slide-left');
     expect(container.querySelectorAll('.envios-poster__fist-half img')).toHaveLength(2);
-    expect(container.querySelector('.envios-poster__fist-half img').getAttribute('src')).toBe('/envios_banner.webp');
+    expect(container.querySelector('.envios-poster__fist-half--left img').getAttribute('src')).toBe('/envios_brazo_izq.webp');
+    expect(container.querySelector('.envios-poster__fist-half--right img').getAttribute('src')).toBe('/envios_brazo_der.webp');
     expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*top:\s*89cqw/);
     expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*width:\s*108cqw/);
     expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*aspect-ratio:\s*4 \/ 3/);
     expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*rotate\(10\.5deg\)/);
-    // El clip decorativo vive en la imagen interna: el MotionReveal observado
-    // no debe recortarse a sí mismo o su intersección nunca llega al 90%.
-    expect(css).not.toMatch(/\.envios-poster__fist-half--left\s*\{[^}]*clip-path/);
-    expect(css).not.toMatch(/\.envios-poster__fist-half--right\s*\{[^}]*clip-path/);
-    expect(css).toMatch(/\.envios-poster__fist-half--left img\s*\{[^}]*clip-path:\s*inset\(0 50% 0 0\)/);
-    expect(css).toMatch(/\.envios-poster__fist-half--right img\s*\{[^}]*clip-path:\s*inset\(0 0 0 50%\)/);
+    // Cada brazo es su propio asset: sin recortes que achiquen la intersección
+    // del MotionReveal ni costuras diagonales al deslizarse.
+    expect(css).not.toMatch(/\.envios-poster__fist-half[^{]*\{[^}]*clip-path/);
   });
 
   it('ordena las reglas en un panel HUD legible sin caja triangular', () => {

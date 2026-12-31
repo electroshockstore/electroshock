@@ -74,7 +74,7 @@ const EnviosSection = () => {
             duration={0.5}
             style={{ '--motion-offset': 'translateX(-48px)' }}
           >
-            <img src="/envios_banner.webp" alt="" loading="lazy" decoding="async" />
+            <img src="/envios_brazo_izq.webp" alt="" loading="lazy" decoding="async" />
           </MotionReveal>
           <MotionReveal
             className="envios-poster__fist-half envios-poster__fist-half--right"
@@ -83,7 +83,7 @@ const EnviosSection = () => {
             delay={0.06}
             style={{ '--motion-offset': 'translateX(48px)' }}
           >
-            <img src="/envios_banner.webp" alt="" loading="lazy" decoding="async" />
+            <img src="/envios_brazo_der.webp" alt="" loading="lazy" decoding="async" />
           </MotionReveal>
         </div>
 
