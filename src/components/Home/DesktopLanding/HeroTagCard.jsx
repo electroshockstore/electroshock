@@ -31,7 +31,7 @@ const HeroTagCard = () => (
         <sup className="ml-0.5 font-sans text-[8px] font-bold leading-none text-[#c8f519]">®</sup>
       </span>
       <span className="font-landing text-[8px] font-black leading-none tracking-[0.16em] text-white/50">
-        © 2026
+        © 2024
       </span>
     </div>
 
@@ -52,17 +52,24 @@ const HeroTagCard = () => (
         <span className="hero-tag-barcode block bg-[#f6f6f6] px-1.5 pb-1 pt-1.5">
           <span className="block h-[18px] w-[116px]" style={BARCODE_STYLE} />
           <span className="mt-1 block text-center font-landing text-[6px] font-black leading-none tracking-[0.28em] text-[#0e0e0e]">
-            8 901247 2026
+            8 901247 2024
           </span>
         </span>
         <span className="block h-[18px] w-8 opacity-50" style={TICKS_STYLE} />
       </span>
-      <span className="flex flex-col items-end gap-1.5 pb-0.5">
+      <span className="flex flex-col items-end gap-1 pb-0.5">
+        <img
+          src="/jldevstudio.webp"
+          alt=""
+          aria-hidden="true"
+          width="701"
+          height="597"
+          loading="lazy"
+          decoding="async"
+          className="block h-6 w-auto select-none object-contain"
+        />
         <span className="landing-pixel text-[9px] leading-none text-white/70">
-          JLDEV STUDIO
-        </span>
-        <span className="font-landing text-[8px] font-black leading-none tracking-[0.16em] text-white/50">
-          ES·02
+          JLSTUDIO
         </span>
       </span>
     </div>

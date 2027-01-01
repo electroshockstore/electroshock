@@ -45,6 +45,23 @@ describe('ConfiguradorCard', () => {
     expect(image.className).toContain('mc-mat__collage');
   });
 
+  it('integra la marca ElectroShock al título como lockup (puño a la derecha de «Armá tu»)', () => {
+    const { container } = renderCard();
+    const mobile = container.querySelector('[data-configurador-mobile]');
+    const title = mobile.querySelector('.mc-mat__title');
+    const mark = title?.querySelector('.mc-mat__title-mark');
+    const img = mark?.querySelector('img');
+
+    expect(mobile.querySelector('.mc-mat__stamp')).toBeNull();
+    expect(mark).toBeTruthy();
+    expect(mark.tagName).toBe('PICTURE');
+    expect(img?.getAttribute('src')).toBe('/images/hero/herologo-640.webp');
+    expect(mark?.querySelector('source')?.getAttribute('srcset')).toBe('/images/hero/herologo-640.avif');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('aria-hidden')).toBe('true');
+    expect(title.querySelector('.mc-mat__title-row').contains(mark)).toBe(true);
+  });
+
   it('monta el tapete verde antiguo en formato horizontal', () => {
     const { container } = renderCard();
     const mobile = container.querySelector('[data-configurador-mobile]');

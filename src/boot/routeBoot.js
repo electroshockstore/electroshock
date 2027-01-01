@@ -86,6 +86,10 @@ export const initialRouteTasks = (pathname = '') => {
     return [preloadModule(() => import('../pages/PuntosRetiro'))];
   }
 
+  if (first === 'condiciones-de-venta') {
+    return [preloadModule(() => import('../pages/CondicionesVenta'))];
+  }
+
   if (first === 'armatupc' || first === 'pc-builder') {
     return [preloadModule(() => import('../pages/PCBuilder'))];
   }

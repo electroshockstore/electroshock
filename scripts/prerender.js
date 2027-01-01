@@ -25,6 +25,7 @@ const ROUTE_MODULES = {
   search: 'src/pages/Catalog.jsx',
   product: 'src/pages/ProductDetailPage.jsx',
   pickup: 'src/pages/PuntosRetiro.jsx',
+  conditions: 'src/pages/CondicionesVenta.jsx',
   builder: 'src/pages/PCBuilder.jsx',
 };
 

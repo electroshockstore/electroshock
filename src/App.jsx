@@ -20,6 +20,7 @@ const Catalog = lazyWithRetry(() => import("./pages/Catalog"));
 const ProductDetailPage = lazyWithRetry(() => import("./pages/ProductDetailPage"));
 const PCBuilder = lazyWithRetry(() => import("./pages/PCBuilder"));
 const PuntosRetiro = lazyWithRetry(() => import("./pages/PuntosRetiro"));
+const CondicionesVenta = lazyWithRetry(() => import("./pages/CondicionesVenta"));
 
 const ROUTER_FUTURE = { v7_startTransition: true };
 
@@ -35,6 +36,7 @@ function AnimatedRoutes() {
         <Route path="/armatupc" element={<PCBuilder />} />
         <Route path="/pc-builder" element={<Navigate to="/armatupc" replace />} />
         <Route path="/puntos-de-retiro" element={<PuntosRetiro />} />
+        <Route path="/condiciones-de-venta" element={<CondicionesVenta />} />
       </Route>
     </Routes>
   );

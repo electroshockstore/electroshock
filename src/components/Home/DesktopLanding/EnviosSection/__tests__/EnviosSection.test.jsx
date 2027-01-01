@@ -14,127 +14,128 @@ const mobileBelowFold = read('../../../MobileHomeBelowFold.jsx');
 afterEach(cleanup);
 
 describe('EnviosSection', () => {
-  it('ocupa el viewport completo con el póster tech-brutalista en gris del proyecto, negro, carmesí y lima', () => {
+  it('arma el póster oscuro con grilla, acento amarillo-lima, chevrón rojo y franjas al pie', () => {
     const { container } = render(<EnviosSection />);
     expect(screen.getByRole('heading', { level: 2, name: 'Envíos a todo el país' })).toBeTruthy();
     expect(container.querySelector('.envios-poster')).toBeTruthy();
+
     expect(css).toMatch(/\.envios-section\s*\{[^}]*min-height:\s*calc\(100svh - 60px\)/);
-    expect(css).toMatch(/\.envios-poster\s*\{[^}]*min-height:\s*calc\(100svh - 60px\)/);
     expect(css).toMatch(/\.envios-poster\s*\{[^}]*container-type:\s*inline-size/);
-    expect(css).toMatch(/\.envios-poster\s*\{[^}]*background-color:\s*#e4e4e4/);
+    expect(css).toMatch(/\.envios-poster\s*\{[^}]*background-color:\s*#070707/);
     expect(css).toMatch(/\.envios-poster\s*\{[^}]*background-image:/);
-    expect(css).toMatch(/background-color:\s*#8b0000/);
-    expect(css).not.toMatch(/f3ead8|f3ead/i);
-    expect(container.querySelector('.envios-poster__code')).toBeNull();
-    expect(css).not.toMatch(/envios-poster__code/);
-    expect(css).toMatch(/clip-path:\s*polygon\(0 0, 100% 0, 100% 14\.1%, 0 100%\)/);
-    expect(css).toMatch(/clip-path:\s*polygon\(0 84cqw, 100% calc\(84cqw - 40cqw\), 100% calc\(132cqw - 40cqw\), 0 132cqw\)/);
-    expect(css).toMatch(/\.envios-poster__banner--andreani\s*\{[^}]*background:\s*#fe0316/);
-    expect(css).toMatch(/\.envios-poster__banner--correo\s*\{[^}]*background:\s*#ffd10b/);
-    expect(container.querySelector('.envios-poster__edge')).toBeTruthy();
-    expect(css).toMatch(/\.envios-poster__banner\s*\{[^}]*left:\s*27%[^}]*right:\s*0/);
-    expect(css).toMatch(/\.envios-poster__banner\s*\{[^}]*height:\s*34cqw/);
-    expect(css).toMatch(/@media \(max-width: 639px\)/);
-    expect(css).toMatch(/min-height:\s*max\(calc\(100svh - 60px\), 201vw\)/);
-    // Motivos tech que llenan los espacios.
-    expect(container.querySelector('.envios-poster__ticker')).toBeTruthy();
-    expect(container.querySelector('.envios-poster__hazard')).toBeTruthy();
-    expect(container.querySelector('.envios-poster__barcode')).toBeTruthy();
-    expect(container.querySelector('.envios-poster__spec')).toBeTruthy();
-    expect(container.querySelector('.envios-poster__frame')).toBeTruthy();
-    expect(container.querySelector('.envios-poster__mark')).toBeTruthy();
-    expect(css).toMatch(/\.envios-poster__hazard\s*\{[^}]*repeating-linear-gradient\(45deg/);
-    expect(css).toMatch(/\.envios-poster__frame\s*\{[^}]*border:\s*1px solid rgba\(14, 14, 14/);
+    expect(css).toMatch(/\.envios-poster\s*\{[^}]*color:\s*#e6e6e6/);
+    expect(css).toMatch(/#d7e800/);
+    expect(css).not.toMatch(/#e4e4e4/);
+    expect(css).not.toMatch(/#c8f519/);
+    expect(css).not.toMatch(/#f5e400/);
+
+    const band = container.querySelector('.envios-poster__band');
+    expect(band).toBeTruthy();
+    expect(css).toMatch(/\.envios-poster__band\s*\{[^}]*background:\s*#d3050b/);
+    expect(css).toMatch(/\.envios-poster__band\s*\{[^}]*clip-path:\s*polygon\(/);
+    expect(container.querySelector('.envios-poster__cut')).toBeTruthy();
+    expect(container.querySelector('.envios-poster__ribbon')).toBeTruthy();
+
+    expect(container.querySelector('.envios-poster__stripes')).toBeTruthy();
+    expect(css).toMatch(/\.envios-poster__stripes\s*\{[^}]*background:\s*repeating-linear-gradient\(125deg, #d7e800/);
+
+    expect(css).toMatch(/--u:\s*min\(1vw, 4\.8px\)/);
+
+    // Sin los motivos y textos diagonales del diseño anterior.
+    expect(container.querySelector('.envios-poster__hazard')).toBeNull();
+    expect(container.querySelector('.envios-poster__barcode')).toBeNull();
+    expect(container.querySelector('.envios-poster__frame')).toBeNull();
+    expect(container.querySelector('.envios-poster__spec')).toBeNull();
+    expect(container.querySelector('.envios-poster__word--reglas')).toBeNull();
   });
 
-  it('muestra ENVÍOS y REGLAS grandes, ELEGÍ moderno con píldoras numeradas y pagos debajo en diagonal', () => {
+  it('muestra ENVÍOS vertical, logo, ELEGÍ con píldoras, PAGOS y mínimo en caja amarilla', () => {
     const { container } = render(<EnviosSection />);
     expect(screen.getByText('ENVÍOS', { selector: '.envios-poster__word--envios' })).toBeTruthy();
-    expect(screen.getByText('REGLAS')).toBeTruthy();
+    expect(screen.queryByText('REGLAS')).toBeNull();
+
+    const logos = container.querySelectorAll('.envios-poster__logo-img');
+    expect(logos).toHaveLength(2);
+    expect(css).toMatch(/\.envios-poster__logo\s*\{[^}]*height:\s*13cqw/);
+    expect(css).toMatch(/\.envios-poster__logo-img\s*\{[^}]*opacity:\s*0[^}]*transition:\s*opacity 280ms ease/);
+    expect(css).toMatch(/\.envios-poster__logo-img\.is-active\s*\{[^}]*opacity:\s*1/);
+
     expect(screen.getByText('ELEGÍ:')).toBeTruthy();
     expect(screen.getByText('PAGOS POR ADELANTADO.')).toBeTruthy();
     expect(screen.getByText('Solo compras mayores a $50.000')).toBeTruthy();
-    expect(container.querySelector('.envios-poster__min')).toBeTruthy();
-    expect(container.querySelectorAll('.envios-poster__pill img')).toHaveLength(0);
-    expect(container.querySelector('.envios-poster__pill--correo .envios-poster__pill-name').textContent).toBe('Correo Argentino');
-    expect(container.querySelector('.envios-poster__pill--andreani .envios-poster__pill-name').textContent).toBe('Andreani');
-    expect(container.querySelector('.envios-poster__pill--correo .envios-poster__pill-index').textContent).toBe('01');
-    expect(container.querySelector('.envios-poster__pill--andreani .envios-poster__pill-index').textContent).toBe('02');
+    expect(screen.getByText('ENVÍOS A TODO EL PAÍS // SEGUIMIENTO ONLINE')).toBeTruthy();
+
+    expect(container.querySelector('.envios-poster__pill--correo .envios-poster__pill-name').textContent)
+      .toBe('Correo Argentino');
+    expect(container.querySelector('.envios-poster__pill--andreani .envios-poster__pill-name').textContent)
+      .toBe('Andreani');
+    expect(container.querySelectorAll('.envios-poster__pill')).toHaveLength(2);
+    expect(container.querySelectorAll('.envios-poster__pill-icon')).toHaveLength(2);
+    expect(container.querySelector('.envios-poster__pill--correo .envios-poster__pill-mail')).toBeTruthy();
+    expect(container.querySelector('.envios-poster__pill--andreani .envios-poster__pill-icon').textContent).toBe('+');
+    expect(container.querySelector('.envios-poster__pill.is-active .envios-poster__pill-mark').textContent).toBe('✓');
+
     expect(css).toMatch(/\.envios-poster__word\s*\{[^}]*writing-mode:\s*vertical-rl/);
     expect(css).toMatch(/\.envios-poster__word\s*\{[^}]*font-family:\s*'Anton'/);
-    expect(css).toMatch(/\.envios-poster__word--envios\s*\{[^}]*font-size:\s*28cqw/);
-    expect(css).toMatch(/\.envios-poster__word--reglas\s*\{[^}]*font-size:\s*28cqw/);
-    expect(css).toMatch(/\.envios-poster__choose\s*\{[^}]*left:\s*28\.2%[^}]*top:\s*39\.7cqw/);
-    expect(css).toMatch(/\.envios-poster__choose\s*\{[^}]*rotate\(-21\.8deg\)/);
-    expect(css).toMatch(/\.envios-poster__choose-label\s*\{[^}]*font-family:\s*'Inter'[^}]*font-weight:\s*900/);
-    expect(css).toMatch(/\.envios-poster__pill\.is-active\s*\{[^}]*background:\s*#c8f519/);
-    expect(css).toMatch(/\.envios-poster__pill-index\s*\{[^}]*font-family:\s*'Roboto Mono'/);
-    expect(css).toMatch(/\.envios-poster__pagos\s*\{[^}]*left:\s*28\.2%[^}]*top:\s*50cqw/);
-    expect(css).toMatch(/\.envios-poster__pagos\s*\{[^}]*font-size:\s*7\.2cqw/);
-    expect(css).toMatch(/\.envios-poster__pagos\s*\{[^}]*rotate\(-21\.8deg\)/);
-    expect(css).toMatch(/\.envios-poster__min\s*\{[^}]*top:\s*58\.4cqw/);
-    expect(css).toMatch(/\.envios-poster__min\s*\{[^}]*background:\s*#0e0e0e/);
-    expect(css).toMatch(/\.envios-poster__min\s*\{[^}]*color:\s*#c8f519/);
-    expect(css).toMatch(/\.envios-poster__min\s*\{[^}]*rotate\(-21\.8deg\)/);
+    expect(css).toMatch(/\.envios-poster__word\s*\{[^}]*font-size:\s*40cqw/);
+    expect(css).toMatch(/\.envios-poster__choose-label\s*\{[^}]*font-size:\s*6\.4cqw/);
+    expect(css).toMatch(/\.envios-poster__pill\s*\{[^}]*background:\s*#e0e0dc/);
+    expect(css).toMatch(/\.envios-poster__pill\s*\{[^}]*border-radius:\s*999px/);
+    expect(css).toMatch(/\.envios-poster__pill\s*\{[^}]*min-height:\s*12\.8cqw/);
+    expect(css).toMatch(/\.envios-poster__pill\.is-active\s*\{[^}]*background:\s*#d7e800/);
+    expect(css).toMatch(/\.envios-poster__pill\.is-active \.envios-poster__pill-mark\s*\{[^}]*color:\s*#d7e800/);
+    expect(css).toMatch(/\.envios-poster__pagos\s*\{[^}]*font-family:\s*'Anton'/);
+    expect(css).toMatch(/\.envios-poster__pagos\s*\{[^}]*font-size:\s*10cqw/);
+    expect(css).toMatch(/\.envios-poster__min\s*\{[^}]*background:\s*#d7e800/);
+    expect(css).toMatch(/\.envios-poster__min\s*\{[^}]*clip-path:\s*polygon\(/);
     expect(css).toMatch(/\.envios-poster__ticker\s*\{[^}]*font-family:\s*'Roboto Mono'/);
-    expect(css).toMatch(/\.envios-poster__spec\s*\{[^}]*rotate\(-21\.8deg\)/);
+    expect(css).toMatch(/\.envios-poster__ticker\s*\{[^}]*font-size:\s*2\.6cqw/);
+    expect(css).toMatch(/\.envios-poster__ticker::before\s*\{[^}]*background:\s*#d7e800/);
   });
 
-  it('cambia banner y reglas del transportista con transición suave al usar las píldoras', () => {
+  it('cambia logo y reglas del transportista con transición suave al usar las píldoras', () => {
     const { container } = render(<EnviosSection />);
     const andreani = screen.getByRole('button', { name: 'Elegir Andreani' });
     const correo = screen.getByRole('button', { name: 'Elegir Correo Argentino' });
-    const activeBanner = () => container.querySelector('.envios-poster__banner.is-active');
-    const activeImg = () => activeBanner().querySelector('img');
+    const activeLogo = () => container.querySelector('.envios-poster__logo-img.is-active');
 
-    expect(container.querySelectorAll('.envios-poster__banner')).toHaveLength(2);
-    expect(css).toMatch(/\.envios-poster__banner\s*\{[^}]*opacity:\s*0[^}]*transition:\s*opacity 280ms ease/);
-    expect(css).toMatch(/\.envios-poster__banner\.is-active\s*\{[^}]*opacity:\s*1/);
-    expect(andreani.getAttribute('aria-pressed')).toBe('true');
-    expect(correo.getAttribute('aria-pressed')).toBe('false');
-    expect(activeBanner().classList.contains('envios-poster__banner--andreani')).toBe(true);
-    expect(activeImg().getAttribute('src')).toBe('/banner_andreani.webp');
-    expect(activeImg().getAttribute('alt')).toBe('Banner de Andreani');
+    expect(correo.getAttribute('aria-pressed')).toBe('true');
+    expect(andreani.getAttribute('aria-pressed')).toBe('false');
+    expect(activeLogo().getAttribute('src')).toBe('/envios_logo_correo.webp');
+    expect(activeLogo().getAttribute('alt')).toBe('Logo de Correo Argentino');
 
-    // Reglas de Andreani por defecto, animadas con motion-word.
+    // Reglas de Correo Argentino por defecto, animadas con motion-word.
     const rulesBefore = container.querySelector('.envios-poster__rules');
     expect(rulesBefore.classList.contains('motion-word')).toBe(true);
     expect(css).toMatch(/\.perf-low \.envios-poster__rules/);
-    expect(container.querySelector('.envios-poster__info-carrier').textContent).toBe('Andreani');
-    expect(screen.getByText('Depende del método seleccionado')).toBeTruthy();
-    expect(screen.getByText('Clásica, caja Andreani, bolsa Andreani')).toBeTruthy();
-    expect(screen.getByText('35 kg')).toBeTruthy();
-    expect(screen.getByText('A sucursal, a domicilio, llega hoy, Acelerador oro 12')).toBeTruthy();
-    expect(screen.getByText('Cotización al momento o en la web')).toBeTruthy();
-    expect(screen.queryByText('Correo Clásica')).toBeNull();
-
-    fireEvent.click(correo);
-    expect(correo.getAttribute('aria-pressed')).toBe('true');
-    expect(andreani.getAttribute('aria-pressed')).toBe('false');
-    expect(activeBanner().classList.contains('envios-poster__banner--correo')).toBe(true);
-    expect(activeImg().getAttribute('src')).toBe('/banner_co_arg.webp');
-    expect(activeImg().getAttribute('alt')).toBe('Banner de Correo Argentino');
-    expect(container.innerHTML).not.toContain('/images/envios/');
-    const rulesAfter = container.querySelector('.envios-poster__rules');
-    expect(rulesAfter).not.toBe(rulesBefore);
-    expect(rulesAfter.classList.contains('motion-word')).toBe(true);
-    expect(container.querySelector('.envios-poster__info-carrier').textContent).toBe('Correo Argentino');
-
-    // Reglas de Correo Argentino.
     expect(screen.getByText('3 a 6 días (según origen y destino)')).toBeTruthy();
     expect(screen.getByText('Correo Clásica')).toBeTruthy();
     expect(screen.getByText('25 kg')).toBeTruthy();
     expect(screen.getByText('En domicilio')).toBeTruthy();
     expect(screen.getByText('Los verificás según peso en la web')).toBeTruthy();
     expect(screen.queryByText('Depende del método seleccionado')).toBeNull();
-    expect(screen.queryByText('35 kg')).toBeNull();
 
-    expect(css).toMatch(/\.envios-poster__banner--correo img\s*\{[^}]*left:\s*-9cqw[^}]*top:\s*-6\.5cqw/);
-    expect(css).toMatch(/\.envios-poster__banner--andreani img\s*\{[^}]*height:\s*50cqw/);
-    expect(css).toMatch(/\.envios-poster__info-carrier\s*\{/);
+    fireEvent.click(andreani);
+    expect(andreani.getAttribute('aria-pressed')).toBe('true');
+    expect(correo.getAttribute('aria-pressed')).toBe('false');
+    expect(activeLogo().getAttribute('src')).toBe('/envios_logo_andreani.webp');
+    expect(activeLogo().getAttribute('alt')).toBe('Logo de Andreani');
+
+    const rulesAfter = container.querySelector('.envios-poster__rules');
+    expect(rulesAfter).not.toBe(rulesBefore);
+    expect(rulesAfter.classList.contains('motion-word')).toBe(true);
+
+    // Reglas de Andreani.
+    expect(screen.getByText('Depende del método seleccionado')).toBeTruthy();
+    expect(screen.getByText('Clásica, caja Andreani, bolsa Andreani')).toBeTruthy();
+    expect(screen.getByText('35 kg')).toBeTruthy();
+    expect(screen.getByText('A sucursal, a domicilio, llega hoy, Acelerador oro 12')).toBeTruthy();
+    expect(screen.getByText('Cotización al momento o en la web')).toBeTruthy();
+    expect(screen.queryByText('3 a 6 días (según origen y destino)')).toBeNull();
+    expect(screen.queryByText('25 kg')).toBeNull();
   });
 
-  it('arma los brazos en dos mitades que chocan los puños con MotionReveal', () => {
+  it('arma los brazos en dos mitades que chocan los puños con MotionReveal sobre el chevrón rojo', () => {
     const { container } = render(<EnviosSection />);
     const fist = container.querySelector('.envios-poster__fist');
     expect(fist).toBeTruthy();
@@ -148,16 +149,13 @@ describe('EnviosSection', () => {
     expect(container.querySelectorAll('.envios-poster__fist-half img')).toHaveLength(2);
     expect(container.querySelector('.envios-poster__fist-half--left img').getAttribute('src')).toBe('/envios_brazo_izq.webp');
     expect(container.querySelector('.envios-poster__fist-half--right img').getAttribute('src')).toBe('/envios_brazo_der.webp');
-    expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*top:\s*89cqw/);
-    expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*width:\s*108cqw/);
+    expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*width:\s*104cqw/);
     expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*aspect-ratio:\s*4 \/ 3/);
-    expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*rotate\(10\.5deg\)/);
-    // Cada brazo es su propio asset: sin recortes que achiquen la intersección
-    // del MotionReveal ni costuras diagonales al deslizarse.
+    expect(css).toMatch(/\.envios-poster__fist\s*\{[^}]*rotate\(4deg\)/);
     expect(css).not.toMatch(/\.envios-poster__fist-half[^{]*\{[^}]*clip-path/);
   });
 
-  it('ordena las reglas en un panel HUD legible sin caja triangular', () => {
+  it('ordena las reglas en la tarjeta con marco negro, estado ACTIVO, índice, chevron y textos legibles', () => {
     const { container } = render(<EnviosSection />);
     expect(screen.getByText('Tiempo de entrega:')).toBeTruthy();
     expect(screen.getByText('Encomienda:')).toBeTruthy();
@@ -168,24 +166,62 @@ describe('EnviosSection', () => {
     expect(screen.getByText('Track & Trace')).toBeTruthy();
     expect(container.querySelectorAll('.envios-poster__rule-index')).toHaveLength(6);
     expect(container.querySelector('.envios-poster__rule-index').textContent).toBe('01');
-    expect(container.querySelector('.envios-poster__info-head').textContent).toContain('CONFIG //');
-    expect(container.querySelector('.envios-poster__info-head').textContent).toContain('ACTIVO');
-    expect(css).not.toMatch(/envios-poster__wedge-line/);
-    expect(css).not.toMatch(/envios-poster__rail/);
-    expect(css).not.toMatch(/envios-poster__floor/);
-    expect(container.querySelector('.envios-poster__wedge-line')).toBeNull();
-    expect(container.querySelector('.envios-poster__rail')).toBeNull();
+    expect(container.querySelectorAll('.envios-poster__rule-chevron')).toHaveLength(6);
 
-    expect(css).toMatch(/\.envios-poster__info\s*\{[^}]*left:\s*4%[^}]*right:\s*26%/);
-    expect(css).toMatch(/\.envios-poster__info\s*\{[^}]*border:\s*1px solid #0e0e0e/);
-    expect(css).toMatch(/\.envios-poster__info\s*\{[^}]*box-shadow:/);
-    expect(css).toMatch(/\.envios-poster__info-head\s*\{[^}]*background:\s*#0e0e0e/);
-    expect(css).toMatch(/\.envios-poster__info-state\s*\{[^}]*color:\s*#c8f519/);
-    expect(css).toMatch(/\.envios-poster__rules\s*\{[^}]*min-height:\s*57cqw/);
+    const head = container.querySelector('.envios-poster__info-head');
+    expect(head.textContent).toContain('CONFIGURACIÓN DE ENVÍOS');
+    expect(head.textContent).toContain('ACTIVO');
+
+    expect(css).toMatch(/\.envios-poster__info\s*\{[^}]*border-radius:\s*4\.2cqw/);
+    expect(css).toMatch(/\.envios-poster__info\s*\{[^}]*background:\s*#0b0b0b/);
+    expect(css).toMatch(/\.envios-poster__info\s*\{[^}]*margin:\s*4cqw 5\.5cqw 17cqw/);
+    expect(css).toMatch(/\.envios-poster__info-head\s*\{[^}]*font-size:\s*4\.2cqw/);
+    expect(css).toMatch(/\.envios-poster__info-state\s*\{[^}]*color:\s*#d7e800/);
+    expect(css).toMatch(/\.envios-poster__rules\s*\{[^}]*background:\s*#e0e0dc/);
     expect(css).toMatch(/\.envios-poster__rule\s*\{[^}]*display:\s*flex/);
     expect(css).toMatch(/\.envios-poster__rule-index\s*\{[^}]*background:\s*#0e0e0e/);
-    expect(css).toMatch(/\.envios-poster__rule dt\s*\{[^}]*font-size:\s*3\.2cqw/);
-    expect(css).toMatch(/\.envios-poster__rule dd\s*\{[^}]*font-size:\s*2\.85cqw/);
+    expect(css).toMatch(/\.envios-poster__rule-index\s*\{[^}]*color:\s*#d7e800/);
+    expect(css).toMatch(/\.envios-poster__rule dt\s*\{[^}]*font-size:\s*4\.6cqw/);
+    expect(css).toMatch(/\.envios-poster__rule dd\s*\{[^}]*font-size:\s*3\.7cqw/);
+    expect(css).toMatch(/\.envios-poster__rule-chevron\s*\{[^}]*border-top:/);
+
+    expect(css).not.toMatch(/envios-poster__wedge-line/);
+    expect(css).not.toMatch(/envios-poster__rail/);
+    expect(container.querySelector('.envios-poster__wedge-line')).toBeNull();
+    expect(container.querySelector('.envios-poster__rail')).toBeNull();
+  });
+
+  it('reutiliza los motivos tech generales del proyecto (EnergyRule, TechBarcode, scanline, HUD, pixel)', () => {
+    const { container } = render(<EnviosSection />);
+
+    // Micro-fila de sección: square lima + etiqueta mono + EnergyRule + código pixel.
+    const meta = container.querySelector('.envios-poster__meta');
+    expect(meta).toBeTruthy();
+    expect(meta.querySelector('.hero-square')).toBeTruthy();
+    expect(meta.querySelector('.energy-rule.envios-poster__energy')).toBeTruthy();
+    expect(meta.querySelector('.landing-pixel.envios-poster__meta-code').textContent).toBe('ENV·01');
+
+    // HUD: cuatro corchetes en las esquinas del stage.
+    const hud = container.querySelector('.envios-poster__hud');
+    expect(hud).toBeTruthy();
+    expect(hud.children).toHaveLength(4);
+    expect(hud.children[0].className).toContain('border-[#d7e800]');
+    expect(hud.children[3].className).toContain('border-[#d7e800]');
+
+    // Overlay scanline compartido sobre el póster.
+    expect(container.querySelector('.envios-poster__scan.hero-scan')).toBeTruthy();
+
+    // Pie tipo etiqueta de envío: TechBarcode + código pixel + bajada.
+    const barcode = container.querySelector('.envios-poster__foot .envios-poster__foot-barcode');
+    expect(barcode).toBeTruthy();
+    expect(barcode.getAttribute('style')).toContain('repeating-linear-gradient');
+    expect(container.querySelector('.envios-poster__foot .landing-pixel.envios-poster__foot-code').textContent)
+      .toBe('SYS-ENV / 02');
+    expect(container.querySelector('.envios-poster__foot-label').textContent).toBe('Despacho nacional');
+
+    expect(css).toMatch(/\.envios-poster__meta\s*\{[^}]*position:\s*absolute/);
+    expect(css).toMatch(/\.envios-poster__foot\s*\{[^}]*position:\s*absolute/);
+    expect(css).toMatch(/\.envios-poster__scan\s*\{[^}]*z-index:\s*5/);
   });
 
   it('se suma a la home mobile después de ComboEntregaSection sin reemplazarla', () => {

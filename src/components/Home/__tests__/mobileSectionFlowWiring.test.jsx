@@ -194,5 +194,23 @@ describe('verifier: mobile section wiring (S1/S3)', () => {
       restoreViewport();
     }
   });
+
+  it('ComboEntregaSection mobile wrapper is flush: no bottom padding tail before Envíos', () => {
+    const restoreViewport = stubViewport(false);
+    const restoreRect = stubBelowFold();
+    try {
+      const { container } = render(<MemoryRouter><ComboEntregaSection /></MemoryRouter>);
+      const card = container.querySelector('[data-configurador-mobile]');
+      expect(card).toBeTruthy();
+      const wrapper = card.closest('.mx-4');
+      expect(wrapper).toBeTruthy();
+      expect(wrapper.className).not.toMatch(/(?:^|\s)pb-(?:[1-9]\d*|px)(?:\s|$)/);
+      expect(wrapper.className).toMatch(/\bpb-0\b/);
+      expect(wrapper.className).toContain('lg:py-10');
+    } finally {
+      restoreRect();
+      restoreViewport();
+    }
+  });
 });
 

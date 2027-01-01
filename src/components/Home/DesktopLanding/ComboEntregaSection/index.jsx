@@ -13,7 +13,7 @@ const ComboEntregaSection = () => {
       data-centerpiece="0.58"
     className="relative flex min-h-[calc(100svh-60px)] flex-col lg:min-h-[calc(100vh-104px)]"
   >
-    <div className="mx-4 flex flex-1 flex-col pb-4 lg:mx-[72px] lg:py-10">
+    <div className="mx-4 flex flex-1 flex-col pb-0 lg:mx-[72px] lg:py-10">
       <div className="relative hidden border-b border-[#9e9e9e] pb-6 lg:block">
         <div
           className="pointer-events-none absolute inset-0 z-0 grid grid-cols-4"

@@ -9,7 +9,7 @@
       "model": "XPG Lancer Blade",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 540000,
+      "price": 560000,
       "stock": 2,
       "realPowerConsumption": "2.5W - 3.2W",
       "images": [
@@ -31,7 +31,7 @@
       "brand": "NETAC",
       "model": "Shadow 2",
       "category": "Memorias RAM",
-      "price": 400000,
+      "price": 420000,
       "stock": 8,
       "realPowerConsumption": "2.2W - 2.8W",
       "images": [
@@ -94,8 +94,8 @@
       "model": "Premier",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 230000,
-      "stock": 2,
+      "price": 250000,
+      "stock": 4,
       "realPowerConsumption": "≈ 3W",
       "images": [
         "/images/ram/adata_ddr5_8gb.webp",
@@ -123,7 +123,7 @@
       "brand": "Netac",
       "model": "Basic",
       "category": "Memorias RAM",
-      "price": 230000,
+      "price": 235000,
       "stock": 11,
       "realPowerConsumption": "≈ 3W",
       "images": [
@@ -153,7 +153,7 @@
       "model": "XPG Gammix D35",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 260000,
+      "price": 280000,
       "stock": 5,
       "realPowerConsumption": "3.5W - 4.2W",
       "images": [
@@ -175,7 +175,7 @@
       "model": "Spectrix D35G",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.xpg.com/en/category/memory",
-      "price": 265000,
+      "price": 290000,
       "stock": 1,
       "realPowerConsumption": "4.0W - 5.0W",
       "images": [
@@ -193,12 +193,12 @@
     },
     {
       "id": 410,
-      "name": "Adata Xpg DDR4 16gb Spectrix D35 RGB White EXPO/XMP C16",
+      "name": "Adata Xpg DDR4 16gb Spectrix D35G RGB White EXPO/XMP C16",
       "brand": "XPG",
-      "model": "Spectrix D35",
+      "model": "Spectrix D35G",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.xpg.com/en/category/memory",
-      "price": 230000,
+      "price": 290000,
       "stock": 2,
       "realPowerConsumption": "4.0W - 5.0W",
       "images": [
@@ -221,7 +221,7 @@
       "model": "XPG Gammix D35",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.adata.com/ar/consumer/category/memory/",
-      "price": 135000,
+      "price": 140000,
       "stock": 8,
       "realPowerConsumption": "3.5W - 4.2W",
       "images": [
@@ -263,7 +263,7 @@
       "model": "Fury Beast",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/gaming",
-      "price": 190000,
+      "price": 125000,
       "stock": 7,
       "realPowerConsumption": "3.5W - 4.2W",
       "images": [
@@ -301,12 +301,12 @@
     },
     {
       "id": 413,
-      "name": "Kingston Fury Beast RGB DDR4 8GB 3200MHz CL16 XMP",
+      "name": "Kingston Fury Beast 8GB RGB DDR4 3200MHz CL16 XMP",
       "brand": "Kingston",
       "model": "Fury Beast RGB",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/gaming",
-      "price": 200000,
+      "price": 150000,
       "stock": 1,
       "realPowerConsumption": "4.0W - 5.0W",
       "images": [
@@ -349,7 +349,7 @@
       "brand": "NETAC",
       "model": "Shadow",
       "category": "Memorias RAM",
-      "price": 170000,
+      "price": 180000,
       "stock": 11,
       "realPowerConsumption": "3.4W - 4.0W",
       "images": [
@@ -427,7 +427,7 @@
     },
     {
       "id": 419,
-      "name": "Memoria RAM ADATA Premier DDR4 de 16 GB a 3200 MHz UDIMM.",
+      "name": "ADATA Premier DDR4 16GB 3200MHz UDIMM.",
       "brand": "ADATA",
       "model": "Premier",
       "category": "Memorias RAM",
@@ -448,7 +448,7 @@
     },
     {
       "id": 420,
-      "name": "Memoria RAM ADATA DDR4 de 4 GB a 2666 MHz en formato SODIMM y 1.2 V. Pensada para notebooks y equipos compactos con ranuras de memoria SODIMM.",
+      "name": "ADATA DDR4 4GB 2666MHz SODIMM",
       "brand": "ADATA",
       "model": "Premier",
       "category": "Memorias RAM",
@@ -474,7 +474,7 @@
       "model": "ValueRAM",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.kingston.com/es/memory/valueram",
-      "price": 100000,
+      "price": 110000,
       "stock": 10,
       "realPowerConsumption": "2.8W - 3.4W",
       "images": [
@@ -596,7 +596,7 @@
     },
     {
       "id": 424,
-      "name": "Memoria RAM ADATA Premier DDR3 de 8 GB a 1600 MHz, formato U-DIMM y 1.5 V. Repuesto para equipos de escritorio más antiguos con placa madre DDR3.",
+      "name": "ADATA Premier DDR3 8GB 1600 MHz, UDIMM",
       "brand": "ADATA",
       "model": "Premier",
       "category": "Memorias RAM",
@@ -695,7 +695,7 @@
       "brand": "Aimerican",
       "model": "DDR4 16GB",
       "category": "Memorias RAM",
-      "price": 170000,
+      "price": 180000,
       "stock": 4,
       "sku": "AiMERICAN-DDR4-16GB",
       "realPowerConsumption": "2.8W - 3.4W",
@@ -727,7 +727,7 @@
       "brand": "ADATA XPG",
       "model": "Lancer Blade",
       "category": "Memorias RAM",
-      "price": 540000,
+      "price": 560000,
       "stock": 2,
       "powerConsumption": 5,
       "realPowerConsumption": "3W-5W por módulo",
@@ -811,7 +811,7 @@
       "model": "Fury",
       "category": "Memorias RAM",
       "manufacturerUrl": "https://www.hyperxgaming.com/latam/products/",
-      "price": 80000,
+      "price": 85000,
       "stock": 3,
       "realPowerConsumption": "2.8W - 3.2W",
       "images": [
@@ -833,7 +833,7 @@
       "brand": "Aimerican",
       "model": "DDR4 8GB",
       "category": "Memorias RAM",
-      "price": 90000,
+      "price": 95000,
       "stock": 3,
       "sku": "AiMERICAN-DDR4-8GB",
       "realPowerConsumption": "2.8W - 3.4W",

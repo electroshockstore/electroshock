@@ -1,6 +1,11 @@
 export const saleConditions = {
   eyebrow: 'Importante',
   intro: 'Leé estas condiciones antes de comprar.',
+  delivery: {
+    eyebrow: 'Pactar entrega',
+    title: 'Avisá un día antes',
+    text: 'Coordiná por WhatsApp el retiro presencial o la entrega de tu envío con anticipación. Avisá un día antes de venir o recibir: son muchos productos y hay que prepararlos.',
+  },
   sections: [
     {
       title: 'NO PERMUTO',
@@ -17,6 +22,7 @@ export const saleConditions = {
     {
       title: 'Retiro',
       text: 'Coordiná el retiro con anticipación en Florencio Varela. Puntos y horarios:',
+      points: true,
     },
     {
       title: 'No viajo a otro lado',

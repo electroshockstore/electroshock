@@ -166,6 +166,48 @@
   user-select: none;
 }
 
+/* Marca ElectroShock integrada al título: puño en silueta blanca a la derecha
+   de «Armá tu», mismo lenguaje que la tipografía Anton del póster. */
+.mc-mat__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Marca real del puño (color original + glow lima), integrada al título. */
+.mc-mat__title-mark {
+  width: clamp(42px, 12vw, 58px);
+  height: clamp(42px, 12vw, 58px);
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 14px rgba(200, 245, 25, 0.45))
+    drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  transform: rotate(6deg);
+  transform-origin: center bottom;
+}
+
+/* Trama de marca repetida sobre el tapete, en la esquina libre. */
+.mc-mat__pattern {
+  position: absolute;
+  z-index: 0;
+  left: -16px;
+  bottom: 92px;
+  width: 44%;
+  height: 190px;
+  --es-pattern-size: 74px;
+  opacity: 0.16;
+  transform: rotate(-8deg);
+}
+
+@media (min-width: 640px) {
+  .mc-mat__pattern {
+    left: -10px;
+    bottom: 110px;
+    width: 34%;
+  }
+}
+
 .mc-mat__body {
   display: flex;
   flex-direction: column;

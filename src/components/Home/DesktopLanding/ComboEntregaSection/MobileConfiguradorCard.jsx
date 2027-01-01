@@ -3,6 +3,7 @@ import { ChevronRight, Wrench } from 'lucide-react';
 
 import MotionReveal from '../../../ui/MotionReveal';
 import TextMotion from '../../../ui/TextMotion';
+import BrandFist from '../../BrandFist';
 import './mobileConfigurador.css';
 
 const RULER_MARKS = Array.from({ length: 22 }, (_, index) => index * 5);
@@ -90,6 +91,8 @@ const MobileConfiguradorCard = () => {
           </g>
         </svg>
 
+        <span aria-hidden="true" className="es-brand-pattern mc-mat__pattern" />
+
         <div className="mc-mat__copy">
           <MotionReveal className="mc-mat__meta" animation="fade-in" duration={0.5}>
             <span className="mc-mat__chip">Configurador</span>
@@ -97,7 +100,10 @@ const MobileConfiguradorCard = () => {
           </MotionReveal>
 
           <h3 className="mc-mat__title">
-            <TextMotion when="view">Armá tu</TextMotion>
+            <span className="mc-mat__title-row">
+              <TextMotion when="view">Armá tu</TextMotion>
+              <BrandFist className="mc-mat__title-mark" />
+            </span>
             <TextMotion when="view" variant="words" delay={70} className="mc-mat__title-accent">
               Combo ideal
             </TextMotion>

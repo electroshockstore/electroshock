@@ -1,6 +1,9 @@
 import {
   BUILDER_PATH,
   BUILDER_TITLE,
+  CONDITIONS_DESCRIPTION,
+  CONDITIONS_PATH,
+  CONDITIONS_TITLE,
   DEFAULT_IMAGE,
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -105,6 +108,17 @@ export const pickupMetadata = () => ({
   robots: DEFAULT_ROBOTS,
   image: DEFAULT_IMAGE,
   imageAlt: 'Puntos de retiro ElectroShock',
+  type: 'website',
+  twitterCard: 'summary_large_image',
+});
+
+export const conditionsMetadata = () => ({
+  title: CONDITIONS_TITLE,
+  description: clampText(CONDITIONS_DESCRIPTION),
+  canonicalPath: CONDITIONS_PATH,
+  robots: DEFAULT_ROBOTS,
+  image: DEFAULT_IMAGE,
+  imageAlt: 'Condiciones de venta ElectroShock',
   type: 'website',
   twitterCard: 'summary_large_image',
 });

@@ -58,3 +58,66 @@
     animation: none;
   }
 }
+
+/* Tech display title: Anton uppercase + lime block, same voice as the mobile
+   configurador poster. */
+.hot-sale-title {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 11vw, 48px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #0e0e0e;
+}
+
+.hot-sale-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Marca ElectroShock integrada al título: puño real (color + contorno negro)
+   a la izquierda de «Ofertas», a la altura de las letras. */
+.hot-sale-title-mark {
+  width: clamp(40px, 12vw, 56px);
+  height: clamp(40px, 12vw, 56px);
+  margin-top: -4px;
+  filter:
+    drop-shadow(1.5px 0 0 #0e0e0e)
+    drop-shadow(-1.5px 0 0 #0e0e0e)
+    drop-shadow(0 1.5px 0 #0e0e0e)
+    drop-shadow(0 -1.5px 0 #0e0e0e)
+    drop-shadow(0 8px 10px rgba(14, 14, 14, 0.28));
+  transform: rotate(-5deg);
+}
+
+/* Trama de marca repetida detrás del título, en la esquina libre del stage. */
+.hot-sale-pattern {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 56px;
+  width: 58%;
+  height: 168px;
+  --es-pattern-size: 76px;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  transform: rotate(-6deg);
+}
+
+.hot-sale-title-accent {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 10.5vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #0e0e0e;
+  background: #c8f519;
+  border: 2px solid #0e0e0e;
+  box-shadow: 4px 4px 0 0 #0e0e0e;
+  padding: 0.04em 0.22em 0.12em;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}

@@ -1,164 +1,272 @@
-/* Sección de envíos: póster editorial tech-brutalista a pantalla completa
-   sobre el gris del proyecto (#e4e4e4), negro mate, rojo carmesí (#8b0000) y
-   acento lima (#c8f519). Las bandas diagonales comparten la pendiente 0.40
-   (rotate -21.8°) y se construyen con clip-path en unidades cqw.
-
-   Geometría (cqw = 1% del ancho del póster):
-     L1 banner:  y = 34 + 0.40 * (27 - x)     (x27 → 34, x100 → 4.8; cuña
-                                                compacta para el logo)
-     L2 rojo ↑:  y = 84 - 0.40x               (x100 → 44)
-     L3 rojo ↓:  y = 132 - 0.40x              (x100 → 92) → rojo 48 cqw
-   Debajo de ELEGÍ viajan en diagonal PAGOS POR ADELANTADO., el chip de
-   compra mínima y un ticker técnico. El bloque inferior es un panel HUD
-   rectangular con las reglas del transportista elegido y anima el cambio
-   de estado (crossfade del banner + motion-word en las reglas). */
 .envios-section {
   display: flex;
   min-height: calc(100svh - 60px);
-  background: #0e0e0e;
+  background: #070707;
 }
 
 .envios-poster {
+  --u: min(1vw, 4.8px);
   container-type: inline-size;
   position: relative;
   isolation: isolate;
   flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 480px;
-  min-height: calc(100svh - 60px);
   margin-inline: auto;
   overflow: hidden;
-  background-color: #e4e4e4;
+  background-color: #070707;
   background-image:
-    linear-gradient(rgba(14, 14, 14, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 14, 14, 0.055) 1px, transparent 1px),
-    repeating-linear-gradient(0deg, rgba(14, 14, 14, 0.028) 0 1px, transparent 1px 3px);
-  background-size: 7cqw 7cqw, 7cqw 7cqw, 100% 3px;
-  color: #0e0e0e;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: calc(var(--u) * 12.5) calc(var(--u) * 12.5);
+  color: #e6e6e6;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Textos verticales masivos (laterales del póster). */
 .envios-poster__word {
   position: absolute;
-  z-index: 4;
+  z-index: 2;
+  left: 0.4cqw;
+  top: 4.5cqw;
   font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
-  font-size: 25cqw;
+  font-size: 40cqw;
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.005em;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  color: #000;
+  color: #e6e6e2;
   pointer-events: none;
   user-select: none;
 }
 
-.envios-poster__word--envios {
-  left: -0.3cqw;
-  top: 1.5cqw;
-  font-size: 28cqw;
+.envios-poster__top {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 120cqw;
+  padding: 9cqw 4.5cqw 3cqw 41cqw;
 }
 
-.envios-poster__word--reglas {
-  right: -2.5cqw;
-  bottom: 1.5cqw;
-  font-size: 28cqw;
-  letter-spacing: 0.02em;
+.envios-poster__logo {
+  position: relative;
+  width: 100%;
+  height: 13cqw;
+  margin-bottom: 9cqw;
 }
 
-/* Cuña superior compacta (un banner apilado por transportista que cruza con
-   opacidad al cambiar de selección). */
-.envios-poster__banner {
+.envios-poster__logo-img {
   position: absolute;
-  z-index: 1;
-  left: 27%;
-  right: 0;
-  top: 0;
-  height: 34cqw;
-  overflow: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 14.1%, 0 100%);
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 13cqw;
+  width: auto;
+  height: auto;
   opacity: 0;
   transition: opacity 280ms ease;
   pointer-events: none;
-}
-
-.envios-poster__banner.is-active {
-  opacity: 1;
-}
-
-.envios-poster__banner--andreani {
-  background: #fe0316;
-}
-
-.envios-poster__banner--correo {
-  background: #ffd10b;
-}
-
-.envios-poster__banner img {
-  position: absolute;
-  width: auto;
-  max-width: none;
-  height: 32cqw;
-  pointer-events: none;
   user-select: none;
 }
 
-.envios-poster__banner--correo img {
-  left: -9cqw;
-  top: -6.5cqw;
+.envios-poster__logo-img.is-active {
+  opacity: 1;
 }
 
-.envios-poster__banner--andreani img {
-  left: 0;
-  top: -15cqw;
-  height: 50cqw;
+.envios-poster__choose-label {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 6.4cqw;
+  line-height: 1;
 }
 
-/* Filo negro del corte diagonal del banner (L1). */
-.envios-poster__edge {
-  position: absolute;
-  z-index: 3;
-  left: 27%;
-  top: 34cqw;
-  width: 78.6cqw;
-  height: 1px;
+.envios-poster__choose {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  width: 100%;
+  margin-top: 2.4cqw;
+}
+
+.envios-poster__pill {
+  display: flex;
+  align-items: center;
+  gap: 3.6cqw;
+  width: 100%;
+  min-height: 12.8cqw;
+  padding: 1.2cqw 2cqw 1.2cqw 3cqw;
+  border: 0;
+  border-radius: 999px;
+  background: #e0e0dc;
+  color: #0e0e0e;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.envios-poster__pill.is-active {
+  background: #d7e800;
+}
+
+.envios-poster__pill:active {
+  transform: scale(0.985);
+}
+
+.envios-poster__pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.envios-poster__pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 7.6cqw;
+  height: 7.6cqw;
+  border-radius: 50%;
   background: #0e0e0e;
-  transform: rotate(-21.8deg);
-  transform-origin: left center;
-  pointer-events: none;
+  color: #e6e6e6;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 5cqw;
+  line-height: 1;
 }
 
-/* Franja roja decorativa (48 cqw de alto): no es el centro del póster. */
-.envios-poster__band {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  clip-path: polygon(0 84cqw, 100% calc(84cqw - 40cqw), 100% calc(132cqw - 40cqw), 0 132cqw);
-  background-color: #8b0000;
+.envios-poster__pill.is-active .envios-poster__pill-icon {
+  color: #d7e800;
 }
 
-.envios-poster__band::after {
+.envios-poster__pill-mail {
+  display: block;
+  width: 4.4cqw;
+  height: 4.4cqw;
+}
+
+.envios-poster__pill-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 24cqw;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 5cqw;
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+.envios-poster__pill-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.6cqw;
+  height: 7.6cqw;
+  margin-left: auto;
+  border-radius: 50%;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 4.4cqw;
+  line-height: 1;
+}
+
+.envios-poster__pill.is-active .envios-poster__pill-mark {
+  background: #0e0e0e;
+  color: #d7e800;
+}
+
+.envios-poster__pagos {
+  margin: 4.6cqw 0 0;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 10cqw;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.envios-poster__min {
+  margin: 2.6cqw 0 0;
+  padding: 1.6cqw 3cqw;
+  background: #d7e800;
+  color: #0e0e0e;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 4.8cqw;
+  line-height: 1.08;
+  text-transform: uppercase;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+}
+
+.envios-poster__ticker {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.8cqw;
+  margin: 3cqw 0 0;
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 2.6cqw;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.envios-poster__ticker::before {
   content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(120deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 2.6cqw);
-  opacity: 0.5;
+  flex: 0 0 auto;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  margin-top: 0.6cqw;
+  background: #d7e800;
 }
 
-/* Brazos en alto contraste: alineados con la diagonal (giro 10.5°) y
-   centrados en la franja roja. El puño se arma en dos mitades que entran
-   desde lados opuestos hasta chocar (MotionReveal slide-right / slide-left). */
+.envios-poster__hero {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  height: 84cqw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envios-poster__hero::before,
+.envios-poster__band,
+.envios-poster__cut,
+.envios-poster__ribbon {
+  position: absolute;
+  inset: 0;
+}
+
+.envios-poster__hero::before {
+  content: '';
+  z-index: 2;
+  background: #d7e800;
+  clip-path: polygon(0 31%, 45% 14%, 42.5% 22%, 92% 0, 100% 0, 40% 29%, 43% 20%, 0 34%);
+}
+
+.envios-poster__band {
+  z-index: 1;
+  background: #d3050b;
+  clip-path: polygon(0 37%, 45% 19%, 39% 34%, 100% 3%, 100% 47%, 63% 63%, 78% 63%, 0 100%, 31% 72%, 13% 74%, 0 80%);
+}
+
+.envios-poster__cut {
+  z-index: 2;
+  background: #070707;
+  clip-path: polygon(0 50%, 34% 37%, 29% 47%, 58% 36%, 23% 61%, 29% 51%, 0 64%);
+}
+
+.envios-poster__ribbon {
+  z-index: 2;
+  background: #e0e0dc;
+  clip-path: polygon(100% 52%, 68% 66%, 83% 66%, 34% 91%, 90% 72%, 75% 72%, 100% 61%);
+}
+
 .envios-poster__fist {
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: 89cqw;
-  width: 108cqw;
+  top: 50%;
+  width: 104cqw;
   aspect-ratio: 4 / 3;
-  transform: translate(-50%, -50%) rotate(10.5deg);
-  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(4deg);
 }
 
 .envios-poster__fist-half {
@@ -166,375 +274,81 @@
   inset: 0;
 }
 
-/* Cada brazo es un asset propio con la misma caja 1152x864: al estar en
-   translate 0 reconstruyen la imagen original y no necesitan clip-path. */
 .envios-poster__fist-half img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  pointer-events: none;
   user-select: none;
 }
 
-/* Banda "ELEGÍ:" con píldoras de texto (sin imágenes), pegada al filo
-   diagonal de la cuña del banner. */
-.envios-poster__choose {
-  position: absolute;
-  z-index: 4;
-  left: 28.2%;
-  top: 39.7cqw;
-  display: flex;
-  align-items: center;
-  gap: 1.4cqw;
-  white-space: nowrap;
-  transform: translateY(-50%) rotate(-21.8deg);
-  transform-origin: left center;
-}
-
-.envios-poster__choose-label {
-  flex: 0 0 auto;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 5.4cqw;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  color: #000;
-}
-
-.envios-poster__pill {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 1cqw;
-  height: 7.2cqw;
-  padding: 0 2cqw 0 1.2cqw;
-  border: 0.5cqw solid #0e0e0e;
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.envios-poster__pill:active {
-  transform: scale(0.96);
-}
-
-.envios-poster__pill.is-active {
-  background: #c8f519;
-  box-shadow: 0.55cqw 0.55cqw 0 #0e0e0e;
-}
-
-.envios-poster__pill:focus-visible {
-  outline: 2px solid #c8f519;
-  outline-offset: 2px;
-}
-
-.envios-poster__pill-index {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 3cqw;
-  height: 3cqw;
-  border-radius: 50%;
-  background: #0e0e0e;
-  color: #c8f519;
-  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.8cqw;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.envios-poster__pill-name {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 2.6cqw;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-align: left;
-  white-space: normal;
-  color: #0e0e0e;
-}
-
-.envios-poster__pill--correo .envios-poster__pill-name {
-  max-width: 16.5cqw;
-}
-
-/* Pagos por adelantado + compra mínima + ticker: segunda línea diagonal
-   debajo de ELEGÍ, ocupando la franja entre la selección y la banda roja. */
-.envios-poster__pagos {
-  position: absolute;
-  z-index: 4;
-  left: 28.2%;
-  top: 50cqw;
-  margin: 0;
-  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
-  font-size: 7.2cqw;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  transform: translateY(-50%) rotate(-21.8deg);
-  transform-origin: left center;
-  color: #000;
-}
-
-.envios-poster__min {
-  position: absolute;
-  z-index: 4;
-  left: 28.2%;
-  top: 58.4cqw;
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-  padding: 0.7cqw 1.5cqw;
-  border-radius: 999px;
-  background: #0e0e0e;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 2.6cqw;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #c8f519;
-  transform: translateY(-50%) rotate(-21.8deg);
-  transform-origin: left center;
-}
-
-/* Ticker técnico en monoespaciada sobre la diagonal gris. */
-.envios-poster__ticker {
-  position: absolute;
-  z-index: 4;
-  left: 28.2%;
-  top: 65.6cqw;
-  display: inline-flex;
-  align-items: center;
-  gap: 1.2cqw;
-  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.75cqw;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #0e0e0e;
-  transform: translateY(-50%) rotate(-21.8deg);
-  transform-origin: left center;
-  pointer-events: none;
-  user-select: none;
-}
-
-.envios-poster__ticker::before {
-  content: '';
-  flex: 0 0 auto;
-  width: 1.4cqw;
-  height: 1.4cqw;
-  border: 0.35cqw solid #0e0e0e;
-  background: #c8f519;
-}
-
-/* Motivos tech: cinta de peligro y código de barras en la cuña gris debajo
-   del rojo, más una marca de registro. */
-.envios-poster__hazard {
-  position: absolute;
-  z-index: 2;
-  left: 43%;
-  top: 119.9cqw;
-  width: 62cqw;
-  height: 1.5cqw;
-  background: repeating-linear-gradient(45deg, #0e0e0e 0 0.55cqw, #c8f519 0.55cqw 1.1cqw);
-  transform: rotate(-21.8deg);
-  transform-origin: left center;
-  pointer-events: none;
-}
-
-.envios-poster__barcode {
-  position: absolute;
-  z-index: 2;
-  left: 48%;
-  top: 133cqw;
-  width: 26cqw;
-  height: 3.6cqw;
-  background: repeating-linear-gradient(
-    90deg,
-    #0e0e0e 0 0.28cqw,
-    transparent 0.28cqw 0.6cqw,
-    #0e0e0e 0.6cqw 0.82cqw,
-    transparent 0.82cqw 1.35cqw,
-    #0e0e0e 1.35cqw 1.5cqw,
-    transparent 1.5cqw 2.1cqw
-  );
-  transform: rotate(-21.8deg);
-  transform-origin: left center;
-  opacity: 0.88;
-  pointer-events: none;
-}
-
-.envios-poster__mark {
-  position: absolute;
-  z-index: 2;
-  left: 2%;
-  top: 76.4cqw;
-  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 2.6cqw;
-  font-weight: 700;
-  line-height: 1;
-  color: #0e0e0e;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Etiqueta técnica que enlaza visualmente con la cinta de peligro. */
-.envios-poster__spec {
-  position: absolute;
-  z-index: 4;
-  left: 4%;
-  top: 135.8cqw;
-  display: inline-flex;
-  align-items: center;
-  gap: 1cqw;
-  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.7cqw;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #0e0e0e;
-  transform: translateY(-50%) rotate(-21.8deg);
-  transform-origin: left center;
-  pointer-events: none;
-  user-select: none;
-}
-
-.envios-poster__spec::before {
-  content: '';
-  flex: 0 0 auto;
-  width: 1.3cqw;
-  height: 1.3cqw;
-  border: 0.3cqw solid #c8f519;
-  background: #0e0e0e;
-}
-
-/* Marco de registro perimetral con esquinas lima. */
-.envios-poster__frame {
-  position: absolute;
-  z-index: 5;
-  inset: 1.2cqw;
-  border: 1px solid rgba(14, 14, 14, 0.35);
-  pointer-events: none;
-}
-
-.envios-poster__frame::before,
-.envios-poster__frame::after {
-  content: '';
-  position: absolute;
-  width: 3cqw;
-  height: 3cqw;
-}
-
-.envios-poster__frame::before {
-  left: -1px;
-  top: -1px;
-  border-top: 0.5cqw solid #c8f519;
-  border-left: 0.5cqw solid #c8f519;
-}
-
-.envios-poster__frame::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 0.5cqw solid #c8f519;
-  border-bottom: 0.5cqw solid #c8f519;
-}
-
-/* Panel HUD de reglas: rectangular, legible y con jerarquía clara
-   (índice / etiqueta / valor). Sin caja triangular. */
 .envios-poster__info {
-  position: absolute;
-  z-index: 4;
-  left: 4%;
-  right: 26%;
-  bottom: 3.4cqw;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1cqw;
-  padding: 1.3cqw 1.5cqw 1.1cqw;
-  border: 1px solid #0e0e0e;
-  background: #e4e4e4;
-  box-shadow: 0.9cqw 0.9cqw 0 #0e0e0e;
-  pointer-events: none;
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  margin: 4cqw 5.5cqw 17cqw;
+  border: 1px solid #e0e0dc;
+  border-radius: 4.2cqw;
+  overflow: hidden;
+  background: #0b0b0b;
+  color: #0e0e0e;
 }
 
 .envios-poster__info-head {
   display: flex;
   align-items: center;
-  gap: 1cqw;
-  margin: -1.3cqw -1.5cqw 0;
-  padding: 0.85cqw 1.5cqw;
-  background: #0e0e0e;
-  color: #e4e4e4;
-  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.85cqw;
-  font-weight: 700;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 3.2cqw 4.5cqw;
+  color: #e6e6e6;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 4.2cqw;
   line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .envios-poster__info-tag {
-  flex: 0 0 auto;
-  color: #c8f519;
-}
-
-.envios-poster__info-carrier {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #fff;
 }
 
 .envios-poster__info-state {
   display: inline-flex;
   align-items: center;
-  gap: 0.6cqw;
+  gap: 1.3cqw;
   flex: 0 0 auto;
-  color: #c8f519;
+  color: #d7e800;
+  font-size: 3.5cqw;
 }
 
 .envios-poster__info-state::before {
   content: '';
-  width: 0.9cqw;
-  height: 0.9cqw;
-  background: #c8f519;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .envios-poster__rules {
   display: flex;
   flex-direction: column;
-  min-height: 57cqw;
   margin: 0;
+  padding: 0.8cqw 4cqw 0.8cqw 4.5cqw;
+  border-radius: 2.8cqw 2.8cqw 0 0;
+  background: #e0e0dc;
 }
 
 .envios-poster__rule {
   display: flex;
-  align-items: flex-start;
-  gap: 1.1cqw;
-  padding: 0.85cqw 0;
-  border-bottom: 1px solid rgba(14, 14, 14, 0.25);
+  align-items: center;
+  gap: 3.6cqw;
+  padding: 1.7cqw 0;
+  border-bottom: 1px solid rgba(14, 14, 14, 0.18);
 }
 
 .envios-poster__rule:last-child {
   border-bottom: none;
-  padding-bottom: 0.15cqw;
 }
 
 .envios-poster__rule-index {
@@ -542,13 +356,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.2cqw;
-  height: 3.2cqw;
-  margin-top: 0.15cqw;
+  width: 6cqw;
+  height: 6cqw;
+  border-radius: 0.8cqw;
   background: #0e0e0e;
-  color: #c8f519;
+  color: #d7e800;
   font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.85cqw;
+  font-size: 2.7cqw;
   font-weight: 700;
   line-height: 1;
 }
@@ -558,55 +372,157 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25cqw;
+  gap: 0.35cqw;
 }
 
 .envios-poster__rule dt {
-  font-size: 3.2cqw;
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: 0.02em;
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-size: 4.6cqw;
+  line-height: 1.1;
   text-transform: uppercase;
-  color: #0e0e0e;
 }
 
 .envios-poster__rule dd {
   margin: 0;
-  font-size: 2.85cqw;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.005em;
-  color: #242424;
+  font-size: 3.7cqw;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #2c2c2c;
 }
 
-/* En pantallas bajas el póster no se comprime: garantiza el alto mínimo
-   para que el panel de reglas quede debajo de la banda roja. */
-@media (max-width: 639px) {
-  .envios-section,
-  .envios-poster {
-    min-height: max(calc(100svh - 60px), 201vw);
-  }
+.envios-poster__rule-chevron {
+  flex: 0 0 auto;
+  width: 2.4cqw;
+  height: 2.4cqw;
+  margin-right: 0.8cqw;
+  border-top: 0.55cqw solid #0e0e0e;
+  border-right: 0.55cqw solid #0e0e0e;
+  transform: rotate(45deg);
 }
 
-/* Reduced motion y gama baja: cambios de estado y puños sin animación. */
+.envios-poster__stripes {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 58cqw;
+  height: 30cqw;
+  background: repeating-linear-gradient(125deg, #d7e800 0 4cqw, transparent 4cqw 9.5cqw);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .envios-poster__pill,
-  .envios-poster__banner {
+  .envios-poster__logo-img {
     transition: none;
   }
 }
 
-.perf-low .envios-poster__banner,
-.is-low-end .envios-poster__banner,
-.reduce-animations .envios-poster__banner {
+.perf-low .envios-poster__logo-img,
+.is-low-end .envios-poster__logo-img,
+.reduce-animations .envios-poster__logo-img {
   transition: none !important;
 }
 
 .perf-low .envios-poster__rules,
 .is-low-end .envios-poster__rules,
-.reduce-animations .envios-poster__rules,
-.perf-low .envios-poster__info-carrier,
-.is-low-end .envios-poster__info-carrier,
-.reduce-animations .envios-poster__info-carrier {
+.reduce-animations .envios-poster__rules {
   animation: none !important;
+}
+
+/* Reusable tech motifs: meta row (hero-square + EnergyRule + pixel code),
+   shipping-label footer (TechBarcode), CRT scanline overlay. */
+.envios-poster__meta {
+  position: absolute;
+  top: 3cqw;
+  left: 41cqw;
+  right: 4.5cqw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+
+.envios-poster__meta-label {
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 2cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(230, 230, 230, 0.6);
+  white-space: nowrap;
+}
+
+.envios-poster__meta-code {
+  font-size: 2.4cqw;
+  line-height: 1;
+  color: #d7e800;
+}
+
+.envios-poster__energy {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: #d7e800;
+}
+
+.envios-poster__foot {
+  position: absolute;
+  left: 4.5cqw;
+  bottom: 4.5cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9cqw;
+  pointer-events: none;
+}
+
+.envios-poster__foot-code {
+  font-size: 2.2cqw;
+  line-height: 1;
+  color: #d7e800;
+}
+
+.envios-poster__foot-label {
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.9cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(230, 230, 230, 0.45);
+}
+
+.envios-poster__scan {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+/* Marca ElectroShock integrada al poster de envios: puno real junto a ELEGI y trama repetida del logo como fondo. */
+.envios-poster__pattern {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  --es-pattern-size: 96px;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.envios-poster__choose-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  width: 100%;
+}
+
+.envios-poster__brand {
+  flex: 0 0 auto;
+  width: 11cqw;
+  height: 11cqw;
+  filter: drop-shadow(0 0 1.8cqw rgba(215, 232, 0, 0.35));
+  transform: rotate(4deg);
 }

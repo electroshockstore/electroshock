@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useScrollEffect } from '../../../hooks/useScrollEffect';
-import ConditionsModal from '../../ui/LazyConditionsModal';
+import useConditionsEntry from '../../../hooks/useConditionsEntry';
 
 import MobileHeaderWrapper from './MobileHeader/MobileHeaderWrapper';
 import DesktopHeader from './DesktopHeader';
@@ -11,16 +11,17 @@ import { useScrollActivity } from '../../../hooks/useScrollActivity';
 import './MobileHeader/mobileHeader.css';
 
 const Header = ({ onGoHome, className = '' }) => {
-  const [showConditionsModal, setShowConditionsModal] = useState(false);
   const headerRef = useRef(null);
   const location = useLocation();
+  const openConditions = useConditionsEntry();
   const isScrolled = useScrollEffect(20);
 
   const isCatalogPage = location.pathname.includes('/catalogo') ||
                         location.pathname.includes('/categoria') ||
                         location.pathname.includes('/buscar') ||
                         location.pathname.includes('/producto') ||
-                        location.pathname.includes('/puntos-de-retiro');
+                        location.pathname.includes('/puntos-de-retiro') ||
+                        location.pathname.includes('/condiciones-de-venta');
   const isPCBuilderPage = location.pathname.includes('/armatupc') ||
                           location.pathname.includes('/pc-builder');
   const isCatalogListingPage =
@@ -48,11 +49,6 @@ const Header = ({ onGoHome, className = '' }) => {
 
   return (
     <>
-      <ConditionsModal 
-        isOpen={showConditionsModal}
-        onClose={() => setShowConditionsModal(false)}
-      />
-
       <header
         ref={headerRef}
         data-mobile-compact={compactMobile}
@@ -96,7 +92,7 @@ const Header = ({ onGoHome, className = '' }) => {
         >
           <MobileHeaderWrapper 
             onGoHome={onGoHome}
-            onConditionsClick={() => setShowConditionsModal(true)}
+            onConditionsClick={openConditions}
             forceCollapsed={isPCBuilderPage}
             collapsed={compactMobile}
             compactOnly={mobileCompactHeader}
@@ -104,7 +100,7 @@ const Header = ({ onGoHome, className = '' }) => {
 
           <DesktopHeader 
             onGoHome={onGoHome}
-            onConditionsClick={() => setShowConditionsModal(true)}
+            onConditionsClick={openConditions}
           />
         </div>
       </header>

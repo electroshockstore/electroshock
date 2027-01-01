@@ -5,8 +5,25 @@ import SaleCountdown from './SaleCountdown';
 import FlashSaleBrand from './FlashSaleBrand';
 import { buildFlashShowcaseItems } from './flashShowcaseItems';
 import TextMotion from '../../ui/TextMotion';
+import TechBarcode from '../DesktopLanding/TechBarcode';
+import BrandFist from '../BrandFist';
 import './hotSaleSection.css';
 
+const formatPct = (value) => `${String(value).replace('.', ',')}%`;
+
+const buildStats = (product, item) => {
+  if (!product) return [];
+  const percent =
+    product.fixedDiscount != null
+      ? Math.round((product.fixedDiscount / product.price) * 100)
+      : product.discountPercentage;
+
+  return [
+    product.brand && ['Marca', product.brand],
+    percent > 0 && ['Descuento', `${formatPct(percent)} OFF`],
+    item.stockLabel && ['Stock', item.stockLabel],
+  ].filter(Boolean);
+};
 
 const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
   const [expiredTarget, setExpiredTarget] = useState(null);
@@ -17,20 +34,26 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
   const items = buildFlashShowcaseItems(products);
   if (items.length === 0) return null;
 
-  const active = activeIndex < items.length ? activeIndex : 0;
+  const active = Math.min(activeIndex, items.length - 1);
   const item = items[active];
+  const product = products[active];
   const brand = item.name.trim().split(/\s+/)[0].toUpperCase();
-  const stockText = item.stockLabel
-    ?.replace(/^1\s*u\.$/, '1 unidad')
-    .replace(/\s*u\.$/, ' unidades');
+  const stats = buildStats(product, item);
+  const productCode = `ES-${String(item.id).padStart(4, '0')}`;
 
   return (
-    <section className="hot-sale-section relative flex min-h-[calc(100svh-60px)] w-full flex-col overflow-hidden bg-[#eef0f1]" data-solid-section>
+    <section
+      className="hot-sale-section relative flex min-h-[calc(100svh-60px)] w-full flex-col overflow-hidden bg-[#eef0f1] bg-[radial-gradient(ellipse_at_50%_35%,#ffffff_0%,#eef0f1_55%,#dde0e3_100%)]"
+      data-solid-section
+    >
       <div className="relative z-30 shrink-0 sm:px-[clamp(16px,3vw,40px)]">
         <TickerBanner />
       </div>
 
       <div className="relative min-h-[44dvh] flex-1 overflow-hidden">
+        <span aria-hidden="true" className="hero-scan pointer-events-none absolute inset-0 z-0" />
+        <span aria-hidden="true" className="es-brand-pattern hot-sale-pattern" />
+
         <div className="hot-sale-brand pointer-events-none absolute inset-x-0 -top-[20vw] h-[103.5vw] sm:inset-0 sm:h-auto">
           <FlashSaleBrand key={brand} brand={brand} className="flash-brand-motion pointer-events-none absolute left-0 top-0 h-full w-full select-none sm:left-1/2 sm:top-[1%] sm:h-[38%] sm:w-[97%] sm:-translate-x-1/2" />
         </div>
@@ -40,15 +63,19 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
           className="pointer-events-none absolute -right-[10%] top-[10%] h-[80%] w-[90%] bg-[radial-gradient(closest-side,rgba(200,245,25,0.36),transparent)]"
         />
 
-        <h2 className="hot-sale-heading absolute bottom-[60px] left-4 z-20 font-black uppercase italic leading-none tracking-[-0.045em] text-black [font-size:clamp(28px,10.5vw,52px)] sm:bottom-auto sm:top-[50%] sm:normal-case sm:[font-size:42px]">
-          <span className="block"><TextMotion when="view">Ofertas</TextMotion></span>
-          <span className="relative isolate mt-1.5 inline-block px-2 pb-[0.18em] pt-[0.12em] text-[0.72em] text-[#c8f51a] sm:mt-1 sm:px-1.5 sm:pb-[0.14em] sm:pt-[0.04em] sm:text-[1em] sm:text-black">
-            <span aria-hidden="true" className="absolute inset-0 -z-10 -skew-x-12 rounded-md bg-black shadow-[5px_5px_0_#c8f51a] sm:-skew-x-6 sm:bg-[#c8f51a] sm:shadow-[0_10px_24px_-10px_rgba(101,163,13,0.7)]" />
+        <h2 className="hot-sale-heading absolute bottom-[66px] left-4 z-20 flex flex-col items-start sm:bottom-auto sm:top-[50%]">
+          <span className="hot-sale-title-row">
+            <BrandFist className="hot-sale-title-mark" />
+            <span className="hot-sale-title">
+              <TextMotion when="view">Ofertas</TextMotion>
+            </span>
+          </span>
+          <span className="hot-sale-title-accent mt-1.5 inline-block">
             <TextMotion when="view" delay={70}>relámpago</TextMotion>
           </span>
         </h2>
 
-        <div className="hot-sale-product drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] pointer-events-none absolute bottom-[56px] left-[40%] right-0 top-[12%] z-10 sm:bottom-[60px] sm:left-[46%] sm:top-[14%]">
+        <div className="hot-sale-product drop-shadow-[0_24px_24px_rgba(0,0,0,0.28)] pointer-events-none absolute bottom-[56px] left-[46%] right-0 top-[12%] z-10 sm:bottom-[60px] sm:left-[50%] sm:top-[14%]">
           {items.map((entry, index) => (
             <img
               key={entry.id}
@@ -70,6 +97,17 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
       </div>
 
       <div className="relative z-20 mx-3 mb-3 mt-3 shrink-0 px-1 pb-2">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="landing-pixel bg-[#0e0e0e] px-2 py-1 text-[9px] leading-none text-[#c8f519]">
+            Ref {productCode}
+          </span>
+          <span className="font-landing whitespace-nowrap text-[9px] font-black uppercase leading-none tracking-[0.18em] text-[#0e0e0e]/60">
+            Oferta relámpago
+          </span>
+          <span aria-hidden="true" className="h-px flex-1 bg-black/20" />
+          <TechBarcode className="h-3 w-9" />
+        </div>
+
         <div className="flex gap-2.5 overflow-x-auto p-0.5" role="group" aria-label="Elegir producto">
           {items.map((entry, index) => (
             <button
@@ -91,37 +129,54 @@ const HotSaleSection = ({ targetMs, durationMs, products = [] }) => {
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
+              {index === active && (
+                <span aria-hidden="true" className="absolute inset-x-1.5 bottom-1 h-[3px] bg-[#0e0e0e]" />
+              )}
             </button>
           ))}
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <h3 className="line-clamp-2 min-w-0 flex-1 text-[15px] font-bold leading-snug text-black">
+        <div className="mt-3 flex items-start justify-between gap-3">
+          <h3 className="line-clamp-2 min-w-0 flex-1 text-[17px] font-black leading-tight text-black">
             {item.name}
           </h3>
           <div className="shrink-0 text-right">
-            <span className="block text-[28px] font-extrabold leading-none tracking-tight text-black">
+            <span className="block font-landing text-[9px] font-black uppercase leading-none tracking-[0.18em] text-[#0e0e0e]/60">
+              Precio oferta
+            </span>
+            <span className="mt-1 block text-[32px] font-extrabold leading-none tracking-tight text-black">
               {item.priceCurrent}
             </span>
             {item.priceOriginal && (
-              <del className="mt-1 block text-xs font-semibold text-red-600">
+              <del className="mt-1 block text-[13px] font-semibold text-red-600">
                 {item.priceOriginal}
               </del>
             )}
           </div>
         </div>
 
+        {stats.length > 0 && (
+          <dl className="mt-3 flex border-y border-[#0e0e0e] py-2">
+            {stats.map(([label, value], index) => (
+              <div key={label} className="min-w-0 flex-1 border-l border-black/10 px-2.5 first:border-l-0 first:pl-0">
+                <dt className="flex items-center gap-1 font-landing text-[9px] font-black uppercase leading-none tracking-[0.12em] text-[#0e0e0e]/60">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#c8f519]" />
+                  {String(index + 1).padStart(2, '0')} / {label}
+                </dt>
+                <dd className="mt-1 truncate font-landing text-[12px] font-black uppercase leading-none tracking-[0.02em] text-[#0e0e0e]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
         <div className="mt-3 flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-col items-start gap-1">
             {item.savingsLabel && (
-              <span className="font-landing inline-flex items-center gap-1.5 border-2 border-[#0e0e0e] bg-[#c8f519] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e]">
+              <span className="font-landing inline-flex items-center gap-1.5 border-2 border-[#0e0e0e] bg-[#c8f519] px-2.5 py-1 text-[12px] font-black uppercase tracking-[0.14em] text-[#0e0e0e] shadow-[2px_2px_0_0_#0e0e0e]">
                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#0e0e0e]" />
                 {item.savingsLabel}
-              </span>
-            )}
-            {stockText && (
-              <span className="px-3 font-landing text-[10px] font-black uppercase tracking-[0.14em] text-[#0e0e0e]/60">
-                {stockText}
               </span>
             )}
           </div>
@@ -141,6 +196,7 @@ HotSaleSection.propTypes = {
       name: PropTypes.string.isRequired,
       price: PropTypes.number.isRequired,
       discountPercentage: PropTypes.number,
+      fixedDiscount: PropTypes.number,
       subtitle: PropTypes.string,
       images: PropTypes.arrayOf(PropTypes.string),
       stock: PropTypes.number,

@@ -1,34 +1,27 @@
-import { Suspense, lazy, useState } from 'react';
-import ConditionsModal from '../../ui/LazyConditionsModal';
+import { Suspense, lazy } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CONDITIONS_PATH } from '../../../seo/site';
 import LandingLayout from './LandingLayout';
 import ShowcaseHero from './ShowcaseHero';
 
 const DesktopBelowFold = lazy(() => import('./DesktopBelowFold'));
 
 const DesktopLanding = ({ onCategoryClick, onBuilder, flashSale }) => {
-  const [showConditions, setShowConditions] = useState(false);
-
-  const openConditions = () => setShowConditions(true);
+  const navigate = useNavigate();
+  const openConditions = () => navigate(CONDITIONS_PATH);
 
   return (
-    <>
-      <LandingLayout
-        onCategoryClick={onCategoryClick}
-        onBuilder={onBuilder}
-        onConditionsClick={openConditions}
-      >
-        <ShowcaseHero onCategoryClick={onCategoryClick} />
+    <LandingLayout
+      onCategoryClick={onCategoryClick}
+      onBuilder={onBuilder}
+      onConditionsClick={openConditions}
+    >
+      <ShowcaseHero onCategoryClick={onCategoryClick} />
 
-        <Suspense fallback={null}>
-          <DesktopBelowFold flashSale={flashSale} />
-        </Suspense>
-      </LandingLayout>
-
-      <ConditionsModal
-        isOpen={showConditions}
-        onClose={() => setShowConditions(false)}
-      />
-    </>
+      <Suspense fallback={null}>
+        <DesktopBelowFold flashSale={flashSale} />
+      </Suspense>
+    </LandingLayout>
   );
 };
 

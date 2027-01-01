@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   builderMetadata,
   categoryMetadata,
+  conditionsMetadata,
   productMetadata,
   searchMetadata,
 } from '../metadata.js';
@@ -52,6 +53,14 @@ describe('seo metadata', () => {
   it('marks search and builder as noindex', () => {
     expect(searchMetadata().robots).toContain('noindex');
     expect(builderMetadata().robots).toContain('noindex');
+  });
+
+  it('builds an indexable canonical for the sale conditions page', () => {
+    const meta = conditionsMetadata();
+
+    expect(meta.canonicalPath).toBe('/condiciones-de-venta');
+    expect(meta.robots).toContain('index');
+    expect(meta.description.length).toBeLessThanOrEqual(160);
   });
 
   it('emits condition and availability in the Product schema', () => {

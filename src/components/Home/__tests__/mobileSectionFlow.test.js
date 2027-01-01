@@ -30,6 +30,13 @@ describe('Flujo mobile del home (sin huecos y entradas completas)', () => {
     expect(hotSale).toMatch(/shrink-0 px-1 pb-2/);
   });
 
+  it('ComboEntregaSection no deja una banda vacía entre Armá tu PC y Envíos en mobile', () => {
+    expect(combo).not.toMatch(/\bpb-4\b/);
+    expect(combo).toContain('pb-0');
+    expect(combo).toContain('lg:py-10');
+    expect(combo).toMatch(/flex flex-1 flex-col pb-0/);
+  });
+
   it('no oculta secciones enteras con MotionReveal bajo 1024px', () => {
     expect(combo).toContain('useIsDesktop');
     expect(combo).toContain('disabled={!isDesktop}');

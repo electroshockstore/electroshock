@@ -3,17 +3,17 @@ import { useLocation } from 'react-router-dom';
 import Portal from '../Portal';
 import MainButton from './MainButton';
 import ExpandedMenu from './ExpandedMenu';
-import ConditionsModal from '../LazyConditionsModal';
 import FloatingParticles from './FloatingParticles';
 
 import { useVisualViewport } from '../../../hooks/useVisualViewport';
 import { useScrollActivity } from '../../../hooks/useScrollActivity';
+import useConditionsEntry from '../../../hooks/useConditionsEntry';
 
 const FloatingChatButton = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [showConditionsModal, setShowConditionsModal] = useState(false);
+  const openConditions = useConditionsEntry();
   const scrolling = useScrollActivity();
-  const showButton = !scrolling || isExpanded || showConditionsModal;
+  const showButton = !scrolling || isExpanded;
   const [showHint, setShowHint] = useState(false);
   const location = useLocation();
   const containerRef = useRef(null);
@@ -42,30 +42,17 @@ const FloatingChatButton = () => {
     }
   }, [isExpanded]);
 
-  useEffect(() => {
-    if (showConditionsModal) {
-      document.body.style.overflow = 'hidden';
-      return () => { document.body.style.overflow = ''; };
-    }
-  }, [showConditionsModal]);
-
   if (isPCBuilderPage) return null;
 
   const toggleExpanded = () => setIsExpanded(!isExpanded);
   const closeMenu = () => setIsExpanded(false);
   const openConditionsModal = () => {
-    setShowConditionsModal(true);
     setIsExpanded(false);
+    openConditions();
   };
-  const closeConditionsModal = () => setShowConditionsModal(false);
 
   return (
     <>
-      <ConditionsModal 
-        isOpen={showConditionsModal}
-        onClose={closeConditionsModal}
-      />
-
       <Portal>
         {isExpanded && (
           <div

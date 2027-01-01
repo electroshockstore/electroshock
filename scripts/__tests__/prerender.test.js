@@ -109,12 +109,28 @@ describe('prerender routes', () => {
   const routes = buildRoutes();
   const indexable = getIndexableRoutes();
 
-  it('includes home, pickup, every category and every product', () => {
+  it('includes home, pickup, conditions, every category and every product', () => {
     expect(routes.filter((route) => route.kind === 'home')).toHaveLength(1);
     expect(routes.filter((route) => route.kind === 'pickup')).toHaveLength(1);
+    expect(routes.filter((route) => route.kind === 'conditions')).toHaveLength(1);
     expect(routes.filter((route) => route.kind === 'category')).toHaveLength(catalog.length);
     expect(routes.filter((route) => route.kind === 'product')).toHaveLength(catalogProducts.length);
-    expect(routes).toHaveLength(catalog.length + catalogProducts.length + 4);
+    expect(routes).toHaveLength(catalog.length + catalogProducts.length + 5);
+  });
+
+  it('prerenders the sale conditions page with the shared sections and pickup points', () => {
+    const conditions = routes.find((route) => route.kind === 'conditions');
+
+    expect(conditions.path).toBe('/condiciones-de-venta');
+    expect(conditions.output).toBe('condiciones-de-venta.html');
+    expect(conditions.meta.canonicalPath).toBe('/condiciones-de-venta');
+    expect(conditions.meta.robots).toContain('index');
+    expect(conditions.body).toContain('NO PERMUTO');
+    expect(conditions.body).toContain('Bingo BZ Cruce');
+    expect(conditions.body).toContain('Envíos a todo el país');
+    expect(conditions.body).toContain('PAGOS POR ADELANTADO');
+    expect(conditions.body).toContain('Preguntas frecuentes');
+    expect(conditions.body).toContain('¿Hacen envíos a todo el país?');
   });
 
   it('keeps search and builder out of the indexable set', () => {
@@ -145,6 +161,7 @@ describe('route chunk preload', () => {
     '_CategoryFilter-abc.js': { file: 'assets/CategoryFilter.js' },
     'src/pages/ProductDetailPage.jsx': { file: 'assets/ProductDetail.js' },
     'src/pages/PuntosRetiro.jsx': { file: 'assets/PuntosRetiro.js' },
+    'src/pages/CondicionesVenta.jsx': { file: 'assets/CondicionesVenta.js' },
     'src/pages/PCBuilder.jsx': { file: 'assets/PCBuilder.js' },
   };
 
@@ -162,6 +179,12 @@ describe('route chunk preload', () => {
 
     expect(html).toContain('/assets/ProductDetail.js');
     expect(html).not.toContain('/assets/Catalog.js');
+  });
+
+  it('preloads the conditions page chunk for the conditions route', () => {
+    const html = preloadRouteChunks('<head></head>', { kind: 'conditions' }, manifest);
+
+    expect(html).toContain('/assets/CondicionesVenta.js');
   });
 
   it('preloads the shared home hero without downloading both landing branches', () => {

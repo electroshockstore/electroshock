@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { formatPrice } from '../../../utils/formatPrice';
 import TextMotion from '../../ui/TextMotion';
 import TechBarcode from './TechBarcode';
+import BrandFist from '../BrandFist';
 
 const MayoristaProductInfo = ({ item, packSize, index, total }) => {
   const product = item.product || {};
@@ -27,6 +28,7 @@ const MayoristaProductInfo = ({ item, packSize, index, total }) => {
           Mayorista
         </span>
         <span aria-hidden="true" className="h-px flex-1 bg-black/20" />
+        <BrandFist className="mayorista-brand" />
         <TechBarcode className="h-3 w-10" />
         <p className="mayorista-product-count" aria-label={`Producto ${index + 1} de ${total}`}>
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}

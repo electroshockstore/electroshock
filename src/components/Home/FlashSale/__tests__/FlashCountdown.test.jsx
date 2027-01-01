@@ -18,20 +18,24 @@ describe('FlashCountdown', () => {
   });
 
   it('la barra disminuye con el tiempo restante', () => {
+    const activeSegments = (container) =>
+      container.querySelectorAll('[data-bar-segment][data-active="true"]').length;
     const { container, rerender } = render(<FlashCountdown timeLeft={timeLeft} />);
-    const bar = container.querySelector('[style*="width"]');
-    expect(bar.style.width).toBe('40%');
+    expect(container.querySelectorAll('[data-bar-segment]').length).toBe(24);
+    expect(activeSegments(container)).toBe(10);
     expect(screen.getByText('40%')).toBeTruthy();
-    expect(container.querySelector('[style*="repeating-linear-gradient"]')).toBeTruthy();
     rerender(<FlashCountdown timeLeft={{ ...timeLeft, seconds: 59, remainingRatio: 0.3 }} />);
-    expect(bar.style.width).toBe('30%');
+    expect(activeSegments(container)).toBe(7);
     expect(screen.getByText('30%')).toBeTruthy();
   });
 
-  it('hideLabels oculta el porcentaje de tiempo restante', () => {
-    render(<FlashCountdown timeLeft={timeLeft} hideLabels />);
-    expect(screen.queryByText('40%')).toBeNull();
+  it('mobile compacto: el porcentaje va dentro de la barra y no hay textos extra', () => {
+    const { container } = render(<FlashCountdown timeLeft={timeLeft} size="sm" hideLabels />);
+    const percent = container.querySelector('[data-flash-percent]');
+    expect(percent).toBeTruthy();
+    expect(percent.textContent).toContain('40%');
     expect(screen.queryByText('Tiempo restante')).toBeNull();
+    expect(screen.queryByText('Termina en')).toBeNull();
   });
 
   it('soporta el tamaño compacto para mobile', () => {
@@ -48,9 +52,12 @@ describe('FlashCountdown', () => {
     });
   });
 
-  it('sin hideLabels las etiquetas de unidad siguen visibles (desktop)', () => {
-    render(<FlashCountdown timeLeft={timeLeft} />);
+  it('desktop conserva todos los detalles: Termina en, unidades, Tiempo restante y chip de porcentaje', () => {
+    const { container } = render(<FlashCountdown timeLeft={timeLeft} />);
     expect(screen.getByText('Termina en')).toBeTruthy();
     expect(screen.getByText('días').className).not.toContain('sr-only');
+    expect(screen.getByText('Tiempo restante')).toBeTruthy();
+    expect(screen.getByText('40%')).toBeTruthy();
+    expect(container.querySelector('[data-flash-percent]')).toBeNull();
   });
 });

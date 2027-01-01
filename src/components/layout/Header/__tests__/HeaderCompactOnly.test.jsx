@@ -7,8 +7,6 @@ vi.mock('../DesktopHeader', () => ({ default: () => <div data-testid="desktop-he
 vi.mock('../MobileHeader/MobileHeaderWrapper', () => ({
   default: ({ compactOnly }) => <div data-testid="mobile-header" data-compact-only={String(Boolean(compactOnly))} />,
 }));
-vi.mock('../../../ui/ConditionsModal', () => ({ default: () => null }));
-
 import Header from '../index';
 
 afterEach(() => {

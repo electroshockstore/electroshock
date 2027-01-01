@@ -10,6 +10,7 @@ export const AREA_REGION = 'Buenos Aires';
 export const AREA_LABEL = 'Florencio Varela, Zona Sur, Buenos Aires';
 
 export const PICKUP_PATH = '/puntos-de-retiro';
+export const CONDITIONS_PATH = '/condiciones-de-venta';
 export const BUILDER_PATH = '/armatupc';
 export const SEARCH_PATH = '/buscar';
 
@@ -26,6 +27,9 @@ export const HOME_DESCRIPTION =
 export const PICKUP_TITLE = 'Puntos de retiro | ElectroShock Zona Sur';
 export const PICKUP_DESCRIPTION =
   'Coordiná el retiro de tu compra en Bingo BZ Cruce o Carrefour de Florencio Varela. Sin local físico, sin envíos y sin anticipos.';
+export const CONDITIONS_TITLE = 'Condiciones de venta | ElectroShock Zona Sur';
+export const CONDITIONS_DESCRIPTION =
+  'Condiciones de venta: retiro presencial en Florencio Varela, envíos a todo el país, pagos, aviso con un día de anticipación y preguntas frecuentes.';
 
 export const SEARCH_TITLE = 'Búsqueda | ElectroShock';
 export const BUILDER_TITLE = 'Armá tu PC | ElectroShock';

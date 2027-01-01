@@ -18,6 +18,8 @@ const mobileParity = read('../../../../docs/mobile-parity.md');
 const motionPlan = read('../../../../docs/motion-plan.md');
 const homeMotion = read('../../../../docs/home-motion.md');
 const skill = read('../../../../skills/electroshock-motion-rules/SKILL.md');
+const agents = read('../../../../AGENTS.md');
+const mobileSkill = read('../../../../skills/electroshock-mobile-rules/SKILL.md');
 
 describe('verifier: S1/S4 static invariants', () => {
   it('mobile below-fold fallback reserves no height and boot preloads the chunk on mobile', () => {
@@ -28,9 +30,11 @@ describe('verifier: S1/S4 static invariants', () => {
     expect(routeBoot).toContain("import('../components/Home/MobileHomeBelowFold')");
   });
 
-  it('HotSale no longer reserves pb-24', () => {
+  it('HotSale no longer reserves pb-24 and ComboEntrega mobile reserves no bottom tail', () => {
     expect(hotSale).not.toContain('pb-24');
     expect(hotSale).toContain('pb-2');
+    expect(combo).not.toMatch(/\bpb-4\b/);
+    expect(combo).toContain('pb-0'); expect(combo).toContain('lg:py-10');
   });
 
   it('Mayorista mobile CSS has no 7rem bottom padding and no max-height media query', () => {
@@ -70,5 +74,15 @@ describe('verifier: S1/S4 static invariants', () => {
     expect(skill).toContain('90%');
     expect(skill).toContain('disabled');
     expect(skill).toContain('replay');
+  });
+
+  it('regla fluida: prohibido dejar bandas vacías entre secciones mobile', () => {
+    expect(mobileParity).toContain('Regla fluida');
+    expect(mobileParity).toContain('ComboEntregaSection');
+    expect(mobileParity).toContain('pb-0');
+    expect(motionPlan).toContain('pb-0');
+    expect(homeMotion).toContain('pb-0');
+    expect(agents).toContain('Mobile home flow must be fluid');
+    expect(mobileSkill).toContain('Flujo fluido entre secciones');
   });
 });

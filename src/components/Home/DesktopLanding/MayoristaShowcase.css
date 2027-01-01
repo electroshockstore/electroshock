@@ -875,3 +875,34 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+/* Marca ElectroShock en mobile: puño real en la fila de título de la ficha
+   y trama repetida del logo en el fondo del escaparate. */
+.mayorista-brand {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  filter:
+    drop-shadow(1px 0 0 #0e0e0e)
+    drop-shadow(-1px 0 0 #0e0e0e)
+    drop-shadow(0 1px 0 #0e0e0e)
+    drop-shadow(0 -1px 0 #0e0e0e);
+  transform: rotate(-6deg);
+}
+
+.mayorista-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  --es-pattern-size: 92px;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .mayorista-brand,
+  .mayorista-pattern {
+    display: none;
+  }
+}

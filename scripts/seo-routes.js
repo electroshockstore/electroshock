@@ -3,6 +3,7 @@ import { readCategories } from './lib/catalog.js';
 import {
   builderMetadata,
   categoryMetadata,
+  conditionsMetadata,
   homeMetadata,
   pickupMetadata,
   productMetadata,
@@ -17,12 +18,13 @@ import {
 import { absoluteUrl, categoryPath, productPath } from '../src/seo/paths.js';
 import {
   renderCategoryBody,
+  renderConditionsBody,
   renderHomeBody,
   renderMinimalBody,
   renderPickupBody,
   renderProductBody,
 } from '../src/seo/render.js';
-import { BUILDER_PATH, SITE_URL } from '../src/seo/site.js';
+import { BUILDER_PATH, CONDITIONS_PATH, SITE_URL } from '../src/seo/site.js';
 
 const organization = () => ({
   id: 'org-schema',
@@ -77,6 +79,15 @@ export const buildRoutes = () => {
     output: 'puntos-de-retiro.html',
     meta: pickupMetadata(),
     body: renderPickupBody(categoryNames),
+    jsonLd: [organization()],
+  });
+
+  routes.push({
+    kind: 'conditions',
+    path: CONDITIONS_PATH,
+    output: 'condiciones-de-venta.html',
+    meta: conditionsMetadata(),
+    body: renderConditionsBody(categoryNames),
     jsonLd: [organization()],
   });
 

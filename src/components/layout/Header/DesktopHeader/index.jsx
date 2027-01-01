@@ -11,6 +11,7 @@ const CATALOG_PREFIXES = [
   '/armatupc',
   '/pc-builder',
   '/puntos-de-retiro',
+  '/condiciones-de-venta',
 ];
 
 const DesktopHeader = ({ onGoHome, onConditionsClick }) => {

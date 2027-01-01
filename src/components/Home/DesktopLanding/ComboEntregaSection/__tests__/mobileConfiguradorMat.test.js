@@ -46,6 +46,19 @@ describe('Tapete de corte mobile (Armá tu PC a pantalla completa)', () => {
     expect(section).toMatch(/gap-4 lg:mt-8 lg:grid-cols/);
   });
 
+  it('integra la marca real ElectroShock al título y como patrón del tapete', () => {
+    expect(component).toContain('<BrandFist className="mc-mat__title-mark" />');
+    expect(component).toContain('es-brand-pattern mc-mat__pattern');
+    expect(component).not.toContain('mc-mat__stamp');
+    expect(css).toMatch(/\.mc-mat__title-row\s*\{[^}]*display:\s*flex/);
+    expect(css).toMatch(/\.mc-mat__title-mark\s*\{[^}]*drop-shadow/);
+    expect(css).toMatch(/\.mc-mat__title-mark\s*\{[^}]*rotate\(\d+deg\)/);
+    expect(css).not.toMatch(/\.mc-mat__title-mark[^{]*\{[^}]*brightness\(0\)/);
+    expect(css).toMatch(/\.mc-mat__pattern\s*\{[^}]*position:\s*absolute/);
+    expect(css).toMatch(/\.mc-mat__pattern\s*\{[^}]*--es-pattern-size/);
+    expect(css).not.toMatch(/\.mc-mat__title-mark[^{]*\{[^}]*animation:/);
+  });
+
   it('anima con los primitivos existentes y respeta reduced motion / gama baja', () => {
     expect(component).toContain("from '../../../ui/TextMotion'");
     expect(component).toContain("from '../../../ui/MotionReveal'");

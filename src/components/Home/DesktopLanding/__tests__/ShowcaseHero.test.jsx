@@ -141,10 +141,12 @@ describe('ShowcaseHero', () => {
     expect(card.textContent).toMatch(/ElectroShock/i);
     expect(card.textContent).toMatch(/todos los derechos reservados/i);
     expect(card.textContent).toContain('®');
-    expect(card.textContent).toMatch(/JLDEV STUDIO/i);
+    expect(card.textContent).toContain('JLSTUDIO');
+    expect(card.querySelector('img[src="/jldevstudio.webp"]')).toBeTruthy();
+    expect(card.textContent).not.toContain('ES·02');
     const barcode = card.querySelector('.hero-tag-barcode');
     expect(barcode).toBeTruthy();
-    expect(barcode.textContent).toContain('8 901247 2026');
+    expect(barcode.textContent).toContain('8 901247 2024');
     expect(card.className).toContain('hidden');
     expect(card.className).toContain('lg:flex');
   });
