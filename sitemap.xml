@@ -280,10 +280,19 @@
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-16gb-ddr5-5600mhz-sodimm</loc>
   </url>
   <url>
+    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-ddr4-4gb-2666mhz-sodimm</loc>
+  </url>
+  <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-ddr5-8gb-5600mhz-udimm</loc>
   </url>
   <url>
+    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-premier-ddr3-8gb-1600-mhz-udimm</loc>
+  </url>
+  <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-premier-ddr4-16gb-3200mhz-sodimm</loc>
+  </url>
+  <url>
+    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-premier-ddr4-16gb-3200mhz-udimm</loc>
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-xpg-gammix-d35-ddr4-16gb-3200mhz-expoxmp</loc>
@@ -296,15 +305,6 @@
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-adata-xpg-lancer-blade-ddr5-16gb-5600mhz-cl46-expoxmp</loc>
-  </url>
-  <url>
-    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-memoria-ram-adata-ddr4-de-4-gb-a-2666-mhz-en-formato-sodimm-y-12-v-pensada-para-notebooks-y-equipos-compactos-con-ranuras-de-memoria-sodimm</loc>
-  </url>
-  <url>
-    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-memoria-ram-adata-premier-ddr3-de-8-gb-a-1600-mhz-formato-u-dimm-y-15-v-repuesto-para-equipos-de-escritorio-ms-antiguos-con-placa-madre-ddr3</loc>
-  </url>
-  <url>
-    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-memoria-ram-adata-premier-ddr4-de-16-gb-a-3200-mhz-udimm</loc>
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/adata-xpg-adata-xpg-lancer-blade-white-16gb-ddr5-5600mhz</loc>
@@ -322,10 +322,10 @@
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/hyperx-hyperx-fury-black-8gb-ddr4-2666mhz-cl16</loc>
   </url>
   <url>
-    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/kingston-kingston-fury-beast-ddr4-8gb-3200mhz-cl16-xmp</loc>
+    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/kingston-kingston-fury-beast-8gb-rgb-ddr4-3200mhz-cl16-xmp</loc>
   </url>
   <url>
-    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/kingston-kingston-fury-beast-rgb-ddr4-8gb-3200mhz-cl16-xmp</loc>
+    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/kingston-kingston-fury-beast-ddr4-8gb-3200mhz-cl16-xmp</loc>
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/kingston-kingston-valueram-8gb-ddr4-3200mhz-cl22</loc>
@@ -358,7 +358,7 @@
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/patriot-patriot-signature-ddr4-16gb-3200mhz</loc>
   </url>
   <url>
-    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/xpg-adata-xpg-ddr4-16gb-spectrix-d35-rgb-white-expoxmp-c16</loc>
+    <loc>https://www.electroshock.com.ar/categoria/memorias-ram/xpg-adata-xpg-ddr4-16gb-spectrix-d35g-rgb-white-expoxmp-c16</loc>
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/categoria/memorias-ram/xpg-adata-xpg-ddr4-d35g-spectrix-16gb-rgb-expoxmp-c16</loc>
@@ -602,6 +602,9 @@
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/categoria/teclados/redragon-redragon-ziggs-k669-mecnico-full-size-rgb-almbrico</loc>
+  </url>
+  <url>
+    <loc>https://www.electroshock.com.ar/condiciones-de-venta</loc>
   </url>
   <url>
     <loc>https://www.electroshock.com.ar/puntos-de-retiro</loc>
