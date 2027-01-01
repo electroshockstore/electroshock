@@ -501,16 +501,6 @@
   z-index: 5;
   pointer-events: none;
 }
-/* Marca ElectroShock integrada al poster de envios: puno real junto a ELEGI y trama repetida del logo como fondo. */
-.envios-poster__pattern {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  --es-pattern-size: 96px;
-  opacity: 0.09;
-  pointer-events: none;
-}
-
 .envios-poster__choose-head {
   display: flex;
   align-items: center;

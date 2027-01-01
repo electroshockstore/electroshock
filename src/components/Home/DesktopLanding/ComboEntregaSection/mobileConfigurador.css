@@ -187,27 +187,6 @@
   transform-origin: center bottom;
 }
 
-/* Trama de marca repetida sobre el tapete, en la esquina libre. */
-.mc-mat__pattern {
-  position: absolute;
-  z-index: 0;
-  left: -16px;
-  bottom: 92px;
-  width: 44%;
-  height: 190px;
-  --es-pattern-size: 74px;
-  opacity: 0.16;
-  transform: rotate(-8deg);
-}
-
-@media (min-width: 640px) {
-  .mc-mat__pattern {
-    left: -10px;
-    bottom: 110px;
-    width: 34%;
-  }
-}
-
 .mc-mat__body {
   display: flex;
   flex-direction: column;

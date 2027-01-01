@@ -1724,41 +1724,6 @@ body {
   clip-path: var(--sticker-shape);
 }
 
-@keyframes notification-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.8;
-  }
-}
-
-.notification-badge {
-  animation: notification-pulse 2s ease-in-out infinite;
-}
-
-.notification-badge::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(239, 68, 68, 0.6);
-  animation: notification-ripple 2s ease-out infinite;
-}
-
-@keyframes notification-ripple {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
 .fcb-expanded-container {
   position: absolute;
   bottom: 100%;
@@ -2520,17 +2485,6 @@ body {
 
 .location-map-mosaic {
   background: #d8d8d8;
-}
-
-.perf-low .animated-bg-container .mesh-blob,
-.is-low-end .animated-bg-container .mesh-blob {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animated-bg-container .mesh-blob {
-    animation: none;
-  }
 }
 
 .sticky-cta {

@@ -93,7 +93,6 @@ const MayoristaShowcase = ({ items, packSize }) => {
 
   return (
     <div className="mayorista-showcase">
-      <span aria-hidden="true" className="es-brand-pattern mayorista-pattern" />
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <span className="absolute left-2 top-2 h-3 w-3 border-l-2 border-t-2 border-[#0e0e0e]" />
         <span className="absolute right-2 top-2 h-3 w-3 border-r-2 border-t-2 border-[#0e0e0e]" />

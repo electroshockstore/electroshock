@@ -46,16 +46,15 @@ describe('Tapete de corte mobile (Armá tu PC a pantalla completa)', () => {
     expect(section).toMatch(/gap-4 lg:mt-8 lg:grid-cols/);
   });
 
-  it('integra la marca real ElectroShock al título y como patrón del tapete', () => {
+  it('integra la marca real ElectroShock al título sin patrón en el tapete', () => {
     expect(component).toContain('<BrandFist className="mc-mat__title-mark" />');
-    expect(component).toContain('es-brand-pattern mc-mat__pattern');
+    expect(component).not.toContain('es-brand-pattern');
     expect(component).not.toContain('mc-mat__stamp');
+    expect(css).not.toContain('mc-mat__pattern');
     expect(css).toMatch(/\.mc-mat__title-row\s*\{[^}]*display:\s*flex/);
     expect(css).toMatch(/\.mc-mat__title-mark\s*\{[^}]*drop-shadow/);
     expect(css).toMatch(/\.mc-mat__title-mark\s*\{[^}]*rotate\(\d+deg\)/);
     expect(css).not.toMatch(/\.mc-mat__title-mark[^{]*\{[^}]*brightness\(0\)/);
-    expect(css).toMatch(/\.mc-mat__pattern\s*\{[^}]*position:\s*absolute/);
-    expect(css).toMatch(/\.mc-mat__pattern\s*\{[^}]*--es-pattern-size/);
     expect(css).not.toMatch(/\.mc-mat__title-mark[^{]*\{[^}]*animation:/);
   });
 

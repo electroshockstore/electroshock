@@ -15,8 +15,6 @@ const EnviosSection = () => {
       <div className="envios-poster">
         <h2 id="envios-title" className="sr-only">{SHIPPING_NOTES.heading}</h2>
 
-        <span aria-hidden="true" className="es-brand-pattern envios-poster__pattern" />
-
         <span className="envios-poster__word envios-poster__word--envios" aria-hidden="true">
           ENVÍOS
         </span>

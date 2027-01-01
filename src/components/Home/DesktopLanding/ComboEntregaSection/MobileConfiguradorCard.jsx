@@ -91,8 +91,6 @@ const MobileConfiguradorCard = () => {
           </g>
         </svg>
 
-        <span aria-hidden="true" className="es-brand-pattern mc-mat__pattern" />
-
         <div className="mc-mat__copy">
           <MotionReveal className="mc-mat__meta" animation="fade-in" duration={0.5}>
             <span className="mc-mat__chip">Configurador</span>

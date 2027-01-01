@@ -13,17 +13,3 @@
   object-fit: contain;
   user-select: none;
 }
-
-/* Patrón de marca: repetición del puño ElectroShock como trama de fondo.
-   Usa el mismo asset del hero (AVIF cacheado + WebP fallback), sin JS. */
-.es-brand-pattern {
-  background-image: url('/images/hero/herologo-640.webp');
-  background-image: image-set(
-    url('/images/hero/herologo-640.avif') type('image/avif'),
-    url('/images/hero/herologo-640.webp') type('image/webp')
-  );
-  background-repeat: repeat;
-  background-size: var(--es-pattern-size, 84px) auto;
-  pointer-events: none;
-  user-select: none;
-}

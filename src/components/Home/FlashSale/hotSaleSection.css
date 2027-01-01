@@ -92,20 +92,6 @@
   transform: rotate(-5deg);
 }
 
-/* Trama de marca repetida detrás del título, en la esquina libre del stage. */
-.hot-sale-pattern {
-  position: absolute;
-  z-index: 0;
-  left: 0;
-  bottom: 56px;
-  width: 58%;
-  height: 168px;
-  --es-pattern-size: 76px;
-  opacity: 0.12;
-  mix-blend-mode: multiply;
-  transform: rotate(-6deg);
-}
-
 .hot-sale-title-accent {
   font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
   font-weight: 400;
